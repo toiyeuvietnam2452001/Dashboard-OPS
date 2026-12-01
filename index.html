@@ -208,17 +208,26 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-btn { white-space: nowrap; font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border-radius: var(--cds-radius); border: 1px solid var(--brand); background: var(--brand); color: #fff; cursor: pointer; }
 .ops-btn:hover { filter: brightness(1.1); }
 .ops-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
-/* First Gas card: an LED light runs clockwise round the border. --led-a turns the conic gradient;
-   ::before draws the card fill and the crisp ring, ::after the blurred glow that shows outside the card. */
+/* First Gas card: two LED comets run clockwise round the border, each with a white-hot head and a
+   cyan-to-green tail. --led-a turns the conic gradients; ::before draws the card fill and the crisp ring,
+   ::after the blurred glow outside the card, and the card's own shadow breathes with the light. */
 @property --led-a { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @keyframes ops-led { to { --led-a: 360deg; } }
-.ops-count { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; border-radius: var(--cds-radius); border: 1px solid transparent; min-width: 9rem; animation: ops-led 4s linear infinite; }
+@keyframes ops-led-halo { 0%, 100% { box-shadow: 0 0 10px 0 rgba(34, 229, 139, .18), 0 0 22px 2px rgba(56, 189, 248, .10); }
+  50% { box-shadow: 0 0 16px 1px rgba(34, 229, 139, .38), 0 0 34px 6px rgba(56, 189, 248, .20); } }
+.ops-count { --led: #22E58B; --led-2: #38BDF8; --led-head: #FFFFFF; --led-t: rgba(56, 189, 248, 0);
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; border-radius: var(--cds-radius); border: 1px solid transparent; min-width: 9rem;
+  animation: ops-led 3.2s linear infinite, ops-led-halo 3.2s ease-in-out infinite; }
 .ops-count::before, .ops-count::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; }
 .ops-count::before { z-index: -1; border: 2px solid transparent;
   background: linear-gradient(var(--count-bg), var(--count-bg)) padding-box,
-    conic-gradient(from var(--led-a), var(--count-ring) 0 55%, var(--led) 85%, var(--led-head) 97%, var(--count-ring) 97.5%) border-box; }
-.ops-count::after { z-index: -2; inset: -3px; filter: blur(7px); opacity: .75;
-  background: conic-gradient(from var(--led-a), transparent 0 70%, var(--led) 90%, var(--led-head) 97%, transparent 97.5%); }
+    conic-gradient(from var(--led-a),
+      var(--count-ring) 0 16%, var(--led-2) 34%, var(--led) 45%, var(--led-head) 49.4%, var(--count-ring) 50%,
+      var(--count-ring) 66%, var(--led-2) 84%, var(--led) 95%, var(--led-head) 99.4%, var(--count-ring) 100%) border-box; }
+.ops-count::after { z-index: -2; inset: -4px; filter: blur(6px) saturate(1.4);
+  background: conic-gradient(from var(--led-a),
+    var(--led-t) 0 22%, var(--led-2) 38%, var(--led) 46%, var(--led-head) 49.4%, var(--led-t) 50.5%,
+    var(--led-t) 72%, var(--led-2) 88%, var(--led) 96%, var(--led-head) 99.4%, var(--led-t) 100%); }
 @media (prefers-reduced-motion: reduce) { .ops-count { animation: none; --led-a: 45deg; } }
 /* Hover: an orange disc grows from the centre over two faint white swooshes and a bottom sheen. */
 .ops-count { --count-bg: #1F2A6B; --count-ring: rgba(255, 255, 255, .16); --count-hover: #EA580C; }
