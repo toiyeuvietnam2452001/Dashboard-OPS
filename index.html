@@ -1243,16 +1243,6 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
   <section class="ops-page gl" id="training" data-page="training" hidden>
     <div class="ops-tiles" id="trn-kpis"></div>
     <h2 class="ops-sec"><span class="t">Training matrix</span></h2>
-    <div class="ops-card ops-bcard" id="card-hse-matrix">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">HSE training matrix</span><span class="ops-banner-n" id="hse-count">—</span></h2>
-      <div class="ops-bhead">
-        <p class="ops-note">Which HSE courses each position needs (PQ-MS-HSE-GDL-001-U01). Choose a position to list its courses.</p>
-        <select id="hse-role" aria-label="Position"><option value="">All positions</option></select>
-      </div>
-      <div class="ops-legend" id="hse-legend"></div>
-      <p class="ops-note" id="hse-role-sum" hidden></p>
-      <div class="ops-tablebox ops-matrixbox" id="hse-matrix" data-source="hse_matrix"></div>
-    </div>
     <div class="ops-card ops-bcard" id="card-mandatory">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Mandatory training – PQPOC offshore staff</span><span class="ops-banner-n" id="mand-count">—</span></h2>
       <p class="ops-note">Courses completed vs required by the HSE training matrix, by team. Teams below 30% are shown in red.</p>
@@ -2140,9 +2130,6 @@ function drawTrnKpis() {
       : L('Next vendor courses' + (nextKey ? ` · ${H.fmtMonth(H.month(nextKey))}` : ''), 'Khóa vendor tiếp theo' + (nextKey ? ` · ${H.fmtMonth(H.month(nextKey))}` : '')),
       String(pick.length), pick.map((r) => r.course).join(' · ') || L('No course scheduled', 'Chưa có khóa nào')));
   }
-  const hm = dash.data('hse_matrix'), npos = HSE_GROUPS.reduce((n, g) => n + g[1].length, 0);
-  out.push(kpiTile(L('HSE training matrix · courses', 'Ma trận đào tạo HSE · khóa học'), hm.status === 'ok' ? String(hm.data.length) : '—',
-    L(`${npos} positions: onshore, emergency teams, offshore CPP and WHP`, `${npos} vị trí: trên bờ, đội ứng cứu, ngoài khơi CPP và WHP`)));
   document.getElementById('trn-kpis').replaceChildren(...out);
 }
 function drawMandatory() {
@@ -2282,64 +2269,6 @@ function drawCbtaModules() {
   check.replaceChildren(H.el('b', null, L('The module list and the CBTA totals table do not match', 'Danh mục module và bảng tổng CBTA chưa khớp nhau')), table, ...mods,
     H.el('div', 'mods', L('Confirm the status with the team, then correct either the "Module CBTA" table or the "CBTA" table in Notion. This note disappears once they match.',
       'Xác nhận trạng thái với team, rồi sửa bảng "Module CBTA" hoặc bảng "CBTA" trên Notion. Thông báo này tự ẩn khi hai bảng khớp nhau.')));
-}
-
-// The positions of the HSE training matrix, in the order of the matrix, grouped as in its header.
-const HSE_GROUPS = [
-  [['Onshore', 'Trên bờ'], ['Onshore Management', 'Onshore HSE', 'Onshore Operations & Production', 'Onshore Drilling & Well Intervention', 'Other Office teams', 'Supply Base']],
-  [['Emergency teams', 'Đội ứng cứu'], ['Head Office & Supply Base Fire Warden Team (PCCC Cơ Sở & ATVSV)', 'Crisis Management Team (CMT)', 'Emergency Management Team (EMT)']],
-  [['Offshore – CPP', 'Ngoài khơi – CPP'], ['Offshore Installation Manager', 'Deputy Offshore Installation Manager', 'FSO Representative', 'Medic/Adm', 'HSE Supervisor', 'Senior Planning Engineer', 'Material Man',
-    'Maintenance & Reliability Supervisor', 'Maintenance & Reliability Assistant Supervisor', 'Senior Rotating Engineer', 'Senior Mechanical Engineer', 'Senior Mechanical Technician', 'Mechanical Technician',
-    'Electrical and Instrument Supervisor', 'Electrical and Instrument Assistant Supervisor', 'Senior Control Systems Engineer', 'Senior Instrument Engineer', 'Senior Instrument Technician', 'Instrument Technician',
-    'Senior Electrical Engineer', 'Senior Electrical Technician', 'Electrical Technician', 'Production and Process Supervisor', 'Production and Process Assistant Supervisor', 'Senior Control Room Engineer',
-    'Control Room Engineer', 'CPP Senior Production Ops Technician', 'CPP Production Ops Technician', 'Lab Technician', 'Deck Foreman / HLO', 'CPP Crane Operator', 'CPP Roust/Rigger/Fitter', 'Catering crew']],
-  [['Offshore – WHP', 'Ngoài khơi – WHP'], ['WHP Team Supervisor', 'WHP Production Supervisor', 'WHP Production Technician', 'WHP Maintenance & Reliability Supervisor', 'WHP Maintenance & Reliability Technician',
-    'WHP Electrical and Instrument Supervisor', 'WHP Electrical and Instrument Technician', 'WHP & CPP Crane Operator', 'WHP Roust/Rigger/Fitter']],
-];
-const HSE_CODES = [['M', 'Mandatory', 'Bắt buộc'], ['C', 'Core', 'Chuyên môn chính'], ['S', 'Supporting', 'Hỗ trợ'], ['B', 'Behavioral & soft skills', 'Kỹ năng mềm']];
-document.getElementById('hse-role').addEventListener('input', drawHseMatrix);
-function drawHseMatrix() {
-  const box = document.getElementById('hse-matrix'), sel = document.getElementById('hse-role'), sumEl = document.getElementById('hse-role-sum');
-  document.getElementById('hse-legend').replaceChildren(...HSE_CODES.map(([c, en, vi]) => { const sp = H.el('span'); sp.append(H.el('span', 'ops-pill ops-code-' + c, c), ' ' + L(en, vi)); return sp; }),
-    H.el('span', null, L('M1–M6: mandatory, numbered as in the matrix', 'M1–M6: bắt buộc, đánh số như ma trận gốc')));
-  const rows = H.state('hse_matrix', box);
-  if (!rows) { sumEl.hidden = true; return; }
-  const known = HSE_GROUPS.flatMap((g) => g[1]);
-  const extra = [...new Set(rows.flatMap((r) => Object.keys(r)))].filter((k) => k !== 'no' && k !== 'course' && !known.includes(k));
-  const groups = extra.length ? [...HSE_GROUPS, [['Other', 'Khác'], extra]] : HSE_GROUPS;
-  const roles = groups.flatMap((g) => g[1]);
-  document.getElementById('hse-count').textContent = L(`${rows.length} courses · ${roles.length} positions`, `${rows.length} khóa học · ${roles.length} vị trí`);
-  if (sel.options.length !== roles.length + 1) {
-    const keep = sel.value;
-    sel.replaceChildren(H.el('option', null, L('All positions', 'Tất cả vị trí')), ...roles.map((r) => H.el('option', null, r)));
-    sel.options[0].value = ''; sel.value = roles.includes(keep) ? keep : '';
-  }
-  const role = sel.value, first = new Set(groups.map((g) => g[1][0]));
-  const table = H.el('table', 'ops-matrix'), thead = H.el('thead'), g1 = H.el('tr'), g2 = H.el('tr');
-  const c0 = H.el('th', 'stick', L('Course', 'Khoá học')); c0.rowSpan = 2; const cn = H.el('th', 'num hide-sm', L('Positions', 'Số vị trí')); cn.rowSpan = 2;
-  g1.append(c0, cn);
-  groups.forEach(([[en, vi], list]) => { const th = H.el('th', 'grp g0', L(en, vi)); th.colSpan = list.length; g1.append(th); });
-  roles.forEach((r) => { const th = H.el('th', 'rot' + (first.has(r) ? ' g0' : '') + (r === role ? ' on' : '')); th.title = r; th.append(H.el('span', null, r)); g2.append(th); });
-  thead.append(g1, g2);
-  const tbody = H.el('tbody');
-  rows.forEach((r) => {
-    const tr = H.el('tr'), n = roles.filter((x) => r[x]).length;
-    if (role && !r[role]) tr.className = 'dim';
-    tr.append(H.el('td', 'stick', `${r.no}. ${r.course}`), H.el('td', 'n hide-sm', String(n)));
-    roles.forEach((x) => {
-      const v = r[x] || '', td = H.el('td', 'c' + (first.has(x) ? ' g0' : '') + (v ? ' ops-code-' + v[0] : '') + (x === role ? ' on' : ''), v);
-      if (v) td.title = `${r.course} · ${x}: ${v}`;
-      tr.append(td);
-    });
-    tbody.append(tr);
-  });
-  table.append(thead, tbody);
-  box.replaceChildren(table);
-  sumEl.hidden = !role;
-  if (role) {
-    const need = rows.filter((r) => r[role]), by = (c) => need.filter((r) => r[role][0] === c).length;
-    sumEl.textContent = `${role}: ` + L(`${need.length} courses — ${by('M')} mandatory, ${by('C')} core, ${by('S')} supporting.`, `${need.length} khoá — ${by('M')} bắt buộc, ${by('C')} chuyên môn chính, ${by('S')} hỗ trợ.`);
-  }
 }
 
 // ---------- ORR ----------
@@ -3287,7 +3216,7 @@ function drawSteps() {
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
-  if (currentPage === 'training') { drawTrnKpis(); drawCbtaUpdate(); drawHseMatrix(); drawMandatory(); drawVendor(); drawCbta(); drawCbtaModules(); }
+  if (currentPage === 'training') { drawTrnKpis(); drawCbtaUpdate(); drawMandatory(); drawVendor(); drawCbta(); drawCbtaModules(); }
   if (currentPage === 'apps') drawWorkstreams();
   if (currentPage === 'permits') drawPermits();
   if (currentPage === 'procedures') drawProcedures();
