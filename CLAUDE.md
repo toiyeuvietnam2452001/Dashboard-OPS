@@ -77,6 +77,8 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 
 - **ORR**: từ 5 ảnh chụp ORR Checklist (của OPS và các phòng ban). Toàn checklist có 698 hạng mục, đạt 65,6%; OPS teams tháng 10/2026 đạt 71,3%, kế hoạch 66,7%.
 - **Manpower**: Excel 11Nov2026 là nguồn chính (người dùng chốt). Đã đối chiếu với Excel 14Sep2026 và file Presentation.
+  - File nằm trên Google Drive, thư mục OPS Dashboard > 2. Manpower. Đối chiếu ngày 15/12/2026: khớp dashboard, chưa có thực tế tháng 11–12/2026.
+  - Tháng 04/2027, Services Contract (Plan): file ra 58 do ô AU320/AU321 sheet Staffing Actual_Plan chép nhầm công thức OOSS. Người dùng chốt **giữ 22** (Offshore Plan 130, Grand Total Plan 165). Không cập nhật theo file ở ô này.
 - **Contracts**: từ 3 ảnh chụp (Overview 30 gói). PR = Purchase Requisition. Các bước: 1 CSP Preparation, 2 CSP Approval, 3 Bidding, 4 Evaluation, 5 TCEAR Approval, 6 Contract Signing. TCEAR thường hiểu là Technical & Commercial Evaluation and Award Recommendation, **chưa được xác nhận**; dashboard giữ nguyên chữ "TCEAR".
 - **Applications**:
   - OSCC: "ITB issued 06 Nov 26".
