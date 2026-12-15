@@ -1,6 +1,12 @@
 {
- "latest": "2026-12-15",
+ "latest": "2026-12-16",
  "reports": [
+  {
+   "date": "2026-12-16",
+   "updated_at": "2026-12-10T09:48:00.000Z",
+   "title": "Operations Readiness Preparation",
+   "versions": []
+  },
   {
    "date": "2026-12-15",
    "updated_at": "2026-12-10T09:48:00.000Z",
