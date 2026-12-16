@@ -308,7 +308,8 @@
   "All tasks": "Tất cả công việc",
   "Hide optional tasks": "Ẩn việc tùy chọn",
   "Tasks shown": "Công việc hiển thị",
-  "Actual / plan for the latest month with actual figures. A group reported for a later month shows that month next to its name. Bar is actual, black tick is plan.": "Thực tế / kế hoạch của tháng gần nhất có số thực tế. Nhóm có số thực tế ở tháng sau ghi tháng đó cạnh tên. Thanh là thực tế, vạch đen là kế hoạch."
+  "Actual / plan for the latest month with actual figures. A group reported for a later month shows that month next to its name. Bar is actual, black tick is plan.": "Thực tế / kế hoạch của tháng gần nhất có số thực tế. Nhóm có số thực tế ở tháng sau ghi tháng đó cạnh tên. Thanh là thực tế, vạch đen là kế hoạch.",
+  "Weighted % complete as written in the contractor's report. Bar width = phase weight.": "% hoàn thành có trọng số theo báo cáo của nhà thầu. Độ rộng mỗi đoạn = trọng số giai đoạn."
  },
  "data": {
   "Manpower": "Nhân sự",

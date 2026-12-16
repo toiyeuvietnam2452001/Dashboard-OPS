@@ -487,16 +487,78 @@
 .ops-card h3.ops-ed-h { margin: 10px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); display: flex; align-items: center; gap: 10px; }
 .ops-card h3.ops-ed-h::after { content: ""; flex: 1; height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--acc-line), transparent); }
 .ops-ed-phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 10px 22px; }
-.ops-ed-ph { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "h h" "b v" "w w"; gap: 5px 12px; align-items: center; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 55%, transparent); }
-.ops-ed-ph .h { grid-area: h; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.ops-ed-ph .t { font-size: 12px; font-weight: 700; letter-spacing: .03em; color: var(--color-fg); }
-.ops-ed-ph .w { font-size: 11px; color: var(--color-fg-muted); white-space: nowrap; }
-.ops-ed-ph .ops-track { grid-area: b; height: 10px; border-radius: 5px; }
-.ops-ed-ph .ops-fill { border-radius: 5px; background: var(--acc); }
-.ops-ed-ph.done .ops-fill { background: var(--color-ok); }
-.ops-ed-ph .v { grid-area: v; min-width: 4.2rem; text-align: right; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
-.ops-ed-ph.done .v { color: var(--color-ok); } .ops-ed-ph.todo .v { color: var(--color-fg-muted); }
-.ops-ed-ph .when { grid-area: w; font-size: 11px; color: var(--color-fg-muted); }
+.ops-ed-earn { margin: 10px 0 14px; }
+.ops-ed-earn .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
+.ops-ed-earn .top b { font-size: 22px; font-weight: 750; color: var(--acc); font-variant-numeric: tabular-nums; }
+.ops-ed-earn .bar { display: flex; gap: 3px; height: 30px; }
+.ops-ed-earn .sg { position: relative; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--acc) 12%, transparent); min-width: 0; }
+.ops-ed-earn .sg i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acc); }
+.ops-ed-earn .sg.done i { background: var(--color-ok); }
+.ops-ed-earn .sg span { position: relative; z-index: 1; display: grid; place-items: center; height: 100%; font-size: 11px; font-weight: 750; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); white-space: nowrap; }
+.ops-ed-earn .sg.todo span { color: var(--acc); text-shadow: none; }
+.ops-ed-earn .ax { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: var(--color-fg-muted); }
+.ops-ed-phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 10px; }
+.ops-ed-pc { --rc: var(--acc); display: grid; grid-template-columns: 62px 1fr; gap: 4px 12px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 55%, transparent); }
+.ops-ed-pc.done { --rc: var(--color-ok); } .ops-ed-pc.todo { --rc: color-mix(in srgb, var(--acc) 55%, var(--color-fg-muted)); }
+.ops-ed-pc .ops-ring { width: 62px; height: 62px; grid-row: 1 / span 3; }
+.ops-ed-pc .ops-ring .v { font-size: 13px; }
+.ops-ed-pc .ops-ring circle { stroke-width: 10; }
+.ops-ed-pc .n { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--color-fg); line-height: 1.3; }
+.ops-ed-pc .rn { flex: none; font-size: 10px; font-weight: 800; color: var(--rc); padding: 0 6px; border-radius: 5px; background: color-mix(in srgb, var(--rc) 14%, transparent); }
+.ops-ed-pc .k { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ops-ed-pc .k b { color: var(--color-fg); }
+.ops-ed-pc .k .w { color: var(--warn-fg, var(--color-warn)); font-weight: 700; }
+.ops-ed-gn .ops-ed-gt { grid-template-columns: minmax(16rem, 38%) 1fr; }
+.ops-ed-gt .ph { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(16rem, 38%) 1fr; column-gap: 16px; align-items: center; margin-top: 10px; padding: 7px 0; border-radius: 10px; background: color-mix(in srgb, var(--acc) 8%, transparent); }
+.ops-ed-gt .ph .pl { display: flex; align-items: center; gap: 8px; padding-left: 8px; min-width: 0; }
+.ops-ed-gt .ph .rn { flex: none; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--acc); padding: 1px 7px; border-radius: 6px; }
+.ops-ed-gt .ph.done .rn { background: var(--color-ok); }
+.ops-ed-gt .ph .t { font-size: 11.5px; font-weight: 750; letter-spacing: .02em; color: var(--color-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops-ed-gt .ph .p { margin-left: auto; padding-right: 6px; font-size: 12px; font-weight: 750; color: var(--acc); font-variant-numeric: tabular-nums; }
+.ops-ed-gt .ph.done .p { color: var(--color-ok); }
+.ops-ed-gt .ph .ln { border-top: 0; min-height: 22px; }
+.ops-ed-gt .pbar { position: absolute; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: color-mix(in srgb, var(--acc) 18%, transparent); overflow: hidden; }
+.ops-ed-gt .pbar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acc); }
+.ops-ed-gt .ph.done .pbar i { background: var(--color-ok); }
+.ops-ed-gt .tk { display: grid; grid-template-columns: 2.4rem 20px 1fr; gap: 2px 8px; align-items: start; padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); min-width: 0; }
+.ops-ed-gt .tk .no { font-size: 11px; font-weight: 700; color: var(--color-fg-muted); text-align: right; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.ops-ed-gt .tk .ic { grid-row: auto; width: 18px; height: 18px; }
+.ops-ed-gt .tk .ic.late { border: 2px solid var(--color-warn); box-sizing: border-box; background: conic-gradient(var(--color-warn) 0 var(--f, 0%), transparent var(--f, 0%) 100%); }
+.ops-ed-gt .tk .ic.prog { background: conic-gradient(var(--acc) 0 var(--f, 50%), color-mix(in srgb, var(--acc) 15%, transparent) var(--f, 50%) 100%); }
+.ops-ed-gt .tk .ic.todo { border: 2px solid color-mix(in srgb, var(--acc) 45%, transparent); box-sizing: border-box; }
+.ops-ed-gt .tk .bd { min-width: 0; }
+.ops-ed-gt .tk .a { font-size: 12.5px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ops-ed-gt .tk.sub .a { font-weight: 500; font-style: italic; color: var(--color-fg-muted); }
+.ops-ed-gt .tk.sub .no { font-weight: 500; }
+.ops-ed-gt .tk .m { margin-top: 3px; }
+.ops-ed-gt .bdg { padding: 0 6px; border-radius: 6px; font-size: 10.5px; font-weight: 750; line-height: 17px; font-variant-numeric: tabular-nums; }
+.ops-ed-gt .bdg.late { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 14%, transparent); }
+.ops-ed-gt .bdg.lag { color: var(--color-fg-muted); background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); }
+.ops-ed-gt .bdg.pc { color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.ops-ed-gt .bdg.wt { color: var(--color-fg-muted); border: 1px solid var(--color-border-line); }
+.ops-ed-gt .nb { width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 1px solid var(--acc-line); background: transparent; color: var(--acc); font: 700 10.5px/1 Georgia, serif; font-style: italic; cursor: pointer; }
+.ops-ed-gt .nb[aria-expanded="true"] { background: var(--acc); color: #fff; }
+.ops-ed-gt .tk .nt { display: none; margin-top: 4px; padding: 3px 8px; border-left: 3px solid var(--acc-line); background: var(--acc-soft); font-size: 11.5px; }
+.ops-ed-gt .tk.open .nt { display: block; }
+.ops-ed-gt .tk.late .nt { border-left-color: var(--color-warn); }
+.ops-ed-gt .bar.late { background: var(--color-warn); }
+.ops-ed-gt .bar.todo { background: color-mix(in srgb, var(--acc) 12%, transparent); border: 1.5px solid color-mix(in srgb, var(--acc) 50%, transparent); }
+.ops-ed-gt .bar.prog { background: var(--acc); }
+.ops-ed-gt .bar.prog i { position: absolute; left: 0; top: 0; bottom: 0; }
+.ops-ed-gt .tk + .ln .bar, .ops-ed-gt .ln.t .bar { height: 12px; margin-top: -6px; }
+.ops-ed-gt .ln.sub .bar { height: 7px; margin-top: -3.5px; opacity: .8; }
+.ops-ed-gt .bar.clip { border-top-right-radius: 0; border-bottom-right-radius: 0; -webkit-mask-image: linear-gradient(90deg, #000 75%, transparent); mask-image: linear-gradient(90deg, #000 75%, transparent); }
+.ops-ed-gt .cd { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; transform: rotate(45deg); border-radius: 2px; background: var(--color-ok); box-shadow: 0 0 0 2px var(--color-panel); z-index: 1; }
+.ops-ed-gt .slip { position: absolute; top: 50%; height: 0; border-top: 2px dashed color-mix(in srgb, var(--color-warn) 75%, transparent); }
+.ops-ed-gt .slip.ok { border-top: 1.5px dotted color-mix(in srgb, var(--color-ok) 70%, transparent); }
+.ops-ed-gt .more { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 10px; font-weight: 700; color: var(--color-fg-muted); }
+.ops-ed-gt .ax .mo { position: absolute; bottom: 4px; font-size: 11px; font-weight: 700; color: var(--color-fg-muted); transform: translateX(-50%); white-space: nowrap; }
+.ops-ed-gt .ln .mol { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid color-mix(in srgb, var(--color-border-line) 80%, transparent); }
+@media (max-width: 640px) {
+  .ops-ed-gn .ops-ed-gt, .ops-ed-gt .ph { grid-template-columns: 1fr; }
+  .ops-ed-gt .ph .ln { margin: 4px 8px 0; }
+  .ops-ed-gt .tk { border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); }
+}
 .ops-ed-wait { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--color-warn) 40%, transparent); background: color-mix(in srgb, var(--color-warn) 8%, transparent); }
 .ops-ed-wait[hidden] { display: none; }
 .ops-ed-wait .ops-coord-ic { background: var(--color-warn); }
@@ -1234,16 +1296,12 @@
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">EDMS Portal implementation</span><span class="ops-banner-n" id="edms-count">—</span></h2>
       <div class="ops-ed-meta" id="edms-meta" data-source="edms_reports"></div>
       <h3 class="ops-ed-h">Progress by phase</h3>
-      <p class="ops-note">Weighted % complete of each phase as written in the contractor's weekly report. Phase weights add up to 100% of the contract scope.</p>
+      <p class="ops-note">Weighted % complete as written in the contractor's report. Bar width = phase weight.</p>
       <div class="ops-ed-phases" id="edms-phases" data-source="edms_schedule"></div>
       <div class="ops-ed-wait" id="edms-wait" data-source="edms_schedule" hidden></div>
       <div class="ops-ed-weeks" id="edms-weeks" data-source="edms_activities"></div>
       <h3 class="ops-ed-h">Project schedule</h3>
-      <p class="ops-note">Bar: scheduled start to scheduled end. Diamond: completed date. A task whose scheduled end has passed without a completed date is marked.</p>
-      <div class="ops-tl-legend" aria-hidden="true">
-        <span><i class="ed-sw done"></i>Completed</span><span><i class="ed-sw prog"></i>In progress</span><span><i class="ed-sw late"></i>In progress, scheduled end passed</span><span><i class="ed-sw todo"></i>Not started</span><span><i class="mk done"></i>Completed date</span><span><i class="ln"></i>Report date</span>
-      </div>
-      <div class="ops-tender ops-ed-sched" id="edms-sched" data-source="edms_schedule"></div>
+      <div id="edms-sched" data-source="edms_schedule"></div>
     </div>
     <div class="ops-card ops-bcard" id="card-aims">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">AIMS implementation schedule</span><span class="ops-banner-n" id="aims-count">—</span></h2>
@@ -1712,8 +1770,8 @@ function showPage(p, push) {
 // it scrolls into view. Dates are left as they are. Anything still waiting is finished at once when the page
 // changes or is printed, so no figure can stay at 0.
 const cuReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-const CU_NUM = '.ops-tile .ops-big, .ops-ed-ph .v, .ops-ring .v, .ops-ring-card .l b, .ops-cbta-gh .n b, .ops-cm-r .t b, .ops-banner-n, .ops-pc .v';
-const CU_BAR = '.ops-tile-meter i, .ops-fill, .ops-cm-track i, .ops-pc .bar i, .ops-cbta .ops-stack > div';
+const CU_NUM = '.ops-tile .ops-big, .ops-ed-ph .v, .ops-ed-ls .v, .ops-ed-earn .top b, .ops-ed-gt .ph .p, .ops-ring .v, .ops-ring-card .l b, .ops-cbta-gh .n b, .ops-cm-r .t b, .ops-banner-n, .ops-pc .v';
+const CU_BAR = '.ops-tile-meter i, .ops-fill, .ops-ed-earn .sg i, .ops-ed-gt .pbar i, .ops-cm-track i, .ops-pc .bar i, .ops-cbta .ops-stack > div';
 const CU_DATE = /\b(?:19|20)\d{2}\b|\d+\/\d+\/\d+|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{2}\b|\b\d{1,2}\/\d{2}\b/;
 let cuObs = null, cuPending = new Set();
 function cuFmt(text, f) {
@@ -2693,18 +2751,7 @@ function drawEdms() {
 
   // Phases with their tasks (rows between one phase row and the next).
   const phases = []; sched.forEach((x) => { if (x.level === 'Phase') phases.push({ ...x, tasks: [] }); else if (phases.length) phases.at(-1).tasks.push(x); });
-  document.getElementById('edms-phases').replaceChildren(...phases.map((ph) => {
-    const w = ph.tasks.filter((t) => t.weight_pct != null && t.start && t.end);
-    const s0 = w.length ? d3.min(w, (t) => H.day(t.start)) : null, s1 = w.length ? d3.max(w, (t) => H.day(t.end)) : null;
-    const v = ph.completed_pct ?? 0, st = v >= 100 ? 'done' : v > 0 ? 'prog' : 'todo';
-    const row = H.el('div', 'ops-ed-ph ' + st), head = H.el('div', 'h');
-    head.append(H.el('span', 't', ph.task), H.el('span', 'w', L(`weight ${ph.weight_pct}%`, `trọng số ${ph.weight_pct}%`)));
-    const tr = H.el('div', 'ops-track'), f = H.el('div', 'ops-fill'); f.style.width = Math.min(100, v) + '%'; tr.append(f);
-    const val = H.el('span', 'v', edPct(ph.completed_pct ?? 0));
-    const when = H.el('span', 'when', s0 ? `${H.fmtDay(s0)} – ${H.fmtDay(s1)}` : '');
-    row.append(head, tr, val, when);
-    return row;
-  }));
+  document.getElementById('edms-phases').replaceChildren(...edPhaseViz(rep, phases));
 
   // Items waiting for PQPOC, as noted in the report.
   const waitBox = document.getElementById('edms-wait'), waits = sched.filter((x) => /awaiting pqpoc/i.test(x.note || ''));
@@ -2725,54 +2772,142 @@ function drawEdms() {
   // Sections I and II of the report, drawn as a look-ahead timeline. Dates and wording are as written in the report.
   document.getElementById('edms-weeks').replaceChildren(...edLookahead(rep, acts));
 
-  // Schedule table with a timeline. The axis covers the weighted tasks; a longer period runs off the right edge.
-  const tasks = sched.filter((x) => x.level !== 'Phase');
-  const core = tasks.filter((x) => x.weight_pct != null && x.start && x.end);
-  const t0 = d3.utcMonth.floor(d3.min(core, (x) => H.day(x.start))), t1 = d3.utcMonth.offset(d3.utcMonth.floor(d3.max(core.concat([{ end: d3.utcFormat('%Y-%m-%d')(R) }]), (x) => H.day(x.end))), 1);
+  document.getElementById('edms-sched').replaceChildren(...edGantt(sched, phases));
+}
+
+// EDMS phases: one 100% bar split by phase weight and filled by each phase's % complete, then a ring per phase.
+const ROMAN = (no) => no || '';
+const edState = (r, R) => {
+  const e = r.end ? H.day(r.end) : null;
+  if (r.status === 'Completed') return 'done';
+  if (e && e < R) return 'late';
+  return r.status === 'In Progress' ? 'prog' : 'todo';
+};
+function edPhaseViz(rep, phases) {
+  if (!phases.length) return [];
+  const R = H.REPORT_DATE, tot = d3.sum(phases, (p) => p.weight_pct || 0) || 100;
+  const earn = H.el('div', 'ops-ed-earn'), top = H.el('div', 'top');
+  const t1 = H.el('span'); t1.append(L('Overall progress ', 'Tiến độ tổng '), H.el('b', null, edPct(rep.overall_pct)));
+  top.append(t1, H.el('span', null, L(`${phases.filter((p) => (p.completed_pct ?? 0) >= 100).length} of ${phases.length} phases complete`, `${phases.filter((p) => (p.completed_pct ?? 0) >= 100).length}/${phases.length} giai đoạn hoàn thành`)));
+  const bar = H.el('div', 'bar');
+  phases.forEach((p) => {
+    const v = p.completed_pct ?? 0, sg = H.el('div', 'sg ' + (v >= 100 ? 'done' : v > 0 ? 'prog' : 'todo'));
+    sg.style.flex = `${p.weight_pct || 0} 1 0`; const f = H.el('i'); f.style.width = Math.min(100, v) + '%';
+    sg.title = `${p.no} ${p.task}\n${L('Weight', 'Trọng số')} ${p.weight_pct}% · ${edPct(v)}`;
+    sg.append(f, H.el('span', null, ROMAN(p.no))); bar.append(sg);
+  });
+  const ax = H.el('div', 'ax'); ax.append(H.el('span', null, '0%'), H.el('span', null, L('100% of contract scope', '100% phạm vi hợp đồng')));
+  earn.append(top, bar, ax);
+  const cards = phases.map((p) => {
+    const v = p.completed_pct ?? 0, c = H.el('div', 'ops-ed-pc ' + (v >= 100 ? 'done' : v > 0 ? 'prog' : 'todo'));
+    const Rr = 34, C = 2 * Math.PI * Rr, ring = H.el('div', 'ops-ring');
+    ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${Rr}"/><circle class="fg" cx="42" cy="42" r="${Rr}" stroke-dasharray="${C * Math.min(1, v / 100)} ${C}" transform="rotate(-90 42 42)"/></svg>`;
+    ring.append(H.el('span', 'v', d3.format('.0f')(v) + '%'));
+    const n = H.el('div', 'n'); n.append(H.el('span', 'rn', p.no), H.el('span', null, p.task)); n.title = p.task;
+    const tk = p.tasks.filter((t) => t.level === 'Task'), dn = tk.filter((t) => t.status === 'Completed').length, lt = tk.filter((t) => edState(t, R) === 'late').length;
+    const k = H.el('div', 'k');
+    const w = H.el('span'); w.append(L('Weight ', 'Trọng số '), H.el('b', null, `${p.weight_pct}%`));
+    const d = H.el('span'); d.append('✓ ', H.el('b', null, `${dn}/${tk.length}`));
+    k.append(w, d); if (lt) k.append(H.el('span', 'w', L(`${lt} overdue`, `${lt} quá hạn`)));
+    const ts = tk.filter((t) => t.start && t.end && t.weight_pct != null), s0 = ts.length ? d3.min(ts, (t) => H.day(t.start)) : null, s1 = ts.length ? d3.max(ts, (t) => H.day(t.end)) : null;
+    const k2 = H.el('div', 'k', s0 ? `${H.fmtDayShort(s0)} – ${H.fmtDay(s1)}` : '');
+    c.append(ring, n, k, k2); return c;
+  });
+  // The earned-progress bar sits above the cards in the same container.
+  const wrap = H.el('div'); wrap.style.gridColumn = '1 / -1'; wrap.append(earn);
+  return [wrap, ...cards];
+}
+
+// EDMS schedule (Appendix 1) as a Gantt: summary figures, then each phase with its tasks on a monthly axis.
+function edGantt(sched, phases) {
+  if (!sched.length) return [];
+  const R = H.REPORT_DATE, DAY = 864e5;
+  const tasks = sched.filter((x) => x.level !== 'Phase'), main = tasks.filter((x) => x.level === 'Task');
+  const st = (r) => edState(r, R);
+  const out = H.el('div', 'ops-ed-look ops-ed-gn');
+  // Summary figures.
+  const n = (k) => main.filter((r) => st(r) === k).length;
+  const gl = main.find((x) => /go-live/i.test(x.task || ''));
+  const stat = (cls, k, v, d) => { const e = H.el('div', 's ' + cls); e.append(H.el('div', 'k', k), H.el('div', 'v', v)); if (d) e.append(H.el('div', 'd', d)); return e; };
+  const ls = H.el('div', 'ops-ed-ls'); ls.style.marginTop = '0';
+  ls.append(stat('done', L('Tasks completed', 'Việc hoàn thành'), `${n('done')}/${main.length}`, ''),
+    stat('prog', L('In progress', 'Đang thực hiện'), String(n('prog')), ''),
+    stat('next', L('Scheduled end passed', 'Đã qua hạn kế hoạch'), String(n('late')), L('not yet completed', 'chưa hoàn thành')),
+    stat('plan', L('Not started', 'Chưa bắt đầu'), String(n('todo')), ''));
+  if (gl && gl.end) {
+    const ge = H.day(gl.end), gs = st(gl);
+    ls.append(stat(gs === 'late' ? 'next' : 'prog', L('Go-live · planned', 'Go-live · kế hoạch'), H.fmtDay(ge), gs === 'done' ? L('Completed', 'Hoàn thành') : gs === 'late' ? L(`Not yet · ${Math.round((R - ge) / DAY)} d past plan`, `Chưa thực hiện · quá ${Math.round((R - ge) / DAY)} ngày`) : ''));
+  }
+  out.append(ls);
+  // Legend.
+  const lg = H.el('div', 'ops-ed-lg');
+  [['background:color-mix(in srgb,var(--color-ok) 70%,transparent)', L('Completed', 'Hoàn thành')], ['background:var(--acc)', L('In progress', 'Đang thực hiện')],
+    ['background:var(--color-warn)', L('Scheduled end passed', 'Đã qua hạn kế hoạch')], ['background:color-mix(in srgb,var(--acc) 12%,transparent);border:1.5px solid color-mix(in srgb,var(--acc) 50%,transparent)', L('Not started', 'Chưa bắt đầu')]]
+    .forEach(([css, t]) => { const sp = H.el('span'), i = H.el('i'); i.setAttribute('style', css); sp.append(i, t); lg.append(sp); });
+  { const sp = H.el('span'), i = H.el('i', 'dia'); i.style.background = 'var(--color-ok)'; sp.append(i, L('Completed date', 'Ngày hoàn thành')); lg.append(sp); }
+  { const sp = H.el('span'), i = H.el('i'); i.setAttribute('style', 'height:0;border-top:2px dashed var(--color-warn);border-radius:0'); sp.append(i, L('Delay to report date', 'Chậm đến ngày báo cáo')); lg.append(sp); }
+  { const sp = H.el('span'), i = H.el('i', 'rd'); sp.append(i, L('Report date', 'Ngày báo cáo')); lg.append(sp); }
+  out.append(lg);
+  // Axis: whole months covering the weighted tasks and the report date; a longer period runs off the right edge.
+  const core = main.filter((x) => x.weight_pct != null && x.start && x.end);
+  const t0 = d3.utcMonth.floor(d3.min(core, (x) => H.day(x.start)));
+  const t1 = d3.utcMonth.offset(d3.utcMonth.floor(d3.max([R, ...core.map((x) => H.day(x.end))])), 1);
   const x = (d) => Math.max(0, Math.min(100, ((d - t0) / (t1 - t0)) * 100));
   const months = d3.utcMonth.range(t0, t1);
-  const lines = () => months.slice(1).map((m) => { const e = H.el('span', 'm'); e.style.left = x(m) + '%'; return e; });
-  const todayLine = () => { const e = H.el('span', 'today'); e.style.left = x(R) + '%'; return e; };
-  const table = H.el('table'), thead = H.el('thead'), hr = H.el('tr');
-  [[L('No.', 'STT'), 'num'], [L('Task / key deliverable', 'Công việc / sản phẩm'), null], [L('Responsibility', 'Phụ trách'), 'hide-sm'], [L('Scheduled', 'Kế hoạch'), null],
-    [L('Completed', 'Hoàn thành'), 'hide-xs'], [L('Status', 'Trạng thái'), null]].forEach(([h, c]) => hr.append(H.el('th', c, h)));
-  const axTh = H.el('th', 'tl'), axis = H.el('div', 'ops-tl-axis');
-  months.forEach((m) => { const e = H.el('span', null, H.fmtMonthShort(m)); e.style.left = x(new Date(+m + (d3.utcMonth.offset(m, 1) - m) / 2)) + '%'; axis.append(e); });
-  axis.append(...lines(), todayLine()); axTh.append(axis); hr.append(axTh); thead.append(hr);
-  const tb = H.el('tbody');
-  sched.forEach((r) => {
-    if (r.level === 'Phase') {
-      const tr = H.el('tr', 'ed-ph'), td = H.el('td'); td.colSpan = 7;
-      td.append(H.el('span', 't', r.task), H.el('span', 'c', L(`weight ${r.weight_pct}% · ${edPct(r.completed_pct ?? 0)} complete`, `trọng số ${r.weight_pct}% · hoàn thành ${edPct(r.completed_pct ?? 0)}`)));
-      tr.append(td); tb.append(tr); return;
-    }
-    const s = r.start ? H.day(r.start) : null, e = r.end ? H.day(r.end) : null, c = r.completed ? H.day(r.completed) : null;
-    const late = r.status !== 'Completed' && e && e < R;
-    const key = r.status === 'Completed' ? 'done' : late ? 'late' : r.status === 'In Progress' ? 'prog' : 'todo';
-    const tr = H.el('tr', (r.level === 'Sub-task' ? 'ed-sub ' : '') + 'ed-' + key);
-    const name = H.el('td', 'act'); name.append(H.el('span', 'nm', r.task));
-    if (r.weight_pct != null) name.append(H.el('span', 'wt', L(`weight ${r.weight_pct}%`, `trọng số ${r.weight_pct}%`) + (r.completed_pct != null && r.status !== 'Completed' ? L(` · ${r.completed_pct}% complete`, ` · hoàn thành ${r.completed_pct}%`) : '')));
-    if (r.note) name.append(H.el('span', 'note', r.note));
-    const sch = H.el('td', 'dt', s && e ? `${H.fmtDay(s)} – ${H.fmtDay(e)}` : '—');
-    const done = H.el('td', 'dt hide-xs', c ? H.fmtDay(c) : '—');
-    if (c && e && c > e) done.append(H.el('small', 'lag', L(`${Math.round((c - e) / DAY)} d after scheduled end`, `sau hạn KH ${Math.round((c - e) / DAY)} ngày`)));
-    const stTd = H.el('td'), sm = ED_ST[r.status];
-    stTd.append(H.el('span', 'ops-ed-st ' + (sm ? sm[0] : ''), sm ? L(sm[1], sm[2]) : (r.status || '—')));
-    if (late) stTd.append(H.el('small', 'lag', L(`scheduled end passed ${Math.round((R - e) / DAY)} d ago`, `đã qua hạn KH ${Math.round((R - e) / DAY)} ngày`)));
-    const tl = H.el('td', 'tl'), lane = H.el('div', 'ops-tl');
-    lane.append(...lines(), todayLine());
-    if (s && e) {
-      const b = H.el('span', 'ed-bar ' + key); b.style.left = x(s) + '%'; b.style.width = Math.max(0.8, x(d3.utcDay.offset(e, 1)) - x(s)) + '%';
-      if (e >= t1) b.classList.add('clip');
-      b.title = L('Scheduled ', 'Kế hoạch ') + `${H.fmtDay(s)} – ${H.fmtDay(e)}`; lane.append(b);
-    }
-    if (c) { const m = H.el('i', 'mk done'); m.style.left = x(c) + '%'; m.title = L('Completed ', 'Hoàn thành ') + H.fmtDay(c); lane.append(m); }
-    tl.append(lane);
-    tr.append(H.el('td', 'num', r.no || ''), name, H.el('td', 'hide-sm', r.responsibility || '—'), sch, done, stTd, tl);
-    tb.append(tr);
+  const gt = H.el('div', 'ops-ed-gt');
+  const ax = H.el('div', 'ax');
+  months.forEach((m) => { const e = H.el('span', 'mo', H.fmtMonthShort(m)); e.style.left = x(new Date((+m + +d3.utcMonth.offset(m, 1)) / 2)) + '%'; ax.append(e); });
+  { const e = H.el('span', 'rd', '▼'); e.style.left = x(R) + '%'; e.title = L('Report date ', 'Ngày báo cáo ') + H.fmtDay(R); ax.append(e); }
+  gt.append(H.el('div', 'axl'), ax);
+  const lane = (cls) => {
+    const ln = H.el('div', 'ln ' + (cls || ''));
+    months.slice(1).forEach((m) => { const e = H.el('span', 'mol'); e.style.left = x(m) + '%'; ln.append(e); });
+    const rd = H.el('span', 'rd'); rd.style.left = x(R) + '%'; ln.append(rd); return ln;
+  };
+  const span = (el, a, b) => { el.style.left = x(a) + '%'; el.style.width = Math.max(0.6, x(b) - x(a)) + '%'; };
+  let ph = null; const groups = [];
+  sched.forEach((r) => { if (r.level === 'Phase') { ph = { ...r, rows: [] }; groups.push(ph); } else if (ph) ph.rows.push(r); });
+  groups.forEach((g) => {
+    const v = g.completed_pct ?? 0, h = H.el('div', 'ph ' + (v >= 100 ? 'done' : ''));
+    const pl = H.el('div', 'pl'); pl.append(H.el('span', 'rn', g.no), H.el('span', 't', g.task), H.el('span', 'p', edPct(v))); pl.title = `${g.task} · ${L('weight', 'trọng số')} ${g.weight_pct}%`;
+    const ln = lane(); const ts = g.rows.filter((t) => t.level === 'Task' && t.start && t.end && t.weight_pct != null);
+    if (ts.length) { const pb = H.el('span', 'pbar'), f = H.el('i'); f.style.width = Math.min(100, v) + '%'; pb.append(f); span(pb, d3.min(ts, (t) => H.day(t.start)), d3.utcDay.offset(d3.max(ts, (t) => H.day(t.end)), 1)); ln.append(pb); }
+    h.append(pl, ln); gt.append(h);
+    g.rows.forEach((r) => {
+      const k = st(r), s = r.start ? H.day(r.start) : null, e = r.end ? H.day(r.end) : null, c = r.completed ? H.day(r.completed) : null, sub = r.level === 'Sub-task';
+      const tk = H.el('div', 'tk ' + k + (sub ? ' sub' : ''));
+      const ic = H.el('span', 'ic ' + (k === 'todo' ? 'todo' : k)); ic.setAttribute('aria-hidden', 'true'); if (k === 'done') ic.innerHTML = ED_ICON.done;
+      if ((k === 'prog' || k === 'late') && r.completed_pct != null) ic.style.setProperty('--f', r.completed_pct + '%');
+      const bd = H.el('div', 'bd'), a = H.el('div', 'a', r.task); a.title = r.task;
+      const m = H.el('div', 'm');
+      (r.responsibility || '').split('/').map((t) => t.trim()).filter(Boolean).forEach((t) => m.append(H.el('span', 'pt', t)));
+      if (!sub && r.weight_pct != null) m.append(H.el('span', 'bdg wt', `${r.weight_pct}%`));
+      if (k !== 'done' && r.completed_pct != null && r.completed_pct > 0) m.append(H.el('span', 'bdg pc', L(`${r.completed_pct}% done`, `xong ${r.completed_pct}%`)));
+      if (k === 'late') m.append(H.el('span', 'bdg late', `+${Math.round((R - e) / DAY)} ${L('d', 'ngày')}`));
+      if (k === 'done' && c && e && c > e) m.append(H.el('span', 'bdg lag', `+${Math.round((c - e) / DAY)} ${L('d', 'ngày')}`));
+      bd.append(a, m);
+      if (r.note) {
+        const nb = H.el('button', 'nb', 'i'); nb.type = 'button'; nb.setAttribute('aria-expanded', 'false'); nb.title = r.note; nb.setAttribute('aria-label', L('Show note', 'Xem ghi chú'));
+        nb.addEventListener('click', () => { const o = tk.classList.toggle('open'); nb.setAttribute('aria-expanded', String(o)); });
+        m.append(nb); bd.append(H.el('div', 'nt', r.note));
+      }
+      tk.append(H.el('span', 'no', r.no || ''), ic, bd);
+      const ln = lane(sub ? 'sub' : 't');
+      if (s && e) {
+        const b = H.el('span', 'bar ' + k), e1 = d3.utcDay.offset(e, 1); span(b, s, e1);
+        if (e1 > t1) { b.classList.add('clip'); ln.append(H.el('span', 'more', '→ ' + H.fmtDay(e))); }
+        b.title = `${r.no} ${r.task}\n${L('Planned', 'Kế hoạch')}: ${H.fmtDay(s)} – ${H.fmtDay(e)}` + (c ? `\n${L('Completed', 'Hoàn thành')}: ${H.fmtDay(c)}` : '');
+        if (k === 'prog' && r.completed_pct != null) { b.style.background = `linear-gradient(90deg, var(--acc) ${r.completed_pct}%, color-mix(in srgb, var(--acc) 25%, transparent) ${r.completed_pct}%)`; }
+        if (k === 'late') { const sl = H.el('span', 'slip'); span(sl, e1, R); ln.append(sl); if (r.completed_pct != null) b.style.background = `linear-gradient(90deg, var(--color-warn) ${r.completed_pct}%, color-mix(in srgb, var(--color-warn) 30%, transparent) ${r.completed_pct}%)`; }
+        if (c && c > e1) { const sl = H.el('span', 'slip ok'); span(sl, e1, c); ln.append(sl); }
+        ln.append(b);
+      }
+      if (c) { const d = H.el('span', 'cd'); d.style.left = x(d3.utcDay.offset(c, 1)) + '%'; d.title = L('Completed ', 'Hoàn thành ') + H.fmtDay(c); ln.append(d); }
+      gt.append(tk, ln);
+    });
   });
-  const box = H.el('div', 'ops-tablebox'); box.style.maxHeight = 'none'; table.append(thead, tb); box.append(table);
-  document.getElementById('edms-sched').replaceChildren(box);
+  out.append(gt);
+  return [out];
 }
 
 // Sections I and II of the EDMS weekly report as a look-ahead: counts, then one timeline row per activity.
