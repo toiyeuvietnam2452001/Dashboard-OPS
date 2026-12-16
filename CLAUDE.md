@@ -5,6 +5,7 @@ Tài liệu bàn giao giữa các phiên Claude. Đọc hết trước khi làm.
 - Dashboard: https://ops-pqpoc.vercel.app
 - Repo: `toiyeuvietnam2452001/Dashboard-OPS`, nhánh `main`. Repo **public**: không đổi visibility, không đưa thông tin cá nhân (tên, email) vào repo.
 - Notion: trang **OPS Dashboard Data** (`405522d7e51f809a879ece6c52b97ad4`), mỗi hạng mục là một bảng; ID trong `tools/notion-sources.json`.
+- **Nhật ký làm việc** (Notion, trang con của OPS Dashboard Data): `438522d7e51f810d8cd8f5464d99ab0c`. **Đầu mỗi phiên: đọc trang này cùng CLAUDE.md** để nắm việc đã làm và việc đang chờ.
 
 ## 1. Quy tắc làm việc của người dùng (bắt buộc)
 
@@ -16,6 +17,11 @@ Tài liệu bàn giao giữa các phiên Claude. Đọc hết trước khi làm.
 6. Không gắn nhãn sai: "OOSS Contractors" **không phải** Outsource. Outsource là một phần của Offshore, nhưng Offshore không nhất thiết là Outsource. Không tự thêm nhãn như "PQ staff".
 7. **Không đánh số hạng mục và mục con trên giao diện** (đã bỏ "1. Manpower", "2.1", "6.1"…). Chỉ giữ cột STT/No. trong bảng và số bước/giai đoạn để đối chiếu với file gốc.
 8. Bên IT lưu ý: AI là dịch vụ bên thứ ba nên cần chủ dữ liệu đồng ý. Tôn trọng điều này khi đề xuất tích hợp mới.
+9. **Cập nhật nhật ký liên tục (người dùng yêu cầu 16/12/2026).** Sau mỗi yêu cầu đã xử lý xong (kể cả câu hỏi có quyết định, hoặc việc không làm được), thêm mục vào trang Nhật ký làm việc trên Notion, ngay trong lượt đó, không đợi cuối phiên:
+   - Ghi dưới tiêu đề ngày (`## dd/mm/yyyy`, tạo mới nếu chưa có), theo mẫu: **tên việc**, dòng "Yêu cầu", dòng "Kết quả" (số liệu, quyết định người dùng chốt, nơi đã sửa).
+   - Cập nhật mục "Việc đang chờ người dùng trả lời" ở cuối trang: thêm câu hỏi mới, xoá câu đã được trả lời.
+   - Dùng `notion-update-page` lệnh `update_content`/`insert_content`, không ghi đè cả trang. Không ghi thông tin cá nhân (tên, email).
+   - Quyết định đã chốt vẫn phải ghi vào CLAUDE.md như trước; nhật ký là bản theo thời gian, CLAUDE.md là bản tổng hợp kỹ thuật.
 
 ## 2. Kiến trúc và luồng dữ liệu
 
