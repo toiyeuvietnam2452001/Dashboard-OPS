@@ -637,6 +637,89 @@
    "month": "2028-12"
   }
  ],
+ "orr_teams": [
+  {
+   "weight_pct": 27.3,
+   "completed": null,
+   "actual_pct": 75.1,
+   "total_activities": null,
+   "plan_pct": 69.7,
+   "plan_end_pct": null,
+   "team": "Offshore"
+  },
+  {
+   "weight_pct": 12.3,
+   "completed": 57,
+   "actual_pct": 73,
+   "total_activities": 78,
+   "plan_pct": 78.4,
+   "plan_end_pct": 95,
+   "team": "Manager OPS"
+  },
+  {
+   "weight_pct": 12.2,
+   "completed": 21,
+   "actual_pct": 66.1,
+   "total_activities": 56,
+   "plan_pct": 46.4,
+   "plan_end_pct": 89,
+   "team": "Asset Integrity"
+  },
+  {
+   "weight_pct": 11,
+   "completed": null,
+   "actual_pct": 74.1,
+   "total_activities": null,
+   "plan_pct": 73.9,
+   "plan_end_pct": null,
+   "team": "Production OPS"
+  },
+  {
+   "weight_pct": 10.4,
+   "completed": 22,
+   "actual_pct": 73.8,
+   "total_activities": 37,
+   "plan_pct": 65.7,
+   "plan_end_pct": 83,
+   "team": "E&I"
+  },
+  {
+   "weight_pct": 7.1,
+   "completed": 10,
+   "actual_pct": 71.6,
+   "total_activities": 28,
+   "plan_pct": 67,
+   "plan_end_pct": 96,
+   "team": "Application Eng"
+  },
+  {
+   "weight_pct": 6.7,
+   "completed": 23,
+   "actual_pct": 69.6,
+   "total_activities": 40,
+   "plan_pct": 61.2,
+   "plan_end_pct": 93,
+   "team": "M&R"
+  },
+  {
+   "weight_pct": 6.7,
+   "completed": 27,
+   "actual_pct": 72.7,
+   "total_activities": 47,
+   "plan_pct": 72.5,
+   "plan_end_pct": 95,
+   "team": "Marine"
+  },
+  {
+   "weight_pct": 6.1,
+   "completed": 13,
+   "actual_pct": 54.3,
+   "total_activities": 36,
+   "plan_pct": 60.6,
+   "plan_end_pct": 99,
+   "team": "Production Eng"
+  }
+ ],
  "vendor_training": [
   {
    "period": "2026-09",
@@ -751,136 +834,6 @@
    "balance": 96,
    "earned": 146,
    "team": "WHP team"
-  }
- ],
- "orr_teams": [
-  {
-   "weight_pct": 27.3,
-   "completed": null,
-   "actual_pct": 75.1,
-   "total_activities": null,
-   "plan_pct": 69.7,
-   "plan_end_pct": null,
-   "team": "Offshore"
-  },
-  {
-   "weight_pct": 12.3,
-   "completed": 57,
-   "actual_pct": 73,
-   "total_activities": 78,
-   "plan_pct": 78.4,
-   "plan_end_pct": 95,
-   "team": "Manager OPS"
-  },
-  {
-   "weight_pct": 12.2,
-   "completed": 21,
-   "actual_pct": 66.1,
-   "total_activities": 56,
-   "plan_pct": 46.4,
-   "plan_end_pct": 89,
-   "team": "Asset Integrity"
-  },
-  {
-   "weight_pct": 11,
-   "completed": null,
-   "actual_pct": 74.1,
-   "total_activities": null,
-   "plan_pct": 73.9,
-   "plan_end_pct": null,
-   "team": "Production OPS"
-  },
-  {
-   "weight_pct": 10.4,
-   "completed": 22,
-   "actual_pct": 73.8,
-   "total_activities": 37,
-   "plan_pct": 65.7,
-   "plan_end_pct": 83,
-   "team": "E&I"
-  },
-  {
-   "weight_pct": 7.1,
-   "completed": 10,
-   "actual_pct": 71.6,
-   "total_activities": 28,
-   "plan_pct": 67,
-   "plan_end_pct": 96,
-   "team": "Application Eng"
-  },
-  {
-   "weight_pct": 6.7,
-   "completed": 23,
-   "actual_pct": 69.6,
-   "total_activities": 40,
-   "plan_pct": 61.2,
-   "plan_end_pct": 93,
-   "team": "M&R"
-  },
-  {
-   "weight_pct": 6.7,
-   "completed": 27,
-   "actual_pct": 72.7,
-   "total_activities": 47,
-   "plan_pct": 72.5,
-   "plan_end_pct": 95,
-   "team": "Marine"
-  },
-  {
-   "weight_pct": 6.1,
-   "completed": 13,
-   "actual_pct": 54.3,
-   "total_activities": 36,
-   "plan_pct": 60.6,
-   "plan_end_pct": 99,
-   "team": "Production Eng"
-  }
- ],
- "orr_curve": [
-  {
-   "actual_pct": 71.3,
-   "plan_pct": 66.7,
-   "month": "2026-10"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 71,
-   "month": "2026-11"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 75,
-   "month": "2026-12"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 79,
-   "month": "2027-01"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 83,
-   "month": "2027-02"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 87,
-   "month": "2027-03"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 90,
-   "month": "2027-04"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 93,
-   "month": "2027-05"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 95,
-   "month": "2027-06"
   }
  ],
  "orr_elements": [
@@ -1053,6 +1006,53 @@
    "code": "PR-14"
   }
  ],
+ "orr_curve": [
+  {
+   "actual_pct": 71.3,
+   "plan_pct": 66.7,
+   "month": "2026-10"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 71,
+   "month": "2026-11"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 75,
+   "month": "2026-12"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 79,
+   "month": "2027-01"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 83,
+   "month": "2027-02"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 87,
+   "month": "2027-03"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 90,
+   "month": "2027-04"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 93,
+   "month": "2027-05"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 95,
+   "month": "2027-06"
+  }
+ ],
  "orr_groups": [
   {
    "progress_pct": 66.3,
@@ -1073,6 +1073,53 @@
    "progress_pct": 65.6,
    "items": 698,
    "group": "TOTAL"
+  }
+ ],
+ "packages_no_pr": [
+  {
+   "count": 19,
+   "dimension": "status",
+   "category": "Open"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "PR Request"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "Screening"
+  },
+  {
+   "count": 15,
+   "dimension": "priority",
+   "category": "Priority 3"
+  },
+  {
+   "count": 8,
+   "dimension": "priority",
+   "category": "Priority 2"
+  },
+  {
+   "count": 3,
+   "dimension": "priority",
+   "category": "Priority 1"
+  },
+  {
+   "count": 16,
+   "dimension": "scr_timing",
+   "category": "Not set"
+  },
+  {
+   "count": 2,
+   "dimension": "scr_timing",
+   "category": "Next month"
+  },
+  {
+   "count": 1,
+   "dimension": "scr_timing",
+   "category": "This month"
   }
  ],
  "pr_pipeline": [
@@ -1910,53 +1957,6 @@
    "document": "Pressure cylinder management Procedure"
   }
  ],
- "packages_no_pr": [
-  {
-   "count": 19,
-   "dimension": "status",
-   "category": "Open"
-  },
-  {
-   "count": 7,
-   "dimension": "status",
-   "category": "PR Request"
-  },
-  {
-   "count": 7,
-   "dimension": "status",
-   "category": "Screening"
-  },
-  {
-   "count": 15,
-   "dimension": "priority",
-   "category": "Priority 3"
-  },
-  {
-   "count": 8,
-   "dimension": "priority",
-   "category": "Priority 2"
-  },
-  {
-   "count": 3,
-   "dimension": "priority",
-   "category": "Priority 1"
-  },
-  {
-   "count": 16,
-   "dimension": "scr_timing",
-   "category": "Not set"
-  },
-  {
-   "count": 2,
-   "dimension": "scr_timing",
-   "category": "Next month"
-  },
-  {
-   "count": 1,
-   "dimension": "scr_timing",
-   "category": "This month"
-  }
- ],
  "cmms": [
   {
    "actual_pct": 82.11,
@@ -2056,7 +2056,7 @@
   },
   {
    "area": "Logistics & services",
-   "status": "Combined with DCD until 2030 under the company-wide contract.",
+   "status": "Covered under the company-wide contract.",
    "no": "6.3",
    "item": "Vessel inspection"
   },
@@ -3383,134 +3383,6 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "precom_plan": [
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-16",
-   "plan_start": "2026-10-13",
-   "activity": "Pre-commissioning Gas Turbine Lube Oil Train 1 (CPPT-11-04)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-10-26",
-   "plan_start": "2026-10-17",
-   "activity": "Pre-commissioning UCP – Turbo Expander Package Train 1 (CPPT-13-06)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-13",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Expander Discharge Train 1 (CPPT-13-03)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-13",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Expander Suction Train 1 (CPPT-13-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-23",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Turbo Expander Lube Oil Cooler Train 1 (CPPT-13-05) incl. oil flushing"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-11",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Turbo Expander Package Train 1 (CPPT-13-02)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-19",
-   "plan_start": "2026-11-02",
-   "activity": "Pre-commissioning Glycol Regeneration Train 1 (CPPT-12-02)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-23",
-   "plan_start": "2026-11-14",
-   "activity": "Pre-commissioning Booster Compressor Suction & Discharge Train 1 (CPPT-13-04)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-08",
-   "plan_start": "2026-11-16",
-   "activity": "Pre-commissioning UCP for Production & Pipeline Compressor Train 1 (CPPT-11-05)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-16",
-   "plan_start": "2026-11-24",
-   "activity": "Comm Train 1 – Turbo Expander System (FTP)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-12",
-   "plan_start": "2026-12-03",
-   "activity": "Pre-commissioning Production Compressor Suction Train 1 (CPPT-11-02)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-25",
-   "plan_start": "2026-12-15",
-   "activity": "Pre-commissioning Production & Pipeline Compressor Train 1 (CPPT-11-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-23",
-   "plan_start": "2027-01-04",
-   "activity": "Pre-commissioning Glycol Dehydration Train 1 (CPPT-12-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-13",
-   "plan_start": "2027-01-04",
-   "activity": "Pre-commissioning Hydraulic Power Unit (with TUTU) (CPPT-04-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-08",
-   "plan_start": "2027-01-05",
-   "activity": "Pre-commissioning Production Compressor Discharge Train 1 (CPPT-11-03)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-23",
-   "plan_start": "2027-01-06",
-   "activity": "Pre-commissioning Inlet Separators Train 1 (CPPT-10-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-02-19",
-   "plan_start": "2027-01-09",
-   "activity": "Comm Train 1 – Production & Pipeline Compressor System (FTP)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-02-26",
-   "plan_start": "2027-01-25",
-   "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
-  }
- ],
  "startup_sequence": [
   {
    "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
@@ -3639,6 +3511,134 @@
    "status_override": null,
    "order": 8,
    "area": "Commissioning & Start-up"
+  }
+ ],
+ "precom_plan": [
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-16",
+   "plan_start": "2026-10-13",
+   "activity": "Pre-commissioning Gas Turbine Lube Oil Train 1 (CPPT-11-04)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-10-26",
+   "plan_start": "2026-10-17",
+   "activity": "Pre-commissioning UCP – Turbo Expander Package Train 1 (CPPT-13-06)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-13",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Expander Discharge Train 1 (CPPT-13-03)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-13",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Expander Suction Train 1 (CPPT-13-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-23",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Turbo Expander Lube Oil Cooler Train 1 (CPPT-13-05) incl. oil flushing"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-11",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Turbo Expander Package Train 1 (CPPT-13-02)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-19",
+   "plan_start": "2026-11-02",
+   "activity": "Pre-commissioning Glycol Regeneration Train 1 (CPPT-12-02)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-23",
+   "plan_start": "2026-11-14",
+   "activity": "Pre-commissioning Booster Compressor Suction & Discharge Train 1 (CPPT-13-04)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-08",
+   "plan_start": "2026-11-16",
+   "activity": "Pre-commissioning UCP for Production & Pipeline Compressor Train 1 (CPPT-11-05)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-16",
+   "plan_start": "2026-11-24",
+   "activity": "Comm Train 1 – Turbo Expander System (FTP)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-12",
+   "plan_start": "2026-12-03",
+   "activity": "Pre-commissioning Production Compressor Suction Train 1 (CPPT-11-02)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-25",
+   "plan_start": "2026-12-15",
+   "activity": "Pre-commissioning Production & Pipeline Compressor Train 1 (CPPT-11-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-23",
+   "plan_start": "2027-01-04",
+   "activity": "Pre-commissioning Glycol Dehydration Train 1 (CPPT-12-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-13",
+   "plan_start": "2027-01-04",
+   "activity": "Pre-commissioning Hydraulic Power Unit (with TUTU) (CPPT-04-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-08",
+   "plan_start": "2027-01-05",
+   "activity": "Pre-commissioning Production Compressor Discharge Train 1 (CPPT-11-03)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-23",
+   "plan_start": "2027-01-06",
+   "activity": "Pre-commissioning Inlet Separators Train 1 (CPPT-10-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-02-19",
+   "plan_start": "2027-01-09",
+   "activity": "Comm Train 1 – Production & Pipeline Compressor System (FTP)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-02-26",
+   "plan_start": "2027-01-25",
+   "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
   }
  ],
  "milestones": [
@@ -6062,140 +6062,6 @@
    "module": "Pig Laucher/ Receiver"
   }
  ],
- "orr_departments": [
-  {
-   "order": 1,
-   "acc_actual_pct": 71,
-   "plan_pct": 67,
-   "month": "2026-10",
-   "total_activities": 463,
-   "acc_plan_pct": 67,
-   "completed": 255,
-   "actual_pct": 68,
-   "weight_pct": 67.35,
-   "department": "OPS"
-  },
-  {
-   "order": 2,
-   "acc_actual_pct": 40,
-   "plan_pct": 29.6,
-   "month": "2026-10",
-   "total_activities": 131,
-   "acc_plan_pct": 30,
-   "completed": 33,
-   "actual_pct": 40.4,
-   "weight_pct": 17.76,
-   "department": "DEV"
-  },
-  {
-   "order": 3,
-   "acc_actual_pct": 91,
-   "plan_pct": 85.3,
-   "month": "2026-10",
-   "total_activities": 64,
-   "acc_plan_pct": 85,
-   "completed": 58,
-   "actual_pct": 90.5,
-   "weight_pct": 8.67,
-   "department": "HSE"
-  },
-  {
-   "order": 4,
-   "acc_actual_pct": 95,
-   "plan_pct": 97.8,
-   "month": "2026-10",
-   "total_activities": 18,
-   "acc_plan_pct": 98,
-   "completed": 16,
-   "actual_pct": 95,
-   "weight_pct": 2.45,
-   "department": "DCD"
-  },
-  {
-   "order": 5,
-   "acc_actual_pct": 81,
-   "plan_pct": 64.7,
-   "month": "2026-10",
-   "total_activities": 14,
-   "acc_plan_pct": 65,
-   "completed": 6,
-   "actual_pct": 81,
-   "weight_pct": 1.36,
-   "department": "SSF"
-  },
-  {
-   "order": 6,
-   "acc_actual_pct": 75,
-   "plan_pct": 66.7,
-   "month": "2026-10",
-   "total_activities": 6,
-   "acc_plan_pct": 67,
-   "completed": 2,
-   "actual_pct": 75,
-   "weight_pct": 0.82,
-   "department": "SCM"
-  },
-  {
-   "order": 7,
-   "acc_actual_pct": 71,
-   "plan_pct": 71,
-   "month": "2026-10",
-   "total_activities": 2,
-   "acc_plan_pct": 71,
-   "completed": 0,
-   "actual_pct": 71,
-   "weight_pct": 0.36,
-   "department": "DTD"
-  },
-  {
-   "order": 8,
-   "acc_actual_pct": 97,
-   "plan_pct": 87,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 87,
-   "completed": 2,
-   "actual_pct": 96.7,
-   "weight_pct": 0.41,
-   "department": "EPD"
-  },
-  {
-   "order": 9,
-   "acc_actual_pct": 100,
-   "plan_pct": 100,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 100,
-   "completed": 3,
-   "actual_pct": 100,
-   "weight_pct": 0.41,
-   "department": "HRA"
-  },
-  {
-   "order": 10,
-   "acc_actual_pct": 83,
-   "plan_pct": 82,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 82,
-   "completed": 1,
-   "actual_pct": 82.7,
-   "weight_pct": 0.41,
-   "department": "LCD"
-  },
-  {
-   "order": 99,
-   "acc_actual_pct": 68.5,
-   "plan_pct": 63,
-   "month": "2026-10",
-   "total_activities": 707,
-   "acc_plan_pct": 62.8,
-   "completed": 376,
-   "actual_pct": 66.3,
-   "weight_pct": 100,
-   "department": "TOTAL"
-  }
- ],
  "tender_schedule": [
   {
    "planned_date": "2026-12-16",
@@ -6376,6 +6242,140 @@
    "source_doc": "PQPOC.2026.18601",
    "package": "Supply vessel, FCB, security boat",
    "activity": "Commercial Evaluation"
+  }
+ ],
+ "orr_departments": [
+  {
+   "order": 1,
+   "acc_actual_pct": 71,
+   "plan_pct": 67,
+   "month": "2026-10",
+   "total_activities": 463,
+   "acc_plan_pct": 67,
+   "completed": 255,
+   "actual_pct": 68,
+   "weight_pct": 67.35,
+   "department": "OPS"
+  },
+  {
+   "order": 2,
+   "acc_actual_pct": 40,
+   "plan_pct": 29.6,
+   "month": "2026-10",
+   "total_activities": 131,
+   "acc_plan_pct": 30,
+   "completed": 33,
+   "actual_pct": 40.4,
+   "weight_pct": 17.76,
+   "department": "DEV"
+  },
+  {
+   "order": 3,
+   "acc_actual_pct": 91,
+   "plan_pct": 85.3,
+   "month": "2026-10",
+   "total_activities": 64,
+   "acc_plan_pct": 85,
+   "completed": 58,
+   "actual_pct": 90.5,
+   "weight_pct": 8.67,
+   "department": "HSE"
+  },
+  {
+   "order": 4,
+   "acc_actual_pct": 95,
+   "plan_pct": 97.8,
+   "month": "2026-10",
+   "total_activities": 18,
+   "acc_plan_pct": 98,
+   "completed": 16,
+   "actual_pct": 95,
+   "weight_pct": 2.45,
+   "department": "DCD"
+  },
+  {
+   "order": 5,
+   "acc_actual_pct": 81,
+   "plan_pct": 64.7,
+   "month": "2026-10",
+   "total_activities": 14,
+   "acc_plan_pct": 65,
+   "completed": 6,
+   "actual_pct": 81,
+   "weight_pct": 1.36,
+   "department": "SSF"
+  },
+  {
+   "order": 6,
+   "acc_actual_pct": 75,
+   "plan_pct": 66.7,
+   "month": "2026-10",
+   "total_activities": 6,
+   "acc_plan_pct": 67,
+   "completed": 2,
+   "actual_pct": 75,
+   "weight_pct": 0.82,
+   "department": "SCM"
+  },
+  {
+   "order": 7,
+   "acc_actual_pct": 71,
+   "plan_pct": 71,
+   "month": "2026-10",
+   "total_activities": 2,
+   "acc_plan_pct": 71,
+   "completed": 0,
+   "actual_pct": 71,
+   "weight_pct": 0.36,
+   "department": "DTD"
+  },
+  {
+   "order": 8,
+   "acc_actual_pct": 97,
+   "plan_pct": 87,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 87,
+   "completed": 2,
+   "actual_pct": 96.7,
+   "weight_pct": 0.41,
+   "department": "EPD"
+  },
+  {
+   "order": 9,
+   "acc_actual_pct": 100,
+   "plan_pct": 100,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 100,
+   "completed": 3,
+   "actual_pct": 100,
+   "weight_pct": 0.41,
+   "department": "HRA"
+  },
+  {
+   "order": 10,
+   "acc_actual_pct": 83,
+   "plan_pct": 82,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 82,
+   "completed": 1,
+   "actual_pct": 82.7,
+   "weight_pct": 0.41,
+   "department": "LCD"
+  },
+  {
+   "order": 99,
+   "acc_actual_pct": 68.5,
+   "plan_pct": 63,
+   "month": "2026-10",
+   "total_activities": 707,
+   "acc_plan_pct": 62.8,
+   "completed": 376,
+   "actual_pct": 66.3,
+   "weight_pct": 100,
+   "department": "TOTAL"
   }
  ],
  "orr_team_plan": [
@@ -9948,35 +9948,6 @@
    "key": "Services Contract 2028-12"
   }
  ],
- "edms_reports": [
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 67.9,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-14",
-   "period_from": "2026-11-09",
-   "doc_no": "EDMS-WR-TT-PQPOC-008"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 73.7,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-21",
-   "period_from": "2026-11-16",
-   "doc_no": "EDMS-WR-TT-PQPOC-009"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 74.4,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-27",
-   "period_from": "2026-11-23",
-   "doc_no": "EDMS-WR-TT-PQPOC-010"
-  }
- ],
  "edms_activities": [
   {
    "group": "Licensing, Infrastructure Setup",
@@ -10142,6 +10113,35 @@
    "report": "EDMS-WR-TT-PQPOC-010",
    "note": "Tentative schedule: After UAT",
    "activity": "Review UAT feedback, fix confirmed defects, and retest."
+  }
+ ],
+ "edms_reports": [
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 67.9,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-14",
+   "period_from": "2026-11-09",
+   "doc_no": "EDMS-WR-TT-PQPOC-008"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 73.7,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-21",
+   "period_from": "2026-11-16",
+   "doc_no": "EDMS-WR-TT-PQPOC-009"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 74.4,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-27",
+   "period_from": "2026-11-23",
+   "doc_no": "EDMS-WR-TT-PQPOC-010"
   }
  ],
  "edms_schedule": [
@@ -11916,6 +11916,6 @@
    "classification": "Internal"
   }
  ],
- "_updated_at": "2026-12-16T02:27:00.000Z",
+ "_updated_at": "2026-12-16T02:28:00.000Z",
  "_source": "notion"
 }
