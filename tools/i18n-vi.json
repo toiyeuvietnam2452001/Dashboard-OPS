@@ -256,7 +256,6 @@
   "Headcount by group": "Nhân sự theo nhóm",
   "Actual / plan for the latest month with actual figures. Bar is actual, black tick is plan.": "Thực tế / kế hoạch của tháng gần nhất có số thực tế. Thanh là thực tế, vạch đen là kế hoạch.",
   "Plan and actual by month": "Kế hoạch và thực tế theo tháng",
-  "Plan on top, actual below (green when on or above plan, red when below). Months without actual figures show the plan only.": "Kế hoạch ở trên, thực tế ở dưới (xanh khi đạt hoặc vượt kế hoạch, đỏ khi thấp hơn). Tháng chưa có số thực tế chỉ hiện kế hoạch.",
   "Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore is the Offshore row of the file; its formula is CPP + WHP + FSO + OOSS Contractors + Services Contract.": "Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore là dòng Offshore của file; công thức của dòng này là CPP + WHP + FSO + OOSS Contractors + Services Contract.",
   "Source:": "Nguồn:",
   "Latest update:": "Cập nhật mới nhất:",
@@ -299,7 +298,8 @@
   "Headcount by month from the Ramp Up Chart of the mobilisation file. The dashed line is plan and the solid line is actual; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.": "Số người theo tháng, lấy từ sheet Ramp Up Chart của file huy động nhân sự. Nét đứt là kế hoạch, nét liền là thực tế; vùng tô màu là phần thiếu hụt so với kế hoạch. Tháng chưa có số thực tế được để trống.",
   "24 months": "24 tháng",
   "Full period": "Toàn kỳ",
-  "Period": "Khoảng thời gian"
+  "Period": "Khoảng thời gian",
+  "Plan on top, actual below (green when on or above plan, red when below). Months without actual figures show the plan only. The highlighted column is the current month.": "Kế hoạch ở trên, thực tế ở dưới (xanh khi đạt hoặc vượt kế hoạch, đỏ khi thấp hơn). Tháng chưa có số thực tế chỉ hiện kế hoạch. Cột tô màu là tháng hiện tại."
  },
  "data": {
   "Manpower": "Nhân sự",
