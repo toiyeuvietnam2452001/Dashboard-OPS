@@ -61,6 +61,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - **Manpower** (`manpower`, `manpower_groups`, `staffing`):
   - Nguồn chính: Excel "Mob Plan and Actual OPS 11Nov2026", sheet Ramp Up Chart_02.
   - Ô Outsource (Offshore) **tạm lấy từ file Presentation** (9/38), dùng bảng `staffing`.
+  - Biểu đồ ramp-up dùng hàm riêng `mpChart` (không dùng `lineChart`): vùng thiếu hụt tô màu, chú thích tháng thực tế gần nhất, nút 24 tháng / Toàn kỳ. Tháng chưa có thực tế để trống, không kéo số cũ sang.
 - **Training**: ma trận HSE, Đào tạo bắt buộc (6 vòng tròn), lịch đào tạo vendor (dòng thời gian), CBTA theo CPP/WHP, danh mục module, bảng CBTA theo team, dòng cập nhật CBTA (workstreams, item CBTA).
 - **Applications** (`workstreams` area Applications, `cmms`, `edms_*`):
   - Thẻ cho PDMS, AIMS, OSCC, HRIS, EAM/SAP, CMMS (OA), OMS, EDMS Portal.
@@ -78,7 +79,9 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - **ORR**: từ 5 ảnh chụp ORR Checklist (của OPS và các phòng ban). Toàn checklist có 698 hạng mục, đạt 65,6%; OPS teams tháng 10/2026 đạt 71,3%, kế hoạch 66,7%.
 - **Manpower**: Excel 11Nov2026 là nguồn chính (người dùng chốt). Đã đối chiếu với Excel 14Sep2026 và file Presentation.
   - File nằm trên Google Drive, thư mục OPS Dashboard > 2. Manpower. Đối chiếu ngày 15/12/2026: khớp dashboard, chưa có thực tế tháng 11–12/2026.
-  - Tháng 04/2027, Services Contract (Plan): file ra 58 do ô AU320/AU321 sheet Staffing Actual_Plan chép nhầm công thức OOSS. Người dùng chốt **giữ 22** (Offshore Plan 130, Grand Total Plan 165). Không cập nhật theo file ở ô này.
+  - Ngày 16/12/2026 người dùng gửi bản mới (cùng tên file), đã nhập: CPP Plan 42 từ tháng 10/2026 (Offshore Plan 88, Grand Total Plan 123); Onshore thực tế tháng 11 và 12 là 33; CPP thực tế tháng 11 là 41. Offshore, Total, WHP, OOSS, Services thực tế tháng 11–12 trong file để trống nên giữ trống. Bản mới có thêm sheet "Claude Log" (không đổi số liệu).
+  - Drive: bản mới id `1R-w96PnhbRyZHwuYQr_HzWEGotIenbfM`; bản cũ `1JzyY3FJfXsy0xoxJpgS8c8bN0Vrm2NuS` kết nối không xoá được, người dùng tự xoá.
+  - Tháng 04/2027, Services Contract (Plan): file ra 58 do ô AU320/AU321 sheet Staffing Actual_Plan chép nhầm công thức OOSS. Người dùng chốt **giữ 22** (Offshore Plan 130, Grand Total Plan 165). Không cập nhật theo file ở ô này. Bản 16/12/2026 của file đã ghi 22.
 - **Contracts**: từ 3 ảnh chụp (Overview 30 gói). PR = Purchase Requisition. Các bước: 1 CSP Preparation, 2 CSP Approval, 3 Bidding, 4 Evaluation, 5 TCEAR Approval, 6 Contract Signing. TCEAR thường hiểu là Technical & Commercial Evaluation and Award Recommendation, **chưa được xác nhận**; dashboard giữ nguyên chữ "TCEAR".
 - **Applications**:
   - OSCC: "ITB issued 06 Nov 26".
