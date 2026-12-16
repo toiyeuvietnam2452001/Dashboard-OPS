@@ -911,6 +911,27 @@
 .ops-com-card .lab { display: block; font-size: var(--cds-font-size-caption); font-weight: 600; color: var(--acc); letter-spacing: .02em; }
 .ops-com-card h3 { margin: 2px 0 0; font-size: 16px; font-weight: 650; }
 .ops-com-card .tx { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.55; }
+.ops-pf { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 28px; align-items: center; }
+.ops-pf .tot { display: flex; align-items: center; gap: 16px; padding-right: 26px; border-right: 1px solid var(--color-border-line); }
+.ops-pf .ops-ring { --rc: var(--color-ok); width: 112px; height: 112px; }
+.ops-pf .ops-ring .v { font-size: 21px; }
+.ops-pf .tot .k { display: grid; gap: 6px; font-size: 12px; color: var(--color-fg-muted); white-space: nowrap; }
+.ops-pf .tot .k b { font-size: 20px; color: var(--color-fg); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.ops-pf .tot .k .op b { color: var(--color-warn); }
+.ops-pf .rows { display: grid; gap: 14px; }
+.ops-pf .rw { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 9.5rem; align-items: center; gap: 12px; font-size: 12.5px; }
+.ops-pf .rw .p { font-weight: 700; }
+.ops-pf .rw .tr { position: relative; height: 16px; border-radius: 8px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-warn) 30%, transparent) 0 4px, color-mix(in srgb, var(--color-warn) 12%, transparent) 4px 8px); overflow: hidden; }
+.ops-pf .rw .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--color-ok); }
+.ops-pf .rw .v { text-align: right; color: var(--color-fg-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ops-pf .rw .v b { color: var(--color-fg); font-size: 14px; }
+.ops-pf .lg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-pf .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-pf .lg i { width: 16px; height: 10px; border-radius: 5px; display: inline-block; }
+.ops-pf .trips { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+.ops-pf .trips .t { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--color-border-line); font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-pf .trips .t b { display: block; color: var(--color-fg); font-size: 13px; }
+@media (max-width: 700px) { .ops-pf { grid-template-columns: minmax(0, 1fr); } .ops-pf .tot { border-right: 0; padding-right: 0; justify-content: center; } .ops-pf .rw { grid-template-columns: 3.6rem minmax(0, 1fr) auto; } }
 .ops-com-card.empty { border-left-color: var(--color-border-line); background: var(--color-panel); }
 .ops-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ops-flow .st { padding: 6px 12px; border-radius: 8px; background: var(--color-panel); border: 1px solid var(--acc-line); font-weight: 600; font-size: 13px; }
@@ -1705,6 +1726,10 @@
   <!-- 10 PRESERVATION, FAT, INSTALLATION, PRE-COM, COMMISSIONING -->
   <section class="ops-page gl" id="startup" data-page="startup" hidden>
     <div class="ops-com-top" id="com-top" data-source="workstreams"></div>
+    <div class="ops-card ops-bcard" id="card-pres-fail">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Preservation failures</span><span class="ops-banner-n" id="pf-n">—</span></h2>
+      <div class="ops-pf" id="pf" data-source="preservation_failures"></div>
+    </div>
     <div class="ops-card ops-bcard" id="card-precom">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CPP pre-commissioning master plan (Train 1)</span><span class="ops-banner-n" id="precom-n">—</span></h2>
       <div class="ops-precom-sum" id="precom-sum"></div>
@@ -3891,6 +3916,48 @@ function drawCommissioning() {
   }));
 }
 
+// Preservation failures by platform for the latest trip: closed against raised, as reported (item 2.3).
+// Open = raised - closed. Earlier trips, when entered, are listed under the bars.
+function drawPresFailures() {
+  const box = document.getElementById('pf'), n = document.getElementById('pf-n');
+  if (dash.data('preservation_failures').status === 'missing') { box.replaceChildren(H.el('p', 'ops-note', L('No information for this day', 'Chưa có thông tin cho ngày này'))); n.textContent = '—'; return; }
+  const data = H.state('preservation_failures', box);
+  if (!data || !data.length) { if (data) box.replaceChildren(H.el('p', 'ops-note', L('No information yet', 'Chưa có thông tin'))); n.textContent = '—'; return; }
+  const trips = d3.groups(data, (r) => r.trip || '').sort((a, b) => d3.ascending(a[0], b[0]));
+  const tripLbl = (t) => (/^\d{4}-\d{2}$/.test(t) ? `${t.slice(5)}/${t.slice(0, 4)}` : t);
+  const [trip, rows] = trips[trips.length - 1];
+  const sum = (rs, k) => d3.sum(rs, (r) => r[k] || 0);
+  const R = sum(rows, 'raised'), C = sum(rows, 'closed'), f = R ? C / R : 0;
+  n.textContent = L(`Trip ${tripLbl(trip)} · ${rows.length} platforms`, `Trip ${tripLbl(trip)} · ${rows.length} giàn`);
+  const tot = H.el('div', 'tot'), Rr = 34, Cc = 2 * Math.PI * Rr, ring = H.el('div', 'ops-ring');
+  ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${Rr}"/><circle class="fg" cx="42" cy="42" r="${Rr}" stroke-dasharray="${Cc * Math.min(1, f)} ${Cc}" transform="rotate(-90 42 42)"/></svg>`;
+  ring.append(H.el('span', 'v', d3.format('.1%')(f)));
+  const k = H.el('div', 'k'), line = (cls, v, t) => { const e = H.el('span', cls); e.append(H.el('b', null, H.num(v)), t); return e; };
+  k.append(line('', C, L('closed', 'đã đóng')), line('', R, L('raised', 'đã raise')), line('op', R - C, L('open', 'chưa đóng')));
+  tot.append(ring, k);
+  const list = H.el('div', 'rows'), maxR = d3.max(rows, (r) => r.raised || 0) || 1;
+  rows.forEach((r) => {
+    const rw = H.el('div', 'rw'), tr = H.el('div', 'tr'), i = H.el('i');
+    tr.style.width = ((r.raised || 0) / maxR) * 100 + '%';
+    i.style.width = (r.raised ? Math.min(1, (r.closed || 0) / r.raised) : 0) * 100 + '%'; tr.append(i);
+    tr.title = `${r.platform}: ${r.closed} / ${r.raised} ${L('closed', 'đã đóng')}`;
+    const tw = H.el('div'); tw.append(tr);
+    const v = H.el('span', 'v'); v.append(H.el('b', null, `${H.num(r.closed ?? 0)} / ${H.num(r.raised ?? 0)}`), ' · ' + (r.raised ? d3.format('.1%')((r.closed || 0) / r.raised) : '—'));
+    rw.append(H.el('span', 'p', r.platform), tw, v); list.append(rw);
+  });
+  const lg = H.el('div', 'lg');
+  [['background:var(--color-ok)', L('Closed', 'Đã đóng')], ['background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-warn) 30%, transparent) 0 4px, color-mix(in srgb, var(--color-warn) 12%, transparent) 4px 8px)', L('Open (raised less closed)', 'Chưa đóng (đã raise trừ đã đóng)')]]
+    .forEach(([css, t]) => { const sp = H.el('span'), ic = H.el('i'); ic.setAttribute('style', css); sp.append(ic, t); lg.append(sp); });
+  lg.append(H.el('span', null, L('Bar length = failures raised on the platform', 'Độ dài thanh = số failures đã raise của giàn')));
+  const out = [tot, list, lg];
+  if (trips.length > 1) {
+    const tp = H.el('div', 'trips');
+    trips.forEach(([t, rs]) => { const e = H.el('div', 't'); e.append(H.el('b', null, `${H.num(sum(rs, 'closed'))} / ${H.num(sum(rs, 'raised'))}`), L(`Trip ${tripLbl(t)}`, `Trip ${tripLbl(t)}`)); tp.append(e); });
+    out.push(tp);
+  }
+  box.replaceChildren(...out);
+}
+
 // Pre-commissioning plan as a Gantt chart. A bar's state comes from its dates only.
 function drawGantt() {
   const box = document.getElementById('gantt'), sum = document.getElementById('precom-sum'), n = document.getElementById('precom-n');
@@ -3962,7 +4029,7 @@ function draw() {
   if (currentPage === 'contracts') { drawContracts(); drawPr(); drawPackages(); }
   if (currentPage === 'coordination') drawCoordination();
   if (currentPage === 'orr') { drawOrrHead(); drawOrrCurve(); drawOrrTeams(); drawOrrPlan(); drawOrrDept(); drawOrrRisk(); drawOrrElements(); }
-  if (currentPage === 'startup') { drawCommissioning(); drawGantt(); drawSteps(); }
+  if (currentPage === 'startup') { drawCommissioning(); drawPresFailures(); drawGantt(); drawSteps(); }
 }
 dash.onData(draw);
 let cuFirst = false;
@@ -4443,7 +4510,7 @@ const AREAS = [ // [table, area title EN, VI, tab]
   ['pr_pipeline', 'PRs in progress', 'PR đang xử lý', 'contracts'], ['packages_no_pr', 'Packages without PR', 'Gói chưa có PR', 'contracts'], ['cmms', 'CMMS', 'CMMS', 'apps'],
   ['edms_reports', 'EDMS Portal weekly reports', 'Báo cáo tuần EDMS Portal', 'apps'], ['edms_schedule', 'EDMS Portal schedule', 'Lịch dự án EDMS Portal', 'apps'], ['edms_activities', 'EDMS Portal weekly activities', 'Hoạt động tuần EDMS Portal', 'apps'], ['aims_schedule', 'AIMS project schedule', 'Lịch dự án AIMS', 'apps'],
   ['workstreams', 'Workstreams', 'Trạng thái công việc', 'apps'], ['permits', 'Permits', 'Giấy phép', 'permits'], ['tender_schedule', 'Tender schedule', 'Tiến độ đấu thầu', 'logistics'],
-  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
+  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['preservation_failures', 'Preservation failures', 'Preservation failures', 'startup'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
 ];
 const KEYS = {
   manpower: ['month'], orr_curve: ['month'], startup_sequence: ['step'], procedures: ['id'], orr_elements: ['code'], orr_groups: ['group'],
@@ -4451,10 +4518,10 @@ const KEYS = {
   precom_plan: ['activity'], cbta: ['platform', 'team'], mandatory: ['team'], staffing: ['group'], manpower_groups: ['group', 'month'], cmms: ['package'],
   workstreams: ['area', 'item'], permits: ['team', 'permit', 'facility', 'description'], tender_schedule: ['package', 'no'], readiness: ['area'], milestones: ['milestone'],
   hse_matrix: ['course'], cbta_modules: ['platform', 'team', 'no'], orr_team_plan: ['team', 'month'], orr_departments: ['department', 'month'], orr_risks: ['item'], contract_packages: ['package'],
-  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'],
+  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'],
 };
 const FIELDS = {
-  total_plan: ['Total plan', 'KH tổng'], total_actual: ['Total actual', 'TT tổng'], onshore_plan: ['Onshore plan', 'KH trên bờ'], onshore_actual: ['Onshore actual', 'TT trên bờ'],
+  raised: ['Raised', 'Đã raise'], closed: ['Closed', 'Đã đóng'], total_plan: ['Total plan', 'KH tổng'], total_actual: ['Total actual', 'TT tổng'], onshore_plan: ['Onshore plan', 'KH trên bờ'], onshore_actual: ['Onshore actual', 'TT trên bờ'],
   offshore_plan: ['Offshore plan', 'KH ngoài khơi'], offshore_actual: ['Offshore actual', 'TT ngoài khơi'], filled: ['Filled', 'Đã có'], required: ['Required', 'Cần có'],
   modules: ['Modules', 'Số module'], completed: ['Completed', 'Hoàn thành'], developing: ['In development', 'Đang biên soạn'], review: ['In review', 'Đang soát xét'],
   theory_pct: ['Theory assessed %', '% ĐG lý thuyết'], ojt_modules: ['OJT modules', 'Module OJT'], ojt_pct: ['OJT %', '% OJT'],
@@ -4488,7 +4555,7 @@ const rowLabel = {
   orr_departments: (r) => `${r.department}${r.month ? ' · ' + H.fmtMonth(H.month(r.month)) : ''}`,
   orr_risks: (r) => `${r.item}. ${r.activity || ''}`,
   contract_packages: (r) => `${r.package} · ${r.current_status || ''}`,
-  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`,
+  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`, preservation_failures: (r) => `${r.platform} · trip ${r.trip}`,
 };
 const label = (t, r) => (rowLabel[t] ? rowLabel[t](r) : String(r[KEYS[t][0]] ?? '—'));
 const fieldName = (f) => (FIELDS[f] ? L(FIELDS[f][0], FIELDS[f][1]) : f);

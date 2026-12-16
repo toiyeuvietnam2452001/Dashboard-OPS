@@ -126,5 +126,9 @@
  "aims_schedule": {
   "database": "438522d7e51f81da95f3e40d7bcf4e5e",
   "data_source": "438522d7-e51f-81ef-b255-000b62a99075"
+ },
+ "preservation_failures": {
+  "database": "438522d7e51f81bf99ccc8fdddd31447",
+  "data_source": "438522d7-e51f-8115-8587-000bc682c1cd"
  }
 }

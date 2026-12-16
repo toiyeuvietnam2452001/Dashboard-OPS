@@ -1,0 +1,23 @@
+[
+ {
+  "platform": "AQWA",
+  "trip": "2026-11",
+  "seq": 1,
+  "raised": 52,
+  "closed": 16
+ },
+ {
+  "platform": "CVWA",
+  "trip": "2026-11",
+  "seq": 2,
+  "raised": 55,
+  "closed": 6
+ },
+ {
+  "platform": "KLWA",
+  "trip": "2026-11",
+  "seq": 3,
+  "raised": 71,
+  "closed": 7
+ }
+]
