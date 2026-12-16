@@ -254,7 +254,6 @@
   "ROS required by month": "ROS yêu cầu theo tháng",
   "Each block is one package, coloured by its current status. Hover a block for the package name.": "Mỗi ô là một gói thầu, tô màu theo trạng thái hiện tại. Rê chuột vào ô để xem tên gói.",
   "Headcount by group": "Nhân sự theo nhóm",
-  "Actual / plan for the latest month with actual figures. Bar is actual, black tick is plan.": "Thực tế / kế hoạch của tháng gần nhất có số thực tế. Thanh là thực tế, vạch đen là kế hoạch.",
   "Plan and actual by month": "Kế hoạch và thực tế theo tháng",
   "Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore is the Offshore row of the file; its formula is CPP + WHP + FSO + OOSS Contractors + Services Contract.": "Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore là dòng Offshore của file; công thức của dòng này là CPP + WHP + FSO + OOSS Contractors + Services Contract.",
   "Source:": "Nguồn:",
@@ -308,7 +307,8 @@
   "Not yet started": "Chưa đến ngày bắt đầu",
   "All tasks": "Tất cả công việc",
   "Hide optional tasks": "Ẩn việc tùy chọn",
-  "Tasks shown": "Công việc hiển thị"
+  "Tasks shown": "Công việc hiển thị",
+  "Actual / plan for the latest month with actual figures. A group reported for a later month shows that month next to its name. Bar is actual, black tick is plan.": "Thực tế / kế hoạch của tháng gần nhất có số thực tế. Nhóm có số thực tế ở tháng sau ghi tháng đó cạnh tên. Thanh là thực tế, vạch đen là kế hoạch."
  },
  "data": {
   "Manpower": "Nhân sự",
