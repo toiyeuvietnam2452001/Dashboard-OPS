@@ -83,7 +83,8 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - **Applications**:
   - OSCC: "ITB issued 06 Nov 26".
   - HRIS: "Functional configuration completed. NGS is finalising the reporting module."
-  - Các trạng thái PDMS, EAM/SAP, OMS đã được viết lại bằng tiếng Anh văn viết.
+  - PDMS (16/12/2026, người dùng báo): "TER approved. Awaiting commercial bid opening."
+  - Các trạng thái EAM/SAP, OMS đã được viết lại bằng tiếng Anh văn viết.
 - **EDMS Portal**: báo cáo tuần EDMS-WR-TT-PQPOC-008, kỳ 09–14/11/2026, nhà thầu True Technology, Contract Addendum No. 01 to Contract No. 3100000176.
   - Tiến độ tổng 67,90%; go-live theo kế hoạch 11/12/2026.
   - Solution Design và Test Plan đang chờ PQPOC phê duyệt.
@@ -102,7 +103,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - Q'TY của gói ITB là 2 hay 3? Ý nghĩa các màu trong Excel? Tên "EnI" hay "Enl"?
 - Dịch vụ y tế (Medical services) trong Logistics: có dùng gói Offshore Medical Services không?
 - Viết lại sang văn viết các trạng thái còn văn nói ở Logistics (Helicopter, Vessel inspection, MGO, Crew change, Catering) và Coordination: **đề xuất trước, chờ duyệt**.
-- Giữ hay hoàn tác các bản viết lại của HRIS, PDMS, EAM/SAP, OMS?
+- Giữ hay hoàn tác các bản viết lại của HRIS, EAM/SAP, OMS?
 - Ngưỡng RAG và ghi chú các mốc (MC, RFSU còn TBC).
 - Danh mục Lab cho Onshore/Offshore trong mẫu quy trình.
 - Bị chặn: tự đồng bộ SharePoint và Power BI.
