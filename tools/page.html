@@ -504,16 +504,59 @@
 .ops-ed-wait ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: var(--cds-font-size-caption); line-height: 1.45; }
 .ops-ed-wait li { display: flex; flex-direction: column; gap: 1px; }
 .ops-ed-wait .m { color: var(--color-fg-muted); } .ops-ed-wait .n { font-style: italic; }
-.ops-ed-weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 14px; }
-.ops-ed-weeks .col { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--color-border-line); background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 8%, transparent), color-mix(in srgb, var(--color-panel) 50%, transparent) 60%); }
-.ops-ed-weeks .ttl { font-weight: 700; font-size: 13px; color: var(--acc); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--acc-line); }
-.ops-ed-weeks ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.ops-ed-weeks li { display: flex; flex-direction: column; gap: 3px; padding-left: 12px; border-left: 3px solid var(--acc-line); font-size: var(--cds-font-size-caption); line-height: 1.45; }
-.ops-ed-weeks .top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.ops-ed-weeks .g { font-size: 11px; font-weight: 600; color: var(--acc); }
-.ops-ed-weeks .a { font-weight: 600; color: var(--color-fg); }
-.ops-ed-weeks .m { color: var(--color-fg-muted); }
-.ops-ed-weeks .n { color: var(--color-fg-muted); font-style: italic; padding: 4px 8px; border-radius: 8px; background: color-mix(in srgb, var(--acc) 7%, transparent); }
+.ops-ed-look { margin-top: 18px; padding: 14px 16px 16px; border-radius: 16px; border: 1px solid var(--color-border-line); background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), color-mix(in srgb, var(--color-panel) 55%, transparent) 55%); }
+.ops-ed-look .hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.ops-ed-look .hd .t { font-weight: 700; font-size: 14px; color: var(--acc); }
+.ops-ed-look .hd .g { font-size: 11.5px; font-weight: 600; color: var(--color-fg-muted); padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 9%, transparent); }
+.ops-ed-ls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 10px; margin: 12px 0 14px; }
+.ops-ed-ls .s { position: relative; padding: 9px 12px 10px 14px; border-radius: 12px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); overflow: hidden; }
+.ops-ed-ls .s::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--k, var(--acc)); }
+.ops-ed-ls .s.done { --k: var(--color-ok); } .ops-ed-ls .s.prog { --k: var(--acc); } .ops-ed-ls .s.plan { --k: color-mix(in srgb, var(--acc) 45%, transparent); } .ops-ed-ls .s.next { --k: var(--color-warn); }
+.ops-ed-ls .k { font-size: 11px; font-weight: 600; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; }
+.ops-ed-ls .v { font-size: 24px; font-weight: 750; line-height: 1.15; color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.ops-ed-ls .s.next .v { font-size: 15px; padding-top: 4px; }
+.ops-ed-ls .d { font-size: 11.5px; color: var(--color-fg-muted); line-height: 1.35; }
+.ops-ed-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--color-fg-muted); margin-bottom: 8px; }
+.ops-ed-lg span { display: inline-flex; align-items: center; gap: 5px; }
+.ops-ed-lg i { display: inline-block; width: 16px; height: 8px; border-radius: 4px; }
+.ops-ed-lg i.dia { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); background: var(--color-warn); }
+.ops-ed-lg i.wk { height: 12px; width: 14px; border-radius: 3px; background: color-mix(in srgb, var(--acc) 14%, transparent); border: 1px dashed color-mix(in srgb, var(--acc) 50%, transparent); }
+.ops-ed-lg i.rd { width: 0; height: 12px; border-radius: 0; border-left: 2px solid var(--rag-r, var(--color-bad)); }
+.ops-ed-gt { display: grid; grid-template-columns: minmax(15rem, 40%) 1fr; column-gap: 16px; }
+.ops-ed-gt .ax { grid-column: 2; position: relative; height: 22px; border-bottom: 1px solid var(--color-border-line); }
+.ops-ed-gt .ax span { position: absolute; bottom: 4px; font-size: 11px; font-weight: 600; color: var(--color-fg-muted); white-space: nowrap; transform: translateX(-2px); }
+.ops-ed-gt .ax span.rd { color: var(--rag-r, var(--color-bad)); transform: translateX(-50%); bottom: auto; top: -2px; font-size: 10.5px; }
+.ops-ed-gt .sec { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 12px 0 4px; font-size: 12px; font-weight: 700; color: var(--color-fg); }
+.ops-ed-gt .sec .n { font-weight: 600; font-size: 11px; color: var(--acc); padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.ops-ed-gt .sec::after { content: ""; flex: 1; border-top: 1px dashed var(--acc-line); }
+.ops-ed-gt .info { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); }
+.ops-ed-gt .ic { grid-row: 1 / span 3; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+.ops-ed-gt .ic svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ops-ed-gt .ic.done { color: #fff; background: var(--color-ok); }
+.ops-ed-gt .ic.prog { color: var(--acc); background: conic-gradient(var(--acc) 0 50%, color-mix(in srgb, var(--acc) 15%, transparent) 50% 100%); }
+.ops-ed-gt .ic.prog svg { display: none; }
+.ops-ed-gt .ic.plan { border: 2px dashed color-mix(in srgb, var(--acc) 55%, transparent); box-sizing: border-box; }
+.ops-ed-gt .a { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--color-fg); }
+.ops-ed-gt .m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 11.5px; }
+.ops-ed-gt .pt { padding: 0 7px; border-radius: 6px; font-weight: 600; font-size: 11px; line-height: 18px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 70%, transparent); color: var(--color-fg); }
+.ops-ed-gt .dt { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ops-ed-gt .dt svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.ops-ed-gt .nt { font-size: 11.5px; font-style: italic; color: var(--color-fg-muted); }
+.ops-ed-gt .ln { position: relative; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); min-height: 38px; }
+.ops-ed-gt .ln .wkl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dotted var(--color-border-line); }
+.ops-ed-gt .ln .band, .ops-ed-gt .ax .band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--acc) 8%, transparent); }
+.ops-ed-gt .ln .rd { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--rag-r, var(--color-bad)); opacity: .7; }
+.ops-ed-gt .bar { position: absolute; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px; min-width: 6px; box-sizing: border-box; }
+.ops-ed-gt .bar.done { background: color-mix(in srgb, var(--color-ok) 70%, transparent); }
+.ops-ed-gt .bar.prog { background: repeating-linear-gradient(135deg, var(--acc) 0 6px, color-mix(in srgb, var(--acc) 70%, transparent) 6px 12px); }
+.ops-ed-gt .bar.plan { background: color-mix(in srgb, var(--acc) 16%, transparent); border: 1.5px solid color-mix(in srgb, var(--acc) 60%, transparent); }
+.ops-ed-gt .due { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; transform: rotate(45deg); border-radius: 2px; background: var(--color-warn); box-shadow: 0 0 0 2px var(--color-panel); }
+.ops-ed-gt .lead { position: absolute; top: 50%; height: 0; border-top: 1.5px dashed color-mix(in srgb, var(--color-warn) 60%, transparent); }
+@media (max-width: 640px) {
+  .ops-ed-gt { grid-template-columns: 1fr; }
+  .ops-ed-gt .ax { grid-column: 1; }
+  .ops-ed-gt .ln { border-top: 0; min-height: 22px; margin-bottom: 6px; }
+}
 .ops-ed-st { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 650; white-space: nowrap; color: var(--color-fg-muted); background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); }
 .ops-ed-st.done { color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 13%, transparent); }
 .ops-ed-st.prog { color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); }
@@ -2679,22 +2722,8 @@ function drawEdms() {
     waitBox.replaceChildren(ic, body);
   }
 
-  // Sections I and II of the report.
-  const sec = (key, title) => {
-    const list = acts.filter((x) => x.section === key); if (!list.length) return null;
-    const col = H.el('div', 'col'), ol = H.el('ul');
-    col.append(H.el('div', 'ttl', title));
-    list.forEach((x) => {
-      const li = H.el('li'), top = H.el('div', 'top');
-      if (x.group) top.append(H.el('span', 'g', x.group));
-      if (x.status) { const s = ED_ST[x.status]; top.append(H.el('span', 'ops-ed-st ' + (s ? s[0] : ''), s ? L(s[1], s[2]) : x.status)); }
-      li.append(top, H.el('div', 'a', x.activity), H.el('div', 'm', [x.responsibility, x.date ? H.fmtDay(H.day(x.date)) : null].filter(Boolean).join(' · ')));
-      if (x.note) li.append(H.el('div', 'n', x.note));
-      ol.append(li);
-    });
-    col.append(ol); return col;
-  };
-  document.getElementById('edms-weeks').replaceChildren(...[sec('This week', L(`Activities this week · ${edPeriod(rep)}`, `Hoạt động trong tuần · ${edPeriod(rep)}`)), sec('Planned', L('Planned activities', 'Hoạt động kế hoạch'))].filter(Boolean));
+  // Sections I and II of the report, drawn as a look-ahead timeline. Dates and wording are as written in the report.
+  document.getElementById('edms-weeks').replaceChildren(...edLookahead(rep, acts));
 
   // Schedule table with a timeline. The axis covers the weighted tasks; a longer period runs off the right edge.
   const tasks = sched.filter((x) => x.level !== 'Phase');
@@ -2744,6 +2773,89 @@ function drawEdms() {
   });
   const box = H.el('div', 'ops-tablebox'); box.style.maxHeight = 'none'; table.append(thead, tb); box.append(table);
   document.getElementById('edms-sched').replaceChildren(box);
+}
+
+// Sections I and II of the EDMS weekly report as a look-ahead: counts, then one timeline row per activity.
+// A row with an end date is a bar from date to end; a row with a single date is a diamond on that day.
+// The date label is the schedule text written in the report (the note "Schedule: …"); otherwise the dates.
+const ED_ICON = { done: '<svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>', prog: '', plan: '' };
+function edLookahead(rep, acts) {
+  if (!acts.length) return [];
+  const DAY = 864e5, R = H.REPORT_DATE;
+  const rows = acts.map((x) => {
+    const st = x.section === 'Planned' ? 'plan' : x.status === 'Completed' ? 'done' : x.status === 'In Progress' ? 'prog' : 'plan';
+    const s = x.date ? H.day(x.date) : null, e = x.end ? H.day(x.end) : null;
+    const sm = /^schedule:\s*/i.test(x.note || '') ? x.note.replace(/^schedule:\s*/i, '') : null;
+    const when = sm || (s ? (e ? `${H.fmtDayShort(s)} – ${H.fmtDay(e)}` : H.fmtDay(s)) : '');
+    return { ...x, st, s, e, when, rest: sm ? null : x.note };
+  });
+  const week = rows.filter((r) => r.section === 'This week'), plan = rows.filter((r) => r.section === 'Planned');
+  const out = H.el('div', 'ops-ed-look');
+  const groups = [...new Set(rows.map((r) => r.group).filter(Boolean))];
+  const hd = H.el('div', 'hd'); hd.append(H.el('span', 't', L('Weekly activities and look-ahead', 'Hoạt động trong tuần và kế hoạch tới')));
+  if (groups.length === 1) hd.append(H.el('span', 'g', groups[0]));
+  out.append(hd);
+
+  // Summary figures.
+  const n = (k) => week.filter((r) => r.st === k).length;
+  const nx = plan.filter((r) => r.s).sort((a, b) => a.s - b.s)[0];
+  const stat = (cls, k, v, d) => { const e = H.el('div', 's ' + cls); e.append(H.el('div', 'k', k), H.el('div', 'v', v)); if (d) e.append(H.el('div', 'd', d)); return e; };
+  const ls = H.el('div', 'ops-ed-ls');
+  ls.append(stat('done', L('Completed this week', 'Hoàn thành trong tuần'), String(n('done')), L(`of ${week.length} activities`, `trên ${week.length} hoạt động`)),
+    stat('prog', L('In progress', 'Đang thực hiện'), String(n('prog')), edPeriod(rep)),
+    stat('plan', L('Planned', 'Kế hoạch'), String(plan.length), plan.length ? L('activities in the next period', 'hoạt động giai đoạn tới') : ''));
+  if (nx) ls.append(stat('next', L('Next due', 'Hạn gần nhất'), nx.when, nx.activity));
+  out.append(ls);
+
+  // Time axis: whole weeks from the report week to the last planned day.
+  const ends = rows.flatMap((r) => [r.s, r.e]).filter(Boolean);
+  const pf = rep.period_from ? H.day(rep.period_from) : d3.min(ends), pt = rep.period_to ? H.day(rep.period_to) : pf;
+  const t0 = d3.utcMonday.floor(d3.min([pf, ...ends])), t1 = d3.utcMonday.ceil(d3.utcDay.offset(d3.max([pt, ...ends]), 1));
+  const x = (d) => Math.max(0, Math.min(100, ((d - t0) / (t1 - t0)) * 100));
+  const weeks = d3.utcMonday.range(t0, t1);
+  const lg = H.el('div', 'ops-ed-lg');
+  [['done', L('Completed', 'Hoàn thành'), 'background:color-mix(in srgb,var(--color-ok) 70%,transparent)'], ['prog', L('In progress', 'Đang thực hiện'), 'background:var(--acc)'],
+    ['plan', L('Planned', 'Kế hoạch'), 'background:color-mix(in srgb,var(--acc) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--acc) 60%,transparent)'],
+    ['dia', L('Due date', 'Hạn hoàn thành'), ''], ['wk', L('Report week', 'Tuần báo cáo'), ''], ['rd', L('Report date', 'Ngày báo cáo'), '']].forEach(([c, t, st]) => {
+    const sp = H.el('span'), i = H.el('i', c === 'dia' || c === 'wk' || c === 'rd' ? c : null); if (st) i.setAttribute('style', st); sp.append(i, t); lg.append(sp);
+  });
+  out.append(lg);
+  const gt = H.el('div', 'ops-ed-gt');
+  const band = () => { const b = H.el('span', 'band'); b.style.left = x(pf) + '%'; b.style.width = (x(d3.utcDay.offset(pt, 1)) - x(pf)) + '%'; return b; };
+  const ax = H.el('div', 'ax'); ax.append(band());
+  weeks.forEach((w) => { const e = H.el('span', null, H.fmtDayShort(w)); e.style.left = x(w) + '%'; ax.append(e); });
+  if (R >= t0 && R <= t1) { const e = H.el('span', 'rd', '▼'); e.style.left = x(R) + '%'; e.title = L('Report date ', 'Ngày báo cáo ') + H.fmtDay(R); ax.append(e); }
+  gt.append(H.el('div', 'axl'), ax);
+  const lane = (r) => {
+    const ln = H.el('div', 'ln'); ln.append(band());
+    weeks.slice(1).forEach((w) => { const e = H.el('span', 'wkl'); e.style.left = x(w) + '%'; ln.append(e); });
+    if (R >= t0 && R <= t1) { const e = H.el('span', 'rd'); e.style.left = x(R) + '%'; ln.append(e); }
+    if (r.s && r.e) {
+      const b = H.el('span', 'bar ' + r.st); b.style.left = x(r.s) + '%'; b.style.width = Math.max(1.2, x(d3.utcDay.offset(r.e, 1)) - x(r.s)) + '%'; b.title = `${r.activity}\n${r.when}`; ln.append(b);
+    } else if (r.s) {
+      const lead = H.el('span', 'lead'), a0 = d3.utcDay.offset(pt, 1); lead.style.left = x(a0) + '%'; lead.style.width = Math.max(0, x(d3.utcDay.offset(r.s, 1)) - x(a0)) + '%';
+      const d = H.el('span', 'due'); d.style.left = x(d3.utcDay.offset(r.s, 1)) + '%'; d.title = `${r.activity}\n${r.when}`;
+      if (r.s > pt) ln.append(lead); ln.append(d);
+    }
+    return ln;
+  };
+  const CAL = '<svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>';
+  const row = (r) => {
+    const info = H.el('div', 'info'), ic = H.el('span', 'ic ' + r.st); ic.innerHTML = ED_ICON[r.st] || ''; ic.setAttribute('aria-hidden', 'true');
+    const m = H.el('div', 'm');
+    (r.responsibility || '').split('/').map((t) => t.trim()).filter(Boolean).forEach((t) => m.append(H.el('span', 'pt', t)));
+    if (r.when) { const d = H.el('span', 'dt'); d.innerHTML = CAL; d.append(r.when); m.append(d); }
+    if (r.st !== 'plan') { const sm = ED_ST[r.status]; m.append(H.el('span', 'ops-ed-st ' + (sm ? sm[0] : ''), sm ? L(sm[1], sm[2]) : r.status)); }
+    info.append(ic, H.el('div', 'a', r.activity), m);
+    if (r.rest) info.append(H.el('div', 'nt', r.rest));
+    if (groups.length > 1 && r.group) info.append(H.el('div', 'nt', r.group));
+    gt.append(info, lane(r));
+  };
+  const sec = (list, title) => { if (!list.length) return; const h = H.el('div', 'sec'); h.append(title, H.el('span', 'n', String(list.length))); gt.append(h); list.forEach(row); };
+  sec(week, L(`Activities this week · ${edPeriod(rep)}`, `Hoạt động trong tuần · ${edPeriod(rep)}`));
+  sec(plan, L('Planned activities', 'Hoạt động kế hoạch'));
+  out.append(gt);
+  return [out];
 }
 
 // AIMS: the project schedule file (MS Project export: Task_Table and Assignment_Table), one row per task, shown
