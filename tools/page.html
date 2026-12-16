@@ -2576,7 +2576,14 @@ function drawWorkstreams() {
         cm.append(row);
       });
       card.append(cm);
-    } else card.append(H.el('p', null, r.status ? D(r.status) : L('No information yet', 'Chưa có thông tin')));
+    } else {
+      card.append(H.el('p', null, r.status ? D(r.status) : L('No information yet', 'Chưa có thông tin')));
+      if (/^aims$/i.test(r.item || '') && aimsRows()) {
+        const go = H.el('a', 'ops-ed-go'); go.href = '#card-aims'; go.textContent = L('Project schedule ↓', 'Lịch dự án ↓');
+        go.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById('card-aims').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        card.append(go);
+      }
+    }
     return card;
   }));
   const n = items.filter((r) => r.status || r.cmms || r.edms).length;

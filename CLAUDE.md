@@ -88,7 +88,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
   - HRIS: "Functional configuration completed. NGS is finalising the reporting module."
   - PDMS (16/12/2026, người dùng báo): "TER approved. Awaiting commercial bid opening."
   - Các trạng thái EAM/SAP, OMS đã được viết lại bằng tiếng Anh văn viết.
-- **AIMS** (`aims_schedule`, 16/12/2026): file "Project Schedule.xlsx" (MS Project export, sheet Task_Table và Assignment_Table), 49 dòng, `task_id` giữ thứ tự, `outline` = Outline Level. Thẻ "AIMS implementation schedule" ở tab Applications và ô KPI go-live. % Work Complete trong file = 0 cho mọi việc; dashboard ghi rõ, không tự suy ra tiến độ. Trạng thái thẻ AIMS vẫn là "TCEAR." (chưa đổi, chờ người dùng). File cập nhật sau: xoá/sửa dòng theo `task_id`, hỏi trước khi xoá.
+- **AIMS** (`aims_schedule`, 16/12/2026): file "Project Schedule.xlsx" (MS Project export, sheet Task_Table và Assignment_Table), 49 dòng, `task_id` giữ thứ tự, `outline` = Outline Level. Thẻ "AIMS implementation schedule" ở tab Applications và ô KPI go-live. % Work Complete trong file = 0 cho mọi việc; dashboard ghi rõ, không tự suy ra tiến độ. Trạng thái thẻ AIMS (người dùng chốt "ghi theo lịch dự án", 16/12/2026): "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 27 Jul – 2 Aug 2027; handover planned for 5 Jan – 3 Feb 2028." Thẻ có liên kết "Project schedule ↓". File cập nhật sau: xoá/sửa dòng theo `task_id`, hỏi trước khi xoá.
 - **EDMS Portal**: báo cáo tuần EDMS-WR-TT-PQPOC-008, kỳ 09–14/11/2026, nhà thầu True Technology, Contract Addendum No. 01 to Contract No. 3100000176.
   - Tiến độ tổng 67,90%; go-live theo kế hoạch 11/12/2026.
   - Solution Design và Test Plan đang chờ PQPOC phê duyệt.
@@ -108,7 +108,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - Dịch vụ y tế (Medical services) trong Logistics: có dùng gói Offshore Medical Services không?
 - Viết lại sang văn viết các trạng thái còn văn nói ở Logistics (Helicopter, Vessel inspection, MGO, Crew change, Catering) và Coordination: **đề xuất trước, chờ duyệt**.
 - Giữ hay hoàn tác các bản viết lại của HRIS, EAM/SAP, OMS?
-- AIMS: trạng thái thẻ vẫn ghi "TCEAR." trong khi file tiến độ có KOM 26/11/2026. Cập nhật trạng thái thế nào? Lưu file AIMS lên Drive thư mục nào?
+- AIMS: lưu file tiến độ lên Drive thư mục nào?
 - Ngưỡng RAG và ghi chú các mốc (MC, RFSU còn TBC).
 - Danh mục Lab cho Onshore/Offshore trong mẫu quy trình.
 - Bị chặn: tự đồng bộ SharePoint và Power BI.
