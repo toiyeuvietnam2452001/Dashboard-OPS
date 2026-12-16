@@ -294,6 +294,7 @@
 [data-page="permits"]      { --acc-l: #7C5A3A; --acc-d: #D2AE88; }
 [data-page="procedures"]   { --acc-l: #A86200; --acc-d: #EDB254; }
 [data-page="logistics"]    { --acc-l: #4D7C0F; --acc-d: #A3CF5A; }
+.ops-tender td.dt .ops-rev { display: block; font-size: .78em; font-weight: 600; color: var(--acc); white-space: nowrap; }
 [data-page="contracts"]    { --acc-l: #1565A8; --acc-d: #66B0EE; }
 [data-page="coordination"] { --acc-l: #BE185D; --acc-d: #F28AB8; }
 [data-page="orr"]          { --acc-l: #5B3FB0; --acc-d: #AD97F4; }
@@ -2595,9 +2596,11 @@ function tenderSteps() {
   return d3.groups(d.data, (r) => r.package).map(([pkg, rows]) => {
     const steps = rows.slice().sort((a, b) => (a.no ?? 0) - (b.no ?? 0)).map((r) => ({
       ...r, plan: r.planned_date ? H.day(r.planned_date) : null, act: r.actual_date ? H.day(r.actual_date) : null,
+      rev: r.revised_date ? H.day(r.revised_date) : null,
     }));
-    steps.forEach((s) => { s.state = s.act ? 'done' : s.plan && s.plan < today ? 'late' : 'todo'; });
-    const next = steps.find((s) => s.state === 'todo' && s.plan);
+    // due = revised date when OPS has reported one, otherwise the planned date from the source document.
+    steps.forEach((s) => { s.due = s.rev || s.plan; s.state = s.act ? 'done' : s.due && s.due < today ? 'late' : 'todo'; });
+    const next = steps.find((s) => s.state === 'todo' && s.due);
     if (next) next.state = 'next';
     return { pkg, steps, src: (rows.find((r) => r.source_doc) || {}).source_doc };
   });
@@ -2616,18 +2619,18 @@ function drawLogKpis(groups) {
   if (groups) {
     const all = groups.flatMap((g) => g.steps.map((s) => ({ ...s, pkg: g.pkg })));
     const today = H.REPORT_DATE, f = (d) => H.fmtDay(d);
-    const next = all.filter((s) => s.state === 'next').sort((a, b) => a.plan - b.plan)[0];
+    const next = all.filter((s) => s.state === 'next').sort((a, b) => a.due - b.due)[0];
     if (next) {
-      const days = Math.round((next.plan - today) / DAY_MS);
-      out.push(tile(L(`Next tender step · ${next.pkg}`, `Bước đấu thầu tiếp theo · ${next.pkg}`), f(next.plan),
+      const days = Math.round((next.due - today) / DAY_MS);
+      out.push(tile(L(`Next tender step · ${next.pkg}`, `Bước đấu thầu tiếp theo · ${next.pkg}`), f(next.due),
         L(`Step ${next.no} · ${next.activity} · ${days === 0 ? 'today' : `in ${days} days`}`, `Bước ${next.no} · ${next.activity} · ${days === 0 ? 'hôm nay' : `còn ${days} ngày`}`)));
     }
     const late = all.filter((s) => s.state === 'late');
     out.push(tile(L('Planned date passed', 'Đã qua ngày kế hoạch'), String(late.length),
       late.length ? L(`No actual date entered: step ${late.map((s) => s.no).join(', ')}`, `Chưa có ngày thực tế: bước ${late.map((s) => s.no).join(', ')}`)
         : L('Every step before the report date has an actual date', 'Các bước trước ngày báo cáo đều có ngày thực tế'), late.length ? 'ops-warn' : ''));
-    const last = all.filter((s) => s.plan).sort((a, b) => b.plan - a.plan)[0];
-    if (last) out.push(tile(L('Last planned step', 'Bước cuối theo kế hoạch'), f(last.plan),
+    const last = all.filter((s) => s.due).sort((a, b) => b.due - a.due)[0];
+    if (last) out.push(tile(L('Last planned step', 'Bước cuối theo kế hoạch'), f(last.due),
       L(`Step ${last.no} · ${last.activity}`, `Bước ${last.no} · ${last.activity}`)));
   }
   box.replaceChildren(...out);
@@ -2644,7 +2647,7 @@ function drawTender() {
   const STATE = { done: L('Done', 'Hoàn thành'), late: L('Planned date passed', 'Đã qua ngày KH'), next: L('Next step', 'Bước tiếp theo'), todo: L('Upcoming', 'Sắp tới') };
   box.replaceChildren(...groups.map(({ pkg, steps, src }) => {
     // One time axis per package, whole months, wide enough for every date and the report date.
-    const dates = steps.flatMap((s) => [s.plan, s.act]).filter(Boolean).concat([today]);
+    const dates = steps.flatMap((s) => [s.plan, s.rev, s.act]).filter(Boolean).concat([today]);
     const t0 = d3.utcMonth.floor(d3.min(dates)), t1 = d3.utcMonth.offset(d3.utcMonth.floor(d3.max(dates)), 1);
     const x = (d) => `${((d - t0) / (t1 - t0)) * 100}%`;
     const months = d3.utcMonth.range(t0, t1);
@@ -2674,18 +2677,20 @@ function drawTender() {
     steps.forEach((s) => {
       const tr = H.el('tr', s.state === 'next' ? 'is-next' : null);
       const st = H.el('span', 'st ' + s.state); st.append(H.el('i', 'mk ' + s.state), H.el('span', 'lbl', STATE[s.state])); st.title = STATE[s.state];
-      if (s.state === 'next' && s.plan) { const dd = Math.round((s.plan - today) / DAY_MS); st.append(H.el('small', null, dd === 0 ? L('today', 'hôm nay') : L(`in ${dd} d`, `còn ${dd} ngày`))); }
-      if (s.state === 'late') { const dd = Math.round((today - s.plan) / DAY_MS); st.append(H.el('small', null, L(`${dd} d`, `${dd} ngày`))); }
+      if (s.state === 'next' && s.due) { const dd = Math.round((s.due - today) / DAY_MS); st.append(H.el('small', null, dd === 0 ? L('today', 'hôm nay') : L(`in ${dd} d`, `còn ${dd} ngày`))); }
+      if (s.state === 'late') { const dd = Math.round((today - s.due) / DAY_MS); st.append(H.el('small', null, L(`${dd} d`, `${dd} ngày`))); }
       const tl = H.el('td', 'tl'), lane = H.el('div', 'ops-tl');
       lane.append(...lines(), todayLine());
       const mark = (d, cls, tip) => { const e = H.el('i', 'mk ' + cls); e.style.left = x(d); e.title = tip; lane.append(e); };
-      if (s.act && s.plan && +s.act !== +s.plan) mark(s.plan, 'ghost', L('Planned ', 'Kế hoạch ') + f(s.plan));
+      if (s.plan && +(s.act || s.due) !== +s.plan) mark(s.plan, 'ghost', L('Planned ', 'Kế hoạch ') + f(s.plan));
       if (s.act) mark(s.act, 'done', L('Actual ', 'Thực tế ') + f(s.act));
-      else if (s.plan) mark(s.plan, s.state, L('Planned ', 'Kế hoạch ') + f(s.plan));
+      else if (s.due) mark(s.due, s.state, (s.rev ? L('Revised ', 'Điều chỉnh ') : L('Planned ', 'Kế hoạch ')) + f(s.due));
+      const planTd = H.el('td', 'dt', f(s.plan));
+      if (s.rev) planTd.append(H.el('small', 'ops-rev', L(`Revised: ${f(s.rev)}`, `Điều chỉnh: ${f(s.rev)}`)));
       tl.append(lane);
       const stTd = H.el('td'); stTd.append(st);
       tr.append(H.el('td', 'num', s.no ?? ''), H.el('td', 'act', s.activity || ''), H.el('td', 'num hide-xs', s.duration_days ?? ''),
-        H.el('td', 'dt', f(s.plan)), H.el('td', 'dt hide-xs' + (s.act ? ' ops-good' : ''), f(s.act)), stTd, tl);
+        planTd, H.el('td', 'dt hide-xs' + (s.act ? ' ops-good' : ''), f(s.act)), stTd, tl);
       tb.append(tr);
     });
     table.append(thead, tb); tableBox.append(table); wrap.append(head, tableBox); return wrap;

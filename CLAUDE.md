@@ -90,6 +90,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
   - Có 3 bảng Notion: `edms_reports` (mỗi báo cáo một dòng), `edms_schedule` (Appendix 1, trường `seq` giữ thứ tự dòng), `edms_activities` (Section I và II).
   - **Báo cáo tuần sau:** thêm dòng mới vào cả 3 bảng với `report` = số tài liệu mới. Dashboard tự hiển thị báo cáo có `period_to` mới nhất.
 - **CBTA**: dòng cập nhật ghi "Wellhead 98,5%, CPP 84,5%, completion expected by end of December 2026"; bảng CBTA tính ra WHP 92,5%, CPP 80,6%. Hiện hiển thị cả hai, chờ người dùng chọn số chính thức.
+- **Tender schedule** (`tender_schedule`): gói "Supply vessel, FCB, security boat" (trước ghi "Gói tàu", văn bản PQPOC.2026.18601) và gói MGO (change to contract, ảnh "Contractor Selection Plan Approval"). `planned_date` giữ theo văn bản gốc; cột `revised_date` ghi ngày điều chỉnh do người dùng báo (bước 5 vessel: 11/01/2027) và dashboard tính trạng thái theo ngày này. Các bước 6–10 của gói vessel chưa có ngày điều chỉnh.
 - **Mandatory HSE (offshore)**: tổng 700/1.385 khóa.
 
 ## 5. Việc đang chờ người dùng trả lời (không tự quyết)
