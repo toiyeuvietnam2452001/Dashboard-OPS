@@ -637,89 +637,6 @@
    "month": "2028-12"
   }
  ],
- "orr_teams": [
-  {
-   "weight_pct": 27.3,
-   "completed": null,
-   "actual_pct": 75.1,
-   "total_activities": null,
-   "plan_pct": 69.7,
-   "plan_end_pct": null,
-   "team": "Offshore"
-  },
-  {
-   "weight_pct": 12.3,
-   "completed": 57,
-   "actual_pct": 73,
-   "total_activities": 78,
-   "plan_pct": 78.4,
-   "plan_end_pct": 95,
-   "team": "Manager OPS"
-  },
-  {
-   "weight_pct": 12.2,
-   "completed": 21,
-   "actual_pct": 66.1,
-   "total_activities": 56,
-   "plan_pct": 46.4,
-   "plan_end_pct": 89,
-   "team": "Asset Integrity"
-  },
-  {
-   "weight_pct": 11,
-   "completed": null,
-   "actual_pct": 74.1,
-   "total_activities": null,
-   "plan_pct": 73.9,
-   "plan_end_pct": null,
-   "team": "Production OPS"
-  },
-  {
-   "weight_pct": 10.4,
-   "completed": 22,
-   "actual_pct": 73.8,
-   "total_activities": 37,
-   "plan_pct": 65.7,
-   "plan_end_pct": 83,
-   "team": "E&I"
-  },
-  {
-   "weight_pct": 7.1,
-   "completed": 10,
-   "actual_pct": 71.6,
-   "total_activities": 28,
-   "plan_pct": 67,
-   "plan_end_pct": 96,
-   "team": "Application Eng"
-  },
-  {
-   "weight_pct": 6.7,
-   "completed": 23,
-   "actual_pct": 69.6,
-   "total_activities": 40,
-   "plan_pct": 61.2,
-   "plan_end_pct": 93,
-   "team": "M&R"
-  },
-  {
-   "weight_pct": 6.7,
-   "completed": 27,
-   "actual_pct": 72.7,
-   "total_activities": 47,
-   "plan_pct": 72.5,
-   "plan_end_pct": 95,
-   "team": "Marine"
-  },
-  {
-   "weight_pct": 6.1,
-   "completed": 13,
-   "actual_pct": 54.3,
-   "total_activities": 36,
-   "plan_pct": 60.6,
-   "plan_end_pct": 99,
-   "team": "Production Eng"
-  }
- ],
  "mandatory": [
   {
    "planned": 72,
@@ -836,6 +753,89 @@
    "course": "Vapour Recovery Compressor (CPPT-MEC005)"
   }
  ],
+ "orr_teams": [
+  {
+   "weight_pct": 27.3,
+   "completed": null,
+   "actual_pct": 75.1,
+   "total_activities": null,
+   "plan_pct": 69.7,
+   "plan_end_pct": null,
+   "team": "Offshore"
+  },
+  {
+   "weight_pct": 12.3,
+   "completed": 57,
+   "actual_pct": 73,
+   "total_activities": 78,
+   "plan_pct": 78.4,
+   "plan_end_pct": 95,
+   "team": "Manager OPS"
+  },
+  {
+   "weight_pct": 12.2,
+   "completed": 21,
+   "actual_pct": 66.1,
+   "total_activities": 56,
+   "plan_pct": 46.4,
+   "plan_end_pct": 89,
+   "team": "Asset Integrity"
+  },
+  {
+   "weight_pct": 11,
+   "completed": null,
+   "actual_pct": 74.1,
+   "total_activities": null,
+   "plan_pct": 73.9,
+   "plan_end_pct": null,
+   "team": "Production OPS"
+  },
+  {
+   "weight_pct": 10.4,
+   "completed": 22,
+   "actual_pct": 73.8,
+   "total_activities": 37,
+   "plan_pct": 65.7,
+   "plan_end_pct": 83,
+   "team": "E&I"
+  },
+  {
+   "weight_pct": 7.1,
+   "completed": 10,
+   "actual_pct": 71.6,
+   "total_activities": 28,
+   "plan_pct": 67,
+   "plan_end_pct": 96,
+   "team": "Application Eng"
+  },
+  {
+   "weight_pct": 6.7,
+   "completed": 23,
+   "actual_pct": 69.6,
+   "total_activities": 40,
+   "plan_pct": 61.2,
+   "plan_end_pct": 93,
+   "team": "M&R"
+  },
+  {
+   "weight_pct": 6.7,
+   "completed": 27,
+   "actual_pct": 72.7,
+   "total_activities": 47,
+   "plan_pct": 72.5,
+   "plan_end_pct": 95,
+   "team": "Marine"
+  },
+  {
+   "weight_pct": 6.1,
+   "completed": 13,
+   "actual_pct": 54.3,
+   "total_activities": 36,
+   "plan_pct": 60.6,
+   "plan_end_pct": 99,
+   "team": "Production Eng"
+  }
+ ],
  "orr_groups": [
   {
    "progress_pct": 66.3,
@@ -856,6 +856,53 @@
    "progress_pct": 65.6,
    "items": 698,
    "group": "TOTAL"
+  }
+ ],
+ "orr_curve": [
+  {
+   "actual_pct": 71.3,
+   "plan_pct": 66.7,
+   "month": "2026-10"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 71,
+   "month": "2026-11"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 75,
+   "month": "2026-12"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 79,
+   "month": "2027-01"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 83,
+   "month": "2027-02"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 87,
+   "month": "2027-03"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 90,
+   "month": "2027-04"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 93,
+   "month": "2027-05"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 95,
+   "month": "2027-06"
   }
  ],
  "orr_elements": [
@@ -1026,53 +1073,6 @@
    "element": "Design, Engineering, Operability & Maintainability Assurance",
    "group": "PROCESS",
    "code": "PR-14"
-  }
- ],
- "orr_curve": [
-  {
-   "actual_pct": 71.3,
-   "plan_pct": 66.7,
-   "month": "2026-10"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 71,
-   "month": "2026-11"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 75,
-   "month": "2026-12"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 79,
-   "month": "2027-01"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 83,
-   "month": "2027-02"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 87,
-   "month": "2027-03"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 90,
-   "month": "2027-04"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 93,
-   "month": "2027-05"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 95,
-   "month": "2027-06"
   }
  ],
  "pr_pipeline": [
@@ -1955,6 +1955,134 @@
    "id": "HSE-40",
    "remark": "Issued",
    "document": "Pressure cylinder management Procedure"
+  }
+ ],
+ "cmms": [
+  {
+   "actual_pct": 82.11,
+   "plan_pct": 85,
+   "package": "EPCI#2"
+  },
+  {
+   "actual_pct": 41.58,
+   "plan_pct": 42.3,
+   "package": "EPCI#1"
+  }
+ ],
+ "workstreams": [
+  {
+   "area": "Manpower",
+   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
+   "no": "1",
+   "item": "Vacant positions"
+  },
+  {
+   "area": "Training",
+   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
+   "no": "2.2",
+   "item": "CBTA"
+  },
+  {
+   "area": "Applications",
+   "status": "TCEAR.",
+   "no": "3.2",
+   "item": "AIMS"
+  },
+  {
+   "area": "Applications",
+   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
+   "no": "3.5",
+   "item": "EAM/SAP"
+  },
+  {
+   "area": "Applications",
+   "status": "Functional configuration completed. NGS is finalising the reporting module.",
+   "no": "3.4",
+   "item": "HRIS"
+  },
+  {
+   "area": "Applications",
+   "status": "Phase 1: blueprint completed; platform development in progress.",
+   "no": "3.7",
+   "item": "OMS"
+  },
+  {
+   "area": "Applications",
+   "status": "ITB issued 06 Nov 26",
+   "no": "3.3",
+   "item": "OSCC"
+  },
+  {
+   "area": "Applications",
+   "status": "TER approved. Awaiting commercial bid opening.",
+   "no": "3.1",
+   "item": "PDMS"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
+   "no": "6.6",
+   "item": "Catering services"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
+   "no": "6.5",
+   "item": "Crew change service to Nam Can"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
+   "no": "6.1",
+   "item": "Helicopter"
+  },
+  {
+   "area": "Logistics & services",
+   "status": null,
+   "no": "6.7",
+   "item": "Medical services"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
+   "no": "6.4",
+   "item": "MGO"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
+   "no": "6.2",
+   "item": "Supply vessel, FCB, security boat"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "Covered under the company-wide contract.",
+   "no": "6.3",
+   "item": "Vessel inspection"
+  },
+  {
+   "area": "Coordination",
+   "status": "Separated into two procedures. Already sent out to Parties for review (SWPOC, EVNGENCO2/NĐCT, PVN, MOECO). Plan to send to NSMO this week for review (the 2nd procedure).",
+   "no": "8.1",
+   "item": "Coordination procedure"
+  },
+  {
+   "area": "Coordination",
+   "status": "Last updated and sent out on 28-Oct-26",
+   "no": "8.2",
+   "item": "Production profile"
+  },
+  {
+   "area": "Commissioning",
+   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
+   "no": "10.2",
+   "item": "Installation, pre-com, com"
+  },
+  {
+   "area": "Commissioning",
+   "status": "Findings -> Punch list -> Close out.",
+   "no": "10.1",
+   "item": "Offshore preservation"
   }
  ],
  "permits": [
@@ -3255,132 +3383,62 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "workstreams": [
+ "readiness": [
   {
-   "area": "Manpower",
-   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
-   "no": "1",
-   "item": "Vacant positions"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 1,
+   "area": "Manpower"
   },
   {
-   "area": "Training",
-   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
-   "no": "2.2",
-   "item": "CBTA"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 2,
+   "area": "Training & Competence"
   },
   {
-   "area": "Applications",
-   "status": "TCEAR.",
-   "no": "3.2",
-   "item": "AIMS"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 3,
+   "area": "ORR Checklist"
   },
   {
-   "area": "Applications",
-   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
-   "no": "3.5",
-   "item": "EAM/SAP"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 4,
+   "area": "Procedures"
   },
   {
-   "area": "Applications",
-   "status": "Functional configuration completed. NGS is finalising the reporting module.",
-   "no": "3.4",
-   "item": "HRIS"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 5,
+   "area": "Contracts & Procurement"
   },
   {
-   "area": "Applications",
-   "status": "Phase 1: blueprint completed; platform development in progress.",
-   "no": "3.7",
-   "item": "OMS"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 6,
+   "area": "Permits & Licences"
   },
   {
-   "area": "Applications",
-   "status": "ITB issued 06 Nov 26",
-   "no": "3.3",
-   "item": "OSCC"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 7,
+   "area": "Applications & Systems"
   },
   {
-   "area": "Applications",
-   "status": "TER approved. Awaiting commercial bid opening.",
-   "no": "3.1",
-   "item": "PDMS"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
-   "no": "6.6",
-   "item": "Catering services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
-   "no": "6.5",
-   "item": "Crew change service to Nam Can"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
-   "no": "6.1",
-   "item": "Helicopter"
-  },
-  {
-   "area": "Logistics & services",
-   "status": null,
-   "no": "6.7",
-   "item": "Medical services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
-   "no": "6.4",
-   "item": "MGO"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
-   "no": "6.2",
-   "item": "Supply vessel, FCB, security boat"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Covered under the company-wide contract.",
-   "no": "6.3",
-   "item": "Vessel inspection"
-  },
-  {
-   "area": "Coordination",
-   "status": "Separated into two procedures. Already sent out to Parties for review (SWPOC, EVNGENCO2/NĐCT, PVN, MOECO). Plan to send to NSMO this week for review (the 2nd procedure).",
-   "no": "8.1",
-   "item": "Coordination procedure"
-  },
-  {
-   "area": "Coordination",
-   "status": "Last updated and sent out on 28-Oct-26",
-   "no": "8.2",
-   "item": "Production profile"
-  },
-  {
-   "area": "Commissioning",
-   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
-   "no": "10.2",
-   "item": "Installation, pre-com, com"
-  },
-  {
-   "area": "Commissioning",
-   "status": "Findings -> Punch list -> Close out.",
-   "no": "10.1",
-   "item": "Offshore preservation"
-  }
- ],
- "cmms": [
-  {
-   "actual_pct": 82.11,
-   "plan_pct": 85,
-   "package": "EPCI#2"
-  },
-  {
-   "actual_pct": 41.58,
-   "plan_pct": 42.3,
-   "package": "EPCI#1"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 8,
+   "area": "Commissioning & Start-up"
   }
  ],
  "startup_sequence": [
@@ -3453,64 +3511,6 @@
    "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
    "step": 14,
    "phase": "Condensate & PW"
-  }
- ],
- "readiness": [
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 1,
-   "area": "Manpower"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 2,
-   "area": "Training & Competence"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 3,
-   "area": "ORR Checklist"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 4,
-   "area": "Procedures"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 5,
-   "area": "Contracts & Procurement"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 6,
-   "area": "Permits & Licences"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 7,
-   "area": "Applications & Systems"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 8,
-   "area": "Commissioning & Start-up"
   }
  ],
  "precom_plan": [
@@ -3639,6 +3639,48 @@
    "plan_finish": "2027-02-26",
    "plan_start": "2027-01-25",
    "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
+  }
+ ],
+ "milestones": [
+  {
+   "plan_date": "2026-10-13",
+   "note": "Theo master plan pre-com (hoạt động sớm nhất)",
+   "is_target": false,
+   "actual_date": null,
+   "order": 1,
+   "milestone": "Pre-commissioning start (CPP Train 1)"
+  },
+  {
+   "plan_date": "2027-06-30",
+   "note": "Theo đường kế hoạch ORR (06/2027 = 95%)",
+   "is_target": false,
+   "actual_date": null,
+   "order": 2,
+   "milestone": "ORR plan 95%"
+  },
+  {
+   "plan_date": null,
+   "note": "Cần điền ngày kế hoạch",
+   "is_target": false,
+   "actual_date": null,
+   "order": 3,
+   "milestone": "Mechanical Completion"
+  },
+  {
+   "plan_date": null,
+   "note": "Cần điền ngày kế hoạch",
+   "is_target": false,
+   "actual_date": null,
+   "order": 4,
+   "milestone": "RFSU – Ready for Start-Up"
+  },
+  {
+   "plan_date": "2027-07-14",
+   "note": null,
+   "is_target": true,
+   "actual_date": null,
+   "order": 5,
+   "milestone": "First Gas (sales gas)"
   }
  ],
  "cbta_modules": [
@@ -6020,46 +6062,138 @@
    "course": "Electrical safety"
   }
  ],
- "milestones": [
+ "orr_departments": [
   {
-   "plan_date": "2026-10-13",
-   "note": "Theo master plan pre-com (hoạt động sớm nhất)",
-   "is_target": false,
-   "actual_date": null,
    "order": 1,
-   "milestone": "Pre-commissioning start (CPP Train 1)"
+   "acc_actual_pct": 71,
+   "plan_pct": 67,
+   "month": "2026-10",
+   "total_activities": 463,
+   "acc_plan_pct": 67,
+   "completed": 255,
+   "actual_pct": 68,
+   "weight_pct": 67.35,
+   "department": "OPS"
   },
   {
-   "plan_date": "2027-06-30",
-   "note": "Theo đường kế hoạch ORR (06/2027 = 95%)",
-   "is_target": false,
-   "actual_date": null,
    "order": 2,
-   "milestone": "ORR plan 95%"
+   "acc_actual_pct": 40,
+   "plan_pct": 29.6,
+   "month": "2026-10",
+   "total_activities": 131,
+   "acc_plan_pct": 30,
+   "completed": 33,
+   "actual_pct": 40.4,
+   "weight_pct": 17.76,
+   "department": "DEV"
   },
   {
-   "plan_date": null,
-   "note": "Cần điền ngày kế hoạch",
-   "is_target": false,
-   "actual_date": null,
    "order": 3,
-   "milestone": "Mechanical Completion"
+   "acc_actual_pct": 91,
+   "plan_pct": 85.3,
+   "month": "2026-10",
+   "total_activities": 64,
+   "acc_plan_pct": 85,
+   "completed": 58,
+   "actual_pct": 90.5,
+   "weight_pct": 8.67,
+   "department": "HSE"
   },
   {
-   "plan_date": null,
-   "note": "Cần điền ngày kế hoạch",
-   "is_target": false,
-   "actual_date": null,
    "order": 4,
-   "milestone": "RFSU – Ready for Start-Up"
+   "acc_actual_pct": 95,
+   "plan_pct": 97.8,
+   "month": "2026-10",
+   "total_activities": 18,
+   "acc_plan_pct": 98,
+   "completed": 16,
+   "actual_pct": 95,
+   "weight_pct": 2.45,
+   "department": "DCD"
   },
   {
-   "plan_date": "2027-07-14",
-   "note": null,
-   "is_target": true,
-   "actual_date": null,
    "order": 5,
-   "milestone": "First Gas (sales gas)"
+   "acc_actual_pct": 81,
+   "plan_pct": 64.7,
+   "month": "2026-10",
+   "total_activities": 14,
+   "acc_plan_pct": 65,
+   "completed": 6,
+   "actual_pct": 81,
+   "weight_pct": 1.36,
+   "department": "SSF"
+  },
+  {
+   "order": 6,
+   "acc_actual_pct": 75,
+   "plan_pct": 66.7,
+   "month": "2026-10",
+   "total_activities": 6,
+   "acc_plan_pct": 67,
+   "completed": 2,
+   "actual_pct": 75,
+   "weight_pct": 0.82,
+   "department": "SCM"
+  },
+  {
+   "order": 7,
+   "acc_actual_pct": 71,
+   "plan_pct": 71,
+   "month": "2026-10",
+   "total_activities": 2,
+   "acc_plan_pct": 71,
+   "completed": 0,
+   "actual_pct": 71,
+   "weight_pct": 0.36,
+   "department": "DTD"
+  },
+  {
+   "order": 8,
+   "acc_actual_pct": 97,
+   "plan_pct": 87,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 87,
+   "completed": 2,
+   "actual_pct": 96.7,
+   "weight_pct": 0.41,
+   "department": "EPD"
+  },
+  {
+   "order": 9,
+   "acc_actual_pct": 100,
+   "plan_pct": 100,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 100,
+   "completed": 3,
+   "actual_pct": 100,
+   "weight_pct": 0.41,
+   "department": "HRA"
+  },
+  {
+   "order": 10,
+   "acc_actual_pct": 83,
+   "plan_pct": 82,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 82,
+   "completed": 1,
+   "actual_pct": 82.7,
+   "weight_pct": 0.41,
+   "department": "LCD"
+  },
+  {
+   "order": 99,
+   "acc_actual_pct": 68.5,
+   "plan_pct": 63,
+   "month": "2026-10",
+   "total_activities": 707,
+   "acc_plan_pct": 62.8,
+   "completed": 376,
+   "actual_pct": 66.3,
+   "weight_pct": 100,
+   "department": "TOTAL"
   }
  ],
  "tender_schedule": [
@@ -6242,140 +6376,6 @@
    "source_doc": "PQPOC.2026.18601",
    "package": "Supply vessel, FCB, security boat",
    "activity": "Commercial Evaluation"
-  }
- ],
- "orr_departments": [
-  {
-   "order": 1,
-   "acc_actual_pct": 71,
-   "plan_pct": 67,
-   "month": "2026-10",
-   "total_activities": 463,
-   "acc_plan_pct": 67,
-   "completed": 255,
-   "actual_pct": 68,
-   "weight_pct": 67.35,
-   "department": "OPS"
-  },
-  {
-   "order": 2,
-   "acc_actual_pct": 40,
-   "plan_pct": 29.6,
-   "month": "2026-10",
-   "total_activities": 131,
-   "acc_plan_pct": 30,
-   "completed": 33,
-   "actual_pct": 40.4,
-   "weight_pct": 17.76,
-   "department": "DEV"
-  },
-  {
-   "order": 3,
-   "acc_actual_pct": 91,
-   "plan_pct": 85.3,
-   "month": "2026-10",
-   "total_activities": 64,
-   "acc_plan_pct": 85,
-   "completed": 58,
-   "actual_pct": 90.5,
-   "weight_pct": 8.67,
-   "department": "HSE"
-  },
-  {
-   "order": 4,
-   "acc_actual_pct": 95,
-   "plan_pct": 97.8,
-   "month": "2026-10",
-   "total_activities": 18,
-   "acc_plan_pct": 98,
-   "completed": 16,
-   "actual_pct": 95,
-   "weight_pct": 2.45,
-   "department": "DCD"
-  },
-  {
-   "order": 5,
-   "acc_actual_pct": 81,
-   "plan_pct": 64.7,
-   "month": "2026-10",
-   "total_activities": 14,
-   "acc_plan_pct": 65,
-   "completed": 6,
-   "actual_pct": 81,
-   "weight_pct": 1.36,
-   "department": "SSF"
-  },
-  {
-   "order": 6,
-   "acc_actual_pct": 75,
-   "plan_pct": 66.7,
-   "month": "2026-10",
-   "total_activities": 6,
-   "acc_plan_pct": 67,
-   "completed": 2,
-   "actual_pct": 75,
-   "weight_pct": 0.82,
-   "department": "SCM"
-  },
-  {
-   "order": 7,
-   "acc_actual_pct": 71,
-   "plan_pct": 71,
-   "month": "2026-10",
-   "total_activities": 2,
-   "acc_plan_pct": 71,
-   "completed": 0,
-   "actual_pct": 71,
-   "weight_pct": 0.36,
-   "department": "DTD"
-  },
-  {
-   "order": 8,
-   "acc_actual_pct": 97,
-   "plan_pct": 87,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 87,
-   "completed": 2,
-   "actual_pct": 96.7,
-   "weight_pct": 0.41,
-   "department": "EPD"
-  },
-  {
-   "order": 9,
-   "acc_actual_pct": 100,
-   "plan_pct": 100,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 100,
-   "completed": 3,
-   "actual_pct": 100,
-   "weight_pct": 0.41,
-   "department": "HRA"
-  },
-  {
-   "order": 10,
-   "acc_actual_pct": 83,
-   "plan_pct": 82,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 82,
-   "completed": 1,
-   "actual_pct": 82.7,
-   "weight_pct": 0.41,
-   "department": "LCD"
-  },
-  {
-   "order": 99,
-   "acc_actual_pct": 68.5,
-   "plan_pct": 63,
-   "month": "2026-10",
-   "total_activities": 707,
-   "acc_plan_pct": 62.8,
-   "completed": 376,
-   "actual_pct": 66.3,
-   "weight_pct": 100,
-   "department": "TOTAL"
   }
  ],
  "orr_team_plan": [
@@ -11901,6 +11901,694 @@
    "task": "Support & Maintenance Services Period (Effective until Feb 28, 2030)"
   }
  ],
+ "aims_schedule": [
+  {
+   "task_id": 1,
+   "work": null,
+   "predecessors": null,
+   "duration": "178 days",
+   "work_complete_pct": null,
+   "mode": "Auto Scheduled",
+   "outline": 1,
+   "source": null,
+   "start": "2026-11-26",
+   "finish": "2027-08-02",
+   "resource": null,
+   "task": "Provision of AIMS Software and Data Implementation"
+  },
+  {
+   "task_id": 2,
+   "work": null,
+   "predecessors": null,
+   "duration": "11 days",
+   "work_complete_pct": null,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2026-11-26",
+   "finish": "2026-12-10",
+   "resource": null,
+   "task": "License and Database Setup and Configuration"
+  },
+  {
+   "task_id": 3,
+   "work": "8h",
+   "predecessors": null,
+   "duration": "1 day",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-11-26",
+   "finish": "2026-11-26",
+   "resource": "Client - Antea",
+   "task": "Starting of the project - KOM"
+  },
+  {
+   "task_id": 4,
+   "work": "32h",
+   "predecessors": "3",
+   "duration": "4 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-11-27",
+   "finish": "2026-12-02",
+   "resource": "Antea",
+   "task": "Definition of database structure and tables."
+  },
+  {
+   "task_id": 5,
+   "work": "24h",
+   "predecessors": "4",
+   "duration": "3 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-12-03",
+   "finish": "2026-12-07",
+   "resource": "Antea",
+   "task": "Creation of the \"Implementation database\"."
+  },
+  {
+   "task_id": 6,
+   "work": "16h",
+   "predecessors": "5",
+   "duration": "2 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-12-08",
+   "finish": "2026-12-09",
+   "resource": "Antea",
+   "task": "Installation of software on Antea Cloud"
+  },
+  {
+   "task_id": 7,
+   "work": "8h",
+   "predecessors": "6",
+   "duration": "1 day",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-12-10",
+   "finish": "2026-12-10",
+   "resource": "Client - Antea",
+   "task": "Alignment Meeting"
+  },
+  {
+   "task_id": 8,
+   "work": null,
+   "predecessors": null,
+   "duration": "175 days",
+   "work_complete_pct": null,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2026-12-01",
+   "finish": "2027-08-02",
+   "resource": null,
+   "task": "Data Implementation"
+  },
+  {
+   "task_id": 9,
+   "work": "8h",
+   "predecessors": null,
+   "duration": "1 day",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-12-11",
+   "finish": "2026-12-11",
+   "resource": "Antea",
+   "task": "Remote Setup of the database"
+  },
+  {
+   "task_id": 10,
+   "work": "16h",
+   "predecessors": null,
+   "duration": "2 days",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-12-01",
+   "finish": "2026-12-02",
+   "resource": "Client",
+   "task": "Delivery of P&ID in .DWG format (*)"
+  },
+  {
+   "task_id": 11,
+   "work": "160h",
+   "predecessors": "9",
+   "duration": "20 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2026-12-14",
+   "finish": "2027-01-08",
+   "resource": "BV",
+   "task": "Mapping of P&ID from BV"
+  },
+  {
+   "task_id": 12,
+   "work": "200h",
+   "predecessors": "11",
+   "duration": "25 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-01-11",
+   "finish": "2027-02-12",
+   "resource": "Antea",
+   "task": "Testing, Extraction and upload of P&ID in database (Equipment, piping, PSV)"
+  },
+  {
+   "task_id": 13,
+   "work": "24h",
+   "predecessors": "12",
+   "duration": "3 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-02-15",
+   "finish": "2027-02-17",
+   "resource": "BV-Antea",
+   "task": "Delivery of asset lists template from Antea (Pressure Equipment, Piping, PSV, Structural Components), and support data population implementation"
+  },
+  {
+   "task_id": 14,
+   "work": "160h",
+   "predecessors": "13",
+   "duration": "20 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-02-18",
+   "finish": "2027-03-17",
+   "resource": "BV",
+   "task": "Compilation of asset lists template (Pressure Equipment, Piping, PSV, Structural Comopnents) from BV"
+  },
+  {
+   "task_id": 15,
+   "work": "208h",
+   "predecessors": "14",
+   "duration": "26 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-03-18",
+   "finish": "2027-04-22",
+   "resource": "Antea",
+   "task": "Upload of official asset lists from Antea (Pressure Equipment, Piping, PSV, Structural Components)"
+  },
+  {
+   "task_id": 16,
+   "work": "24h",
+   "predecessors": "15",
+   "duration": "3 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-04-23",
+   "finish": "2027-04-27",
+   "resource": "Antea",
+   "task": "Delivery of attachment template from Antea (1 sheet fof P-Unit, total 3 sheets)"
+  },
+  {
+   "task_id": 17,
+   "work": "120h",
+   "predecessors": "16",
+   "duration": "15 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-04-28",
+   "finish": "2027-05-18",
+   "resource": "BV",
+   "task": "Compilation of attachment template from BV (1 sheet fof P-Unit, total 3 sheets)"
+  },
+  {
+   "task_id": 18,
+   "work": "80h",
+   "predecessors": "17",
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-05-19",
+   "finish": "2027-06-01",
+   "resource": "Antea",
+   "task": "Upload of attachment template from Antea (1 sheet fof P-Unit, total 3 sheets)"
+  },
+  {
+   "task_id": 19,
+   "work": "24h",
+   "predecessors": "11",
+   "duration": "3 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-01-11",
+   "finish": "2027-01-13",
+   "resource": "Antea",
+   "task": "Delivery of template from Antea for PIMS data upload (1 sheet for datasheet, 1 sheet for survey)"
+  },
+  {
+   "task_id": 20,
+   "work": "160h",
+   "predecessors": "19",
+   "duration": "20 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-01-14",
+   "finish": "2027-02-10",
+   "resource": "BV",
+   "task": "Compilation of template from BV for PIMS data upload (1 sheet for datasheet, 1 sheet for survey)"
+  },
+  {
+   "task_id": 21,
+   "work": "64h",
+   "predecessors": "20",
+   "duration": "8 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-02-11",
+   "finish": "2027-02-22",
+   "resource": "Antea",
+   "task": "Upload of template from Antea for PIMS data upload (1 sheet for datasheet, 1 sheet for survey)"
+  },
+  {
+   "task_id": 22,
+   "work": "24h",
+   "predecessors": "21",
+   "duration": "3 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-02-23",
+   "finish": "2027-02-25",
+   "resource": "Antea",
+   "task": "Delivery of attachment template from Antea (1 sheet) for PIMS"
+  },
+  {
+   "task_id": 23,
+   "work": "80h",
+   "predecessors": "22",
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-02-26",
+   "finish": "2027-03-11",
+   "resource": "BV",
+   "task": "Compilation of attachment template from BV (1 sheet) for PIMS"
+  },
+  {
+   "task_id": 24,
+   "work": "40h",
+   "predecessors": "23",
+   "duration": "5 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-03-12",
+   "finish": "2027-03-18",
+   "resource": "Antea",
+   "task": "Upload of attachment template from Antea (1 sheet) for PIMS"
+  },
+  {
+   "task_id": 25,
+   "work": "24h",
+   "predecessors": "18",
+   "duration": "3 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-06-02",
+   "finish": "2027-06-04",
+   "resource": "Antea",
+   "task": "Delivery of template from Antea for EDMS URL link (1 sheet fof P-Unit, total 3 sheets)"
+  },
+  {
+   "task_id": 26,
+   "work": "80h",
+   "predecessors": "25",
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-06-07",
+   "finish": "2027-06-18",
+   "resource": "BV",
+   "task": "Compilation of template from BV for EDMS URL link (1 sheet fof P-Unit, total 3 sheets)"
+  },
+  {
+   "task_id": 27,
+   "work": "80h",
+   "predecessors": "26",
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-06-21",
+   "finish": "2027-07-02",
+   "resource": "Antea",
+   "task": "Upload of template from Antea for EDMS URL link (1 sheet fof P-Unit, total 3 sheets)"
+  },
+  {
+   "task_id": 28,
+   "work": "80h",
+   "predecessors": "27",
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-07-05",
+   "finish": "2027-07-16",
+   "resource": "Client",
+   "task": "Verification of data upload"
+  },
+  {
+   "task_id": 29,
+   "work": "40h",
+   "predecessors": "28",
+   "duration": "5 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-07-19",
+   "finish": "2027-07-23",
+   "resource": "Antea",
+   "task": "Final Data upload"
+  },
+  {
+   "task_id": 30,
+   "work": "16h",
+   "predecessors": "29",
+   "duration": "2 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-07-26",
+   "finish": "2027-07-27",
+   "resource": "Antea",
+   "task": "Migration to PQPOC Cloud (Include software, data QA/QC)"
+  },
+  {
+   "task_id": 31,
+   "work": "8h",
+   "predecessors": "29",
+   "duration": "1 day",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-07-26",
+   "finish": "2027-07-26",
+   "resource": "Client - Antea",
+   "task": "Alignment Meeting"
+  },
+  {
+   "task_id": 32,
+   "work": "40h",
+   "predecessors": "31",
+   "duration": "5 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 3,
+   "source": null,
+   "start": "2027-07-27",
+   "finish": "2027-08-02",
+   "resource": "Client - Antea",
+   "task": "Go Live with Trial run (Starting of license validity)"
+  },
+  {
+   "task_id": 33,
+   "work": null,
+   "predecessors": null,
+   "duration": "22 days",
+   "work_complete_pct": null,
+   "mode": "Auto Scheduled",
+   "outline": 1,
+   "source": null,
+   "start": "2028-01-05",
+   "finish": "2028-02-03",
+   "resource": null,
+   "task": "Handover"
+  },
+  {
+   "task_id": 34,
+   "work": "80h",
+   "predecessors": null,
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2028-01-05",
+   "finish": "2028-01-18",
+   "resource": "Client - Antea",
+   "task": "Trainings (offline training, 2 lot of 5 days) - TBC upon finish 1st WHP"
+  },
+  {
+   "task_id": 35,
+   "work": null,
+   "predecessors": null,
+   "duration": "22 days",
+   "work_complete_pct": null,
+   "mode": "Manually Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": null,
+   "finish": null,
+   "resource": null,
+   "task": "UAT"
+  },
+  {
+   "task_id": 36,
+   "work": "40h",
+   "predecessors": "34",
+   "duration": "5 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2028-01-19",
+   "finish": "2028-01-25",
+   "resource": "Antea",
+   "task": "Installation of Software Mobile Apps"
+  },
+  {
+   "task_id": 37,
+   "work": "8h",
+   "predecessors": "36",
+   "duration": "1 day",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2028-01-26",
+   "finish": "2028-01-26",
+   "resource": "Antea",
+   "task": "Starting of license validity of Mobile Apps"
+  },
+  {
+   "task_id": 38,
+   "work": null,
+   "predecessors": null,
+   "duration": "27.5 days",
+   "work_complete_pct": null,
+   "mode": "Auto Scheduled",
+   "outline": 1,
+   "source": null,
+   "start": "2027-08-03",
+   "finish": "2027-09-09",
+   "resource": null,
+   "task": "Integration"
+  },
+  {
+   "task_id": 39,
+   "work": "4h",
+   "predecessors": "32",
+   "duration": "0.5 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2027-08-03",
+   "finish": "2027-08-03",
+   "resource": "Client - Antea",
+   "task": "Alignment Meetings for integration (22h tot)"
+  },
+  {
+   "task_id": 40,
+   "work": "16h",
+   "predecessors": "39",
+   "duration": "2 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2027-08-03",
+   "finish": "2027-08-05",
+   "resource": "Antea",
+   "task": "Development of SAP Integration"
+  },
+  {
+   "task_id": 41,
+   "work": "40h",
+   "predecessors": "40",
+   "duration": "5 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2027-08-05",
+   "finish": "2027-08-12",
+   "resource": "Antea",
+   "task": "Tecnical support for SAP Integration + UAT"
+  },
+  {
+   "task_id": 42,
+   "work": "80h",
+   "predecessors": "41",
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2027-08-12",
+   "finish": "2027-08-26",
+   "resource": "Antea",
+   "task": "Development of PI Integration (OPTIONAL)"
+  },
+  {
+   "task_id": 43,
+   "work": "80h",
+   "predecessors": "42",
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Auto Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2027-08-26",
+   "finish": "2027-09-09",
+   "resource": "Antea",
+   "task": "Tecnical support for PI Integration + UAT (OPTIONAL)"
+  },
+  {
+   "task_id": 44,
+   "work": null,
+   "predecessors": null,
+   "duration": "94 days",
+   "work_complete_pct": null,
+   "mode": "Manually Scheduled",
+   "outline": 1,
+   "source": null,
+   "start": "2026-11-25",
+   "finish": "2027-04-05",
+   "resource": null,
+   "task": "3D modeling (optional)"
+  },
+  {
+   "task_id": 45,
+   "work": "40h",
+   "predecessors": null,
+   "duration": "5 days",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2026-11-25",
+   "finish": "2026-12-01",
+   "resource": "Antea",
+   "task": "Delivery of sensor template from Antea (OPTIONAL)"
+  },
+  {
+   "task_id": 46,
+   "work": "80h",
+   "predecessors": null,
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2026-12-02",
+   "finish": "2026-12-15",
+   "resource": "BV / Client",
+   "task": "Compilation of sensor template from BV/Client (OPTIONAL)"
+  },
+  {
+   "task_id": 47,
+   "work": "80h",
+   "predecessors": null,
+   "duration": "10 days",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2026-11-26",
+   "finish": "2026-12-09",
+   "resource": "Antea",
+   "task": "Upload of sensor template from Antea (OPTIONAL)"
+  },
+  {
+   "task_id": 48,
+   "work": "240h",
+   "predecessors": null,
+   "duration": "30 days",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2026-11-26",
+   "finish": "2027-01-06",
+   "resource": "BV / Client",
+   "task": "Delivery of 3D models from BV/Client (OPTIONAL)"
+  },
+  {
+   "task_id": 49,
+   "work": "312h",
+   "predecessors": null,
+   "duration": "39 days",
+   "work_complete_pct": 0,
+   "mode": "Manually Scheduled",
+   "outline": 2,
+   "source": null,
+   "start": "2026-11-26",
+   "finish": "2027-01-19",
+   "resource": "Antea",
+   "task": "Upload of 3D models from Antea (OPTIONAL)"
+  }
+ ],
  "meta": [
   {
    "report_date": "2026-12-16",
@@ -11916,6 +12604,6 @@
    "classification": "Internal"
   }
  ],
- "_updated_at": "2026-12-16T03:11:00.000Z",
+ "_updated_at": "2026-12-16T04:03:00.000Z",
  "_source": "notion"
 }
