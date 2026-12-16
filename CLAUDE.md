@@ -94,7 +94,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
   - Tiến độ tổng 67,90%; go-live theo kế hoạch 11/12/2026.
   - Solution Design và Test Plan đang chờ PQPOC phê duyệt.
   - Có 3 bảng Notion: `edms_reports` (mỗi báo cáo một dòng), `edms_schedule` (Appendix 1, trường `seq` giữ thứ tự dòng), `edms_activities` (Section I và II).
-  - Báo cáo mới nhất đã nhập: EDMS-WR-TT-PQPOC-012 (kỳ 07–11/12/2026), tiến độ tổng 81,40%; 6.2 và 6.5 (Production Deployment) đã xong; go-live 11/12/2026 chưa thực hiện, phụ thuộc kết quả kiểm thử lại 21–25/12/2026. Đã có 008, 009, 010, 012; **chưa nhận báo cáo 011**.
+  - Báo cáo mới nhất đã nhập: EDMS-WR-TT-PQPOC-012 (kỳ 07–11/12/2026), tiến độ tổng 81,40%; 6.2 và 6.5 (Production Deployment) đã xong; go-live 11/12/2026 chưa thực hiện, phụ thuộc kết quả kiểm thử lại 21–25/12/2026. Đã có 008, 009, 010, 012; không có 011 (người dùng chốt không cần nhập, 16/12/2026).
   - Hoạt động có khoảng ngày: trường `date` lưu ngày bắt đầu (Notion lưu cả ngày kết thúc), chữ ngày gốc ghi ở `note` dạng "Schedule: …".
   - **Báo cáo tuần sau:** thêm dòng mới vào cả 3 bảng với `report` = số tài liệu mới. Dashboard tự hiển thị báo cáo có `period_to` mới nhất.
 - **CBTA**: dòng cập nhật ghi "Wellhead 98,5%, CPP 84,5%, completion expected by end of December 2026"; bảng CBTA tính ra WHP 92,5%, CPP 80,6%. Hiện hiển thị cả hai, chờ người dùng chọn số chính thức.
