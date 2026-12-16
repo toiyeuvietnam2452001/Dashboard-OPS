@@ -487,6 +487,19 @@
 .ops-card h3.ops-ed-h { margin: 10px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); display: flex; align-items: center; gap: 10px; }
 .ops-card h3.ops-ed-h::after { content: ""; flex: 1; height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--acc-line), transparent); }
 .ops-ed-phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 10px 22px; }
+.ops-ed-trend { position: relative; margin: 6px 0 16px; }
+.ops-ed-trend svg { display: block; width: 100%; overflow: visible; }
+.ops-ed-trend .gr line { stroke: var(--color-border-line); stroke-dasharray: 2 3; }
+.ops-ed-trend .gr text, .ops-ed-trend .xa text { font-size: 11px; fill: var(--color-fg-muted); }
+.ops-ed-trend .xa .doc { font-weight: 700; fill: var(--color-fg); }
+.ops-ed-trend .area { fill: url(#edTrendFill); }
+.ops-ed-trend .ln { fill: none; stroke: var(--acc); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.ops-ed-trend .pt { fill: var(--color-panel); stroke: var(--acc); stroke-width: 2.5; }
+.ops-ed-trend .pt.last { fill: var(--acc); }
+.ops-ed-trend .val { font-size: 12.5px; font-weight: 750; fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+.ops-ed-trend .dl { font-size: 10.5px; font-weight: 700; fill: var(--color-ok); }
+.ops-ed-trend .dl.neg { fill: var(--color-bad); }
+.ops-ed-trend .gap { fill: none; stroke: var(--acc); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .55; }
 .ops-ed-earn { margin: 10px 0 14px; }
 .ops-ed-earn .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
 .ops-ed-earn .top b { font-size: 22px; font-weight: 750; color: var(--acc); font-variant-numeric: tabular-nums; }
@@ -1446,6 +1459,8 @@
     <div class="ops-card ops-bcard" id="card-edms">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">EDMS Portal implementation</span><span class="ops-banner-n" id="edms-count">—</span></h2>
       <div class="ops-ed-meta" id="edms-meta" data-source="edms_reports"></div>
+      <h3 class="ops-ed-h">Overall progress by weekly report</h3>
+      <div class="ops-ed-trend" id="edms-trend" data-source="edms_reports"></div>
       <h3 class="ops-ed-h">Progress by phase</h3>
       <p class="ops-note">Weighted % complete as written in the contractor's report. Bar width = phase weight.</p>
       <div class="ops-ed-phases" id="edms-phases" data-source="edms_schedule"></div>
@@ -2920,6 +2935,8 @@ function drawEdms() {
   meta.replaceChildren(...[[L('Contract', 'Hợp đồng'), rep.contract], [L('Contractor', 'Nhà thầu'), rep.contractor], [L('Weekly report', 'Báo cáo tuần'), rep.doc_no]]
     .filter(([, v]) => v).map(([k, v]) => { const e = H.el('span', 'it'); e.append(H.el('span', 'k', k), H.el('b', null, v)); return e; }));
 
+  edTrend(document.getElementById('edms-trend'));
+
   // Phases with their tasks (rows between one phase row and the next).
   const phases = []; sched.forEach((x) => { if (x.level === 'Phase') phases.push({ ...x, tasks: [] }); else if (phases.length) phases.at(-1).tasks.push(x); });
   document.getElementById('edms-phases').replaceChildren(...edPhaseViz(rep, phases));
@@ -2987,6 +3004,47 @@ function edPhaseViz(rep, phases) {
   // The earned-progress bar sits above the cards in the same container.
   const wrap = H.el('div'); wrap.style.gridColumn = '1 / -1'; wrap.append(earn);
   return [wrap, ...cards];
+}
+
+// Overall % complete from each weekly report on the cover page, in report order (period end date).
+// Label = report number and period; the change from the previous report is shown above each point.
+function edTrend(box) {
+  const d = dash.data('edms_reports');
+  const reps = (d.status === 'ok' ? d.data : []).filter((r) => r.period_to && r.overall_pct != null).slice().sort((a, b) => d3.ascending(a.period_to, b.period_to));
+  if (reps.length < 2) { box.replaceChildren(); box.hidden = true; box.previousElementSibling.hidden = true; return; }
+  box.hidden = false; box.previousElementSibling.hidden = false;
+  const W = Math.max(300, box.clientWidth || 800), small = W < 520, Hh = small ? 190 : 210, m = { t: 30, r: small ? 18 : 30, b: 42, l: 38 };
+  const x = d3.scaleUtc().domain(d3.extent(reps, (r) => H.day(r.period_to))).range([m.l + 18, W - m.r - 18]);
+  const lo = Math.max(0, Math.floor((d3.min(reps, (r) => r.overall_pct) - 10) / 10) * 10);
+  const y = d3.scaleLinear().domain([lo, 100]).range([Hh - m.b, m.t]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh).attr('role', 'img')
+    .attr('aria-label', L('Overall progress by weekly report: ', 'Tiến độ tổng theo báo cáo tuần: ') + reps.map((r) => `${r.doc_no.slice(-3)} ${edPct(r.overall_pct)}`).join(', '));
+  const gd = svg.append('defs').append('linearGradient').attr('id', 'edTrendFill').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  gd.append('stop').attr('offset', 0).style('stop-color', 'var(--acc)').style('stop-opacity', 0.28);
+  gd.append('stop').attr('offset', 1).style('stop-color', 'var(--acc)').style('stop-opacity', 0.02);
+  const gr = svg.append('g').attr('class', 'gr');
+  y.ticks(small ? 3 : 5).forEach((t) => {
+    gr.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+    gr.append('text').attr('x', m.l - 8).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t + '%');
+  });
+  const pts = reps.map((r) => ({ r, X: x(H.day(r.period_to)), Y: y(r.overall_pct) }));
+  svg.append('path').attr('class', 'area').attr('d', d3.area().x((p) => p.X).y0(y(lo)).y1((p) => p.Y).curve(d3.curveMonotoneX)(pts));
+  svg.append('path').attr('class', 'ln').attr('d', d3.line().x((p) => p.X).y((p) => p.Y).curve(d3.curveMonotoneX)(pts));
+  const xa = svg.append('g').attr('class', 'xa');
+  pts.forEach((p, i) => {
+    const g = svg.append('g');
+    g.append('title').text(`${p.r.doc_no}\n${edPeriod(p.r)}\n${L('Overall progress', 'Tiến độ tổng')}: ${edPct(p.r.overall_pct)}`);
+    g.append('circle').attr('class', 'pt' + (i === pts.length - 1 ? ' last' : '')).attr('cx', p.X).attr('cy', p.Y).attr('r', i === pts.length - 1 ? 6 : 5);
+    g.append('text').attr('class', 'val').style('font-size', small ? '11px' : null).attr('x', p.X).attr('y', p.Y - 12).attr('text-anchor', 'middle').text(edPct(p.r.overall_pct));
+    if (i && !small) {
+      const dv = p.r.overall_pct - pts[i - 1].r.overall_pct;
+      g.append('text').attr('class', 'dl' + (dv < 0 ? ' neg' : '')).attr('x', (p.X + pts[i - 1].X) / 2).attr('y', (p.Y + pts[i - 1].Y) / 2 + 16).attr('text-anchor', 'middle')
+        .text((dv >= 0 ? '+' : '−') + d3.format('.1f')(Math.abs(dv)) + L(' pts', ' điểm'));
+    }
+    xa.append('text').attr('class', 'doc').attr('x', p.X).attr('y', Hh - m.b + 18).attr('text-anchor', 'middle').text(p.r.doc_no.slice(-3));
+    xa.append('text').attr('x', p.X).attr('y', Hh - m.b + 32).attr('text-anchor', 'middle').text(H.fmtDayShort(H.day(p.r.period_to)));
+  });
+  box.replaceChildren(svg.node());
 }
 
 // EDMS schedule (Appendix 1) as a Gantt: summary figures, then each phase with its tasks on a monthly axis.
