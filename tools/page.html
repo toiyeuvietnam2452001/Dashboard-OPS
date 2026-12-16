@@ -680,6 +680,136 @@
 .ops-permits .ops-pill.ops-txt { background: var(--acc-soft); border-color: var(--acc-line); color: var(--color-fg); white-space: nowrap; }
 .ops-permits td.ref { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ops-basis { margin: 0; padding: 10px 12px; border-left: 3px solid var(--acc); border-radius: 0 8px 8px 0; background: var(--acc-soft); color: var(--color-fg); }
+/* Permits: record status, authority, validity timeline, cards */
+#permits { --pm-c1: #7C5A3A; --pm-c2: #2E7D6B; --pm-c3: #3A6EA5; --pm-c4: #A0527A; --pm-c5: #8A7B2E; --pm-none: color-mix(in srgb, var(--color-fg-muted) 30%, transparent); }
+:root[data-theme="dark"] #permits { --pm-c1: #D2AE88; --pm-c2: #6CC3AE; --pm-c3: #8FB3E0; --pm-c4: #D99BBE; --pm-c5: #D6C77A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #permits { --pm-c1: #D2AE88; --pm-c2: #6CC3AE; --pm-c3: #8FB3E0; --pm-c4: #D99BBE; --pm-c5: #D6C77A; } }
+.ops-pm-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--cds-gap-md); }
+.ops-pm-grid > .ops-card { margin: 0; }
+.ops-pm-sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.ops-pm-sw.none, .ops-pm-seg.none { background: repeating-linear-gradient(135deg, var(--pm-none) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--pm-none); }
+.ops-pm-seg.dated, .ops-pm-sw.dated { background: var(--color-ok); } .ops-pm-seg.noexp, .ops-pm-sw.noexp { background: var(--pm-c3); }
+.ops-pm-seg.notiss, .ops-pm-sw.notiss { background: var(--color-warn); }
+/* overall 100% bar */
+.ops-pm-all { margin: 4px 0 14px; }
+.ops-pm-all .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 7px; }
+.ops-pm-all .hd b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 30px; line-height: 1; color: var(--color-fg); }
+.ops-pm-all .hd span { font-size: 12px; color: var(--color-fg-muted); }
+.ops-pm-all .bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; gap: 2px; }
+.ops-pm-all .bar .ops-pm-seg { height: 100%; min-width: 4px; }
+.ops-pm-lg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 9px; font-size: 12px; color: var(--color-fg-muted); }
+.ops-pm-lg span { display: inline-flex; align-items: center; gap: 6px; } .ops-pm-lg b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+/* team rows */
+.ops-pm-teamrows { display: grid; gap: 3px; }
+.ops-pm-tr { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) 3rem; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 9px; cursor: pointer; font-size: 12.5px; color: var(--color-fg); }
+.ops-pm-tr:hover, .ops-pm-tr[aria-pressed="true"] { background: var(--acc-tint); }
+.ops-pm-tr:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.ops-pm-tr .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.ops-pm-tr .track { display: flex; height: 12px; gap: 2px; }
+.ops-pm-tr .track .ops-pm-seg { height: 100%; border-radius: 3px; }
+.ops-pm-tr .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-fg-muted); white-space: nowrap; }
+.ops-pm-tr .n b { color: var(--color-fg); font-size: 14px; }
+/* authority donut */
+.ops-pm-auth { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.ops-pm-donut { position: relative; width: 168px; height: 168px; flex: none; }
+.ops-pm-donut svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ops-pm-donut path { stroke: var(--color-panel); stroke-width: 2; transition: transform var(--cds-dur-slow), opacity var(--cds-dur-slow); }
+.ops-pm-donut path.dim { opacity: .3; }
+.ops-pm-donut .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
+.ops-pm-donut .c b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 32px; line-height: 1; }
+.ops-pm-donut .c span { font-size: 11px; color: var(--color-fg-muted); max-width: 90px; }
+.ops-pm-alist { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; flex: 1 1 11rem; min-width: 0; }
+.ops-pm-alist li { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 6px; border-radius: 7px; }
+.ops-pm-alist li:hover { background: var(--acc-tint); }
+.ops-pm-alist .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops-pm-alist .v { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); white-space: nowrap; } .ops-pm-alist .v b { color: var(--color-fg); }
+/* validity timeline */
+.ops-pm-vt { display: grid; grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr) 10.5rem; column-gap: 14px; align-items: center; }
+.ops-pm-vt .vr { display: contents; }
+.ops-pm-vt .ax { position: relative; height: 22px; border-bottom: 1px solid var(--color-border-line); grid-column: 2; }
+.ops-pm-vt .ax .y { position: absolute; bottom: 4px; transform: translateX(-50%); font-size: 11px; font-weight: 600; color: var(--color-fg-muted); white-space: nowrap; }
+.ops-pm-vt .ax .rd { position: absolute; bottom: -1px; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; color: var(--acc); white-space: nowrap; background: var(--color-panel); padding: 0 4px; border-radius: 4px; line-height: 16px; bottom: 3px; }
+.ops-pm-vt .lb { padding: 7px 0; min-width: 0; font-size: 12.5px; line-height: 1.3; }
+.ops-pm-vt .lb .t { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops-pm-vt .lb .f { display: block; font-size: 11px; color: var(--color-fg-muted); }
+.ops-pm-vt .ln { position: relative; height: 34px; }
+.ops-pm-vt .ln .yl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--color-border-line); }
+.ops-pm-vt .ln .now { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 2px solid var(--acc); z-index: 2; }
+.ops-pm-vt .ln .val { position: absolute; top: 11px; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--color-ok) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ok) 55%, transparent); overflow: hidden; }
+.ops-pm-vt .ln .val i { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--color-ok) 70%, transparent); }
+.ops-pm-vt .ln .ren { position: absolute; top: 11px; height: 12px; border-radius: 0 6px 6px 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-warn) 55%, transparent) 0 3px, transparent 3px 6px); }
+.ops-pm-vt .ln .dia { position: absolute; top: 11px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); background: var(--color-warn); border: 2px solid var(--color-panel); border-radius: 2px; z-index: 3; }
+.ops-pm-vt .ln .end { position: absolute; top: 9px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; background: var(--color-ok); z-index: 3; }
+.ops-pm-vt .ln.exp .val { background: color-mix(in srgb, var(--color-bad) 25%, transparent); box-shadow: inset 0 0 0 1px var(--color-bad); }
+.ops-pm-vt .ln.exp .val i { background: var(--color-bad); } .ops-pm-vt .ln.exp .end { background: var(--color-bad); }
+.ops-pm-vt .cd { text-align: right; font-size: 12px; line-height: 1.3; padding: 6px 0; }
+.ops-pm-vt .cd span { display: block; }
+.ops-pm-vt .cd b { display: block; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ops-pm-vt .cd span { color: var(--color-fg-muted); font-size: 11px; }
+.ops-pm-vt .cd.warn b { color: var(--color-warn); } .ops-pm-vt .cd.bad b { color: var(--color-bad); }
+.ops-pm-vt .row-sep { grid-column: 1 / -1; height: 1px; background: color-mix(in srgb, var(--color-border-line) 60%, transparent); }
+.ops-pm-vlg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--color-fg-muted); margin: 2px 0 10px; }
+.ops-pm-vlg span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-pm-vlg i { display: inline-block; width: 18px; height: 10px; border-radius: 5px; }
+.ops-pm-vlg i.el { background: color-mix(in srgb, var(--color-ok) 70%, transparent); } .ops-pm-vlg i.rm { background: color-mix(in srgb, var(--color-ok) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ok) 55%, transparent); }
+.ops-pm-vlg i.rw { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-warn) 55%, transparent) 0 3px, transparent 3px 6px); }
+.ops-pm-vlg i.dm { width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); background: var(--color-warn); }
+.ops-pm-vlg i.nw { width: 0; height: 14px; border-radius: 0; border-left: 2px solid var(--acc); }
+.ops-pm-off { margin-top: 14px; display: grid; gap: 8px; }
+.ops-pm-off .g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.ops-pm-off .g > b { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--color-fg-muted); margin-right: 4px; display: inline-flex; align-items: center; gap: 6px; }
+.ops-pm-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--acc-line); background: var(--acc-soft); font-size: 11.5px; white-space: nowrap; }
+/* register: view toggle and cards */
+.ops-pm-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ops-pm-tools input { flex: 1 1 16rem; }
+.ops-pm-view { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--acc-line); background: var(--color-panel); }
+.ops-pm-view button { font: inherit; font-size: 12px; padding: 4px 14px; border: 0; border-radius: 999px; background: none; color: var(--color-fg); cursor: pointer; }
+.ops-pm-view button[aria-pressed="true"] { background: var(--acc); color: var(--color-panel); font-weight: 600; }
+.ops-pm-view button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.ops-pm-cards { display: grid; gap: 18px; margin-top: 12px; }
+.ops-pm-cards .tg h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 13.5px; color: var(--acc); padding-bottom: 6px; border-bottom: 2px solid var(--acc-line); }
+.ops-pm-cards .tg h3 .c { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--acc-tint); }
+.ops-pm-cards .tg h3 .mini { margin-left: auto; display: flex; width: 90px; height: 6px; gap: 1px; border-radius: 3px; overflow: hidden; }
+.ops-pm-cards .sg { margin: 10px 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--color-fg-muted); }
+.ops-pm-cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 10px; }
+.ops-pm-c { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 11px 13px 11px 16px; border-radius: 12px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 70%, transparent); overflow: hidden; min-width: 0; }
+.ops-pm-c::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--k); }
+.ops-pm-c.dated { --k: var(--color-ok); } .ops-pm-c.noexp { --k: var(--pm-c3); } .ops-pm-c.notiss { --k: var(--color-warn); } .ops-pm-c.none { --k: var(--pm-none); }
+.ops-pm-c.exp { --k: var(--color-bad); }
+.ops-pm-c .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ops-pm-c .no { font-size: 11px; font-weight: 700; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ops-pm-c .st { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--k) 16%, transparent); color: var(--color-fg); white-space: nowrap; }
+.ops-pm-c.none .st { background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); color: var(--color-fg-muted); }
+.ops-pm-c .st i { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
+.ops-pm-c.none .st i { background: var(--color-fg-muted); opacity: .5; }
+.ops-pm-c h4 { margin: 0; font-size: 13.5px; line-height: 1.3; font-weight: 650; white-space: pre-line; overflow-wrap: anywhere; }
+.ops-pm-c .ds { margin: -2px 0 0; font-size: 11.5px; line-height: 1.35; color: var(--color-fg-muted); white-space: pre-line; overflow-wrap: anywhere; }
+.ops-pm-c .mt { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-pm-c .mt span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.ops-pm-c .mt svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ops-pm-c .mt .fc { padding: 0 6px; border-radius: 5px; background: var(--acc-tint); color: var(--color-fg); font-weight: 600; font-size: 11px; }
+.ops-pm-c .vb { margin-top: 2px; }
+.ops-pm-c .vb .tr { position: relative; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--k) 20%, transparent); overflow: hidden; }
+.ops-pm-c .vb .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--k); border-radius: 4px; }
+.ops-pm-c .vb .dd { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ops-pm-c .vb .dd b { color: var(--color-fg); font-weight: 600; }
+.ops-pm-c .ft { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 2px; }
+.ops-pm-c .ft .ops-pm-chip { font-size: 11px; }
+.ops-pm-c .ft .ops-pm-chip.w { border-color: color-mix(in srgb, var(--color-warn) 50%, transparent); background: color-mix(in srgb, var(--color-warn) 12%, transparent); }
+@media (max-width: 860px) { .ops-pm-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .ops-pm-tr { grid-template-columns: minmax(0, 1fr) 3.6rem; row-gap: 5px; }
+  .ops-pm-tr .tw { grid-column: 1 / -1; grid-row: 2; }
+  .ops-pm-vt { display: block; }
+  .ops-pm-vt .vr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: start; }
+  .ops-pm-vt .lb { padding-bottom: 0; } .ops-pm-vt .lb .t { white-space: normal; } .ops-pm-vt .cd { padding-bottom: 0; }
+  .ops-pm-vt .lb { grid-column: 1; grid-row: 1; } .ops-pm-vt .cd { grid-column: 2; grid-row: 1; }
+  .ops-pm-vt .ln { grid-column: 1 / -1; grid-row: 2; height: 28px; }
+  .ops-pm-vt .row-sep { margin: 4px 0; }
+  .ops-pm-vt .ln .val, .ops-pm-vt .ln .ren { top: 8px; } .ops-pm-vt .ln .dia { top: 8px; } .ops-pm-vt .ln .end { top: 6px; }
+  .ops-pm-donut { width: 140px; height: 140px; }
+}
+@media print { .ops-pm-view { display: none; } .ops-pm-c { break-inside: avoid; } }
 @media (max-width: 560px) {
   .ops-ring-card { gap: 12px; } .ops-ring { width: 66px; height: 66px; } .ops-ring .v { font-size: 15px; }
   .ops-pc .bar { display: none; }
@@ -1321,19 +1451,35 @@
   <!-- 4 CERTIFICATES AND LICENSES -->
   <section class="ops-page gl" id="permits" data-page="permits" hidden>
     <div class="ops-tiles" id="pm-kpis"></div>
+    <div class="ops-pm-grid">
+      <div class="ops-card ops-bcard" id="card-pm-record">
+        <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Register status by team</span><span class="ops-banner-n" id="pm-rec-n">—</span></h2>
+        <div id="pm-record" data-source="permits"></div>
+      </div>
+      <div class="ops-card ops-bcard" id="card-pm-auth">
+        <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Issuing authority</span><span class="ops-banner-n" id="pm-auth-n">—</span></h2>
+        <div id="pm-auth" data-source="permits"></div>
+      </div>
+    </div>
+    <div class="ops-card ops-bcard" id="card-pm-validity">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Validity and renewal timeline</span><span class="ops-banner-n" id="pm-val-n">—</span></h2>
+      <div id="pm-validity" data-source="permits"></div>
+    </div>
     <div class="ops-card ops-bcard" id="card-permits">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Offshore platform permit-license register list</span><span class="ops-banner-n" id="pm-count">—</span></h2>
-      <p class="ops-note">By team, in the order of the register. Dates as recorded; text such as “Not expired” or “not issued yet” is shown as written.</p>
       <div class="ops-pm-teams" id="pm-teams" role="group" aria-label="Team"></div>
-      <div class="ops-tools">
+      <div class="ops-tools ops-pm-tools">
         <input type="search" id="pm-q" placeholder="Search permit, facility, authority, ref. no.…" aria-label="Search permits">
+        <div class="ops-pm-view" id="pm-view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
       </div>
-      <div class="ops-tablebox">
+      <div class="ops-pm-cards" id="pm-cards" data-source="permits"></div>
+      <div class="ops-tablebox" id="pm-tablebox" hidden>
         <table class="ops-permits" id="table-permits" data-source="permits" data-row-key="team,permit,facility,description">
           <thead><tr><th class="num" data-field="no">No.</th><th data-field="permit">License / permit</th><th class="hide-sm" data-field="facility">Applies to</th><th class="hide-sm" data-field="authority">Authority / responsible</th><th class="hide-sm" data-field="ref_no">Ref. no.</th><th data-field="issue_date" data-vi="Ngày cấp">Issued</th><th data-field="expiry_date">Expires</th><th class="hide-sm" data-field="renewal_date">Renew by</th><th data-field="status">Status</th><th class="hide-sm" data-field="remark">Remark</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
+      <p class="ops-note">By team, in the order of the register. Dates as recorded; text such as “Not expired” or “not issued yet” is shown as written.</p>
       <p class="ops-note ops-basis" id="permit-basis" hidden></p>
     </div>
   </section>
@@ -3246,57 +3392,247 @@ function drawTender() {
   }));
 }
 
-// 4. Permits. Register order (seq) with a team / sub-group heading row before each block. Team buttons and
-// the search box only filter the rows; dates and texts are shown as recorded.
-let pmTeam = '';
+// 4. Permits. Nothing is derived beyond the dates in the register: each permit falls in one record group
+// (expiry date recorded / issue date only / "not issued yet" / no date), the timeline draws the recorded
+// issue, renewal and expiry dates, and the register shows the rows in register order as cards or as a table.
+let pmTeam = '', pmView = 'cards';
 const teamName = (t) => (t ? D(t).replace(/^\s*\d+\s*[.)]\s*/, '') : L('No team', 'Chưa có team'));
+const PM_REC = () => [
+  ['dated', L('Issued · expiry date recorded', 'Đã cấp · có ngày hết hạn')],
+  ['noexp', L('Issued · no expiry date', 'Đã cấp · không có ngày hết hạn')],
+  ['notiss', L('Recorded as “not issued yet”', 'Ghi “not issued yet”')],
+  ['none', L('No dates recorded yet', 'Chưa ghi ngày')],
+];
+const pmRec = (r) => (r.expiry_date ? 'dated' : r.issue_date ? 'noexp' : /not issued/i.test(r.issue_text || '') ? 'notiss' : 'none');
+const PM_IC = {
+  fac: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  auth: '<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 21h18"/></svg>',
+  ref: '<svg viewBox="0 0 24 24"><path d="M9 3L7 21M17 3l-2 18M4 8.5h17M3 15.5h17"/></svg>',
+  note: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
+};
+const pmMonths = (a, b) => Math.round((b - a) / 864e5 / 30.44);
+const pmIn = (d, R) => {
+  const mo = pmMonths(R, d);
+  if (d < R) return L('expired', 'đã hết hạn');
+  return mo < 1 ? L('within a month', 'trong tháng tới') : L(`in ${mo} months`, `còn ${mo} tháng`);
+};
 document.getElementById('pm-q').addEventListener('input', drawPermits);
 document.getElementById('pm-teams').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   pmTeam = b.dataset.team; drawPermits();
 });
+document.getElementById('pm-view').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  pmView = b.dataset.view; drawPermits();
+});
+document.getElementById('pm-record').addEventListener('click', (e) => {
+  const b = e.target.closest('.ops-pm-tr'); if (!b) return;
+  pmTeam = pmTeam === b.dataset.team ? '' : b.dataset.team; drawPermits();
+  if (pmTeam) document.getElementById('card-permits').scrollIntoView({ behavior: tabMotion ? 'smooth' : 'auto', block: 'start' });
+});
+
 function drawPermits() {
   const tb = document.querySelector('#table-permits tbody'), count = document.getElementById('pm-count');
   const d = dash.data('permits');
-  if (d.status !== 'ok') { tb.replaceChildren(); count.textContent = '—'; document.getElementById('pm-kpis').replaceChildren(); return; }
+  const boxes = ['pm-kpis', 'pm-record', 'pm-auth', 'pm-validity', 'pm-cards'].map((id) => document.getElementById(id));
+  if (d.status !== 'ok') { tb.replaceChildren(); boxes.forEach((b) => b.replaceChildren()); ['pm-count', 'pm-rec-n', 'pm-auth-n', 'pm-val-n'].forEach((id) => (document.getElementById(id).textContent = '—')); return; }
   const all = d.data, R = H.REPORT_DATE, DAY = 864e5;
   const teams = d3.groups(all, (r) => r.team || '');
   if (pmTeam && !teams.some(([t]) => t === pmTeam)) pmTeam = '';
+  const REC = PM_REC(), recN = (rs, k) => rs.filter((r) => pmRec(r) === k).length;
 
   // KPIs
-  const nIss = all.filter((r) => r.issue_date).length, nNotIss = all.filter((r) => /not issued/i.test(r.issue_text || '')).length;
-  const nExp = all.filter((r) => r.expiry_date).length, nNotExp = all.filter((r) => /not expired/i.test(r.expiry_text || '')).length;
+  const nIss = all.filter((r) => r.issue_date).length, nNotIss = recN(all, 'notiss');
   const dated = all.filter((r) => r.expiry_date).map((r) => ({ r, d: H.day(r.expiry_date) })).sort((a, b) => a.d - b.d);
   const expired = dated.filter((x) => x.d < R), soon = dated.filter((x) => x.d >= R && (x.d - R) / DAY <= 180);
   const first = dated.find((x) => x.d >= R);
-  document.getElementById('pm-kpis').replaceChildren(
+  const ren = all.filter((r) => r.renewal_date && H.day(r.renewal_date) >= R).map((r) => ({ r, d: H.day(r.renewal_date) })).sort((a, b) => a.d - b.d);
+  const ren0 = ren[0], renSame = ren0 ? ren.filter((x) => +x.d === +ren0.d).length : 0;
+  const tiles = [
     kpiTile(L('Permits in register', 'Giấy phép trong danh mục'), String(all.length), L(`${teams.length} teams`, `${teams.length} team`)),
     kpiTile(L('Issue date recorded', 'Đã ghi ngày cấp'), `${nIss} / ${all.length}`,
       nNotIss ? L(`${nNotIss} recorded as “not issued yet”`, `${nNotIss} ghi “not issued yet”`) : L('As recorded in the register', 'Theo danh mục'), { frac: nIss / all.length }),
-    kpiTile(L('Expiry date recorded', 'Đã ghi ngày hết hạn'), `${nExp} / ${all.length}`,
-      nNotExp ? L(`${nNotExp} recorded as “Not expired”`, `${nNotExp} ghi “Not expired”`) : L('As recorded in the register', 'Theo danh mục'), { frac: nExp / all.length }),
-    kpiTile(expired.length ? L('Expired · or expiring within 6 months', 'Đã hết hạn · hoặc hết hạn trong 6 tháng') : L('Expiring within 6 months', 'Hết hạn trong 6 tháng'),
-      expired.length ? `${expired.length} · ${soon.length}` : String(soon.length),
-      first ? L(`Earliest recorded expiry: ${H.fmtDay(first.d)} · ${first.r.permit.trim()}`, `Ngày hết hạn sớm nhất: ${H.fmtDay(first.d)} · ${first.r.permit.trim()}`) : L('No future expiry date recorded', 'Chưa có ngày hết hạn sắp tới'),
-      { cls: expired.length || soon.length ? 'ops-warn' : '' }));
+    kpiTile(L('Next renewal due', 'Hạn gia hạn gần nhất'), ren0 ? H.fmtDay(ren0.d) : '—',
+      ren0 ? L(`${pmIn(ren0.d, R)} · ${renSame} permit${renSame > 1 ? 's' : ''}`, `${pmIn(ren0.d, R)} · ${renSame} giấy phép`) : L('No renewal date recorded', 'Chưa ghi ngày gia hạn'),
+      { cls: ren0 && (ren0.d - R) / DAY <= 180 ? 'ops-warn' : '' }),
+  ];
+  if (expired.length) tiles.push(kpiTile(L('Expired · per recorded date', 'Đã hết hạn · theo ngày ghi'), String(expired.length), expired.map((x) => x.r.permit.trim()).slice(0, 2).join(' · '), { cls: 'ops-bad' }));
+  else tiles.push(kpiTile(L('Next expiry', 'Ngày hết hạn gần nhất'), first ? H.fmtDay(first.d) : '—',
+    first ? `${pmIn(first.d, R)} · ${first.r.permit.trim()}` : L('No future expiry date recorded', 'Chưa có ngày hết hạn sắp tới'), { cls: soon.length ? 'ops-warn' : '' }));
+  boxes[0].replaceChildren(...tiles);
 
-  // Team filter
+  // Register status: one 100% bar for the whole register, then one bar per team (click to filter).
+  const withDate = all.length - recN(all, 'none');
+  document.getElementById('pm-rec-n').textContent = L(`${withDate} of ${all.length} with dates`, `${withDate}/${all.length} đã có ngày`);
+  const seg = (k, n, tot) => { const s = H.el('span', 'ops-pm-seg ' + k); s.style.flex = `${n} 1 0`; s.title = `${REC.find((x) => x[0] === k)[1]}: ${n}`; if (!n) s.style.display = 'none'; return s; };
+  const allBox = H.el('div', 'ops-pm-all'), hd = H.el('div', 'hd');
+  const big = H.el('b', null, d3.format('.0%')(withDate / all.length));
+  const hs = H.el('span', null, L(`of the register has at least one date recorded`, `danh mục đã ghi ít nhất một mốc ngày`));
+  const hl = H.el('div'); hl.style.cssText = 'display:flex;align-items:baseline;gap:10px'; hl.append(big, hs); hd.append(hl);
+  const bar = H.el('div', 'bar'); REC.forEach(([k]) => bar.append(seg(k, recN(all, k))));
+  const lg = H.el('div', 'ops-pm-lg');
+  REC.forEach(([k, t]) => { const sp = H.el('span'); sp.append(H.el('i', 'ops-pm-sw ' + k), t + ' ', H.el('b', null, String(recN(all, k)))); lg.append(sp); });
+  allBox.append(hd, bar, lg);
+  const maxT = d3.max(teams, ([, rs]) => rs.length) || 1, rows0 = H.el('div', 'ops-pm-teamrows');
+  teams.forEach(([t, rs]) => {
+    const b = H.el('button', 'ops-pm-tr'); b.type = 'button'; b.dataset.team = t; b.setAttribute('aria-pressed', String(pmTeam === t));
+    b.title = L('Show this team in the register', 'Lọc danh mục theo team này');
+    const tr = H.el('span', 'track'); tr.style.width = (rs.length / maxT) * 100 + '%';
+    REC.forEach(([k]) => tr.append(seg(k, recN(rs, k))));
+    const trw = H.el('span', 'tw'); trw.append(tr);
+    const n = H.el('span', 'n'); n.append(H.el('b', null, String(rs.length)));
+    b.append(H.el('span', 'nm', teamName(t)), trw, n); rows0.append(b);
+  });
+  boxes[1].replaceChildren(allBox, rows0);
+
+  // Issuing authority: donut with a legend; a missing authority is its own slice.
+  const NA = L('Not recorded', 'Chưa ghi');
+  const auth = d3.groups(all, (r) => r.authority || '').map(([a, rs]) => ({ a, n: rs.length })).sort((x, y) => (!x.a) - (!y.a) || y.n - x.n);
+  const cols = ['var(--pm-c1)', 'var(--pm-c2)', 'var(--pm-c3)', 'var(--pm-c4)', 'var(--pm-c5)'];
+  let ci = 0; auth.forEach((x) => (x.c = x.a ? cols[ci++ % cols.length] : 'var(--pm-none)'));
+  document.getElementById('pm-auth-n').textContent = L(`${auth.filter((x) => x.a).length} authorities`, `${auth.filter((x) => x.a).length} đơn vị cấp`);
+  const wrapA = H.el('div', 'ops-pm-auth'), dn = H.el('div', 'ops-pm-donut');
+  const arcs = d3.pie().value((x) => x.n).sort(null).padAngle(0.012)(auth), arc = d3.arc().innerRadius(56).outerRadius(80).cornerRadius(3);
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '-84 -84 168 168'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', auth.map((x) => `${x.a || NA}: ${x.n}`).join(', '));
+  const center = H.el('div', 'c'); const cb = H.el('b', null, String(all.length)), cs = H.el('span', null, L('permits', 'giấy phép')); center.append(cb, cs);
+  const list = H.el('ul', 'ops-pm-alist'), paths = [];
+  const focus = (i) => {
+    paths.forEach((p, j) => p.classList.toggle('dim', i != null && j !== i));
+    if (i == null) { cb.textContent = String(all.length); cs.textContent = L('permits', 'giấy phép'); }
+    else { cb.textContent = String(auth[i].n); cs.textContent = auth[i].a ? D(auth[i].a) : NA; }
+  };
+  arcs.forEach((a, i) => {
+    const p = document.createElementNS(ns, 'path'); p.setAttribute('d', arc(a)); p.setAttribute('fill', auth[i].c);
+    const tt = document.createElementNS(ns, 'title'); tt.textContent = `${auth[i].a ? D(auth[i].a) : NA}: ${auth[i].n}`; p.append(tt);
+    p.addEventListener('mouseenter', () => focus(i)); p.addEventListener('mouseleave', () => focus(null));
+    svg.append(p); paths.push(p);
+    const li = H.el('li'), sw = H.el('i', 'ops-pm-sw'); sw.style.background = auth[i].c; if (!auth[i].a) sw.classList.add('none');
+    const v = H.el('span', 'v'); v.append(H.el('b', null, String(auth[i].n)), ` · ${d3.format('.0%')(auth[i].n / all.length)}`);
+    li.append(sw, H.el('span', 't', auth[i].a ? D(auth[i].a) : NA), v);
+    li.addEventListener('mouseenter', () => focus(i)); li.addEventListener('mouseleave', () => focus(null));
+    list.append(li);
+  });
+  dn.append(svg, center); wrapA.append(dn, list);
+  boxes[2].replaceChildren(wrapA);
+
+  // Validity timeline: one row per permit with an expiry date, soonest expiry first.
+  const vt = dated.map((x) => x.r);
+  document.getElementById('pm-val-n').textContent = L(`${vt.length} permits with an expiry date`, `${vt.length} giấy phép có ngày hết hạn`);
+  const vOut = [];
+  if (vt.length) {
+    const ds = vt.flatMap((r) => [r.issue_date, r.expiry_date, r.renewal_date].filter(Boolean).map(H.day)).concat([R]);
+    const t0 = d3.utcMonth.offset(d3.utcYear.floor(d3.min(ds)), 0), t1 = d3.utcYear.offset(d3.utcYear.floor(d3.max(ds)), 1);
+    const x = (dd) => Math.max(0, Math.min(100, ((dd - t0) / (t1 - t0)) * 100));
+    const vlg = H.el('div', 'ops-pm-vlg');
+    [['el', L('Validity elapsed', 'Thời gian hiệu lực đã qua')], ['rm', L('Validity remaining', 'Thời gian hiệu lực còn lại')], ['rw', L('From renew-by date to expiry', 'Từ hạn gia hạn đến ngày hết hạn')],
+      ['dm', L('Renew-by date', 'Hạn gia hạn')], ['nw', L('As of ', 'Tính đến ') + H.fmtDay(R)]].forEach(([c, t]) => { const sp = H.el('span'); sp.append(H.el('i', c), t); vlg.append(sp); });
+    const g = H.el('div', 'ops-pm-vt');
+    const ax = H.el('div', 'ax'); d3.utcYear.range(t0, t1).forEach((y) => { const e = H.el('span', 'y', d3.utcFormat('%Y')(y)); e.style.left = x(d3.utcMonth.offset(y, 6)) + '%'; ax.append(e); });
+    g.append(H.el('div'), ax, H.el('div'));
+    const years = d3.utcYear.range(d3.utcYear.offset(t0, 1), t1);
+    vt.forEach((r, i) => {
+      const iss = r.issue_date ? H.day(r.issue_date) : null, ex = H.day(r.expiry_date), rn = r.renewal_date ? H.day(r.renewal_date) : null;
+      const lb = H.el('div', 'lb'), t = H.el('span', 't', r.permit.replace(/\s+/g, ' ').trim()); t.title = r.permit;
+      lb.append(t, H.el('span', 'f', [r.facility, teamName(r.team)].filter(Boolean).join(' · ')));
+      const ln = H.el('div', 'ln' + (ex < R ? ' exp' : ''));
+      years.forEach((y) => { const e = H.el('span', 'yl'); e.style.left = x(y) + '%'; ln.append(e); });
+      const s = iss || R;
+      const v = H.el('span', 'val'); v.style.left = x(s) + '%'; v.style.width = Math.max(0.8, x(ex) - x(s)) + '%';
+      if (iss) { const f = H.el('i'); f.style.width = Math.max(0, Math.min(1, (R - iss) / (ex - iss))) * 100 + '%'; v.append(f); }
+      v.title = `${r.permit.trim()}\n${L('Issued', 'Ngày cấp')}: ${iss ? H.fmtDay(iss) : r.issue_text || '—'}\n${L('Expires', 'Hết hạn')}: ${H.fmtDay(ex)}` + (rn ? `\n${L('Renew by', 'Hạn gia hạn')}: ${H.fmtDay(rn)}` : r.renewal_text ? `\n${L('Renewal', 'Gia hạn')}: ${r.renewal_text}` : '');
+      ln.append(v);
+      if (rn && rn < ex) { const w = H.el('span', 'ren'); w.style.left = x(rn) + '%'; w.style.width = Math.max(0.5, x(ex) - x(rn)) + '%'; ln.append(w); }
+      if (rn) { const dm = H.el('span', 'dia'); dm.style.left = x(rn) + '%'; dm.title = L('Renew by ', 'Hạn gia hạn ') + H.fmtDay(rn); ln.append(dm); }
+      const en = H.el('span', 'end'); en.style.left = x(ex) + '%'; ln.append(en);
+      const nw = H.el('span', 'now'); nw.style.left = x(R) + '%'; ln.append(nw);
+      const daysTo = (ex - R) / DAY, cd = H.el('div', 'cd' + (ex < R ? ' bad' : daysTo <= 180 ? ' warn' : ''));
+      cd.append(H.el('b', null, H.fmtDay(ex)), H.el('span', null, pmIn(ex, R)));
+      if (rn) cd.append(H.el('span', null, L('renew by ', 'gia hạn trước ') + H.fmtDay(rn)));
+      else if (r.renewal_text) cd.append(H.el('span', null, r.renewal_text));
+      if (i) g.append(H.el('div', 'row-sep'));
+      const vr = H.el('div', 'vr'); vr.append(lb, ln, cd); g.append(vr);
+    });
+    vOut.push(vlg, g);
+  }
+  // Permits that cannot sit on the timeline, listed by name.
+  const off = H.el('div', 'ops-pm-off');
+  [['noexp', L('Issued, no expiry date', 'Đã cấp, không có ngày hết hạn')], ['notiss', L('Not issued yet', 'Chưa cấp')]].forEach(([k, t]) => {
+    const rs = all.filter((r) => pmRec(r) === k); if (!rs.length) return;
+    const gr = H.el('div', 'g'), h = H.el('b'); h.append(H.el('i', 'ops-pm-sw ' + k), `${t} · ${rs.length}`); gr.append(h);
+    rs.forEach((r) => { const c = H.el('span', 'ops-pm-chip', r.permit.replace(/\s+/g, ' ').trim()); c.title = [r.issue_date ? L('Issued ', 'Cấp ') + H.fmtDay(H.day(r.issue_date)) : r.issue_text, r.expiry_text, r.authority].filter(Boolean).join(' · '); gr.append(c); });
+    off.append(gr);
+  });
+  const nNone = recN(all, 'none');
+  if (nNone) { const gr = H.el('div', 'g'), h = H.el('b'); h.append(H.el('i', 'ops-pm-sw none'), L(`No dates recorded yet · ${nNone}`, `Chưa ghi ngày · ${nNone}`)); gr.append(h, H.el('span', 'ops-note', L('See the register below.', 'Xem danh mục bên dưới.'))); off.append(gr); }
+  vOut.push(off);
+  boxes[3].replaceChildren(...vOut);
+
+  // Register: team buttons, search, cards or table.
   const btn = (team, label, n) => {
     const b = H.el('button'); b.type = 'button'; b.dataset.team = team; b.setAttribute('aria-pressed', String(pmTeam === team));
     b.append(H.el('span', null, label), H.el('b', null, String(n))); return b;
   };
   document.getElementById('pm-teams').replaceChildren(btn('', L('All teams', 'Tất cả team'), all.length), ...teams.map(([t, rs]) => btn(t, teamName(t), rs.length)));
+  document.querySelectorAll('#pm-view button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.view === pmView)); b.textContent = b.dataset.view === 'cards' ? L('Cards', 'Thẻ') : L('Table', 'Bảng'); });
 
   const q = document.getElementById('pm-q').value.trim().toLowerCase();
   const rows = all.filter((r) => (!pmTeam || (r.team || '') === pmTeam)
     && (!q || [r.permit, r.description, r.facility, r.authority, r.responsible, r.ref_no, r.remark, r.group].join(' ').toLowerCase().includes(q)));
   count.textContent = rows.length === all.length ? L(`${all.length} permits · ${teams.length} teams`, `${all.length} giấy phép · ${teams.length} team`)
     : L(`${rows.length} of ${all.length} permits`, `${rows.length}/${all.length} giấy phép`);
+  const cardsBox = boxes[4], tableBox = document.getElementById('pm-tablebox');
+  cardsBox.hidden = pmView !== 'cards'; tableBox.hidden = pmView !== 'table';
 
-  const cols = 10, out = [];
+  // Cards, grouped by team then sub-group.
+  const tgs = d3.groups(rows, (r) => r.team || '');
+  const cOut = tgs.map(([t, rs]) => {
+    const tg = H.el('div', 'tg'), h = H.el('h3'); h.append(H.el('span', null, teamName(t)), H.el('span', 'c', L(`${rs.length} permits`, `${rs.length} giấy phép`)));
+    const mini = H.el('span', 'mini'); REC.forEach(([k]) => mini.append(seg(k, recN(rs, k)))); h.append(mini); tg.append(h);
+    let grp = null, cg = null;
+    rs.forEach((r) => {
+      if (!cg || (r.group || null) !== grp) { grp = r.group || null; if (grp) tg.append(H.el('div', 'sg', D(grp))); cg = H.el('div', 'ops-pm-cg'); tg.append(cg); }
+      const k = pmRec(r), ex = r.expiry_date ? H.day(r.expiry_date) : null, iss = r.issue_date ? H.day(r.issue_date) : null;
+      const c = H.el('article', 'ops-pm-c ' + k + (ex && ex < R ? ' exp' : ''));
+      const hd2 = H.el('div', 'hd'), st = H.el('span', 'st'); st.append(H.el('i'));
+      st.append(r.status ? D(r.status) : k === 'dated' ? (ex < R ? L('Expired', 'Đã hết hạn') : L('Issued', 'Đã cấp')) : k === 'noexp' ? L('Issued', 'Đã cấp') : k === 'notiss' ? L('Not issued yet', 'Chưa cấp') : L('No dates recorded', 'Chưa ghi ngày'));
+      hd2.append(H.el('span', 'no', r.no ? L('No. ', 'STT ') + r.no : ''), st);
+      c.append(hd2, H.el('h4', null, r.permit.trim()));
+      if (r.description) c.append(H.el('p', 'ds', r.description));
+      const mt = H.el('div', 'mt');
+      if (r.facility) { const sp = H.el('span'); sp.innerHTML = PM_IC.fac; r.facility.split(/\s*,\s*/).forEach((f) => sp.append(H.el('span', 'fc', f))); mt.append(sp); }
+      const who = [r.authority, r.responsible].filter(Boolean).map(D).join(' · ');
+      if (who) { const sp = H.el('span'); sp.innerHTML = PM_IC.auth; sp.append(who); mt.append(sp); }
+      if (r.ref_no) { const sp = H.el('span'); sp.innerHTML = PM_IC.ref; sp.append(r.ref_no); sp.title = L('Ref. no.', 'Số hiệu'); mt.append(sp); }
+      if (mt.childNodes.length) c.append(mt);
+      if (iss && ex) {
+        const vb = H.el('div', 'vb'), trk = H.el('div', 'tr'), f = H.el('i'); f.style.width = Math.max(0, Math.min(1, (R - iss) / (ex - iss))) * 100 + '%'; trk.append(f);
+        const dd = H.el('div', 'dd'); const a = H.el('span'); a.append(L('Issued ', 'Cấp ') , H.el('b', null, H.fmtDay(iss)));
+        const b = H.el('span'); b.append(L('Expires ', 'Hết hạn '), H.el('b', null, H.fmtDay(ex)));
+        dd.append(a, b); vb.append(trk, dd); c.append(vb);
+      }
+      const ft = H.el('div', 'ft');
+      if (ex) ft.append(H.el('span', 'ops-pm-chip' + ((ex - R) / DAY <= 180 ? ' w' : ''), pmIn(ex, R)));
+      if (iss && !ex) ft.append(H.el('span', 'ops-pm-chip', L('Issued ', 'Cấp ') + H.fmtDay(iss)));
+      if (!iss && ex) ft.append(H.el('span', 'ops-pm-chip', L('Expires ', 'Hết hạn ') + H.fmtDay(ex)));
+      if (r.issue_text) ft.append(H.el('span', 'ops-pm-chip w', r.issue_text));
+      if (r.expiry_text) ft.append(H.el('span', 'ops-pm-chip', r.expiry_text));
+      if (r.renewal_date) ft.append(H.el('span', 'ops-pm-chip', L('Renew by ', 'Gia hạn trước ') + H.fmtDay(H.day(r.renewal_date))));
+      else if (r.renewal_text) ft.append(H.el('span', 'ops-pm-chip', L('Renewal: ', 'Gia hạn: ') + r.renewal_text));
+      if (r.remark) { const ch = H.el('span', 'ops-pm-chip' + (/waiting/i.test(r.remark) ? ' w' : '')); ch.innerHTML = PM_IC.note; ch.querySelector('svg').setAttribute('style', 'width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2'); ch.append(r.remark); ft.append(ch); }
+      if (ft.childNodes.length) c.append(ft);
+      cg.append(c);
+    });
+    return tg;
+  });
+  if (!rows.length) cOut.push(H.el('p', 'ops-note', L('No permit matches the filter.', 'Không có giấy phép nào khớp bộ lọc.')));
+  cardsBox.replaceChildren(...cOut);
+
+  // Table view.
+  const ncol = 10, out = [];
   let team = null, group = null;
   const head = (cls, text, n) => {
-    const tr = H.el('tr', cls), td = H.el('td'); td.colSpan = cols;
+    const tr = H.el('tr', cls), td = H.el('td'); td.colSpan = ncol;
     td.append(H.el('span', 't', text)); if (n != null) td.append(H.el('span', 'c', L(`${n} permits`, `${n} giấy phép`)));
     tr.append(td); return tr;
   };
@@ -3318,17 +3654,14 @@ function drawPermits() {
     const who = [r.authority, r.responsible].filter(Boolean).join(' · ');
     const ex = r.expiry_date ? H.day(r.expiry_date) : null;
     const exp = when(r.expiry_date, r.expiry_text, ex && ex < R ? 'ops-bad' : null);
-    if (ex) {
-      const mo = Math.round((ex - R) / DAY / 30.44);
-      exp.append(H.el('small', 'rel', ex < R ? L('expired', 'đã hết hạn') : mo < 1 ? L('within a month', 'trong tháng tới') : L(`in ${mo} months`, `còn ${mo} tháng`)));
-    }
+    if (ex) exp.append(H.el('small', 'rel', pmIn(ex, R)));
     tr.append(H.el('td', 'num', r.no || ''), name, H.el('td', 'hide-sm', r.facility || '—'), H.el('td', 'hide-sm', who || '—'), H.el('td', 'hide-sm ref', r.ref_no || '—'),
       when(r.issue_date, r.issue_text), exp, when(r.renewal_date, r.renewal_text, 'hide-sm'), st, H.el('td', 'hide-sm', r.remark || ''));
     out.push(tr);
   });
   if (!rows.length) out.push(head('ops-subgrp', L('No permit matches the filter.', 'Không có giấy phép nào khớp bộ lọc.')));
   tb.replaceChildren(...out);
-  // The legal basis is the same for whole families of permits: list each one once under the table.
+  // The legal basis is the same for whole families of permits: list each one once under the register.
   const basis = d3.groups(all.filter((r) => r.compliance), (r) => r.compliance), note = document.getElementById('permit-basis');
   note.hidden = !basis.length;
   note.textContent = basis.map(([b, rs]) => L('Legal basis (', 'Căn cứ pháp lý (') + rs.length + L(' permits): ', ' giấy phép): ') + b).join(' · ');
