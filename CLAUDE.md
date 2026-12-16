@@ -73,6 +73,8 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
   - Thẻ cho PDMS, AIMS, OSCC, HRIS, EAM/SAP, CMMS (OA), OMS, EDMS Portal.
   - Khối "Triển khai EDMS Portal": tiến độ giai đoạn, việc chờ PQPOC phê duyệt, hoạt động trong tuần, lịch dự án kèm dòng thời gian.
 - **Certificates & licenses** (`permits`, 54 giấy phép, 8 team): ô KPI, lọc theo team, tìm kiếm. Tên team bỏ tiền tố số khi hiển thị.
+  - Giao diện trực quan (16/12/2026): ô KPI (tổng, đã ghi ngày cấp, hạn gia hạn gần nhất, ngày hết hạn gần nhất); thẻ "Register status by team" (thanh 100% và thanh từng team, bấm để lọc); thẻ "Issuing authority" (biểu đồ tròn); thẻ "Validity and renewal timeline" (thanh hiệu lực ngày cấp → hết hạn, hình thoi = hạn gia hạn, vạch = ngày số liệu); danh mục dạng thẻ hoặc bảng (nút Cards/Table).
+  - Nhóm hồ sơ (`pmRec`) chỉ dựa vào ngày đã ghi, không suy diễn: có ngày hết hạn / chỉ có ngày cấp / ghi "not issued yet" / chưa ghi ngày. Cột `status` trên Notion hiện trống; khi có giá trị, thẻ hiển thị nguyên văn.
 - **Procedures** (`procedures`): HSE và General operation.
 - **Logistics & services**: thẻ dịch vụ, tiến độ đấu thầu (`tender_schedule`).
 - **Contracts** (`contract_packages`, `pr_pipeline`, `packages_no_pr`): thanh bước theo trạng thái, danh sách gói, biểu đồ ROS.
