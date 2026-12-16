@@ -253,7 +253,6 @@
   "Search packages": "Tìm gói thầu",
   "ROS required by month": "ROS yêu cầu theo tháng",
   "Each block is one package, coloured by its current status. Hover a block for the package name.": "Mỗi ô là một gói thầu, tô màu theo trạng thái hiện tại. Rê chuột vào ô để xem tên gói.",
-  "Headcount by month from the Ramp Up Chart of the mobilisation file. Dashed line is plan; the vertical marker is the report date. A month not yet reported keeps the latest actual.": "Số người theo tháng, lấy từ sheet Ramp Up Chart của file huy động nhân sự. Nét đứt là kế hoạch; vạch dọc là ngày báo cáo. Tháng chưa có số giữ số thực tế gần nhất.",
   "Headcount by group": "Nhân sự theo nhóm",
   "Actual / plan for the latest month with actual figures. Bar is actual, black tick is plan.": "Thực tế / kế hoạch của tháng gần nhất có số thực tế. Thanh là thực tế, vạch đen là kế hoạch.",
   "Plan and actual by month": "Kế hoạch và thực tế theo tháng",
@@ -296,7 +295,11 @@
   "Bar: scheduled start to scheduled end. Diamond: completed date. A task whose scheduled end has passed without a completed date is marked.": "Thanh: từ ngày bắt đầu đến ngày kết thúc theo kế hoạch. Hình thoi: ngày hoàn thành. Công việc đã qua ngày kết thúc kế hoạch mà chưa có ngày hoàn thành được đánh dấu.",
   "In progress": "Đang thực hiện",
   "In progress, scheduled end passed": "Đang thực hiện, đã qua hạn KH",
-  "Completed date": "Ngày hoàn thành"
+  "Completed date": "Ngày hoàn thành",
+  "Headcount by month from the Ramp Up Chart of the mobilisation file. The dashed line is plan and the solid line is actual; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.": "Số người theo tháng, lấy từ sheet Ramp Up Chart của file huy động nhân sự. Nét đứt là kế hoạch, nét liền là thực tế; vùng tô màu là phần thiếu hụt so với kế hoạch. Tháng chưa có số thực tế được để trống.",
+  "24 months": "24 tháng",
+  "Full period": "Toàn kỳ",
+  "Period": "Khoảng thời gian"
  },
  "data": {
   "Manpower": "Nhân sự",

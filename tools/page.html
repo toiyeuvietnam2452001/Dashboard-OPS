@@ -40,6 +40,20 @@
 .ops-sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: none; }
 .ops-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .ops-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-mp-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm) var(--cds-gap-md); margin-top: var(--cds-gap-sm); }
+.ops-sw-ln { width: 18px; height: 0; border-top: 2.5px solid currentColor; display: inline-block; flex: none; }
+.ops-sw-ln.dash { border-top: 2px dashed currentColor; }
+.ops-sw-gap { width: 14px; height: 10px; border-radius: 2px; display: inline-block; flex: none; background: color-mix(in srgb, var(--color-bad) 22%, transparent); border: 1px solid color-mix(in srgb, var(--color-bad) 45%, transparent); }
+#chart-manpower { min-height: 340px; margin-top: var(--cds-gap-sm); }
+#chart-manpower .mp-yr { font-weight: 600; fill: var(--color-fg-muted); letter-spacing: .02em; }
+#chart-manpower .mp-unit { font-weight: 600; }
+#chart-manpower .mp-pill rect { fill: var(--cds-surface-popover); stroke: var(--cds-border); }
+#chart-manpower .mp-pill text { fill: var(--color-fg); font-weight: 600; }
+#chart-manpower .mp-pill .sub { fill: var(--color-fg-muted); font-weight: 400; }
+#chart-manpower .mp-ref text { fill: var(--color-fg); font-weight: 600; }
+#chart-manpower .mp-gap-t { fill: var(--color-bad); font-weight: 700; }
+#chart-manpower .mp-end { font-weight: 600; }
+@media (max-width: 560px) { #chart-manpower { min-height: 290px; } }
 .ops-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
 .ops-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 0; padding: 4px 10px; color: var(--color-fg-muted); cursor: pointer; }
 .ops-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
@@ -1069,12 +1083,12 @@
     <div class="ops-card ops-bcard" id="card-manpower">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Manpower ramp-up: plan vs actual</span><span class="ops-banner-n" id="mp-n">—</span></h2>
       <div class="ops-cardhead">
-        <p class="ops-note">Headcount by month from the Ramp Up Chart of the mobilisation file. Dashed line is plan; the vertical marker is the report date. A month not yet reported keeps the latest actual.</p>
+        <p class="ops-note">Headcount by month from the Ramp Up Chart of the mobilisation file. The dashed line is plan and the solid line is actual; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.</p>
         <div class="ops-seg ops-seg-wrap" role="group" aria-label="Staff group" id="mp-seg">
           <button data-k="total" aria-pressed="true">Total</button><button data-k="onshore" aria-pressed="false">Onshore</button><button data-k="offshore" aria-pressed="false">Offshore</button><button data-k="g:CPP" aria-pressed="false">CPP</button><button data-k="g:WHP" aria-pressed="false">WHP</button><button data-k="g:OOSS Contractors" aria-pressed="false">OOSS Contractors</button><button data-k="g:Services Contract" aria-pressed="false">Services Contract</button>
         </div>
       </div>
-      <div class="ops-legend" id="mp-legend"></div>
+      <div class="ops-mp-bar"><div class="ops-legend" id="mp-legend"></div><div class="ops-seg" role="group" aria-label="Period" id="mp-range"><button data-r="focus" aria-pressed="true">24 months</button><button data-r="all" aria-pressed="false">Full period</button></div></div>
       <div class="ops-chart dash-skeleton" id="chart-manpower" data-source="manpower manpower_groups"></div>
       <p class="ops-note ops-mp-def"><b>Source:</b> Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore is the Offshore row of the file; its formula is CPP + WHP + FSO + OOSS Contractors + Services Contract.</p>
       <p class="ops-note ops-dept-diff" id="mp-check" hidden></p>
@@ -1716,6 +1730,11 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => plac
 setTimeout(() => placeTabInd(false), 0);
 document.querySelectorAll('.ops-tab').forEach((b) => b.addEventListener('click', () => showPage(b.dataset.page, true)));
 window.opsPage = { show: showPage, current: () => currentPage }; // for the owner sign-in in a later script
+document.querySelectorAll('#mp-range button').forEach((b) => b.addEventListener('click', () => {
+  mpRange = b.dataset.r;
+  document.querySelectorAll('#mp-range button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  drawManpower();
+}));
 document.querySelectorAll('#mp-seg button').forEach((b) => b.addEventListener('click', () => {
   mpKey = b.dataset.k;
   document.querySelectorAll('#mp-seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -1810,6 +1829,138 @@ function lineChart(box, { rows, xKey, series, xDomain, yMax, yFmt, tickFmt, tick
     .on('pointerleave', () => { dot.selectAll('*').remove(); tip.hide(); });
 }
 
+// Ramp-up chart for the Manpower tab: plan (dashed, light area), actual (solid, area), the shortfall between them
+// shaded, a call-out on the latest actual month and the report date. Months without an actual are left blank.
+let mpRange = 'focus';
+function mpChart(box, all) {
+  box.querySelectorAll('svg').forEach((s) => s.remove());
+  const W = box.clientWidth; if (!W) return;
+  const narrow = W < 560, Hh = narrow ? 290 : 340;
+  // The 24-month view runs from 12 months before to 12 months after the report month.
+  const rm = d3.utcMonth.floor(H.REPORT_DATE);
+  const lo = d3.utcMonth.offset(rm, -12), hi = d3.utcMonth.offset(rm, 12);
+  const rows = mpRange === 'focus' ? all.filter((r) => r.m >= lo && r.m <= hi) : all;
+  if (!rows.length) return;
+  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh)
+    .attr('role', 'img').attr('aria-label', L('Manpower ramp-up: plan and actual headcount by month', 'Huy động nhân sự: số người kế hoạch và thực tế theo tháng'));
+  const uid = 'mp' + Math.random().toString(36).slice(2, 7);
+  const yMax = Math.max(1, d3.max(rows, (r) => Math.max(r.v_plan ?? 0, r.v_actual ?? 0)));
+  const mt = 34, mb = narrow ? 40 : 44;
+  const y = d3.scaleLinear([0, yMax * 1.08], [Hh - mb, mt]).nice(5);
+  const ml = d3.max(y.ticks(5), (t) => H.textW(svg, H.num(t))) + 12;
+  const planPts = rows.filter((r) => r.v_plan != null), actPts = rows.filter((r) => r.v_actual != null);
+  const lastPlan = planPts.at(-1), lastAct = actPts.at(-1);
+  const endLabel = lastPlan ? L('Plan ', 'KH ') + H.num(lastPlan.v_plan) : '';
+  const mr = (endLabel ? H.textW(svg, endLabel) : 0) + 16;
+  const x0 = rows[0].m, x1 = rows.at(-1).m;
+  const x = d3.scaleUtc([x0, x1], [ml, W - mr]);
+  const step = (x(d3.utcMonth.offset(x0, 1)) - x(x0)) || 1;
+  const g = svg.append('g');
+  // defs: gradient for the actual area, clip to the plot
+  const defs = svg.append('defs');
+  const gr = defs.append('linearGradient').attr('id', uid + 'a').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  gr.append('stop').attr('offset', '0%').attr('stop-color', 'var(--acc)').attr('stop-opacity', 0.26);
+  gr.append('stop').attr('offset', '100%').attr('stop-color', 'var(--acc)').attr('stop-opacity', 0.02);
+  // year bands (alternate years shaded) with the year written in the axis row
+  const years = d3.utcYear.range(d3.utcYear.floor(x0), d3.utcYear.offset(x1, 1));
+  years.forEach((yr, i) => {
+    const a = Math.max(ml, x(yr) - step / 2), b = Math.min(W - mr, x(d3.utcYear.offset(yr, 1)) - step / 2);
+    if (b <= a) return;
+    if (i % 2 === (years[0].getUTCFullYear() % 2)) g.append('rect').attr('x', a).attr('y', mt).attr('width', b - a).attr('height', y(0) - mt).attr('fill', 'var(--cds-chart-grid)').attr('opacity', 0.35);
+    if (b - a > 34) g.append('text').attr('class', 'mp-yr').attr('x', (a + b) / 2).attr('y', Hh - 6).attr('text-anchor', 'middle').text(yr.getUTCFullYear());
+    if (x(yr) - step / 2 > ml + 1) g.append('line').attr('x1', x(yr) - step / 2).attr('x2', x(yr) - step / 2).attr('y1', mt).attr('y2', y(0) + (mpRange === 'focus' ? 22 : 6)).attr('stroke', 'var(--cds-chart-grid)');
+  });
+  // grid + y labels
+  g.selectAll('line.grid').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).attr('stroke', 'var(--cds-chart-grid)').attr('stroke-dasharray', (d) => (d === 0 ? null : '2 3'));
+  g.selectAll('text.yt').data(y.ticks(5)).join('text').attr('x', ml - 8).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end').text(H.num);
+  g.append('text').attr('class', 'mp-unit').attr('x', 0).attr('y', mt - 16).attr('text-anchor', 'start').text(L('Headcount', 'Số người'));
+  // month labels in the 24-month view (every third month, fewer on phones)
+  if (mpRange === 'focus') {
+    const every = narrow ? 6 : 3;
+    const ms = rows.map((r) => r.m).filter((m) => m.getUTCMonth() % every === 0);
+    g.selectAll('text.xt').data(ms).join('text').attr('x', (d) => x(d)).attr('y', y(0) + 16).attr('text-anchor', 'middle').text(d3.utcFormat(L('%b', 'T%-m')));
+  }
+  g.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)');
+  // plan area + line
+  const lx = (r) => x(r.m);
+  g.append('path').datum(planPts).attr('fill', 'var(--cds-chart-muted)').attr('opacity', 0.1).attr('d', d3.area(lx, y(0), (r) => y(r.v_plan)));
+  // shortfall (plan above actual) and surplus (actual above plan) for months with both figures
+  const both = rows.filter((r) => r.v_plan != null && r.v_actual != null);
+  g.append('path').datum(both).attr('fill', 'var(--color-bad)').attr('opacity', 0.16)
+    .attr('d', d3.area(lx, (r) => y(r.v_actual), (r) => y(Math.max(r.v_plan, r.v_actual))));
+  g.append('path').datum(both).attr('fill', 'var(--color-ok)').attr('opacity', 0.16)
+    .attr('d', d3.area(lx, (r) => y(r.v_plan), (r) => y(Math.max(r.v_plan, r.v_actual))));
+  // actual area + line (gaps in the data stay gaps)
+  const def = (r) => r.v_actual != null;
+  const actRows = rows.slice(0, rows.indexOf(lastAct) + 1);
+  g.append('path').datum(actRows).attr('fill', `url(#${uid}a)`).attr('d', d3.area(lx, y(0), (r) => y(r.v_actual)).defined(def));
+  g.append('path').datum(planPts).attr('fill', 'none').attr('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2).attr('stroke-dasharray', '6 4').attr('stroke-linejoin', 'round').attr('d', d3.line(lx, (r) => y(r.v_plan)));
+  g.append('path').datum(actRows).attr('fill', 'none').attr('stroke', 'var(--acc)').attr('stroke-width', 2.75).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', d3.line(lx, (r) => y(r.v_actual)).defined(def));
+  if (step >= 9) g.selectAll('circle.ad').data(actPts.slice(0, -1)).join('circle').attr('cx', lx).attr('cy', (r) => y(r.v_actual)).attr('r', 2.4).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--acc)').attr('stroke-width', 1.5);
+  // report date marker with a label kept inside the plot
+  if (H.REPORT_DATE >= x0 && H.REPORT_DATE <= d3.utcMonth.offset(x1, 1)) {
+    const rx = x(H.REPORT_DATE), rg = g.append('g').attr('class', 'mp-ref');
+    rg.append('line').attr('x1', rx).attr('x2', rx).attr('y1', mt - 4).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.5).attr('stroke-dasharray', '3 3');
+    const lab = (dash.state === 'open' ? L('Today ', 'Hôm nay ') : L('Report ', 'Báo cáo ')) + H.fmtDay(H.REPORT_DATE);
+    const tw = H.textW(svg, lab) + 14, px = Math.max(ml, Math.min(W - tw - 2, rx - tw / 2));
+    const pill = rg.append('g').attr('class', 'mp-pill');
+    pill.append('rect').attr('x', px).attr('y', mt - 26).attr('width', tw).attr('height', 20).attr('rx', 10);
+    pill.append('text').attr('x', px + tw / 2).attr('y', mt - 16).attr('dy', '0.32em').attr('text-anchor', 'middle').text(lab);
+  }
+  // plan end label
+  if (lastPlan) {
+    g.append('circle').attr('cx', lx(lastPlan)).attr('cy', y(lastPlan.v_plan)).attr('r', 3).attr('fill', 'var(--cds-chart-muted)');
+    g.append('text').attr('class', 'mp-end').attr('x', lx(lastPlan) + 7).attr('y', y(lastPlan.v_plan)).attr('dy', '0.32em').style('fill', 'var(--color-fg-muted)').text(endLabel);
+  }
+  // latest actual: gap bracket to plan and a call-out
+  if (lastAct) {
+    const ax = lx(lastAct), ay = y(lastAct.v_actual), p = lastAct.v_plan;
+    if (p != null && p !== lastAct.v_actual) {
+      const py = y(p), gap = lastAct.v_actual - p;
+      g.append('line').attr('x1', ax).attr('x2', ax).attr('y1', py).attr('y2', ay).attr('stroke', gap < 0 ? 'var(--color-bad)' : 'var(--color-ok)').attr('stroke-width', 1.5);
+      [py, ay].forEach((yy) => g.append('line').attr('x1', ax - 4).attr('x2', ax + 4).attr('y1', yy).attr('y2', yy).attr('stroke', gap < 0 ? 'var(--color-bad)' : 'var(--color-ok)').attr('stroke-width', 1.5));
+      const gt = (gap > 0 ? '+' : '−') + H.num(Math.abs(gap));
+      const gw = H.textW(svg, gt);
+      const gx = ax - 7 - gw > ml ? ax - 7 : ax + 7 + gw;
+      g.append('text').attr('class', 'mp-gap-t').attr('x', gx).attr('y', Math.abs(py - ay) < 16 ? Math.min(py, ay) - 9 : (py + ay) / 2).attr('dy', '0.32em').attr('text-anchor', 'end').style('fill', gap < 0 ? 'var(--color-bad)' : 'var(--color-ok)').text(gt);
+    }
+    g.append('circle').attr('cx', ax).attr('cy', ay).attr('r', 5).attr('fill', 'var(--acc)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    const t1 = L('Actual ', 'Thực tế ') + H.num(lastAct.v_actual);
+    const t2 = H.fmtMonth(lastAct.m) + (p ? L(` · ${Math.round(lastAct.v_actual / p * 100)}% of plan`, ` · ${Math.round(lastAct.v_actual / p * 100)}% kế hoạch`) : '');
+    const cw = Math.max(H.textW(svg, t1), H.textW(svg, t2)) + 18, ch = 38;
+    let cx = ax + 10, cy = ay + 12;
+    if (cx + cw > W - 2) cx = ax - 10 - cw;
+    if (cy + ch > y(0) - 4) cy = ay - ch - 12;
+    const c = g.append('g').attr('class', 'mp-pill');
+    c.append('rect').attr('x', cx).attr('y', cy).attr('width', cw).attr('height', ch).attr('rx', 8);
+    c.append('rect').attr('x', cx).attr('y', cy + 8).attr('width', 3).attr('height', ch - 16).attr('rx', 1.5).style('fill', 'var(--acc)').style('stroke', 'none');
+    c.append('text').attr('x', cx + 10).attr('y', cy + 13).attr('dy', '0.32em').text(t1);
+    c.append('text').attr('class', 'sub').attr('x', cx + 10).attr('y', cy + 27).attr('dy', '0.32em').text(t2);
+  }
+  // hover: crosshair, dots and a tooltip with plan, actual, gap and % of plan
+  const tip = H.tip(box), hov = g.append('g').attr('pointer-events', 'none');
+  svg.append('rect').attr('x', ml - step / 2).attr('y', mt).attr('width', Math.max(0, W - mr - ml + step)).attr('height', y(0) - mt).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [mx] = d3.pointer(ev);
+      const r = rows[d3.bisector((d) => d.m).center(rows, x.invert(mx))]; if (!r) return;
+      hov.selectAll('*').remove();
+      hov.append('rect').attr('x', lx(r) - Math.max(2, step / 2)).attr('y', mt).attr('width', Math.max(4, step)).attr('height', y(0) - mt).attr('fill', 'var(--cds-chart-axis)').attr('opacity', 0.12);
+      const lines = [];
+      if (r.v_plan != null) { hov.append('circle').attr('cx', lx(r)).attr('cy', y(r.v_plan)).attr('r', 4).attr('fill', 'var(--cds-chart-muted)'); lines.push(['var(--cds-chart-muted)', L('Plan', 'Kế hoạch'), H.num(r.v_plan)]); }
+      if (r.v_actual != null) {
+        hov.append('circle').attr('cx', lx(r)).attr('cy', y(r.v_actual)).attr('r', 4.5).attr('fill', 'var(--acc)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+        lines.push(['var(--acc)', L('Actual', 'Thực tế'), H.num(r.v_actual)]);
+        if (r.v_plan != null) {
+          const d = r.v_actual - r.v_plan;
+          lines.push([null, L('Gap to plan', 'Chênh lệch'), (d > 0 ? '+' : d < 0 ? '−' : '') + H.num(Math.abs(d))]);
+          if (r.v_plan) lines.push([null, L('Share of plan', 'Đạt so với kế hoạch'), Math.round(r.v_actual / r.v_plan * 100) + '%']);
+        }
+      } else lines.push([null, L('Actual', 'Thực tế'), L('not reported', 'chưa có số')]);
+      tip.show(lx(r), Math.min(r.v_plan != null ? y(r.v_plan) : Hh, r.v_actual != null ? y(r.v_actual) : Hh), H.fmtMonth(r.m), lines);
+    })
+    .on('pointerleave', () => { hov.selectAll('*').remove(); tip.hide(); });
+}
+
 // Manpower. Total / Onshore / Offshore come from the manpower table (rows of the Ramp Up Chart);
 // CPP, WHP, OOSS Contractors and Services Contract from manpower_groups. Nothing is added up here
 // except to point out where the file's own rows do not add up.
@@ -1839,15 +1990,9 @@ function drawManpower() {
   const rows = mpRows(mpKey);
   box.classList.remove('dash-skeleton');
   if (!rows || !rows.length) { leg.replaceChildren(); box.querySelectorAll('svg').forEach((s) => s.remove()); return; }
-  const series = [
-    { key: 'v_plan', label: L('Plan', 'Kế hoạch'), short: L('Plan', 'KH'), color: 'var(--cds-chart-muted)', dashed: true },
-    { key: 'v_actual', label: L('Actual', 'Thực tế'), short: L('Actual', 'TT'), color: 'var(--acc)', carryTo: H.REPORT_DATE },
-  ];
-  leg.replaceChildren(...series.map((s) => { const sp = H.el('span'); const sw = H.el('span', 'ops-sw'); sw.style.background = s.color; sp.append(sw, s.label); return sp; }));
-  lineChart(box, {
-    rows, xKey: 'm', series, xDomain: d3.extent(rows, (r) => r.m), yMax: Math.max(1, d3.max(rows, (r) => Math.max(r.v_plan ?? 0, r.v_actual ?? 0))),
-    yFmt: H.num, tickFmt: d3.utcFormat('%Y'), ticks: d3.utcYear.every(1), refX: H.REPORT_DATE, refLabel: (dash.state === 'open' ? L('Today ', 'Hôm nay ') : L('Report ', 'Báo cáo ')) + H.fmtDay(H.REPORT_DATE),
-  });
+  const sw = (cls, color, text) => { const sp = H.el('span'); const k = H.el('span', cls); if (color) k.style.color = color; sp.append(k, text); return sp; };
+  leg.replaceChildren(sw('ops-sw-ln dash', 'var(--cds-chart-muted)', L('Plan', 'Kế hoạch')), sw('ops-sw-ln', 'var(--acc)', L('Actual', 'Thực tế')), sw('ops-sw-gap', null, L('Shortfall against plan', 'Thiếu hụt so với kế hoạch')));
+  mpChart(box, rows);
   // Where the file's rows do not add up for the latest month, say so (the figures are shown as written).
   const m = mpLatest(), chk = document.getElementById('mp-check'), mp = dash.data('manpower'), gr = dash.data('manpower_groups');
   const msgs = [];
