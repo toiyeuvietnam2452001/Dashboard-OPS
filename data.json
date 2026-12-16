@@ -836,28 +836,6 @@
    "team": "Production Eng"
   }
  ],
- "orr_groups": [
-  {
-   "progress_pct": 66.3,
-   "items": 48,
-   "group": "PEOPLE"
-  },
-  {
-   "progress_pct": 61.4,
-   "items": 60,
-   "group": "PLANT"
-  },
-  {
-   "progress_pct": 66,
-   "items": 590,
-   "group": "PROCESS"
-  },
-  {
-   "progress_pct": 65.6,
-   "items": 698,
-   "group": "TOTAL"
-  }
- ],
  "orr_elements": [
   {
    "progress_pct": 64.3,
@@ -1073,6 +1051,28 @@
    "actual_pct": null,
    "plan_pct": 95,
    "month": "2027-06"
+  }
+ ],
+ "orr_groups": [
+  {
+   "progress_pct": 66.3,
+   "items": 48,
+   "group": "PEOPLE"
+  },
+  {
+   "progress_pct": 61.4,
+   "items": 60,
+   "group": "PLANT"
+  },
+  {
+   "progress_pct": 66,
+   "items": 590,
+   "group": "PROCESS"
+  },
+  {
+   "progress_pct": 65.6,
+   "items": 698,
+   "group": "TOTAL"
   }
  ],
  "packages_no_pr": [
@@ -1955,18 +1955,6 @@
    "id": "HSE-40",
    "remark": "Issued",
    "document": "Pressure cylinder management Procedure"
-  }
- ],
- "cmms": [
-  {
-   "actual_pct": 82.11,
-   "plan_pct": 85,
-   "package": "EPCI#2"
-  },
-  {
-   "actual_pct": 41.58,
-   "plan_pct": 42.3,
-   "package": "EPCI#1"
   }
  ],
  "workstreams": [
@@ -3383,76 +3371,16 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "startup_sequence": [
+ "cmms": [
   {
-   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
-   "step": 1,
-   "phase": "Preparation"
+   "actual_pct": 82.11,
+   "plan_pct": 85,
+   "package": "EPCI#2"
   },
   {
-   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
-   "step": 2,
-   "phase": "Start up CPP"
-  },
-  {
-   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
-   "step": 3,
-   "phase": "First well"
-  },
-  {
-   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
-   "step": 4,
-   "phase": "Pressurize CPP"
-  },
-  {
-   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
-   "step": 5,
-   "phase": "Gas & fuel gas"
-  },
-  {
-   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
-   "step": 6,
-   "phase": "Second well"
-  },
-  {
-   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
-   "step": 7,
-   "phase": "GTG to fuel gas"
-  },
-  {
-   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
-   "step": 8,
-   "phase": "Third well"
-  },
-  {
-   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
-   "step": 9,
-   "phase": "Ramp up wells"
-  },
-  {
-   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
-   "step": 10,
-   "phase": "GTC & WHRU"
-  },
-  {
-   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
-   "step": 11,
-   "phase": "Dew point"
-  },
-  {
-   "action": "Start MRU; close bypass line when gas dew point is on spec",
-   "step": 12,
-   "phase": "MRU"
-  },
-  {
-   "action": "Export gas to export gas pipeline",
-   "step": 13,
-   "phase": "Export gas"
-  },
-  {
-   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
-   "step": 14,
-   "phase": "Condensate & PW"
+   "actual_pct": 41.58,
+   "plan_pct": 42.3,
+   "package": "EPCI#1"
   }
  ],
  "precom_plan": [
@@ -3641,46 +3569,76 @@
    "area": "Commissioning & Start-up"
   }
  ],
- "milestones": [
+ "startup_sequence": [
   {
-   "plan_date": "2026-10-13",
-   "note": "Theo master plan pre-com (hoạt động sớm nhất)",
-   "is_target": false,
-   "actual_date": null,
-   "order": 1,
-   "milestone": "Pre-commissioning start (CPP Train 1)"
+   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
+   "step": 1,
+   "phase": "Preparation"
   },
   {
-   "plan_date": "2027-06-30",
-   "note": "Theo đường kế hoạch ORR (06/2027 = 95%)",
-   "is_target": false,
-   "actual_date": null,
-   "order": 2,
-   "milestone": "ORR plan 95%"
+   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
+   "step": 2,
+   "phase": "Start up CPP"
   },
   {
-   "plan_date": null,
-   "note": "Cần điền ngày kế hoạch",
-   "is_target": false,
-   "actual_date": null,
-   "order": 3,
-   "milestone": "Mechanical Completion"
+   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
+   "step": 3,
+   "phase": "First well"
   },
   {
-   "plan_date": null,
-   "note": "Cần điền ngày kế hoạch",
-   "is_target": false,
-   "actual_date": null,
-   "order": 4,
-   "milestone": "RFSU – Ready for Start-Up"
+   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
+   "step": 4,
+   "phase": "Pressurize CPP"
   },
   {
-   "plan_date": "2027-07-14",
-   "note": null,
-   "is_target": true,
-   "actual_date": null,
-   "order": 5,
-   "milestone": "First Gas (sales gas)"
+   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
+   "step": 5,
+   "phase": "Gas & fuel gas"
+  },
+  {
+   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
+   "step": 6,
+   "phase": "Second well"
+  },
+  {
+   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
+   "step": 7,
+   "phase": "GTG to fuel gas"
+  },
+  {
+   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
+   "step": 8,
+   "phase": "Third well"
+  },
+  {
+   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
+   "step": 9,
+   "phase": "Ramp up wells"
+  },
+  {
+   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
+   "step": 10,
+   "phase": "GTC & WHRU"
+  },
+  {
+   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
+   "step": 11,
+   "phase": "Dew point"
+  },
+  {
+   "action": "Start MRU; close bypass line when gas dew point is on spec",
+   "step": 12,
+   "phase": "MRU"
+  },
+  {
+   "action": "Export gas to export gas pipeline",
+   "step": 13,
+   "phase": "Export gas"
+  },
+  {
+   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
+   "step": 14,
+   "phase": "Condensate & PW"
   }
  ],
  "hse_matrix": [
@@ -5390,6 +5348,48 @@
    "course": "Electrical safety"
   }
  ],
+ "milestones": [
+  {
+   "plan_date": "2026-10-13",
+   "note": "Theo master plan pre-com (hoạt động sớm nhất)",
+   "is_target": false,
+   "actual_date": null,
+   "order": 1,
+   "milestone": "Pre-commissioning start (CPP Train 1)"
+  },
+  {
+   "plan_date": "2027-06-30",
+   "note": "Theo đường kế hoạch ORR (06/2027 = 95%)",
+   "is_target": false,
+   "actual_date": null,
+   "order": 2,
+   "milestone": "ORR plan 95%"
+  },
+  {
+   "plan_date": null,
+   "note": "Cần điền ngày kế hoạch",
+   "is_target": false,
+   "actual_date": null,
+   "order": 3,
+   "milestone": "Mechanical Completion"
+  },
+  {
+   "plan_date": null,
+   "note": "Cần điền ngày kế hoạch",
+   "is_target": false,
+   "actual_date": null,
+   "order": 4,
+   "milestone": "RFSU – Ready for Start-Up"
+  },
+  {
+   "plan_date": "2027-07-14",
+   "note": null,
+   "is_target": true,
+   "actual_date": null,
+   "order": 5,
+   "milestone": "First Gas (sales gas)"
+  }
+ ],
  "cbta_modules": [
   {
    "no": 1,
@@ -6244,6 +6244,140 @@
    "activity": "Commercial Evaluation"
   }
  ],
+ "orr_departments": [
+  {
+   "order": 1,
+   "acc_actual_pct": 71,
+   "plan_pct": 67,
+   "month": "2026-10",
+   "total_activities": 463,
+   "acc_plan_pct": 67,
+   "completed": 255,
+   "actual_pct": 68,
+   "weight_pct": 67.35,
+   "department": "OPS"
+  },
+  {
+   "order": 2,
+   "acc_actual_pct": 40,
+   "plan_pct": 29.6,
+   "month": "2026-10",
+   "total_activities": 131,
+   "acc_plan_pct": 30,
+   "completed": 33,
+   "actual_pct": 40.4,
+   "weight_pct": 17.76,
+   "department": "DEV"
+  },
+  {
+   "order": 3,
+   "acc_actual_pct": 91,
+   "plan_pct": 85.3,
+   "month": "2026-10",
+   "total_activities": 64,
+   "acc_plan_pct": 85,
+   "completed": 58,
+   "actual_pct": 90.5,
+   "weight_pct": 8.67,
+   "department": "HSE"
+  },
+  {
+   "order": 4,
+   "acc_actual_pct": 95,
+   "plan_pct": 97.8,
+   "month": "2026-10",
+   "total_activities": 18,
+   "acc_plan_pct": 98,
+   "completed": 16,
+   "actual_pct": 95,
+   "weight_pct": 2.45,
+   "department": "DCD"
+  },
+  {
+   "order": 5,
+   "acc_actual_pct": 81,
+   "plan_pct": 64.7,
+   "month": "2026-10",
+   "total_activities": 14,
+   "acc_plan_pct": 65,
+   "completed": 6,
+   "actual_pct": 81,
+   "weight_pct": 1.36,
+   "department": "SSF"
+  },
+  {
+   "order": 6,
+   "acc_actual_pct": 75,
+   "plan_pct": 66.7,
+   "month": "2026-10",
+   "total_activities": 6,
+   "acc_plan_pct": 67,
+   "completed": 2,
+   "actual_pct": 75,
+   "weight_pct": 0.82,
+   "department": "SCM"
+  },
+  {
+   "order": 7,
+   "acc_actual_pct": 71,
+   "plan_pct": 71,
+   "month": "2026-10",
+   "total_activities": 2,
+   "acc_plan_pct": 71,
+   "completed": 0,
+   "actual_pct": 71,
+   "weight_pct": 0.36,
+   "department": "DTD"
+  },
+  {
+   "order": 8,
+   "acc_actual_pct": 97,
+   "plan_pct": 87,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 87,
+   "completed": 2,
+   "actual_pct": 96.7,
+   "weight_pct": 0.41,
+   "department": "EPD"
+  },
+  {
+   "order": 9,
+   "acc_actual_pct": 100,
+   "plan_pct": 100,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 100,
+   "completed": 3,
+   "actual_pct": 100,
+   "weight_pct": 0.41,
+   "department": "HRA"
+  },
+  {
+   "order": 10,
+   "acc_actual_pct": 83,
+   "plan_pct": 82,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 82,
+   "completed": 1,
+   "actual_pct": 82.7,
+   "weight_pct": 0.41,
+   "department": "LCD"
+  },
+  {
+   "order": 99,
+   "acc_actual_pct": 68.5,
+   "plan_pct": 63,
+   "month": "2026-10",
+   "total_activities": 707,
+   "acc_plan_pct": 62.8,
+   "completed": 376,
+   "actual_pct": 66.3,
+   "weight_pct": 100,
+   "department": "TOTAL"
+  }
+ ],
  "orr_team_plan": [
   {
    "month": "2026-10",
@@ -6732,428 +6866,6 @@
    "team": "Production OPS"
   }
  ],
- "orr_departments": [
-  {
-   "order": 1,
-   "acc_actual_pct": 71,
-   "plan_pct": 67,
-   "month": "2026-10",
-   "total_activities": 463,
-   "acc_plan_pct": 67,
-   "completed": 255,
-   "actual_pct": 68,
-   "weight_pct": 67.35,
-   "department": "OPS"
-  },
-  {
-   "order": 2,
-   "acc_actual_pct": 40,
-   "plan_pct": 29.6,
-   "month": "2026-10",
-   "total_activities": 131,
-   "acc_plan_pct": 30,
-   "completed": 33,
-   "actual_pct": 40.4,
-   "weight_pct": 17.76,
-   "department": "DEV"
-  },
-  {
-   "order": 3,
-   "acc_actual_pct": 91,
-   "plan_pct": 85.3,
-   "month": "2026-10",
-   "total_activities": 64,
-   "acc_plan_pct": 85,
-   "completed": 58,
-   "actual_pct": 90.5,
-   "weight_pct": 8.67,
-   "department": "HSE"
-  },
-  {
-   "order": 4,
-   "acc_actual_pct": 95,
-   "plan_pct": 97.8,
-   "month": "2026-10",
-   "total_activities": 18,
-   "acc_plan_pct": 98,
-   "completed": 16,
-   "actual_pct": 95,
-   "weight_pct": 2.45,
-   "department": "DCD"
-  },
-  {
-   "order": 5,
-   "acc_actual_pct": 81,
-   "plan_pct": 64.7,
-   "month": "2026-10",
-   "total_activities": 14,
-   "acc_plan_pct": 65,
-   "completed": 6,
-   "actual_pct": 81,
-   "weight_pct": 1.36,
-   "department": "SSF"
-  },
-  {
-   "order": 6,
-   "acc_actual_pct": 75,
-   "plan_pct": 66.7,
-   "month": "2026-10",
-   "total_activities": 6,
-   "acc_plan_pct": 67,
-   "completed": 2,
-   "actual_pct": 75,
-   "weight_pct": 0.82,
-   "department": "SCM"
-  },
-  {
-   "order": 7,
-   "acc_actual_pct": 71,
-   "plan_pct": 71,
-   "month": "2026-10",
-   "total_activities": 2,
-   "acc_plan_pct": 71,
-   "completed": 0,
-   "actual_pct": 71,
-   "weight_pct": 0.36,
-   "department": "DTD"
-  },
-  {
-   "order": 8,
-   "acc_actual_pct": 97,
-   "plan_pct": 87,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 87,
-   "completed": 2,
-   "actual_pct": 96.7,
-   "weight_pct": 0.41,
-   "department": "EPD"
-  },
-  {
-   "order": 9,
-   "acc_actual_pct": 100,
-   "plan_pct": 100,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 100,
-   "completed": 3,
-   "actual_pct": 100,
-   "weight_pct": 0.41,
-   "department": "HRA"
-  },
-  {
-   "order": 10,
-   "acc_actual_pct": 83,
-   "plan_pct": 82,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 82,
-   "completed": 1,
-   "actual_pct": 82.7,
-   "weight_pct": 0.41,
-   "department": "LCD"
-  },
-  {
-   "order": 99,
-   "acc_actual_pct": 68.5,
-   "plan_pct": 63,
-   "month": "2026-10",
-   "total_activities": 707,
-   "acc_plan_pct": 62.8,
-   "completed": 376,
-   "actual_pct": 66.3,
-   "weight_pct": 100,
-   "department": "TOTAL"
-  }
- ],
- "orr_risks": [
-  {
-   "resource": 2,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 241,
-   "interface": 2,
-   "new_activity_name": "Intergrated Plan",
-   "vendor": 1,
-   "activity": "OPS master schedule"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 332,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Operations Excellence Dashboard Updating Procedure"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
-   "avg_score": 1.6,
-   "scope": 1,
-   "contract": 1,
-   "item": 458,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 3,
-   "activity": "Identify spares based on 2 year operations spares from Project and recommend by OPS"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 481,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Vendor training & roll out"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 2,
-   "contract": 1,
-   "item": 491,
-   "interface": 2,
-   "new_activity_name": "Develop training system (HRIS)",
-   "vendor": 1,
-   "activity": "Training delivery"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": "Expedite POS to recruit personnel",
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 495,
-   "interface": 2,
-   "new_activity_name": "Recruitment offshore outsource manpower",
-   "vendor": 2,
-   "activity": "Review manpower contract and evaluate the performance"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 506,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Contractors Performance Review Meeting (Production, HSE, OPEX, and other milestone,...)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 511,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Incident reporting follow Incident investigation procedure (Incident Reporting and Investigation Procedure)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 515,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Internal and external audit program (PTW, IC, overside work, ..audit, Aviation fuel audit, ISO14001 audit,.....)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 522,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Implement preservation maintenance programme"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 524,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Develop Logistic Plan for commissioning Team (transfers to and from offshore)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
-   "avg_score": 1.6,
-   "scope": 1,
-   "contract": 1,
-   "item": 547,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 3,
-   "activity": "Additional Operating Spares to be purchased beyond Development purchased 2YOS"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 549,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "What monitoring equipment does Rig have and Safety Equipment"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 576,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "IT equipment"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Study / lesson learnt from Thailand Field. Contact Potetial Vendor/Supplier",
-   "avg_score": 2,
-   "scope": 4,
-   "contract": 1,
-   "item": 582,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Provision of chemical pigging services for pipeline"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 2,
-   "contract": 1,
-   "item": 610,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Provision of special PPE"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 631,
-   "interface": 2,
-   "new_activity_name": "Provision of Offshore Catering Services",
-   "vendor": 2,
-   "activity": "Catering contract Food/Drinking water/Fresh Water/cooking utensa…"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 632,
-   "interface": 2,
-   "new_activity_name": "Provision of Medical Services contract",
-   "vendor": 2,
-   "activity": "Provision of Offshore Medical Services"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 649,
-   "interface": 2,
-   "new_activity_name": "2027+4 WPB",
-   "vendor": 2,
-   "activity": "Operations WP&B"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 651,
-   "interface": 2,
-   "new_activity_name": "Operations Coordination Procedure",
-   "vendor": 1,
-   "activity": "TOSA(Coordination procedure)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 681,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Recruitment & Training  Coordination (base on training matrix)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 682,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Commercial Part of OPS Contracts(refer to Element 20)"
-  }
- ],
  "contract_packages": [
   {
    "loa_required": null,
@@ -7544,6 +7256,294 @@
    "ros_required": "2027-06-01",
    "status": null,
    "package": "CMMS Replicator <Offshore Facility> (CMMS.REPA)"
+  }
+ ],
+ "orr_risks": [
+  {
+   "resource": 2,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 241,
+   "interface": 2,
+   "new_activity_name": "Intergrated Plan",
+   "vendor": 1,
+   "activity": "OPS master schedule"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 332,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Operations Excellence Dashboard Updating Procedure"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
+   "avg_score": 1.6,
+   "scope": 1,
+   "contract": 1,
+   "item": 458,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 3,
+   "activity": "Identify spares based on 2 year operations spares from Project and recommend by OPS"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 481,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Vendor training & roll out"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 2,
+   "contract": 1,
+   "item": 491,
+   "interface": 2,
+   "new_activity_name": "Develop training system (HRIS)",
+   "vendor": 1,
+   "activity": "Training delivery"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": "Expedite POS to recruit personnel",
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 495,
+   "interface": 2,
+   "new_activity_name": "Recruitment offshore outsource manpower",
+   "vendor": 2,
+   "activity": "Review manpower contract and evaluate the performance"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 506,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Contractors Performance Review Meeting (Production, HSE, OPEX, and other milestone,...)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 511,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Incident reporting follow Incident investigation procedure (Incident Reporting and Investigation Procedure)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 515,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Internal and external audit program (PTW, IC, overside work, ..audit, Aviation fuel audit, ISO14001 audit,.....)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 522,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Implement preservation maintenance programme"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 524,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Develop Logistic Plan for commissioning Team (transfers to and from offshore)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
+   "avg_score": 1.6,
+   "scope": 1,
+   "contract": 1,
+   "item": 547,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 3,
+   "activity": "Additional Operating Spares to be purchased beyond Development purchased 2YOS"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 549,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "What monitoring equipment does Rig have and Safety Equipment"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 576,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "IT equipment"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Study / lesson learnt from Thailand Field. Contact Potetial Vendor/Supplier",
+   "avg_score": 2,
+   "scope": 4,
+   "contract": 1,
+   "item": 582,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Provision of chemical pigging services for pipeline"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 2,
+   "contract": 1,
+   "item": 610,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Provision of special PPE"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 631,
+   "interface": 2,
+   "new_activity_name": "Provision of Offshore Catering Services",
+   "vendor": 2,
+   "activity": "Catering contract Food/Drinking water/Fresh Water/cooking utensa…"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 632,
+   "interface": 2,
+   "new_activity_name": "Provision of Medical Services contract",
+   "vendor": 2,
+   "activity": "Provision of Offshore Medical Services"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 649,
+   "interface": 2,
+   "new_activity_name": "2027+4 WPB",
+   "vendor": 2,
+   "activity": "Operations WP&B"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 651,
+   "interface": 2,
+   "new_activity_name": "Operations Coordination Procedure",
+   "vendor": 1,
+   "activity": "TOSA(Coordination procedure)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 681,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Recruitment & Training  Coordination (base on training matrix)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 682,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Commercial Part of OPS Contracts(refer to Element 20)"
   }
  ],
  "manpower_groups": [
@@ -9948,239 +9948,6 @@
    "key": "Services Contract 2028-12"
   }
  ],
- "edms_activities": [
-  {
-   "group": "Licensing, Infrastructure Setup",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-10",
-   "responsibility": "Truetech",
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Delivery of Software Licenses (Windows Server 2025, SQL Server 2025)"
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-10",
-   "responsibility": "Truetech",
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Completed deployment to the PQPOC environment"
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-11",
-   "responsibility": "Truetech / PQPOC",
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Conducted system testing"
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "In Progress",
-   "date": null,
-   "responsibility": "Truetech",
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Continued system updates based on comments received during system testing."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-20",
-   "responsibility": "Truetech",
-   "seq": 5,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Complete system updates based on comments received during system testing."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-20",
-   "responsibility": "Truetech",
-   "seq": 6,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Prepare the user guide."
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "In Progress",
-   "date": "2026-11-20",
-   "responsibility": "Truetech",
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": "Functional updates are complete. Truetech will continue DNS and LDAP configuration in coordination with PQPOC IT.",
-   "activity": "Continued updating the EDMS Portal based on feedback from system testing."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-21",
-   "responsibility": "Truetech",
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": null,
-   "activity": "Completed preparation of the EDMS Portal User Guide."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-25",
-   "responsibility": "Truetech / PQPOC IT",
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": null,
-   "activity": "Coordinate with PQPOC IT to complete DNS and LDAP configuration for the EDMS Portal."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-27",
-   "responsibility": "PQPOC",
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": "PQPOC can proceed with functional testing while DNS and LDAP configuration is underway.",
-   "activity": "Test the EDMS Portal and report any issues identified."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": null,
-   "responsibility": "Truetech",
-   "seq": 5,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": null,
-   "activity": "Review issues reported by PQPOC and update the Portal as needed."
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-25",
-   "responsibility": "Truetech / PQPOC IT",
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": null,
-   "activity": "Configured DNS and HTTPS and enabled Microsoft 365 sign-in for the Central EDMS Portal."
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": null,
-   "date": null,
-   "responsibility": "PQPOC",
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": null,
-   "activity": "Test the EDMS Portal."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-02",
-   "responsibility": "Truetech / PQPOC",
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": "Tentative schedule: Wednesday, 2 December 2026 (full day)",
-   "activity": "Conduct EDMS Portal training and user acceptance test (UAT)."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "Planned",
-   "status": null,
-   "date": null,
-   "responsibility": "Truetech / PQPOC",
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": "Tentative schedule: After UAT",
-   "activity": "Review UAT feedback, fix confirmed defects, and retest."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-12-08",
-   "responsibility": "Truetech / PQPOC",
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 08–09 Dec 2026",
-   "activity": "Conducted EDMS Portal training for system administrators and key users, and User Acceptance Testing (UAT)."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "This week",
-   "status": "In Progress",
-   "date": "2026-12-10",
-   "responsibility": "Truetech",
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 10–11 Dec 2026",
-   "activity": "Reviewed UAT feedback and commenced implementation of the agreed system updates."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-18",
-   "responsibility": "Truetech",
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: by 18 Dec 2026",
-   "activity": "Complete system updates based on UAT feedback."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-18",
-   "responsibility": "Truetech",
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: by 18 Dec 2026",
-   "activity": "Update user guides and training materials."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-21",
-   "responsibility": "PQPOC / Truetech",
-   "seq": 5,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 21–25 Dec 2026",
-   "activity": "Conduct system retesting following the updates."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-28",
-   "responsibility": "Truetech / PQPOC",
-   "seq": 6,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 28 Dec 2026 – 08 Jan 2027",
-   "activity": "Conduct end-user training."
-  }
- ],
  "edms_reports": [
   {
    "contractor": "True Technology Company Ltd.",
@@ -10217,6 +9984,260 @@
    "period_to": "2026-12-11",
    "period_from": "2026-12-07",
    "doc_no": "EDMS-WR-TT-PQPOC-012"
+  }
+ ],
+ "edms_activities": [
+  {
+   "group": "Licensing, Infrastructure Setup",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-10",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Delivery of Software Licenses (Windows Server 2025, SQL Server 2025)"
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-10",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Completed deployment to the PQPOC environment"
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-11",
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Conducted system testing"
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "In Progress",
+   "date": null,
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Continued system updates based on comments received during system testing."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-20",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 5,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Complete system updates based on comments received during system testing."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-20",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 6,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Prepare the user guide."
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "In Progress",
+   "date": "2026-11-20",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": "Functional updates are complete. Truetech will continue DNS and LDAP configuration in coordination with PQPOC IT.",
+   "activity": "Continued updating the EDMS Portal based on feedback from system testing."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-21",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": null,
+   "activity": "Completed preparation of the EDMS Portal User Guide."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-25",
+   "responsibility": "Truetech / PQPOC IT",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": null,
+   "activity": "Coordinate with PQPOC IT to complete DNS and LDAP configuration for the EDMS Portal."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-27",
+   "responsibility": "PQPOC",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": "PQPOC can proceed with functional testing while DNS and LDAP configuration is underway.",
+   "activity": "Test the EDMS Portal and report any issues identified."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": null,
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 5,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": null,
+   "activity": "Review issues reported by PQPOC and update the Portal as needed."
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-25",
+   "responsibility": "Truetech / PQPOC IT",
+   "end": null,
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": null,
+   "activity": "Configured DNS and HTTPS and enabled Microsoft 365 sign-in for the Central EDMS Portal."
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": null,
+   "date": null,
+   "responsibility": "PQPOC",
+   "end": null,
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": null,
+   "activity": "Test the EDMS Portal."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-02",
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": "Tentative schedule: Wednesday, 2 December 2026 (full day)",
+   "activity": "Conduct EDMS Portal training and user acceptance test (UAT)."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "Planned",
+   "status": null,
+   "date": null,
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": "Tentative schedule: After UAT",
+   "activity": "Review UAT feedback, fix confirmed defects, and retest."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-12-08",
+   "responsibility": "Truetech / PQPOC",
+   "end": "2026-12-09",
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 08–09 Dec 2026",
+   "activity": "Conducted EDMS Portal training for system administrators and key users, and User Acceptance Testing (UAT)."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "This week",
+   "status": "In Progress",
+   "date": "2026-12-10",
+   "responsibility": "Truetech",
+   "end": "2026-12-11",
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 10–11 Dec 2026",
+   "activity": "Reviewed UAT feedback and commenced implementation of the agreed system updates."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-18",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: by 18 Dec 2026",
+   "activity": "Complete system updates based on UAT feedback."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-18",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: by 18 Dec 2026",
+   "activity": "Update user guides and training materials."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-21",
+   "responsibility": "PQPOC / Truetech",
+   "end": "2026-12-25",
+   "seq": 5,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 21–25 Dec 2026",
+   "activity": "Conduct system retesting following the updates."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-28",
+   "responsibility": "Truetech / PQPOC",
+   "end": "2027-01-08",
+   "seq": 6,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 28 Dec 2026 – 08 Jan 2027",
+   "activity": "Conduct end-user training."
   }
  ],
  "edms_schedule": [
@@ -13264,6 +13285,6 @@
    "classification": "Internal"
   }
  ],
- "_updated_at": "2026-12-16T06:44:00.000Z",
+ "_updated_at": "2026-12-16T07:00:00.000Z",
  "_source": "notion"
 }
