@@ -81,6 +81,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - **Coordination**: Coordination procedure, Production profile.
 - **ORR checklist** (`orr_curve`, `orr_teams`, `orr_team_plan`, `orr_departments`, `orr_risks`, `orr_elements`, `orr_groups`).
 - **Preservation & commissioning** (`precom_plan`, `startup_sequence`, workstreams area Commissioning).
+  - Thẻ "Preservation failures" (`preservation_failures`, hàm `drawPresFailures`, 16/12/2026): vòng tròn tổng đã đóng/đã raise, thanh theo giàn (độ dài = số đã raise, phần xanh = đã đóng). Hiển thị trip mới nhất; có từ 2 trip trở lên thì liệt kê thêm từng trip.
 
 ## 4. Dữ liệu đã nhập và quyết định đã chốt
 
@@ -109,6 +110,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - **CBTA**: dòng cập nhật ghi "Wellhead 98,5%, CPP 84,5%, completion expected by end of December 2026"; bảng CBTA tính ra WHP 92,5%, CPP 80,6%. Hiện hiển thị cả hai, chờ người dùng chọn số chính thức.
 - **Tender schedule** (`tender_schedule`): gói "Supply vessel, FCB, security boat" (trước ghi "Gói tàu", văn bản PQPOC.2026.18601) và gói MGO (change to contract, ảnh "Contractor Selection Plan Approval"). `planned_date` giữ theo văn bản gốc; cột `revised_date` ghi ngày điều chỉnh do người dùng báo (bước 5 vessel: 11/01/2027) và dashboard tính trạng thái theo ngày này. Các bước 6–10 của gói vessel chưa có ngày điều chỉnh.
 - **Mandatory HSE (offshore)**: tổng 700/1.385 khóa.
+- **Preservation** (mục 2.3 báo cáo OPS, ảnh người dùng gửi 16/12/2026): trip 11/2026; failures đã raise 178, đã đóng 29; AQWA 16/52, CVWA 6/55, KLWA 7/71 (đã đóng/đã raise, kiểm tra tổng khớp). Người dùng duyệt câu tiếng Anh cho workstreams 10.1 (gồm cả câu "Next: …") và bảng `preservation_failures` (cột platform, trip dạng YYYY-MM, seq, raised, closed; mỗi trip một dòng cho mỗi giàn). Trip sau: thêm dòng mới, không sửa dòng cũ. Không đưa tên người phụ trách lên dashboard.
 
 ## 5. Việc đang chờ người dùng trả lời (không tự quyết)
 
