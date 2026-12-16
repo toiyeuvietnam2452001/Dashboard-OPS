@@ -122,5 +122,9 @@
  "edms_activities": {
   "database": "41a522d7e51f8160809ec5bfee9b60f9",
   "data_source": "41a522d7-e51f-81b9-80cf-000b17ab041b"
+ },
+ "aims_schedule": {
+  "database": "438522d7e51f81da95f3e40d7bcf4e5e",
+  "data_source": "438522d7-e51f-81ef-b255-000b62a99075"
  }
 }
