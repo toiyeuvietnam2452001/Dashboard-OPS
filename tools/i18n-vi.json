@@ -147,7 +147,6 @@
   "Due": "Hạn",
   "Remark": "Ghi chú",
   "PRs in progress by stage": "PR đang xử lý theo bước",
-  "PRs. Each block is one PR, coloured by schedule status.": "PR. Mỗi ô là một PR, tô màu theo tình trạng tiến độ.",
   "Packages without PR": "Gói chưa có PR",
   "packages in preparation, by status, priority and expected SCR timing.": "gói đang chuẩn bị, theo trạng thái, mức ưu tiên và thời điểm SCR dự kiến.",
   "Applications": "Ứng dụng",
@@ -337,7 +336,8 @@
   "Show or hide a series": "Hiện hoặc ẩn một chuỗi số liệu",
   "View the original chart ↗": "Xem biểu đồ gốc ↗",
   "From the Overview sheet of the procurement file. Each column is one status, in order from SOW / PIA preparation to contract signed; the bar shows its number of packages. Click a column to show only its packages.": "Theo sheet Overview của file mua sắm. Mỗi cột là một trạng thái, theo thứ tự từ SOW / PIA preparation đến contract signed; thanh thể hiện số gói. Bấm vào một cột để chỉ hiện các gói của trạng thái đó.",
-  "Show all steps ✕": "Hiện tất cả các bước ✕"
+  "Show all steps ✕": "Hiện tất cả các bước ✕",
+  "PRs in progress. Each block is one PR, coloured by schedule status.": "PR đang thực hiện. Mỗi ô là một PR, tô màu theo tình trạng tiến độ."
  },
  "data": {
   "Manpower": "Nhân sự",

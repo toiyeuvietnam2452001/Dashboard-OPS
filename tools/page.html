@@ -1355,26 +1355,80 @@
 .ops-cp-tools { align-items: center; }
 .ops-cp-tools input[type=search] { flex: 1 1 16rem; }
 .ops-cp-count { margin-left: auto; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
-.ops-cpt { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); table-layout: fixed; }
-.ops-cpt th, .ops-cpt td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border-line); line-height: 1.45; overflow-wrap: anywhere; }
-.ops-cpt .c-pkg { width: 30%; } .ops-cpt .c-st { width: 17%; } .ops-cpt .c-pic { width: 14%; } .ops-cpt .c-ros { width: 12%; } .ops-cpt .c-up { width: 27%; }
-.ops-cpt tr.grp td { background: color-mix(in srgb, var(--c) 12%, var(--color-panel)) !important; border-bottom: 2px solid var(--c); padding: 8px 12px; }
-.ops-cpt tr.grp td i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 8px; }
-.ops-cpt tr.grp .t { font-weight: 700; font-size: 13px; } .ops-cpt tr.grp .c { margin-left: 10px; font-size: 11.5px; color: var(--color-fg-muted); }
-.ops-cpt td.c-pkg .nm { display: block; font-weight: 600; font-size: 13px; color: var(--color-fg); }
-.ops-cpt td.c-pkg .nt { display: block; margin-top: 4px; padding: 4px 8px; border-left: 3px solid var(--color-bad); background: color-mix(in srgb, var(--color-bad) 7%, transparent); font-size: 11.5px; color: var(--color-fg); }
-.ops-cpt td.c-pkg .sm { display: none; margin-top: 6px; font-size: 11.5px; color: var(--color-fg-muted); }
-.ops-cp-pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 12px; }
+.ops-cp-pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 12px; color: var(--color-fg); }
 .ops-cp-pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
-.ops-cp-mini { display: flex; gap: 2px; margin-top: 6px; max-width: 120px; }
-.ops-cp-mini i { flex: 1; height: 5px; border-radius: 2px; background: var(--color-border-line); }
-.ops-cp-chip { display: inline-block; margin: 0 4px 4px 0; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--color-border-line); background: var(--color-panel); font-size: 11.5px; white-space: nowrap; }
+.ops-cp-pill .sn { font-weight: 500; color: var(--color-fg-muted); }
+.ops-cp-chip { display: inline-block; margin: 0 4px 4px 0; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 70%, transparent); font-size: 11.5px; white-space: nowrap; }
 .ops-cp-chip b { color: var(--acc); }
-.ops-cpt td.c-ros b { display: block; font-size: 12.5px; white-space: nowrap; } .ops-cpt td.c-ros .in { font-size: 11px; color: var(--color-fg-muted); }
-.ops-cpt td.c-up .u + .u { margin-top: 6px; }
-.ops-cpt td.c-up .k { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--acc-tint); color: var(--acc); font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; vertical-align: 1px; }
-.ops-cpt tbody tr:not(.grp):hover > td { background: var(--acc-soft); }
-@media (max-width: 560px) { .ops-cpt { table-layout: auto; } .ops-cpt td.c-pkg .sm { display: block; } .ops-cpt .c-pkg { width: 50%; } .ops-cpt .c-st { width: 28%; } .ops-cpt .c-ros { width: 22%; } .ops-cp-mini { max-width: 70px; } .ops-cp-pill { font-size: 11px; } .ops-cpt th, .ops-cpt td { padding: 8px 6px; } .ops-cp-count { margin-left: 0; } }
+/* Contracts: PR summary chips and blocks */
+.ops-pr-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 8px; }
+.ops-pr-sum .it { padding: 10px 12px; border-radius: 14px; border: 1px solid var(--gl-line, var(--color-border-line)); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent), color-mix(in srgb, var(--color-panel) 55%, transparent));
+  display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 2px 5px; }
+.ops-pr-sum .k { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--color-fg); }
+.ops-pr-sum .k i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+.ops-pr-sum b { font-size: 24px; font-weight: 700; line-height: 1.1; color: var(--c); font-variant-numeric: tabular-nums; } .ops-pr-sum .u { font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-pr-row { padding: 6px 0; border-bottom: 1px dashed var(--color-border-line); } .ops-pr-row:last-child { border-bottom: 0; }
+.ops-pr-row .ops-bar-label { font-weight: 600; color: var(--color-fg); }
+.ops-pr-row .ops-stack { height: 18px; }
+.ops-pr-row .blk { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 72%, #fff), var(--c)); border-radius: 5px; box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 40%, transparent); }
+.ops-pr-row .ops-bar-val { min-width: 4rem; } .ops-pr-row .ops-bar-val b { font-size: 15px; }
+#packages h3.ops-ed-h { margin-top: 4px; }
+/* ROS chart blocks */
+.ops-cp-ros .stack i { background-image: linear-gradient(180deg, color-mix(in srgb, #fff 28%, transparent), transparent); border-radius: 5px; transition: transform .15s, box-shadow .15s; }
+.ops-cp-ros .stack i:hover { transform: scaleX(1.12); box-shadow: 0 0 0 2px var(--color-panel), 0 0 0 3px var(--color-fg-muted); }
+.ops-cp-ros .bar .n { font-weight: 700; color: var(--color-fg); }
+.ops-cp-ros .bar { border-bottom-style: dashed; }
+@media (max-width: 560px) { .ops-pr-sum { gap: 6px; } .ops-pr-sum .it { padding: 8px; } .ops-pr-sum b { font-size: 20px; } }
+/* Contracts: packages grouped by current status, each group a glass block that folds. */
+.ops-cpl { display: grid; gap: 10px; }
+.ops-cpl-g { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); overflow: hidden; position: relative; }
+.ops-cpl-g::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
+.ops-cpl-g > summary { list-style: none; display: grid; grid-template-columns: 22px minmax(12rem, 16rem) 6.5rem 12.5rem minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 18px 14px 20px; cursor: pointer; user-select: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, transparent), transparent 55%); }
+.ops-cpl-g > summary::-webkit-details-marker { display: none; }
+.ops-cpl-g > summary:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 20%, transparent), transparent 65%); }
+.ops-cpl-g > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 16px; }
+.ops-cpl-g .cv { width: 22px; height: 22px; border-radius: 7px; background: color-mix(in srgb, var(--c) 16%, transparent); position: relative; }
+.ops-cpl-g .cv::after { content: ""; position: absolute; left: 7px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--c); border-bottom: 2px solid var(--c); transform: rotate(-45deg); transition: transform .2s; }
+.ops-cpl-g[open] .cv::after { transform: translate(1px, -1px) rotate(45deg); }
+.ops-cpl-g .hd { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ops-cpl-g .hd .stp { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--c); }
+.ops-cpl-g .hd b { font-size: 16px; font-weight: 700; color: var(--color-fg); line-height: 1.25; }
+.ops-cpl-g .n { font-size: 12px; color: var(--color-fg-muted); white-space: nowrap; } .ops-cpl-g .n b { font-size: 20px; font-weight: 700; color: var(--color-fg); margin-right: 2px; font-variant-numeric: tabular-nums; }
+.ops-cpl-g .rr { font-size: 12px; color: var(--color-fg-muted); white-space: nowrap; } .ops-cpl-g .rr b { color: var(--color-fg); font-weight: 600; }
+.ops-cpl-g .nms { font-size: 12px; color: var(--color-fg-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; }
+.ops-cpl-g[open] .nms { visibility: hidden; }
+.ops-cpl-g .bd { border-top: 1px solid var(--color-border-line); }
+.ops-cpl-flat { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); overflow: hidden; }
+.ops-cpl-r { display: grid; grid-template-columns: minmax(0, 1.15fr) 9.5rem minmax(0, 1.35fr); gap: 20px; padding: 14px 18px 14px 20px; border-top: 1px solid var(--color-border-line); }
+.ops-cpl-g .bd .ops-cpl-r:first-child, .ops-cpl-flat .ops-cpl-r:first-child { border-top: 0; }
+.ops-cpl-flat .ops-cpl-r { box-shadow: inset 4px 0 0 var(--c); }
+.ops-cpl-r:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+.ops-cpl-r .mn { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ops-cpl-r h4 { margin: 0; font-size: 14px; font-weight: 650; line-height: 1.35; color: var(--color-fg); letter-spacing: 0; text-transform: none; }
+.ops-cpl-r .nt { margin: 0; padding: 4px 8px; border-left: 3px solid var(--color-bad); background: color-mix(in srgb, var(--color-bad) 7%, transparent); font-size: 11.5px; }
+.ops-cpl-r .pic { display: flex; flex-wrap: wrap; } .ops-cpl-r .pic .ops-cp-chip { margin-bottom: 0; } .ops-cpl-r .pic .ops-none { font-size: 11.5px; }
+.ops-cpl-r .ros { display: flex; flex-direction: column; gap: 1px; }
+.ops-cpl-r .ros .k, .ops-cpl-r .up .k { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
+.ops-cpl-r .ros b { font-size: 14px; font-weight: 650; color: var(--color-fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ops-cpl-r .ros .in { font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-cpl-r .up { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.5; color: var(--color-fg); min-width: 0; overflow-wrap: anywhere; }
+.ops-cpl-r .up .u { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.ops-cpl-r .up .k { padding: 1px 0; color: var(--acc); }
+.ops-cpl-r .up > .ops-none { font-size: 12px; }
+.ops-cpl-empty { padding: 14px 4px; }
+@media (max-width: 960px) {
+  .ops-cpl-g > summary { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px 12px; }
+  .ops-cpl-g .rr { grid-column: 2 / -1; } .ops-cpl-g .nms { grid-column: 2 / -1; }
+  .ops-cpl-g[open] .nms { display: none; }
+}
+@media (max-width: 640px) {
+  .ops-cpl-r { grid-template-columns: 1fr; gap: 10px; padding: 12px 14px 12px 16px; }
+  .ops-cpl-r .ros { flex-direction: row; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ops-cpl-g > summary { padding: 12px 14px 12px 16px; }
+  .ops-cpl-g .nms { display: none; }
+}
+@media print { .ops-cpl-g .nms { display: none; } .ops-cpl-r { break-inside: avoid; } }
 /* Overview: glass concept */
 .ov { position: relative; isolation: isolate; gap: 18px; padding: 6px 2px 4px; --ov-acc: var(--brand); }
 .ov-bg { position: absolute; inset: -24px -16px; z-index: -1; overflow: hidden; border-radius: 28px; pointer-events: none;
@@ -1601,13 +1655,13 @@
 .gl :is(.ops-svc-card, .ops-ring-card, .ops-cbta-g, .ops-coord-sum, .ops-com-card, .ops-month, .ops-rag-tile, .ops-seq li, .ops-tender) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), var(--gl-bg2) 60%); border-color: var(--gl-line); border-radius: 16px; box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .4); }
 /* every inner card is frosted glass too: neutral surfaces take the glass fill, coloured ones keep their tint */
-.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-stepbox,
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-stepbox, .ops-cpl-g, .ops-cpl-flat,
   .ops-cc-panel, .ops-cc-rep, .ops-pv-up .u, .ops-pv-empty, .ops-vt-m li, .ops-tablebox) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 7%, transparent), var(--gl-bg2) 55%);
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .38); }
 .gl :is(.ops-ed-wait, .ops-ai-ms .it, .ops-risk-how, .ops-mp-def, .ops-coord-call, .ops-cc-cond, .ops-dept-diff) {
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .32); }
-.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox) { border-color: var(--gl-line); }
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox, .ops-cpl-g, .ops-cpl-flat, .ops-cp-stepbox) { border-color: var(--gl-line); }
 .gl :is(.ops-precom-sum .it, .ops-risk-sum .it, .ops-vt-m li) { border-top-color: var(--gl-line); border-right-color: var(--gl-line); border-bottom-color: var(--gl-line); }
 .gl :is(.ops-cc-rep, .ops-pv-up .u, .ops-cc-panel, .ops-pv-empty) { border: 1px solid var(--gl-line); }
 .gl .ops-cc-cond { border: 1px solid color-mix(in srgb, var(--color-warn) 35%, transparent); }
@@ -1987,9 +2041,10 @@
         <input type="search" id="cp-q" placeholder="Search package, PIC, remark…" aria-label="Search packages">
         <select id="cp-pic" aria-label="PIC"><option value="">All PICs</option></select>
         <div class="ops-seg" id="cp-sort" role="group" aria-label="Order"><button type="button" aria-pressed="true" data-s="file">File order</button><button type="button" aria-pressed="false" data-s="ros">By ROS date</button></div>
+        <button type="button" class="ops-pm-x" id="cp-expand">Expand all</button>
         <span class="ops-cp-count" id="cp-count"></span>
       </div>
-      <div class="ops-tablebox" style="max-height:none"><table class="ops-cpt" id="cp-list" data-source="contract_packages"><thead><tr><th class="c-pkg">Package</th><th class="c-st">Current status</th><th class="c-pic hide-sm">PIC</th><th class="c-ros">ROS required</th><th class="c-up hide-sm">Latest update (Remarks / Status)</th></tr></thead><tbody></tbody></table></div>
+      <div class="ops-cpl" id="cp-list" data-source="contract_packages"></div>
       <p class="ops-note" id="cp-empty-cols" hidden></p>
     </div>
     <div class="ops-card ops-bcard" id="card-cp-ros">
@@ -2000,8 +2055,8 @@
     <div class="ops-grid">
       <div class="ops-card ops-bcard" id="card-pr">
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">PRs in progress by stage</span></h2>
-        <p class="ops-note"><span data-source="pr_summary" data-field="total">—</span> PRs. Each block is one PR, coloured by schedule status.</p>
-        <div class="ops-legend" id="pr-legend"></div>
+        <p class="ops-note"><span data-source="pr_summary" data-field="total">—</span> PRs in progress. Each block is one PR, coloured by schedule status.</p>
+        <div class="ops-pr-sum" id="pr-legend"></div>
         <div class="ops-bars" id="bars-pr" data-source="pr_pipeline"></div>
       </div>
       <div class="ops-card ops-bcard" id="card-packages">
@@ -3223,14 +3278,17 @@ function drawPr() {
   const data = H.state('pr_pipeline', box);
   const col = { 'Late': 'var(--cds-chart-status-critical)', 'Near-late': 'var(--color-warn)', 'On time': dash.colors[0] };
   const vi = { 'Late': L('Late', 'Trễ hạn'), 'Near-late': L('Near-late', 'Sắp trễ'), 'On time': L('On time', 'Đúng hạn') };
-  document.getElementById('pr-legend').replaceChildren(...Object.keys(col).map((k) => { const sp = H.el('span'); const sw = H.el('span', 'ops-sw'); sw.style.background = col[k]; sp.append(sw, vi[k]); return sp; }));
-  if (!data) return;
+  const lg = document.getElementById('pr-legend');
+  if (!data) { lg.replaceChildren(); return; }
+  // Summary by schedule status; the chips are also the legend of the blocks.
+  lg.replaceChildren(...Object.keys(col).map((k) => { const n = d3.sum(data.filter((d) => d.status === k), (d) => d.count);
+    const c = H.el('div', 'it'); c.style.setProperty('--c', col[k]); const hd = H.el('span', 'k'); hd.append(H.el('i'), vi[k]); c.append(hd, H.el('b', null, String(n)), H.el('span', 'u', 'PR')); return c; }));
   const max = d3.max(d3.rollups(data, (v) => d3.sum(v, (d) => d.count), (d) => d.stage), (d) => d[1]);
   box.replaceChildren(...d3.groups(data, (d) => d.stage).map(([stage, rows]) => {
-    const row = H.el('div', 'ops-bar');
-    const st = H.el('div', 'ops-stack'); st.style.background = 'transparent'; st.style.gap = '2px';
+    const row = H.el('div', 'ops-bar ops-pr-row');
+    const st = H.el('div', 'ops-stack'); st.style.background = 'transparent'; st.style.gap = '3px';
     ['Late', 'Near-late', 'On time'].forEach((s) => { const n = d3.sum(rows.filter((r) => r.status === s), (r) => r.count);
-      for (let i = 0; i < n; i++) { const b = H.el('div'); b.style.width = `calc(${100 / max}% - 2px)`; b.style.background = col[s]; b.style.borderRadius = '3px'; b.title = vi[s]; st.append(b); } });
+      for (let i = 0; i < n; i++) { const b = H.el('div', 'blk'); b.style.width = `calc(${100 / max}% - 3px)`; b.style.setProperty('--c', col[s]); b.title = `${D(stage)} · ${vi[s]}`; st.append(b); } });
     const total = d3.sum(rows, (r) => r.count);
     const v = H.el('div', 'ops-bar-val'); v.append(H.el('b', null, String(total)), ' PR');
     row.append(H.el('div', 'ops-bar-label', D(stage)), st, v);
@@ -3246,7 +3304,7 @@ function drawPackages() {
   box.replaceChildren(...dims.map(([dim, title]) => {
     const wrap = H.el('div'); wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.gap = 'var(--cds-gap-xs)'; wrap.style.marginBottom = 'var(--cds-gap-md)';
     const rows = data.filter((d) => d.dimension === dim); const max = d3.max(rows, (d) => d.count);
-    wrap.append(H.el('h3', null, title), ...rows.map((d) => {
+    wrap.append(H.el('h3', 'ops-ed-h', title), ...rows.map((d) => {
       const v = H.el('span'); v.append(H.el('b', null, String(d.count)), L(' packages', ' gói'));
       return H.bar(D(d.category), d.count / max, d.category === 'Priority 1' ? 'var(--cds-chart-status-critical)' : dash.colors[0], v);
     }));
@@ -4468,7 +4526,20 @@ const CP_STAGES = ['Contract Signed', 'Contract Signing', 'Technical evaluation'
 const CP_RAMP = d3.interpolateRgbBasis(['#94A3B8', '#E0A526', '#E07A3A', '#14A3A0', '#2F6FD6', '#1E9E5A']);
 const cpColor = (st) => { const i = CP_STAGES.length - 1 - Math.max(0, CP_STAGES.indexOf(st)); return CP_RAMP(i / (CP_STAGES.length - 1)); };
 let cpStage = '', cpSort = 'file', cpPic = '';
+const cpOpen = new Set();
 document.getElementById('cp-q').addEventListener('input', () => drawContracts());
+document.getElementById('cp-list').addEventListener('toggle', (e) => {
+  const g = e.target.closest('details.ops-cpl-g'); if (!g || cpStage || cpPic || document.getElementById('cp-q').value.trim()) return;
+  if (g.open) cpOpen.add(g.dataset.st); else cpOpen.delete(g.dataset.st);
+  const gs = [...document.querySelectorAll('#cp-list details.ops-cpl-g')];
+  document.getElementById('cp-expand').textContent = gs.every((x) => x.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
+}, true);
+document.getElementById('cp-expand').addEventListener('click', () => {
+  const gs = [...document.querySelectorAll('#cp-list details.ops-cpl-g')], open = !gs.every((x) => x.open);
+  gs.forEach((x) => { x.open = open; if (open) cpOpen.add(x.dataset.st); else cpOpen.delete(x.dataset.st); });
+  document.getElementById('cp-expand').textContent = open ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('#cp-list details.ops-cpl-g').forEach((x) => (x.open = true)));
 document.getElementById('cp-pic').addEventListener('change', (e) => { cpPic = e.target.value; drawContracts(); });
 document.querySelectorAll('#cp-sort button').forEach((b) => b.addEventListener('click', () => {
   cpSort = b.dataset.s; document.querySelectorAll('#cp-sort button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawContracts();
@@ -4482,7 +4553,7 @@ const multi = (t) => { const out = []; String(t).split('\n').forEach((x, i) => {
 const picCodes = (r) => String(r.pic || '').split('\n').map((x) => x.trim()).filter(Boolean);
 const picGroup = (code) => code.split('_')[0];
 function drawContracts() {
-  const rows = cpRows(), tb = document.querySelector('#cp-list tbody');
+  const rows = cpRows(), tb = document.getElementById('cp-list');
   const kp = document.getElementById('cp-kpis'), flow = document.getElementById('cp-flow');
   if (!rows || !rows.length) { [tb, kp, flow, document.getElementById('cp-ros')].forEach((e) => e.replaceChildren()); document.getElementById('cp-n').textContent = '—'; return; }
   const stages = CP_STAGES.filter((s) => rows.some((r) => r.current_status === s)).concat([...new Set(rows.map((r) => r.current_status))].filter((s) => s && !CP_STAGES.includes(s)));
@@ -4535,46 +4606,49 @@ function drawContracts() {
     && (!q || [r.package, r.package_note, r.pic, r.remarks, r.status].some((x) => (x || '').toLowerCase().includes(q))));
   if (cpSort === 'ros') show = show.slice().sort((a, b) => (a.ros_required || '9999') < (b.ros_required || '9999') ? -1 : (a.ros_required || '9999') > (b.ros_required || '9999') ? 1 : (a.seq ?? 0) - (b.seq ?? 0));
   document.getElementById('cp-count').textContent = L(`${show.length} of ${rows.length} packages`, `${show.length}/${rows.length} gói`);
-  const today = H.REPORT_DATE;
-  const row = (r) => {
-    const tr = H.el('tr');
-    const pk = H.el('td', 'c-pkg'); pk.append(H.el('span', 'nm', r.package || ''));
-    if (r.package_note) pk.append(H.el('span', 'nt', r.package_note));
-    const sm = H.el('span', 'sm'); // phone: PIC and update under the name
-    if (r.pic) sm.append(H.el('b', null, picCodes(r).join(' · ')));
-    [r.remarks, r.status].filter(Boolean).forEach((t) => { sm.append(H.el('br')); sm.append(...multi(t)); });
-    if (sm.childNodes.length) pk.append(sm);
-    const st = H.el('td', 'c-st'), pill = H.el('span', 'ops-cp-pill'); pill.style.setProperty('--c', cpColor(r.current_status));
-    pill.append(H.el('i'), D(r.current_status || '—')); st.append(pill);
-    const n = stepOf(r.current_status), bar = H.el('span', 'ops-cp-mini'); bar.title = L(`Step ${n} of ${CP_STAGES.length}`, `Bước ${n}/${CP_STAGES.length}`);
-    for (let k = 1; k <= CP_STAGES.length; k++) { const seg = H.el('i', k <= n ? 'on' : null); if (k <= n) seg.style.background = cpColor(r.current_status); bar.append(seg); }
-    st.append(bar);
-    const pc = H.el('td', 'c-pic hide-sm');
-    picCodes(r).forEach((c) => { const chip = H.el('span', 'ops-cp-chip'); const [g, ...rest] = c.split('_'); chip.append(H.el('b', null, g), rest.length ? '_' + rest.join('_') : ''); pc.append(chip); });
-    if (!picCodes(r).length) pc.append(H.el('span', 'ops-none', '—'));
-    const rs = H.el('td', 'c-ros');
-    if (r.ros_required) {
-      const d = H.day(r.ros_required), mo = d3.utcMonth.count(d3.utcMonth.floor(today), d3.utcMonth.floor(d));
-      rs.append(H.el('b', null, H.fmtDay(d)), H.el('span', 'in', mo > 0 ? L(`in ${mo} months`, `còn ${mo} tháng`) : mo === 0 ? L('this month', 'tháng này') : L(`${-mo} months ago`, `${-mo} tháng trước`)));
-    } else rs.append(H.el('span', 'ops-none', '—'));
-    const up = H.el('td', 'c-up hide-sm');
+  const today = H.REPORT_DATE, filtered = !!(cpStage || cpPic || q);
+  const rosIn = (d) => { const mo = d3.utcMonth.count(d3.utcMonth.floor(today), d3.utcMonth.floor(d)); return mo > 0 ? L(`in ${mo} months`, `còn ${mo} tháng`) : mo === 0 ? L('this month', 'tháng này') : L(`${-mo} months ago`, `${-mo} tháng trước`); };
+  const picChips = (r) => { const w = H.el('div', 'pic'); picCodes(r).forEach((c) => { const chip = H.el('span', 'ops-cp-chip'); const [g, ...rest] = c.split('_'); chip.append(H.el('b', null, g), rest.length ? '_' + rest.join('_') : ''); w.append(chip); });
+    if (!picCodes(r).length) w.append(H.el('span', 'ops-none', L('No PIC in the file', 'File chưa ghi PIC'))); return w; };
+  // One package: name (with PIC under it), ROS date, latest update; in date order the status and step are shown too.
+  const row = (r, withStatus) => {
+    const a = H.el('article', 'ops-cpl-r'); a.style.setProperty('--c', cpColor(r.current_status));
+    const mn = H.el('div', 'mn'); mn.append(H.el('h4', null, r.package || ''));
+    if (r.package_note) mn.append(H.el('p', 'nt', r.package_note));
+    if (withStatus) { const pill = H.el('span', 'ops-cp-pill'); pill.style.setProperty('--c', cpColor(r.current_status)); pill.append(H.el('i'), D(r.current_status || '—'), H.el('span', 'sn', L(` · Step ${stepOf(r.current_status)} of ${CP_STAGES.length}`, ` · Bước ${stepOf(r.current_status)}/${CP_STAGES.length}`))); mn.append(pill); }
+    mn.append(picChips(r));
+    const rs = H.el('div', 'ros');
+    rs.append(H.el('span', 'k', L('ROS required', 'ROS yêu cầu')));
+    if (r.ros_required) { const d = H.day(r.ros_required); rs.append(H.el('b', null, H.fmtDay(d)), H.el('span', 'in', rosIn(d))); } else rs.append(H.el('b', 'ops-none', '—'));
+    const up = H.el('div', 'up');
     const items = [['Remarks', r.remarks], ['Status', r.status]].filter(([, t]) => t);
     if (!items.length) up.append(H.el('span', 'ops-none', L('No remark in the file', 'File chưa có ghi chú')));
     items.forEach(([k, t]) => { const line = H.el('div', 'u'); line.append(H.el('span', 'k', k), H.el('span', 'v')); line.lastChild.append(...multi(t)); up.append(line); });
-    tr.append(pk, st, pc, rs, up);
-    return tr;
+    a.append(mn, rs, up); return a;
   };
   const out = [];
-  if (!show.length) { const tr = H.el('tr'), td = H.el('td', 'ops-none', L('No package matches.', 'Không có gói phù hợp.')); td.colSpan = 5; tr.append(td); out.push(tr); }
+  if (!show.length) out.push(H.el('p', 'ops-none ops-cpl-empty', L('No package matches.', 'Không có gói phù hợp.')));
   else if (cpSort === 'file') {
+    // Grouped by current status, latest step first as in the file; each group folds, with its count, step and ROS range on the header.
     stages.filter((st) => show.some((r) => r.current_status === st)).forEach((st) => {
-      const tr = H.el('tr', 'grp'), td = H.el('td'); td.colSpan = 5; td.style.setProperty('--c', cpColor(st));
-      td.append(H.el('i'), H.el('span', 't', D(st)), H.el('span', 'c', L(`${count(st)} package${count(st) === 1 ? '' : 's'}`, `${count(st)} gói`)));
-      tr.append(td); out.push(tr);
-      show.filter((r) => r.current_status === st).forEach((r) => out.push(row(r)));
+      const rs = show.filter((r) => r.current_status === st), g = H.el('details', 'ops-cpl-g'); g.dataset.st = st; g.style.setProperty('--c', cpColor(st));
+      g.open = filtered || cpOpen.has(st);
+      const sm = H.el('summary'), hd = H.el('span', 'hd');
+      hd.append(H.el('span', 'stp', L(`Step ${stepOf(st)}`, `Bước ${stepOf(st)}`)), H.el('b', null, D(st)));
+      const n = H.el('span', 'n'); n.append(H.el('b', null, String(rs.length)), L(rs.length === 1 ? ' package' : ' packages', ' gói'));
+      const ds = rs.filter((r) => r.ros_required).map((r) => r.ros_required).sort();
+      const rr = H.el('span', 'rr');
+      if (ds.length) { rr.append(L('ROS ', 'ROS ')); rr.append(H.el('b', null, ds[0] === ds.at(-1) ? H.fmtDay(H.day(ds[0])) : `${H.fmtDayShort(H.day(ds[0]))} – ${H.fmtDay(H.day(ds.at(-1)))}`)); }
+      const nm = H.el('span', 'nms', rs.map((r) => r.package).join(' · '));
+      sm.append(H.el('span', 'cv'), hd, n, rr, nm); g.append(sm);
+      const bd = H.el('div', 'bd'); rs.forEach((r) => bd.append(row(r, false))); g.append(bd);
+      out.push(g);
     });
-  } else show.forEach((r) => out.push(row(r)));
+  } else { const box = H.el('div', 'ops-cpl-flat'); show.forEach((r) => box.append(row(r, true))); out.push(box); }
   tb.replaceChildren(...out);
+  const gs = [...tb.querySelectorAll('details.ops-cpl-g')], xb = document.getElementById('cp-expand');
+  xb.hidden = cpSort !== 'file' || filtered || !gs.length;
+  xb.textContent = gs.length && gs.every((x) => x.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
   const has = (k) => rows.some((r) => r[k]);
   const empty = ['loa_required', 'step_due_date'].filter((k) => !has(k)), en = document.getElementById('cp-empty-cols');
   en.hidden = !empty.length; en.textContent = L(`Columns empty in the file for every package: ${empty.map((k) => k === 'loa_required' ? 'LOA required' : 'Step due date').join(', ')}.`, `Cột để trống ở tất cả các gói trong file: ${empty.map((k) => k === 'loa_required' ? 'LOA required' : 'Step due date').join(', ')}.`);
