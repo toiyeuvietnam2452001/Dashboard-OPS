@@ -1102,20 +1102,50 @@
 .ops-coord-call { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--cds-radius); background: var(--acc-soft); border: 1px solid var(--acc-line); font-weight: 600; }
 .ops-coord-call .ops-coord-ic { width: 34px; height: 34px; } .ops-coord-call .ops-coord-ic svg { width: 18px; height: 18px; }
 .ops-coord-call.empty { font-weight: 400; font-style: italic; color: var(--color-fg-muted); }
-.ops-coord-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.ops-coord-fig a { display: block; padding: 12px; background: #fff; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--shadow-card); cursor: zoom-in; }
-.ops-coord-fig img { display: block; width: 100%; height: auto; }
-.ops-coord-fig figcaption { display: flex; flex-direction: column; gap: 8px; }
-.ops-coord-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--cds-font-size-caption); color: var(--color-fg); }
-.ops-coord-key span { display: inline-flex; align-items: center; gap: 7px; }
-.ops-coord-key .sw { display: inline-block; flex: none; }
-.ops-coord-key .bar-l { width: 12px; height: 12px; border-radius: 2px; background: #FE9794; }
-.ops-coord-key .bar-d { width: 12px; height: 12px; border-radius: 2px; background: #7B2443; }
-.ops-coord-key .ln-g { width: 18px; height: 3px; border-radius: 2px; background: #00B050; }
-.ops-coord-key .ln-d { width: 18px; height: 3px; border-radius: 2px; background: #1F3864; }
-:root[data-theme="dark"] .ops-coord-key .ln-d { background: #8FA9D6; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ops-coord-key .ln-d { background: #8FA9D6; } }
-@media (max-width: 560px) { .ops-coord-fig a { padding: 6px; } .ops-coord-steps .x { font-size: var(--cds-font-size-caption); } }
+.ops-gp { --gp-tot: #F7765F; --gp-tot2: #FDB4A4; --gp-om: #8E1F4C; --gp-om2: #B8366A; --gp-ssf: #0EA56F; --gp-cap: #1E3A8A; --gp-sw: #E0A526; margin: 0; }
+:root[data-theme="dark"] .ops-gp { --gp-tot: #FB8A73; --gp-tot2: #FDC3B6; --gp-om: #C2416F; --gp-om2: #E46C98; --gp-ssf: #34D399; --gp-cap: #93B4F5; --gp-sw: #F2C14E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ops-gp { --gp-tot: #FB8A73; --gp-tot2: #FDC3B6; --gp-om: #C2416F; --gp-om2: #E46C98; --gp-ssf: #34D399; --gp-cap: #93B4F5; --gp-sw: #F2C14E; } }
+.ops-gp-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; }
+.ops-gp-lg { display: flex; flex-wrap: wrap; gap: 6px; }
+.ops-gp-lg button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--gl-line, var(--color-border-line)); background: color-mix(in srgb, var(--color-panel) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: inherit; font-size: 12px; font-weight: 550; color: var(--color-fg); cursor: pointer; transition: opacity .2s, background .2s; }
+.ops-gp-lg button:hover { background: color-mix(in srgb, var(--color-panel) 85%, transparent); }
+.ops-gp-lg button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-gp-lg button[aria-pressed="false"] { opacity: .45; } .ops-gp-lg button[aria-pressed="false"] span { text-decoration: line-through; }
+.ops-gp-lg i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+.ops-gp-lg i.ln { width: 16px; height: 3px; border-radius: 2px; }
+.ops-gp-lg .tot { background: linear-gradient(var(--gp-tot2), var(--gp-tot)); } .ops-gp-lg .om { background: linear-gradient(var(--gp-om2), var(--gp-om)); }
+.ops-gp-lg .ssf { background: var(--gp-ssf); } .ops-gp-lg .cap { background: var(--gp-cap); }
+.ops-gp-lg .sw { background: repeating-linear-gradient(135deg, var(--gp-sw) 0 2px, transparent 2px 4px); border: 1px solid var(--gp-sw); }
+.ops-gp-chart { position: relative; }
+.ops-gp-chart svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; outline: none; border-radius: 12px; }
+.ops-gp-chart svg:focus-visible { box-shadow: 0 0 0 2px var(--acc); }
+.ops-gp-chart .ra text { font-size: 10.5px; fill: var(--color-fg-muted); opacity: .75; font-variant-numeric: tabular-nums; }
+.ops-gp-chart .yl { font-size: 10.5px; fill: var(--color-fg-muted); font-weight: 600; letter-spacing: .02em; }
+.ops-gp-chart .xa line { stroke: var(--color-border-line); } .ops-gp-chart .xa .mo { font-weight: 600; fill: var(--color-fg); }
+.ops-gp-chart .b-tot { fill: url(#gpTot); } .ops-gp-chart .b-om { fill: url(#gpOm); }
+.ops-gp-chart .b-sw { fill: url(#gpHatch); stroke: var(--gp-sw); stroke-width: 1; stroke-opacity: .7; }
+.ops-gp-chart .t-sw { font-size: 11px; font-style: italic; font-weight: 600; fill: color-mix(in srgb, var(--gp-sw) 70%, var(--color-fg)); }
+.ops-gp-chart .l-ssf, .ops-gp-chart .l-cap { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.ops-gp-chart .l-ssf { stroke: var(--gp-ssf); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gp-ssf) 55%, transparent)); }
+.ops-gp-chart .l-cap { stroke: var(--gp-cap); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gp-cap) 45%, transparent)); }
+.ops-gp-chart .tag { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--color-panel); stroke-width: 3px; stroke-linejoin: round; }
+.ops-gp-chart .tag.ssf { fill: var(--gp-ssf); } .ops-gp-chart .tag.cap { fill: var(--gp-cap); }
+.ops-gp-chart .hl { fill: color-mix(in srgb, var(--color-fg) 9%, transparent); pointer-events: none; transition: opacity .12s; }
+.ops-gp-chart .dot { stroke: var(--color-panel); stroke-width: 2; pointer-events: none; }
+.ops-gp-chart.off-tot :is(.b-tot, .d-tot), .ops-gp-chart.off-om :is(.b-om, .d-om), .ops-gp-chart.off-ssf :is(.l-ssf, .tag.ssf, .d-ssf),
+.ops-gp-chart.off-cap :is(.l-cap, .tag.cap, .d-cap), .ops-gp-chart.off-sw :is(.b-sw, .t-sw) { display: none; }
+.ops-gp-chart .tip .r i { flex: none; }
+.ops-gp-chart .tip .r.na b { font-weight: 500; color: var(--color-fg-muted); }
+.ops-gp-chart.anim .bars rect { transform-box: fill-box; transform-origin: 50% 100%; animation: gp-grow .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--k) * 3ms); }
+.ops-gp-chart.anim :is(.l-ssf, .l-cap) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gp-draw 1.3s .25s ease-out forwards; }
+@keyframes gp-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes gp-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ops-gp-chart.anim .bars rect, .ops-gp-chart.anim :is(.l-ssf, .l-cap) { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; } }
+.ops-gp-foot { margin: 0; font-size: 12px; color: var(--color-fg-muted); line-height: 1.55; }
+.ops-gp-foot a { color: var(--acc); font-weight: 600; text-decoration: none; white-space: nowrap; } .ops-gp-foot a:hover { text-decoration: underline; }
+@media print { .ops-gp-chart .tip, .ops-gp-chart .hl, .ops-gp-chart .dot { display: none; } .ops-gp-chart.anim .bars rect, .ops-gp-chart.anim :is(.l-ssf, .l-cap) { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; } .ops-gp-lg button { backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (max-width: 560px) { .ops-coord-steps .x { font-size: var(--cds-font-size-caption); } .ops-gp-lg button { font-size: 11.5px; padding: 4px 9px 4px 7px; } }
 /* 9. ORR: tile meters, team table, element codes */
 .ops-tile-meter { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--acc) 14%, var(--color-panel)); overflow: hidden; order: 4; margin-top: 4px; }
 .ops-tile-meter i { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
@@ -1971,13 +2001,18 @@
     <div class="ops-card ops-bcard" id="card-gas-profile">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Production profile</span><span class="ops-banner-n">Sales gas capability vs requirement</span></h2>
       <div class="ops-coord-call" id="gas-profile-call"><span class="ops-coord-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></span><span id="gas-profile-note">—</span></div>
-      <figure class="ops-coord-fig">
-        <a href="assets/production-profile.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/production-profile.png" width="1363" height="580" loading="lazy" alt="Chart of sales gas delivery capability against total sales gas requirement, July 2027 to January 2028, in MMscfd"></a>
-        <figcaption>
-          <div class="ops-coord-key" aria-hidden="true"><span><i class="sw bar-l"></i>Total sales gas requirement</span><span><i class="sw bar-d"></i>O Mon I (one generator) gas</span><span><i class="sw ln-g"></i>SSF delivery capability, 73 MMscfd</span><span><i class="sw ln-d"></i>Delivery capability at 75%</span></div>
-          <span class="ops-note">Chart from the report of 21 Oct 2026. Click the chart to open it full size.</span>
-        </figcaption>
-      </figure>
+      <section class="ops-ed-tp ops-gp" id="gas-prof">
+        <div class="ops-gp-top">
+          <div class="ops-ed-tp-hd">
+            <h3>Sales gas delivery capability vs total sales gas requirement</h3>
+            <p>Daily profile, 10 Jul 2027 – 31 Jan 2028, in MMscfd.</p>
+          </div>
+          <div class="ops-gp-lg" id="gp-lg" role="group" aria-label="Show or hide a series"></div>
+        </div>
+        <div class="ops-ed-tp-st" id="gp-st"></div>
+        <div class="ops-ed-trend ops-gp-chart" id="gp-chart"></div>
+        <p class="ops-gp-foot" data-vi="Vẽ lại từ biểu đồ trong báo cáo ngày 21/10/2026. Số liệu theo ngày được đọc từ ảnh biểu đồ nên là giá trị gần đúng (sai số khoảng ±1 MMscfd), sẽ thay bằng số liệu gốc khi có file Excel.">Redrawn from the chart in the report of 21 Oct 2026. Daily values were read from the chart image and are approximate (about ±1 MMscfd); they will be replaced by the source figures when the spreadsheet is available. <a href="assets/production-profile.png" target="_blank" rel="noopener">View the original chart ↗</a></p>
+      </section>
     </div>
   </section>
 
@@ -4226,6 +4261,152 @@ function partyText(text) {
   return out.filter((x) => x !== '');
 }
 const sentences = (t) => t.split(/(?<=[.!?])\s+(?=[A-ZĐ(])/u).map((x) => x.trim()).filter(Boolean);
+// Production profile: the chart in the report of 21 Oct 2026, redrawn. Daily values were read from the chart
+// image (about ±1 MMscfd) until the source spreadsheet is available; SWPOC is the hatched block marked "?" there.
+const GP = { start: '2027-07-10', swpoc: [52, 66],
+  total: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2,17,33,56,73,82,82,82,82,70,56,39,24,66,82,82,82,1,0,4,82,82,82,82,72,62,39,68,82,82,82,82,5,0,49,75,75,75,75,60,54,42,37,54,64,40,44,42,76,102,129,148,105,150,150,150,138,121,96,24,66,82,82,82,49,82,85,163,163,163,163,154,144,121,150,163,159,150,147,65,54,91,112,102,98,94,100,54,42,37,135,145,121,125,123,141,150,155,156,105,150,150,150,150,147,140,82,82,82,82,82,131,163,163,163,163,163,163,163,163,163,163,163,159,150,147,141,135,123,118,108,106,101,121,82,82,82,123,123],
+  omon: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2,17,33,56,73,82,82,82,82,70,56,39,24,66,82,82,82,1,null,4,82,82,82,82,72,62,39,68,82,82,82,82,5,null,49,75,75,75,75,60,54,42,37,54,64,40,44,42,60,69,73,75,24,69,69,69,69,66,59,null,null,null,null,null,49,82,82,82,82,82,82,82,82,82,82,82,77,69,66,60,54,42,37,27,25,20,41,null,null,null,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,82,62,62],
+  cap75: [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,72,72,72,72,72,72,72,72,72,72,72,72,72,72,106,106,106,106,110,110,110,111,115,116,116,116,120,120,120,120,125,126,126,126,130,130,130,131,135,135,135,135,140,140,140,140,144,145,145,145,150,150,150,150,154,154,154,155,159,159,159,160,164,164,164,164,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,169,null],
+  ssf: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,73,null] };
+let gpOff = new Set(), gpSeen = false, gpRO = null, gpW = 0;
+function gpDraw() {
+  const box = document.getElementById('gp-chart'), stBox = document.getElementById('gp-st'), lgBox = document.getElementById('gp-lg');
+  if (!box) return;
+  const N = GP.total.length, d0 = H.day(GP.start), DAY = 864e5, day = (k) => new Date(+d0 + k * DAY);
+  const nz = (a) => a.filter((v) => v != null);
+  const mm = (v) => L(`≈ ${v} MMscfd`, `≈ ${v} MMscfd`);
+  const SER = [
+    ['tot', L('Total sales gas requirement', 'Tổng nhu cầu khí bán'), 'tot', false],
+    ['om', L('O Mon I (one generator) gas', 'Khí cho Ô Môn I (một tổ máy)'), 'om', false],
+    ['ssf', L('SSF delivery capability, 73 MMscfd', 'Khả năng cấp khí SSF, 73 MMscfd'), 'ssf', true],
+    ['cap', L('Delivery capability at 75%', 'Khả năng cấp khí ở mức 75%'), 'cap', true],
+    ['sw', L('SWPOC total gas demand?', 'Tổng nhu cầu khí SWPOC?'), 'sw', false]];
+  // Legend chips double as series switches.
+  lgBox.replaceChildren(...SER.map(([id, t, cls, ln]) => {
+    const b = H.el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(!gpOff.has(id)));
+    b.append(H.el('i', cls + (ln ? ' ln' : '')), H.el('span', null, t));
+    b.addEventListener('click', () => { gpOff.has(id) ? gpOff.delete(id) : gpOff.add(id); b.setAttribute('aria-pressed', String(!gpOff.has(id))); box.classList.toggle('off-' + id, gpOff.has(id)); });
+    return b;
+  }));
+  SER.forEach(([id]) => box.classList.toggle('off-' + id, gpOff.has(id)));
+  // Summary tiles.
+  const IC = {
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    pipe: '<path d="M3 12h18"/><path d="M6 8v8M18 8v8"/>',
+    up: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    bar: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>' };
+  const tile = (ic, k, v, h) => {
+    const t = H.el('div', 'it'), hd = H.el('div', 'k'); hd.append(H.el('span', null, k));
+    const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true'); sv.innerHTML = IC[ic]; hd.append(sv);
+    t.append(hd, H.el('div', 'v', v), H.el('div', 'h', h)); return t;
+  };
+  const pk = d3.max(nz(GP.total)), cp = d3.max(nz(GP.cap75)), cpFrom = day(GP.cap75.indexOf(cp));
+  stBox.replaceChildren(
+    tile('cal', L('Period', 'Giai đoạn'), d3.utcFormat(L('%b %Y', '%m/%Y'))(d0) + ' – ' + d3.utcFormat(L('%b %Y', '%m/%Y'))(day(N - 1)), L(`${H.fmtDay(d0)} – ${H.fmtDay(day(N - 1))}, daily`, `${H.fmtDay(d0)} – ${H.fmtDay(day(N - 1))}, theo ngày`)),
+    tile('pipe', L('SSF delivery capability', 'Khả năng cấp khí SSF'), '73 MMscfd', L('As labelled in the report', 'Theo nhãn trong báo cáo')),
+    tile('bar', L('Peak total requirement', 'Tổng nhu cầu cao nhất'), mm(pk), L('Highest bar on the chart', 'Cột cao nhất trên biểu đồ')),
+    tile('up', L('Delivery capability at 75%', 'Khả năng cấp khí ở mức 75%'), mm(cp), L(`Level reached from ${H.fmtDay(cpFrom)}`, `Đạt mức này từ ${H.fmtDay(cpFrom)}`)));
+
+  const W = Math.max(300, box.clientWidth || 0); if (!box.clientWidth) return;
+  gpW = W;
+  const small = W < 560, Hh = small ? 270 : 360, m = { t: 24, r: small ? 30 : 40, b: 40, l: small ? 30 : 40 };
+  const x = d3.scaleLinear().domain([0, N]).range([m.l, W - m.r]), bw = x(1) - x(0);
+  const y = d3.scaleLinear().domain([0, 250]).range([Hh - m.b, m.t]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh).attr('role', 'img').attr('tabindex', 0)
+    .attr('aria-label', L(`Daily sales gas profile, ${H.fmtDay(d0)} to ${H.fmtDay(day(N - 1))}. Peak total sales gas requirement about ${pk} MMscfd; SSF delivery capability 73 MMscfd; delivery capability at 75% up to about ${cp} MMscfd. Use the arrow keys to read each day.`,
+      `Biểu đồ khí bán theo ngày, ${H.fmtDay(d0)} đến ${H.fmtDay(day(N - 1))}. Tổng nhu cầu khí bán cao nhất khoảng ${pk} MMscfd; khả năng cấp khí SSF 73 MMscfd; khả năng cấp khí ở mức 75% đến khoảng ${cp} MMscfd. Dùng phím mũi tên để xem từng ngày.`));
+  const defs = svg.append('defs');
+  const grad = (id, a, b) => { const g = defs.append('linearGradient').attr('id', id).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+    g.append('stop').attr('offset', 0).style('stop-color', a); g.append('stop').attr('offset', 1).style('stop-color', b); };
+  grad('gpTot', 'var(--gp-tot)', 'color-mix(in srgb, var(--gp-tot2) 55%, transparent)');
+  grad('gpOm', 'var(--gp-om2)', 'var(--gp-om)');
+  const pat = defs.append('pattern').attr('id', 'gpHatch').attr('width', 6).attr('height', 6).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
+  pat.append('rect').attr('width', 6).attr('height', 6).style('fill', 'color-mix(in srgb, var(--gp-sw) 10%, transparent)');
+  pat.append('line').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 6).style('stroke', 'var(--gp-sw)').attr('stroke-width', 2).attr('stroke-opacity', 0.55);
+  // Grid: MMscfd on the left; the report's right-hand axis (0–120%) kept in light type.
+  const gr = svg.append('g').attr('class', 'gr');
+  d3.range(0, 251, 50).forEach((t) => {
+    gr.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+    gr.append('text').attr('x', m.l - 8).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t);
+  });
+  const ra = svg.append('g').attr('class', 'ra');
+  d3.range(0, 121, small ? 40 : 20).forEach((p) => ra.append('text').attr('x', W - m.r + 8).attr('y', y(p / 120 * 250) + 4).text(p + '%'));
+  svg.append('text').attr('class', 'yl').attr('x', 0).attr('y', m.t - 10).text('MMscfd');
+  // X axis: month labels, weekly ticks.
+  const xa = svg.append('g').attr('class', 'xa');
+  for (let k = 0; k < N; k++) {
+    const dt = day(k);
+    if (dt.getUTCDate() === 1) {
+      xa.append('line').attr('x1', x(k)).attr('x2', x(k)).attr('y1', Hh - m.b).attr('y2', Hh - m.b + 7);
+      xa.append('text').attr('class', 'mo').attr('x', x(k) + 4).attr('y', Hh - m.b + 18).text(d3.utcFormat(small ? L('%b', 'T%-m') : L('%b %Y', 'T%-m/%Y'))(dt));
+    } else if ((k % 7) === 0 && !small) xa.append('line').attr('x1', x(k + 0.5)).attr('x2', x(k + 0.5)).attr('y1', Hh - m.b).attr('y2', Hh - m.b + 4);
+  }
+  xa.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', Hh - m.b).attr('y2', Hh - m.b);
+  // SWPOC hatched block (the report marks it with a question mark and gives no figure).
+  const [s0, s1] = GP.swpoc, swTop = y(71);
+  svg.append('rect').attr('class', 'b-sw').attr('x', x(s0) + 0.5).attr('y', swTop).attr('width', x(s1 + 1) - x(s0) - 1).attr('height', y(0) - swTop).attr('rx', 3);
+  svg.append('text').attr('class', 't-sw').attr('x', (x(s0) + x(s1 + 1)) / 2).attr('y', swTop - 8).attr('text-anchor', 'middle').text('SWPOC?');
+  // Bars with rounded tops: total requirement behind, O Mon I in front.
+  const pad = bw < 3 ? 0.05 : bw * 0.14, r = Math.min(2.5, bw * 0.3);
+  const bar = (k, v) => { const x0 = x(k) + pad, w = bw - 2 * pad, y0 = y(v), h = y(0) - y0, rr = Math.min(r, h / 2, w / 2);
+    return `M${x0},${y(0)}V${y0 + rr}Q${x0},${y0} ${x0 + rr},${y0}H${x0 + w - rr}Q${x0 + w},${y0} ${x0 + w},${y0 + rr}V${y(0)}Z`; };
+  const bars = svg.append('g').attr('class', 'bars');
+  GP.total.forEach((v, k) => { if (v > 0) bars.append('path').attr('class', 'b-tot').attr('d', bar(k, v)).style('--k', k - s1); });
+  GP.omon.forEach((v, k) => { if (v > 0) bars.append('path').attr('class', 'b-om').attr('d', bar(k, v)).style('--k', k - s1); });
+  // Lines through the daily points (centre of each day), as in the report.
+  const line = (a, cls) => svg.append('path').attr('class', cls).attr('pathLength', 1)
+    .attr('d', d3.line().defined((v) => v != null).x((v, k) => x(k + 0.5)).y((v) => y(v))(a));
+  line(GP.ssf, 'l-ssf'); line(GP.cap75, 'l-cap');
+  // End tags on the two lines.
+  const tag = (a, cls, txt) => { let k = a.length - 1; while (k >= 0 && a[k] == null) k--;
+    svg.append('text').attr('class', 'tag ' + cls).attr('x', x(k + 0.5) - 4).attr('y', y(a[k]) - 8).attr('text-anchor', 'end').text(txt(a[k])); };
+  if (!small) { tag(GP.ssf, 'ssf', (v) => v + ' MMscfd'); tag(GP.cap75, 'cap', (v) => '≈ ' + v + ' MMscfd'); }
+  // Hover/focus: highlight the day, dots on each series, a glass card with the day's figures.
+  const hl = svg.append('rect').attr('class', 'hl').attr('y', m.t).attr('height', y(0) - m.t).attr('width', bw).attr('rx', 2).style('opacity', 0);
+  const dots = svg.append('g');
+  const tip = H.el('div', 'tip'); tip.hidden = true;
+  let cur = null;
+  const show = (k) => {
+    k = Math.max(0, Math.min(N - 1, k)); cur = k;
+    hl.attr('x', x(k)).style('opacity', 1);
+    const pts = [['tot', GP.total[k]], ['om', GP.omon[k]], ['ssf', GP.ssf[k]], ['cap', GP.cap75[k]]].filter(([id, v]) => v != null && !gpOff.has(id));
+    dots.selectAll('circle').data(pts).join('circle').attr('class', ([id]) => 'dot d-' + id).attr('cx', x(k + 0.5)).attr('cy', ([, v]) => y(v)).attr('r', 4)
+      .style('fill', ([id]) => `var(--gp-${id})`);
+    const row = (id, t, v, na) => { const e = H.el('div', 'r' + (na ? ' na' : '')), sp = H.el('span'), i = H.el('i');
+      i.style.background = id === 'sw' ? 'repeating-linear-gradient(135deg, var(--gp-sw) 0 2px, transparent 2px 4px)' : `var(--gp-${id})`;
+      if (id === 'ssf' || id === 'cap') { i.style.height = '3px'; i.style.width = '12px'; i.style.borderRadius = '2px'; }
+      sp.append(i, t); e.append(sp, H.el('b', null, v)); return e; };
+    const hd = H.el('div', 'hd'); hd.append(H.el('b', null, H.fmtDay(day(k))), H.el('span', null, 'MMscfd'));
+    const rows = [hd];
+    const val = (v) => (v == null ? L('No bar', 'Không có cột') : v === 0 ? '0' : '≈ ' + v);
+    if (GP.total[k] != null || k > s1) rows.push(row('tot', SER[0][1], val(GP.total[k]), GP.total[k] == null));
+    if (GP.omon[k] != null || k > s1) rows.push(row('om', SER[1][1], val(GP.omon[k]), GP.omon[k] == null));
+    if (GP.ssf[k] != null) rows.push(row('ssf', SER[2][1].replace(/, 73 MMscfd$/, ''), String(GP.ssf[k])));
+    if (GP.cap75[k] != null) rows.push(row('cap', SER[3][1], '≈ ' + GP.cap75[k]));
+    if (k >= s0 && k <= s1) rows.push(row('sw', SER[4][1], L('No figure', 'Không ghi số'), true));
+    tip.replaceChildren(...rows); tip.hidden = false;
+    const bwid = box.clientWidth, sc = bwid / W, tw = tip.offsetWidth, left = x(k + 0.5) * sc;
+    tip.style.left = Math.max(0, Math.min(bwid - tw, left + (left + 18 + tw > bwid ? -tw - 18 : 18))) + 'px';
+    tip.style.top = Math.max(0, m.t * sc) + 'px';
+  };
+  const hide = () => { tip.hidden = true; hl.style('opacity', 0); dots.selectAll('circle').remove(); };
+  svg.append('rect').attr('class', 'hit').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', Hh - m.b)
+    .on('pointermove', (e) => { const [mx] = d3.pointer(e); show(Math.floor(x.invert(mx))); })
+    .on('pointerleave', () => { if (document.activeElement !== svg.node()) hide(); });
+  svg.on('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1, PageDown: 7, PageUp: -7 }[e.key];
+    if (step) { e.preventDefault(); show(cur == null ? s1 + 1 : cur + step); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); } else if (e.key === 'End') { e.preventDefault(); show(N - 1); } else if (e.key === 'Escape') hide();
+  }).on('focus', () => show(cur == null ? s1 + 1 : cur)).on('blur', hide);
+  box.replaceChildren(svg.node(), tip);
+  // Grow the bars and draw the lines the first time the chart comes into view.
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!gpSeen && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((en) => en.isIntersecting)) { io.disconnect(); gpSeen = true; box.classList.add('anim'); setTimeout(() => box.classList.remove('anim'), 2200); } }, { threshold: 0.25 });
+    io.observe(box);
+  } else gpSeen = true;
+  if (!gpRO && window.ResizeObserver) { gpRO = new ResizeObserver(() => { if (box.clientWidth && Math.abs(box.clientWidth - gpW) > 2) requestAnimationFrame(gpDraw); }); gpRO.observe(box); }
+}
 function drawCoordination() {
   const d = dash.data('workstreams');
   const rows = d.status === 'ok' ? d.data.filter((r) => r.area === 'Coordination') : [];
@@ -4256,6 +4437,7 @@ function drawCoordination() {
   const call = document.getElementById('gas-profile-call');
   call.classList.toggle('empty', !(prof && prof.status));
   document.getElementById('gas-profile-note').textContent = prof && prof.status ? D(prof.status) : L('No information yet', 'Chưa có thông tin');
+  gpDraw();
 }
 
 // 7. Contract packages (Overview sheet). The statuses are taken in the file's order, which runs from
