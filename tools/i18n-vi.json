@@ -256,7 +256,6 @@
   "Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore is the Offshore row of the file; its formula is CPP + WHP + FSO + OOSS Contractors + Services Contract.": "Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore là dòng Offshore của file; công thức của dòng này là CPP + WHP + FSO + OOSS Contractors + Services Contract.",
   "Source:": "Nguồn:",
   "Latest update:": "Cập nhật mới nhất:",
-  "From the Overview sheet of the procurement file. The steps run from SOW / PIA preparation to contract signed; click a step to show only its packages.": "Lấy từ sheet Overview của file mua sắm. Các bước đi từ SOW / PIA preparation đến khi ký hợp đồng; bấm vào một bước để chỉ xem các gói ở bước đó.",
   "All PICs": "Tất cả PIC",
   "File order": "Theo thứ tự file",
   "By ROS date": "Theo ngày ROS",
@@ -336,7 +335,9 @@
   "Sales gas delivery capability vs total sales gas requirement": "Khả năng cấp khí bán so với tổng nhu cầu khí bán",
   "Daily profile, 10 Jul 2027 – 31 Jan 2028, in MMscfd.": "Biểu đồ theo ngày, 10/07/2027 – 31/01/2028, đơn vị MMscfd.",
   "Show or hide a series": "Hiện hoặc ẩn một chuỗi số liệu",
-  "View the original chart ↗": "Xem biểu đồ gốc ↗"
+  "View the original chart ↗": "Xem biểu đồ gốc ↗",
+  "From the Overview sheet of the procurement file. Each column is one status, in order from SOW / PIA preparation to contract signed; the bar shows its number of packages. Click a column to show only its packages.": "Theo sheet Overview của file mua sắm. Mỗi cột là một trạng thái, theo thứ tự từ SOW / PIA preparation đến contract signed; thanh thể hiện số gói. Bấm vào một cột để chỉ hiện các gói của trạng thái đó.",
+  "Show all steps ✕": "Hiện tất cả các bước ✕"
  },
  "data": {
   "Manpower": "Nhân sự",

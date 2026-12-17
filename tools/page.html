@@ -1320,16 +1320,38 @@
 .ops-mpt tr.lv2 > td.nm { padding-left: 24px; font-weight: 500; color: var(--color-fg-muted); }
 #manpower .ops-tile.mp-os { border-left-style: dashed; }
 /* 7. Contracts v2: stepper and single table */
-.ops-cp-stepbox { overflow-x: auto; padding: 4px 2px 8px; }
-.ops-cp-steps { display: grid; grid-template-columns: repeat(var(--n, 9), minmax(84px, 1fr)); min-width: 720px; position: relative; }
-.ops-cp-steps::before { content: ""; position: absolute; left: calc(100% / var(--n, 9) / 2); right: calc(100% / var(--n, 9) / 2); top: 21px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #94A3B8, #E0A526, #E07A3A, #14A3A0, #2F6FD6, #1E9E5A); opacity: .55; }
-.ops-cp-steps .step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 4px; background: none; border: 0; font: inherit; color: var(--color-fg); cursor: pointer; text-align: center; }
-.ops-cp-steps .dot { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--color-panel); border: 3px solid var(--c); color: var(--color-fg); font-size: 18px; font-weight: 700; box-shadow: var(--shadow-card); transition: transform var(--cds-dur-slow); position: relative; z-index: 1; }
-.ops-cp-steps .step:hover .dot { transform: scale(1.06); }
-.ops-cp-steps .step.on .dot { background: var(--c); color: #fff; }
-.ops-cp-steps .step.dim { opacity: .45; }
-.ops-cp-steps .lab { font-size: 12px; font-weight: 650; line-height: 1.25; }
-.ops-cp-steps .no { font-size: 10.5px; color: var(--color-fg-muted); letter-spacing: .04em; text-transform: uppercase; }
+.ops-cp-stepbox { position: relative; margin: 6px 0 4px; padding: 14px 16px 12px; border-radius: 18px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); }
+.ops-cp-sbh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; min-height: 26px; }
+.ops-cp-sbh .t { font-size: 12px; color: var(--color-fg-muted); }
+.ops-cp-sbh .t b { color: var(--color-fg); font-weight: 650; }
+.ops-cp-sbh button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--acc-line); background: var(--acc-soft); color: var(--acc); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.ops-cp-sbh button[hidden] { display: none; }
+.ops-cp-steps { display: grid; grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr)); gap: 6px; }
+.ops-cp-steps .step { display: grid; grid-template-rows: auto 64px 4px auto 1fr; justify-items: center; align-items: end; gap: 6px; min-width: 0; padding: 6px 2px 4px; border: 0; border-radius: 12px; background: none; font: inherit; color: var(--color-fg); cursor: pointer; text-align: center; transition: opacity .2s, background .2s; }
+.ops-cp-steps .step:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.ops-cp-steps .step:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-cp-steps .cnt { font-size: 22px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ops-cp-steps .bar { position: relative; width: min(46px, 70%); height: 100%; border-radius: 8px 8px 3px 3px; background: color-mix(in srgb, var(--c) 10%, transparent); overflow: hidden; }
+.ops-cp-steps .bar i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--p); min-height: 4px; border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 72%, #fff), var(--c)); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent); transition: height .5s cubic-bezier(.2, .7, .2, 1); }
+.ops-cp-steps .trk { width: calc(100% + 6px); height: 4px; border-radius: 2px; background: var(--c); opacity: .75; }
+.ops-cp-steps .step:first-child .trk { border-radius: 2px 0 0 2px; } .ops-cp-steps .step:last-child .trk { width: 100%; }
+.ops-cp-steps .no { font-size: 10.5px; font-weight: 650; color: var(--color-fg-muted); letter-spacing: .05em; text-transform: uppercase; }
+.ops-cp-steps .lab { align-self: start; font-size: 12px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.ops-cp-steps .step.on { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.ops-cp-steps .step.on .bar i { box-shadow: 0 0 14px -2px var(--c); }
+.ops-cp-steps .step.on .lab { color: var(--c); }
+.ops-cp-steps .step.dim { opacity: .4; }
+@media (max-width: 640px) {
+  .ops-cp-stepbox { padding: 12px 10px 8px; }
+  .ops-cp-steps { grid-template-columns: 1fr; gap: 2px; }
+  .ops-cp-steps .step { grid-template-columns: 3.4rem minmax(0, 1fr) 30% 1.6rem; grid-template-rows: auto; align-items: center; justify-items: start; gap: 8px; padding: 7px 8px; text-align: left; }
+  .ops-cp-steps .cnt { order: 4; font-size: 16px; justify-self: end; }
+  .ops-cp-steps .no { order: 1; } .ops-cp-steps .lab { order: 2; align-self: center; }
+  .ops-cp-steps .bar { order: 3; width: 100%; height: 10px; border-radius: 5px; }
+  .ops-cp-steps .bar i { top: 0; bottom: 0; right: auto; height: auto; width: var(--p); min-width: 4px; border-radius: 5px; }
+  .ops-cp-steps .trk { display: none; }
+}
 .ops-cp-tools { align-items: center; }
 .ops-cp-tools input[type=search] { flex: 1 1 16rem; }
 .ops-cp-count { margin-left: auto; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
@@ -1579,7 +1601,7 @@
 .gl :is(.ops-svc-card, .ops-ring-card, .ops-cbta-g, .ops-coord-sum, .ops-com-card, .ops-month, .ops-rag-tile, .ops-seq li, .ops-tender) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), var(--gl-bg2) 60%); border-color: var(--gl-line); border-radius: 16px; box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .4); }
 /* every inner card is frosted glass too: neutral surfaces take the glass fill, coloured ones keep their tint */
-.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-flow .st,
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-stepbox,
   .ops-cc-panel, .ops-cc-rep, .ops-pv-up .u, .ops-pv-empty, .ops-vt-m li, .ops-tablebox) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 7%, transparent), var(--gl-bg2) 55%);
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .38); }
@@ -1958,8 +1980,8 @@
     <div class="ops-tiles" id="cp-kpis"></div>
     <div class="ops-card ops-bcard" id="card-cp">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Contract packages by current status</span><span class="ops-banner-n" id="cp-n">—</span></h2>
-      <p class="ops-note">From the Overview sheet of the procurement file. The steps run from SOW / PIA preparation to contract signed; click a step to show only its packages.</p>
-      <div class="ops-cp-stepbox"><div class="ops-cp-steps" id="cp-flow" role="group" aria-label="Current status"></div></div>
+      <p class="ops-note">From the Overview sheet of the procurement file. Each column is one status, in order from SOW / PIA preparation to contract signed; the bar shows its number of packages. Click a column to show only its packages.</p>
+      <div class="ops-cp-stepbox"><div class="ops-cp-sbh"><span class="t" id="cp-sbh"></span><button type="button" id="cp-all" hidden>Show all steps ✕</button></div><div class="ops-cp-steps" id="cp-flow" role="group" aria-label="Current status"></div></div>
       <p class="ops-note ops-dept-diff" id="cp-qty" hidden></p>
       <div class="ops-tools ops-cp-tools">
         <input type="search" id="cp-q" placeholder="Search package, PIC, remark…" aria-label="Search packages">
@@ -4478,18 +4500,25 @@ function drawContracts() {
     ros.length ? tile(L('Earliest ROS required', 'ROS sớm nhất'), H.fmtDay(H.day(ros[0])), L(`${nAt(ros[0])} packages`, `${nAt(ros[0])} gói`)) : tile(L('Earliest ROS required', 'ROS sớm nhất'), '—', ''),
     ros.length ? tile(L('Latest ROS required', 'ROS muộn nhất'), H.fmtDay(H.day(ros.at(-1))), L(`${nAt(ros.at(-1))} packages`, `${nAt(ros.at(-1))} gói`)) : tile(L('Latest ROS required', 'ROS muộn nhất'), '—', ''));
 
-  // Stepper, earliest status first; a click filters the table.
-  const order = stages.slice().reverse();
+  // Stepper, earliest status first: count, bar (height = share of the largest step), track, step number, status. A click filters the table.
+  const order = stages.slice().reverse(), mx = d3.max(order, count) || 1;
   flow.style.setProperty('--n', order.length);
   flow.replaceChildren(...order.map((st, i) => {
     const b = H.el('button', 'step' + (cpStage === st ? ' on' : '') + (cpStage && cpStage !== st ? ' dim' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(cpStage === st));
     b.style.setProperty('--c', cpColor(st));
-    const dot = H.el('span', 'dot', String(count(st)));
-    b.append(dot, H.el('span', 'lab', D(st)), H.el('span', 'no', L(`Step ${i + 1}`, `Bước ${i + 1}`)));
-    b.title = L(`${count(st)} packages · click to filter`, `${count(st)} gói · bấm để lọc`);
+    const bar = H.el('span', 'bar'), fill = H.el('i'); fill.style.setProperty('--p', (count(st) / mx * 100) + '%'); bar.append(fill);
+    b.append(H.el('span', 'cnt', String(count(st))), bar, H.el('span', 'trk'), H.el('span', 'no', L(`Step ${i + 1}`, `Bước ${i + 1}`)), H.el('span', 'lab', D(st)));
+    b.title = L(`${D(st)}: ${count(st)} of ${rows.length} packages · click to filter`, `${D(st)}: ${count(st)}/${rows.length} gói · bấm để lọc`);
+    b.setAttribute('aria-label', L(`Step ${i + 1}, ${D(st)}: ${count(st)} packages`, `Bước ${i + 1}, ${D(st)}: ${count(st)} gói`));
     b.addEventListener('click', () => { cpStage = cpStage === st ? '' : st; drawContracts(); });
     return b;
   }));
+  const sbh = document.getElementById('cp-sbh'), all = document.getElementById('cp-all');
+  sbh.replaceChildren(...(cpStage
+    ? [L('Showing ', 'Đang hiển thị '), H.el('b', null, D(cpStage)), L(` · ${count(cpStage)} of ${rows.length} packages`, ` · ${count(cpStage)}/${rows.length} gói`)]
+    : [H.el('b', null, L(`${rows.length} packages`, `${rows.length} gói`)), L(` from ${D(order[0])} to ${D(order.at(-1))}`, ` từ ${D(order[0])} đến ${D(order.at(-1))}`)]));
+  all.hidden = !cpStage; all.textContent = L('Show all steps ✕', 'Hiện tất cả các bước ✕');
+  if (!all.dataset.on) { all.dataset.on = '1'; all.addEventListener('click', () => { cpStage = ''; drawContracts(); }); }
   const qtyOff = stages.filter((st) => { const q = rows.find((r) => r.current_status === st && r.stage_qty != null); return q && q.stage_qty !== count(st); });
   const qn = document.getElementById('cp-qty'); qn.hidden = !qtyOff.length;
   qn.textContent = qtyOff.map((st) => L(`${st}: Q'TY in the file is ${rows.find((r) => r.current_status === st).stage_qty}, ${count(st)} packages are listed under it.`, `${st}: cột Q'TY trong file ghi ${rows.find((r) => r.current_status === st).stage_qty}, nhưng có ${count(st)} gói được liệt kê.`)).join(' ');
