@@ -1518,6 +1518,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 @keyframes ops-page-in { from { opacity: 0; transform: translate(var(--dx, 0), 10px); filter: blur(2px); } }
 @media (prefers-reduced-motion: reduce) { .ops-tab-ind { transition: none; } .ops-page.ops-enter > * { animation: none; } }
 @media print { .ops-page.ops-enter > * { animation: none; } .ops-tab-ind { display: none; } }
+/* Scroll reveal: main blocks below the first screen fade in (blur → sharp, rising slightly) as they scroll into view. */
+.rv { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(6px); animation: none !important;
+  transition: opacity .75s cubic-bezier(.2, .7, .2, 1), transform .75s cubic-bezier(.2, .7, .2, 1), filter .75s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--rv-d, 0ms); }
+.rv.rv-in { opacity: 1; transform: none; filter: none; }
+.rv-done { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; transition: none; } }
+@media print { .rv { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; } }
 /* Light / dark switch, fixed to the bottom-right corner */
 .ops-theme { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--color-panel); border: 1px solid var(--color-border-line); box-shadow: 0 6px 20px rgba(15, 23, 42, .18); }
 .ops-theme button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--color-fg-muted); cursor: pointer; }
@@ -2441,6 +2448,7 @@ function showPage(p, push) {
   draw();
   tabTransition(from, p, push);
   if (p !== 'overview') pageCountUp(document.getElementById(p));
+  requestAnimationFrame(() => rvSetup(document.getElementById(p)));
 }
 // Count-up on the section pages, in the same motion as the overview: figures run from 0 to the value that was
 // rendered (same decimals, separators and units) and bars, meters and rings grow from 0. Each block starts when
@@ -2510,6 +2518,40 @@ function pageCountUp(sec, ms = 1300) {
   return true;
 }
 window.addEventListener('beforeprint', cuFinishAll);
+// Scroll reveal on every tab: the main blocks of a page that start below the first screen are hidden and fade in
+// (blur to sharp, rising slightly) as they scroll into view; blocks side by side in a grid come in one after another.
+// A block taller than the screen is not hidden as a whole: its own main parts reveal one by one instead.
+// Nothing is hidden with reduced motion, and everything is shown at once when the tab changes or the page is printed.
+const RV_GRID = ':is(.ops-grid, .ov-lower, .ov-sections, .ops-pm-grid, .ov-hero, .ops-tiles)';
+let rvObs = null;
+function rvShowAll() { if (rvObs) rvObs.disconnect(); document.querySelectorAll('.rv, .rv-done').forEach((e) => { e.classList.remove('rv', 'rv-in', 'rv-done'); e.style.removeProperty('--rv-d'); }); }
+function rvSetup(sec) {
+  rvShowAll();
+  if (!sec || sec.hidden || cuReduce.matches || !('IntersectionObserver' in window)) return;
+  const vh = window.innerHeight, fold = vh * 0.9, out = [];
+  const visit = (el, depth) => {
+    if (!(el instanceof HTMLElement) || el.classList.contains('ov-bg') || el.offsetParent === null) return;
+    const r = el.getBoundingClientRect(); if (!r.height) return;
+    const kids = [...el.children].filter((c) => c instanceof HTMLElement && c.offsetParent !== null && c.getBoundingClientRect().height > 0);
+    if (depth < 2 && kids.length > 1 && (el.matches(RV_GRID) || r.height > vh * 1.1)) { kids.forEach((c) => visit(c, depth + 1)); return; }
+    if (r.top + window.scrollY > window.scrollY + fold) out.push(el);
+  };
+  [...sec.children].forEach((c) => visit(c, 0));
+  if (!out.length) return;
+  out.forEach((e) => e.classList.add('rv'));
+  rvObs = new IntersectionObserver((es) => {
+    const ins = es.filter((e) => e.isIntersecting).map((e) => e.target).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    ins.forEach((t, i) => { rvObs.unobserve(t); t.style.setProperty('--rv-d', Math.min(i, 5) * 90 + 'ms'); t.classList.add('rv-in');
+      t.addEventListener('transitionend', function f(ev) { if (ev.target !== t || ev.propertyName !== 'opacity') return; t.removeEventListener('transitionend', f); t.classList.add('rv-done'); t.classList.remove('rv', 'rv-in'); t.style.removeProperty('--rv-d'); }); });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
+  out.forEach((e) => rvObs.observe(e));
+}
+// At the very bottom of the page, blocks that cannot pass the reveal line are shown too.
+window.addEventListener('scroll', () => {
+  if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
+  document.querySelectorAll('.rv:not(.rv-in)').forEach((t) => { if (t.getBoundingClientRect().top < window.innerHeight) { rvObs && rvObs.unobserve(t); t.classList.add('rv-in'); } });
+}, { passive: true });
+window.addEventListener('beforeprint', rvShowAll);
 // Tab change: a pill slides to the new tab in that tab's colour, the page enters from the side of the tab
 // it came from, its blocks rise in one after another, and the view returns to the top of the content.
 const tabMotion = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4950,6 +4992,7 @@ let cuFirst = false;
 dash.onData(() => { if (!cuFirst && currentPage !== 'overview') cuFirst = pageCountUp(document.getElementById(currentPage)); });
 const initial = location.hash.slice(1);
 if (pages.includes(OLD_PAGES[initial] || initial)) showPage(initial, false);
+else requestAnimationFrame(() => rvSetup(document.getElementById(currentPage)));
 
 })();</script>
 

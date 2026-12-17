@@ -60,6 +60,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - Thẻ con bên trong (17/12/2026, người dùng yêu cầu mọi thẻ glassy): nhóm bề mặt trung tính (ô EDMS, dòng thời gian, ô tổng hợp Commissioning/ORR, báo cáo VR, bảng…) nhận nền kính `--gl-bg2` + `backdrop-filter`; nhóm có màu ý nghĩa (cảnh báo, ghi chú) giữ màu nền, chỉ thêm hiệu ứng kính. Không ghi đè màu viền trái/trạng thái. Thêm thẻ mới thì thêm lớp vào danh sách `.gl :is(...)` tương ứng.
 - Thẻ có dải tiêu đề `.ops-bcard` + `h2.ops-banner`; đầu trang là hàng ô KPI `.ops-tiles`, dựng bằng `kpiTile()`.
 - Chuyển tab: ô màu trượt `.ops-tab-ind`; trang trượt vào theo hướng di chuyển, các khối hiện lần lượt.
+- Hiện dần khi cuộn (17/12/2026, người dùng yêu cầu, mọi tab kể cả Overview): các khối chính nằm dưới màn hình đầu tiên ẩn mờ, khi cuộn tới thì hiện dần từ mờ sang rõ, nhích lên nhẹ (`rvSetup` gọi trong `showPage` và lúc mở trang; lớp `.rv`/`.rv-in`/`.rv-done`). Khối trong lưới (`RV_GRID`) hiện lần lượt; khối cao hơn màn hình thì hiện từng phần con thay vì cả khối. Tắt khi người xem chọn giảm chuyển động; khi in hoặc đổi tab thì hiện hết. Thêm kiểu lưới mới thì thêm vào `RV_GRID`.
 - Số chạy (count-up): Overview dùng `ovCountUp`; các trang khác dùng `pageCountUp`, chạy khi khối cuộn vào màn hình, thanh và vòng tròn lớn dần, ngày tháng giữ nguyên, khi in thì hiện ngay giá trị cuối.
 - Logo và favicon nhúng base64 trong `build.py`.
 
