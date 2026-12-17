@@ -1390,6 +1390,79 @@
 @media (max-width: 1150px) { .ov-sections { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .ov-hero, .ov-lower { grid-template-columns: 1fr; } .ov-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .ov-sections { grid-template-columns: 1fr; } .ov-panel { padding: 16px; } .ov-bg { inset: -12px -8px; } }
+/* Overview: gas-field globe (table gas_fields). Section colours: a = giant fields, b = new discoveries, c = Viet Nam. */
+.ov-gas { gap: 14px; --gas-a: #D97706; --gas-b: #0E9F6E; --gas-c: #DC2626; }
+:root[data-theme="dark"] .ov-gas { --gas-a: #F5A524; --gas-b: #34D399; --gas-c: #F87171; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ov-gas { --gas-a: #F5A524; --gas-b: #34D399; --gas-c: #F87171; } }
+.ov-gas [data-s="a"] { --c: var(--gas-a); } .ov-gas [data-s="b"] { --c: var(--gas-b); } .ov-gas [data-s="c"] { --c: var(--gas-c); }
+.ov-gas h2 { font-size: 15px; font-weight: 650; margin: 0; }
+.ov-gas-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ov-gas-kpi .k { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 14px; min-width: 0;
+  background: color-mix(in srgb, var(--color-panel) 55%, transparent); border: 1px solid color-mix(in srgb, var(--color-border-line) 70%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 35%, transparent); }
+.ov-gas-kpi .k b { font-family: var(--font-anthropic-serif); font-size: 28px; line-height: 1.1; letter-spacing: -.02em; color: var(--c, var(--color-fg)); }
+.ov-gas-kpi .k span { font-size: 11.5px; color: var(--color-fg-muted); display: flex; align-items: center; gap: 6px; }
+.ov-gas-kpi .k span i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--brand)); flex: none; }
+.ov-gas-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ov-gas-stage { position: relative; display: grid; place-items: center; min-height: 300px; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 68%); }
+.ov-gas-stage canvas { display: block; touch-action: none; cursor: grab; outline: none; border-radius: 18px; }
+.ov-gas-stage canvas.drag { cursor: grabbing; } .ov-gas-stage canvas.pt { cursor: pointer; }
+.ov-gas-stage canvas:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 55%, transparent); }
+.ov-gas-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.ov-gas-zoom button, .ov-gas-info .x { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; cursor: pointer; font: 600 16px/1 var(--font-anthropic-sans); color: var(--color-fg);
+  background: color-mix(in srgb, var(--color-panel) 60%, transparent); border: 1px solid color-mix(in srgb, var(--color-border-line) 80%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background var(--cds-dur-slow), transform var(--cds-dur-slow); }
+.ov-gas-zoom button:hover, .ov-gas-info .x:hover { background: color-mix(in srgb, var(--brand) 14%, var(--color-panel)); transform: translateY(-1px); }
+.ov-gas-zoom svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ov-gas-hint { position: absolute; left: 12px; top: 12px; font-size: 11px; color: var(--color-fg-muted); padding: 3px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--color-panel) 55%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none; max-width: calc(100% - 70px); }
+.ov-gas-tip { position: absolute; z-index: 2; pointer-events: none; min-width: 150px; max-width: 240px; padding: 7px 10px; border-radius: 10px; font-size: 12px; line-height: 1.4;
+  background: color-mix(in srgb, var(--color-panel) 88%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--color-border-line)); box-shadow: 0 10px 24px -12px rgba(15, 23, 42, .45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transform: translate(-50%, calc(-100% - 12px)); opacity: 0; transition: opacity .15s; }
+.ov-gas-tip.on { opacity: 1; }
+.ov-gas-tip b { color: var(--c); margin-right: 6px; } .ov-gas-tip span { display: block; color: var(--color-fg-muted); font-size: 11.5px; }
+.ov-gas-info { position: absolute; left: 10px; bottom: 10px; z-index: 1; width: min(300px, calc(100% - 20px)); padding: 12px 14px; border-radius: 16px;
+  background: color-mix(in srgb, var(--color-panel) 78%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--color-border-line));
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 40%, transparent), 0 18px 36px -22px rgba(15, 23, 42, .5);
+  animation: ov-in .35s cubic-bezier(.2, .7, .2, 1) both; }
+.ov-gas-info[hidden] { display: none; }
+.ov-gas-info .hd { display: flex; align-items: center; gap: 8px; }
+.ov-gas-info .rf { font-size: 11px; font-weight: 700; color: var(--c); padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.ov-gas-info .sc { font-size: 11px; color: var(--color-fg-muted); flex: 1; min-width: 0; }
+.ov-gas-info .x { width: 26px; height: 26px; font-size: 15px; }
+.ov-gas-info h4 { margin: 8px 0 6px; font-size: 14px; font-weight: 650; }
+.ov-gas-info dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; font-size: 12px; }
+.ov-gas-info dt { color: var(--color-fg-muted); } .ov-gas-info dd { margin: 0; font-weight: 600; }
+.ov-gas-info .ap { margin: 8px 0 0; font-size: 11px; color: var(--color-fg-muted); padding-left: 8px; border-left: 2px solid var(--c); }
+.ov-gas-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ov-gas-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ov-gas-chips button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; cursor: pointer; font: 600 12px/1.4 var(--font-anthropic-sans); color: var(--color-fg);
+  background: color-mix(in srgb, var(--color-panel) 55%, transparent); border: 1px solid color-mix(in srgb, var(--color-border-line) 80%, transparent); transition: background var(--cds-dur-slow), border-color var(--cds-dur-slow); }
+.ov-gas-chips button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--brand)); }
+.ov-gas-chips button small { font-weight: 500; color: var(--color-fg-muted); }
+.ov-gas-chips button[aria-pressed="true"] { background: color-mix(in srgb, var(--c, var(--brand)) 15%, var(--color-panel)); border-color: color-mix(in srgb, var(--c, var(--brand)) 55%, transparent); }
+.ov-gas-list { max-height: var(--gas-h, 460px); overflow: auto; padding-right: 4px; scrollbar-width: thin; display: flex; flex-direction: column; gap: 2px; }
+.ov-gas-list h3 { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0 2px; padding: 5px 8px; border-radius: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--c); background: color-mix(in srgb, var(--color-panel) 97%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ov-gas-list h3:first-child { margin-top: 0; }
+.ov-gas-list h3 small { font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--color-fg-muted); text-transform: none; }
+.ov-gas-list button { display: grid; grid-template-columns: 10px 2.5rem minmax(0, 1fr); gap: 2px 8px; align-items: start; width: 100%; padding: 7px 8px; border-radius: 10px; cursor: pointer;
+  text-align: left; font: inherit; color: inherit; background: none; border: 1px solid transparent; transition: background var(--cds-dur-slow), border-color var(--cds-dur-slow); }
+.ov-gas-list button:hover, .ov-gas-list button:focus-visible, .ov-gas-list button.on { background: color-mix(in srgb, var(--c) 10%, transparent); border-color: color-mix(in srgb, var(--c) 35%, transparent); outline: none; }
+.ov-gas-list button i { width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: var(--c); }
+.ov-gas-list button i.ap { background: color-mix(in srgb, var(--c) 25%, transparent); box-shadow: inset 0 0 0 2px var(--c); }
+.ov-gas-list .r { font-size: 11.5px; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.ov-gas-list .l { font-size: 12.5px; font-weight: 600; min-width: 0; }
+.ov-gas-list .l span { display: block; font-size: 11.5px; font-weight: 400; color: var(--color-fg-muted); }
+.ov-gas-lg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: var(--color-fg-muted); align-items: center; }
+.ov-gas-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.ov-gas-lg i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--color-fg-muted)); }
+.ov-gas-lg i.ap { background: transparent; box-shadow: inset 0 0 0 2px var(--color-fg-muted); }
+.ov-gas-lg i.ex { background: var(--color-fg-muted); }
+.ov-gas-foot { font-size: 11px; line-height: 1.5; color: var(--color-fg-muted); margin: 0; }
+@media (max-width: 560px) { .ov-gas-info { position: relative; left: auto; bottom: auto; width: auto; justify-self: stretch; margin: 0 8px 8px; } }
+@media (max-width: 860px) { .ov-gas-body { grid-template-columns: 1fr; } .ov-gas-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ov-gas-list { max-height: 340px; } }
+@media print { .ov-gas-zoom, .ov-gas-hint, .ov-gas-tip { display: none; } .ov-gas-list { max-height: none; overflow: visible; } }
 /* Tab change: sliding pill and page entrance */
 .ops-tabs.has-ind { position: sticky; }
 .ops-tab-ind { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: var(--cds-radius); z-index: 0; pointer-events: none;
@@ -1579,6 +1652,32 @@
         <p class="ops-note">Plan dates from the milestones table. Dates still to be confirmed show as TBC.</p>
         <ol class="ops-ms" id="milestones" data-source="milestones"></ol>
       </div>
+    </div>
+    <div class="ov-glass ov-panel ov-reveal ov-gas" id="card-gasmap" style="--i:15" data-source="gas_fields">
+      <div class="ops-cardhead"><div><h2>Major gas fields of the world</h2>
+        <p class="ops-note">Giant gas fields, new gas discoveries 2025–2026 and the main gas fields of Viet Nam. Each dot marks the field area; coordinates are approximate.</p></div>
+        <span class="ops-count-pill" id="gas-count">—</span></div>
+      <div class="ov-gas-kpi" id="gas-kpi"></div>
+      <div class="ov-gas-body">
+        <div class="ov-gas-stage" id="gas-stage">
+          <canvas id="gas-globe" tabindex="0" role="img" aria-label="Interactive globe of major gas fields. Drag or use the arrow keys to rotate; plus and minus keys zoom."></canvas>
+          <span class="ov-gas-hint">Drag to rotate · select a field to fly to it</span>
+          <div class="ov-gas-zoom">
+            <button type="button" id="gas-zin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" id="gas-zout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+            <button type="button" id="gas-reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+          </div>
+          <div class="ov-gas-tip" id="gas-tip" role="presentation"></div>
+          <div class="ov-gas-info" id="gas-info" aria-live="polite" hidden></div>
+        </div>
+        <div class="ov-gas-side">
+          <div class="ov-gas-chips" id="gas-chips" role="group" aria-label="Filter by group"></div>
+          <div class="ov-gas-list" id="gas-list"></div>
+        </div>
+      </div>
+      <div class="ov-gas-lg"><span data-s="a"><i></i>Giant gas fields</span><span data-s="b"><i></i>New gas discoveries 2025–2026</span><span data-s="c"><i></i>Viet Nam</span><span><i class="ex"></i>Published coordinates</span><span><i class="ap"></i>Approximate location</span></div>
+      <p class="ov-gas-foot" data-vi="Đọc số liệu: 1 tcm = 1.000 tỷ m³ (bcm); 1 Tcf ≈ 28,3 bcm. Trữ lượng giữa các nguồn chênh lệch do khác cách tính (tại chỗ hay thu hồi được, ban đầu hay còn lại). Các số đánh dấu ✱ là ước tính tổng hợp từ nhiều nguồn công khai, cần đối chiếu tài liệu gốc trước khi dùng chính thức. Các điểm ghi “vị trí ước lượng” chưa có toạ độ công bố: chấm được đặt ở khu vực, lô hoặc bể chứa tương ứng. Toạ độ chỉ gần đúng, không dùng cho mục đích kỹ thuật hay định vị công trình. Dữ liệu cập nhật đến 17/12/2026.">Reading the figures: 1 tcm = 1,000 billion m³ (bcm); 1 Tcf ≈ 28.3 bcm. Reserve figures differ between sources because they are calculated on different bases (in place or recoverable, initial or remaining). Figures marked ✱ are estimates compiled from several public sources and must be checked against the original documents before official use. Points marked as approximate have no published coordinates: the dot is placed in the corresponding area, block or basin. Coordinates are approximate and are not to be used for engineering purposes or facility positioning. Data as of 17 Dec 2026.</p>
+      <p class="ov-gas-foot" data-vi="Nguồn chính: WorldAtlas, Wikipedia (List of natural gas fields), Offshore Technology, Offshore Magazine (Top 5 discoveries of 2026), World Oil, Rigzone, Enerdata, OGJ, Equinor, Wood Mackenzie, Oilprice.com, Irrawaddy. Ranh giới quốc gia trên quả địa cầu: Natural Earth (world-atlas 110m).">Main sources: WorldAtlas, Wikipedia (List of natural gas fields), Offshore Technology, Offshore Magazine (Top 5 discoveries of 2026), World Oil, Rigzone, Enerdata, OGJ, Equinor, Wood Mackenzie, Oilprice.com, Irrawaddy. Country boundaries on the globe: Natural Earth (world-atlas 110m).</p>
     </div>
   </section>
 
@@ -4984,7 +5083,7 @@ const ovReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion:
 function ovCountUp(root, ms = 1400) {
   if (ovReduce.matches || !root) return;
   const nodes = [];
-  root.querySelectorAll('.ov-bignum, .ov-sum b, .ov-sec .big').forEach((el) => {
+  root.querySelectorAll('.ov-bignum, .ov-sum b, .ov-sec .big, .ov-gas-kpi b').forEach((el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
     while ((n = w.nextNode())) if (/\d/.test(n.nodeValue)) nodes.push({ n, text: n.nodeValue });
   });
@@ -5138,6 +5237,242 @@ window.addEventListener('afterprint', () => { if (printPage) goTab(printPage); }
 </script>
 
 <script>
+// Overview: interactive globe of major gas fields (table gas_fields). Drawn on a canvas with d3's orthographic
+// projection; country outlines come from assets/world-110m.json (Natural Earth via world-atlas, decoded below).
+// Drag to rotate (with inertia), slow auto-rotation when idle, zoom buttons, keyboard, fly-to from the list.
+(function () {
+  const H = window.opsH, L = dash.L, D = dash.D;
+  const card = document.getElementById('card-gasmap'); if (!card) return;
+  const stage = document.getElementById('gas-stage'), cv = document.getElementById('gas-globe'), ctx = cv.getContext('2d');
+  const tip = document.getElementById('gas-tip'), info = document.getElementById('gas-info'), list = document.getElementById('gas-list');
+  const chips = document.getElementById('gas-chips'), kpi = document.getElementById('gas-kpi');
+  const SEC = { a: ['Giant gas fields', L('Giant gas fields', 'Các mỏ khí khổng lồ')], b: ['New gas discoveries 2025–2026', L('New gas discoveries 2025–2026', 'Phát hiện khí mới 2025–2026')], c: ['Viet Nam', L('Viet Nam', 'Việt Nam')] };
+  const secOf = (r) => (Object.keys(SEC).find((k) => SEC[k][0] === r.section) || 'a');
+  const secName = (r) => (SEC[secOf(r)][0] === r.section ? SEC[secOf(r)][1] : D(r.section || ''));
+  const loc = (r) => (dash.lang === 'vi' && r.location_vi) || r.location || '—';
+  const res = (r) => (dash.lang === 'vi' && r.reserves_vi) || r.reserves || '—';
+  const fmtC = (v, p, n) => d3.format('.2f')(Math.abs(v)) + '° ' + (v >= 0 ? p : n);
+  const coord = (r) => fmtC(r.lat, L('N', 'B'), L('S', 'N')) + ', ' + fmtC(r.lon, L('E', 'Đ'), L('W', 'T'));
+  const reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : darkMq.matches; };
+  const HOME = [-80, -24];
+  let rows = [], shown = [], world = null, filter = 'all', sel = null, hover = null, pts = [];
+  let rot = HOME.slice(), k = 1, W = 420, R = 190, vel = [0, 0], drag = null, lastAct = 0, fly = null, visible = false, raf = 0, tPrev = 0, pal = {};
+  const proj = d3.geoOrthographic().clipAngle(90).precision(0.3);
+  const path = d3.geoPath(proj, ctx), grat = d3.geoGraticule10(), sphere = { type: 'Sphere' };
+  const clampLat = (v) => Math.max(-85, Math.min(85, v));
+
+  // TopoJSON -> GeoJSON (Polygon and MultiPolygon only), so no extra library is needed.
+  function topo(t, o) {
+    const tf = t.transform;
+    const arcs = t.arcs.map((a) => { let x = 0, y = 0; return a.map((p) => (tf ? (x += p[0], y += p[1], [x * tf.scale[0] + tf.translate[0], y * tf.scale[1] + tf.translate[1]]) : p)); });
+    const arc = (i) => (i < 0 ? arcs[~i].slice().reverse() : arcs[i]);
+    const ring = (ids) => { const c = []; ids.forEach((i, j) => { const a = arc(i); c.push(...(j ? a.slice(1) : a)); }); return c; };
+    const geom = (g) => (g.type === 'Polygon' ? { type: 'Polygon', coordinates: g.arcs.map(ring) } : g.type === 'MultiPolygon' ? { type: 'MultiPolygon', coordinates: g.arcs.map((p) => p.map(ring)) } : null);
+    return { type: 'FeatureCollection', features: o.geometries.map((g) => ({ type: 'Feature', properties: g.properties || {}, geometry: geom(g) })).filter((f) => f.geometry) };
+  }
+
+  function readPal() {
+    const cs = getComputedStyle(card), g = (n) => cs.getPropertyValue(n).trim(), dk = isDark();
+    pal = { a: g('--gas-a'), b: g('--gas-b'), c: g('--gas-c'), dk,
+      oc0: dk ? '#1b4a78' : '#6fb6ee', oc1: dk ? '#0a2340' : '#2b6cb3', oc2: dk ? '#04101f' : '#123f74',
+      land: dk ? '#3a5a78' : '#f3efe4', landLine: dk ? 'rgba(190,220,255,.28)' : 'rgba(40,70,100,.35)',
+      grat: dk ? 'rgba(160,200,255,.10)' : 'rgba(255,255,255,.22)', atm: dk ? '90,160,255' : '80,150,240', label: dk ? '#e8eef6' : '#0f2135', halo: dk ? '#071425' : '#ffffff' };
+  }
+
+  function draw(now) {
+    const dpr = window.devicePixelRatio || 1, c = ctx, cx = W / 2, cy = W / 2, r = R * k;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, W);
+    rot[0] = ((rot[0] + 540) % 360) - 180;
+    proj.scale(r).translate([cx, cy]).rotate(rot);
+    // atmosphere glow
+    let g = c.createRadialGradient(cx, cy, r * 0.96, cx, cy, r * 1.14);
+    g.addColorStop(0, `rgba(${pal.atm},.45)`); g.addColorStop(0.45, `rgba(${pal.atm},.14)`); g.addColorStop(1, `rgba(${pal.atm},0)`);
+    c.fillStyle = g; c.beginPath(); c.arc(cx, cy, r * 1.14, 0, 2 * Math.PI); c.fill();
+    // ocean
+    g = c.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.05, cx, cy, r * 1.05);
+    g.addColorStop(0, pal.oc0); g.addColorStop(0.55, pal.oc1); g.addColorStop(1, pal.oc2);
+    c.beginPath(); path(sphere); c.fillStyle = g; c.fill();
+    c.beginPath(); path(grat); c.strokeStyle = pal.grat; c.lineWidth = 0.7; c.stroke();
+    if (world) { c.beginPath(); path(world); c.fillStyle = pal.land; c.fill(); c.strokeStyle = pal.landLine; c.lineWidth = 0.6; c.stroke(); }
+    // shading (night side) and specular highlight
+    g = c.createRadialGradient(cx - r * 0.3, cy - r * 0.35, r * 0.2, cx, cy, r * 1.02);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.7, 'rgba(0,10,30,.10)'); g.addColorStop(1, pal.dk ? 'rgba(0,5,15,.55)' : 'rgba(5,25,60,.38)');
+    c.beginPath(); path(sphere); c.fillStyle = g; c.fill();
+    g = c.createRadialGradient(cx - r * 0.4, cy - r * 0.45, 0, cx - r * 0.4, cy - r * 0.45, r * 0.6);
+    g.addColorStop(0, 'rgba(255,255,255,.30)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.beginPath(); path(sphere); c.fillStyle = g; c.fill();
+    c.beginPath(); path(sphere); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1; c.stroke();
+    // field dots: only the front hemisphere; they fade out near the rim
+    const centre = [-rot[0], -rot[1]], rd = Math.min(7, 4 * Math.sqrt(k)), labels = k >= 1.8;
+    pts = [];
+    shown.forEach((f) => {
+      const d = d3.geoDistance([f.lon, f.lat], centre); if (d > Math.PI / 2 - 0.01) return;
+      const p = proj([f.lon, f.lat]); if (!p) return;
+      const a = Math.min(1, (Math.PI / 2 - d) / 0.22), col = pal[secOf(f)], on = f === sel, hv = f === hover;
+      pts.push({ f, x: p[0], y: p[1] });
+      c.globalAlpha = a;
+      if (on) { const ph = ((now || 0) % 1800) / 1800; c.beginPath(); c.arc(p[0], p[1], rd + 2 + ph * 14, 0, 2 * Math.PI); c.strokeStyle = col; c.lineWidth = 2; c.globalAlpha = a * (1 - ph); c.stroke(); c.globalAlpha = a; }
+      const rr = rd + (on || hv ? 2 : 0);
+      c.shadowColor = col; c.shadowBlur = on || hv ? 14 : 6;
+      c.beginPath(); c.arc(p[0], p[1], rr, 0, 2 * Math.PI);
+      if (f.approx) { c.fillStyle = col + '55'; c.fill(); c.shadowBlur = 0; c.lineWidth = 2; c.strokeStyle = col; c.stroke(); }
+      else { c.fillStyle = col; c.fill(); c.shadowBlur = 0; c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.9)'; c.stroke(); }
+      if (labels || on) { c.font = '600 10.5px system-ui, sans-serif'; c.lineWidth = 3; c.strokeStyle = pal.halo; c.fillStyle = pal.label; c.strokeText(f.ref, p[0] + rr + 3, p[1] + 3.5); c.fillText(f.ref, p[0] + rr + 3, p[1] + 3.5); }
+      c.globalAlpha = 1;
+    });
+  }
+
+  function frame(now) {
+    raf = 0;
+    const dt = tPrev ? Math.min(64, now - tPrev) : 16; tPrev = now;
+    let go = false;
+    if (fly) { const p = fly.ms ? Math.min(1, (now - fly.t0) / fly.ms) : 1, e = d3.easeCubicInOut(p); rot = fly.ir(e); k = fly.ik(e); if (p >= 1) fly = null; go = true; }
+    else if (!drag && (Math.abs(vel[0]) > 0.005 || Math.abs(vel[1]) > 0.005)) {
+      rot = [rot[0] + vel[0] * dt / 16, clampLat(rot[1] + vel[1] * dt / 16)]; const f = Math.pow(0.93, dt / 16); vel = [vel[0] * f, vel[1] * f]; go = true;
+    } else if (!drag && !hover && !sel && !reduce.matches) { if (now - lastAct > 2500) rot = [rot[0] + 0.005 * dt, rot[1]]; go = true; }
+    if (sel && !reduce.matches) go = true;
+    draw(now);
+    if (go && visible) raf = requestAnimationFrame(frame); else tPrev = 0;
+  }
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+  const touch = () => { lastAct = performance.now(); };
+
+  function flyTo(rTo, kTo) {
+    let d = rTo[0] - rot[0]; d = ((d + 540) % 360) - 180;
+    const to = [rot[0] + d, clampLat(rTo[1])], dist = Math.hypot(d, to[1] - rot[1]);
+    fly = { t0: performance.now(), ms: reduce.matches ? 0 : Math.min(1600, 500 + dist * 6), ir: d3.interpolate(rot.slice(), to), ik: d3.interpolateNumber(k, kTo) };
+    vel = [0, 0]; touch(); kick(); if (!visible) draw(0);
+  }
+  const zoom = (f) => { const kt = Math.max(0.8, Math.min(4, (fly ? fly.ik(1) : k) * f)); flyTo(fly ? fly.ir(1) : rot, kt); };
+
+  function select(f, from) {
+    sel = f; hover = null; tip.classList.remove('on');
+    list.querySelectorAll('button').forEach((b) => b.classList.toggle('on', f && b.dataset.ref === f.ref));
+    if (!f) { info.hidden = true; touch(); kick(); return; }
+    info.dataset.s = secOf(f);
+    const hd = H.el('div', 'hd'), x = H.el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', L('Close', 'Đóng')); x.addEventListener('click', () => select(null));
+    hd.append(H.el('span', 'rf', f.ref), H.el('span', 'sc', secName(f)), x);
+    const dl = H.el('dl'); [[L('Reserves / scale', 'Trữ lượng / quy mô'), res(f)], [L('Coordinates', 'Toạ độ'), coord(f)]].forEach(([a, b]) => dl.append(H.el('dt', null, a), H.el('dd', null, b)));
+    info.replaceChildren(hd, H.el('h4', null, loc(f)), dl);
+    if (f.approx) info.append(H.el('p', 'ap', L('Approximate location: no published coordinates; the dot is placed in the corresponding area, block or basin.', 'Vị trí ước lượng: chưa có toạ độ công bố; chấm được đặt ở khu vực, lô hoặc bể chứa tương ứng.')));
+    info.hidden = false;
+    if (from === 'globe') list.querySelector(`button[data-ref="${CSS.escape(f.ref)}"]`)?.scrollIntoView({ block: 'nearest' });
+    flyTo([-f.lon, -f.lat], Math.max(k, 1.5));
+  }
+
+  function hit(x, y) {
+    let best = null, bd = 14 * 14;
+    pts.forEach((p) => { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p; } });
+    return best;
+  }
+  function showTip(p) {
+    if (!p) { tip.classList.remove('on'); return; }
+    tip.dataset.s = secOf(p.f);
+    const b = H.el('b', null, p.f.ref); tip.replaceChildren(b, document.createTextNode(loc(p.f)), H.el('span', null, res(p.f)));
+    const ox = cv.offsetLeft, oy = cv.offsetTop, sw = stage.clientWidth;
+    tip.style.left = Math.max(90, Math.min(sw - 90, ox + p.x)) + 'px'; tip.style.top = (oy + p.y) + 'px'; tip.classList.add('on');
+  }
+  const local = (e) => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+
+  cv.addEventListener('pointerdown', (e) => {
+    cv.setPointerCapture(e.pointerId); const [x, y] = local(e);
+    drag = { x, y, x0: x, y0: y, t: performance.now() }; vel = [0, 0]; fly = null; cv.classList.add('drag'); touch(); kick();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    const [x, y] = local(e);
+    if (drag) {
+      const now = performance.now(), dx = x - drag.x, dy = y - drag.y, s = 57.3 / (R * k) * 0.95, dtt = Math.max(8, now - drag.t);
+      rot = [rot[0] + dx * s, clampLat(rot[1] - dy * s)]; vel = [dx * s * 16 / dtt, -dy * s * 16 / dtt];
+      drag.x = x; drag.y = y; drag.t = now; tip.classList.remove('on'); touch(); if (!raf) draw(now); kick(); return;
+    }
+    const p = hit(x, y), nh = p ? p.f : null;
+    if (nh !== hover) { hover = nh; cv.classList.toggle('pt', !!p); kick(); if (!raf) draw(performance.now()); }
+    showTip(p);
+  });
+  const end = (e) => {
+    if (!drag) return;
+    const [x, y] = local(e), moved = Math.hypot(x - drag.x0, y - drag.y0);
+    if (performance.now() - drag.t > 90) vel = [0, 0];
+    drag = null; cv.classList.remove('drag'); touch();
+    if (moved < 5) { const p = hit(x, y); select(p ? p.f : null, 'globe'); }
+    kick();
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', () => { if (!drag) { hover = null; tip.classList.remove('on'); cv.classList.remove('pt'); touch(); kick(); } });
+  cv.addEventListener('keydown', (e) => {
+    const m = { ArrowLeft: [15, 0], ArrowRight: [-15, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+    if (m) { e.preventDefault(); const b = fly ? fly.ir(1) : rot; flyTo([b[0] + m[0], b[1] + m[1]], fly ? fly.ik(1) : k); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoom(1.35); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoom(1 / 1.35); }
+    else if (e.key === 'Escape') select(null);
+  });
+  document.getElementById('gas-zin').addEventListener('click', () => zoom(1.35));
+  document.getElementById('gas-zout').addEventListener('click', () => zoom(1 / 1.35));
+  document.getElementById('gas-reset').addEventListener('click', () => { select(null); flyTo(HOME, 1); });
+
+  function size() {
+    const w = Math.max(240, Math.min(stage.clientWidth || 420, 560));
+    if (Math.abs(w - W) < 2 && cv.width) return;
+    const dpr = window.devicePixelRatio || 1; W = w; R = W / 2 / 1.12;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); cv.style.width = W + 'px'; cv.style.height = W + 'px';
+    card.style.setProperty('--gas-h', W + 'px'); draw(performance.now());
+  }
+  if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
+  new IntersectionObserver((es) => { visible = es.some((x) => x.isIntersecting); if (visible) { size(); kick(); } }).observe(cv);
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden && cv.offsetParent !== null; kick(); });
+  new MutationObserver(() => { readPal(); draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  darkMq.addEventListener('change', () => { readPal(); draw(performance.now()); });
+
+  function setFilter(v) {
+    filter = v; shown = rows.filter((r) => v === 'all' || secOf(r) === v);
+    chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === v)));
+    list.querySelectorAll('[data-s]').forEach((n) => (n.hidden = v !== 'all' && n.dataset.s !== v));
+    if (sel && !shown.includes(sel)) select(null);
+    touch(); kick(); draw(performance.now());
+  }
+
+  function render() {
+    const d = dash.data('gas_fields'), pill = document.getElementById('gas-count');
+    if (d.status !== 'ok') { [kpi, list].forEach((el) => el.replaceChildren(H.el('div', 'ops-empty', d.status === 'loading' ? '…' : L('Failed to load', 'Không tải được dữ liệu')))); pill.textContent = '—'; return; }
+    rows = d.data.filter((r) => r.lat != null && r.lon != null).sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
+    const by = { a: [], b: [], c: [] }; rows.forEach((r) => by[secOf(r)].push(r));
+    pill.textContent = rows.length + L(' points', ' điểm');
+    const tile = (n, label, s) => { const t = H.el('div', 'k'); if (s) t.dataset.s = s; const sp = H.el('span'); if (s) sp.append(H.el('i')); sp.append(label); t.append(H.el('b', null, String(n)), sp); return t; };
+    kpi.replaceChildren(tile(rows.length, L('Points on the map', 'Điểm trên bản đồ')), tile(by.a.length, L('Giant fields and major gas areas', 'Mỏ khổng lồ & vùng khí lớn'), 'a'),
+      tile(by.b.length, L('Discoveries 2025–2026', 'Phát hiện 2025–2026'), 'b'), tile(by.c.length, L('Viet Nam fields and field clusters', 'Mỏ/cụm mỏ Việt Nam'), 'c'));
+    const chip = (v, label, n) => { const b = H.el('button'); b.type = 'button'; b.dataset.f = v; if (v !== 'all') { b.dataset.s = v; b.append(H.el('i')); } b.append(label, ' ', H.el('small', null, String(n))); b.addEventListener('click', () => setFilter(v)); return b; };
+    chips.replaceChildren(chip('all', L('All', 'Tất cả'), rows.length), ...Object.keys(SEC).filter((s) => by[s].length).map((s) => chip(s, SEC[s][1], by[s].length)));
+    const out = [];
+    Object.keys(SEC).forEach((s) => {
+      if (!by[s].length) return;
+      const h = H.el('h3'); h.dataset.s = s; h.append(SEC[s][1], H.el('small', null, String(by[s].length))); out.push(h);
+      by[s].forEach((r) => {
+        const b = H.el('button'); b.type = 'button'; b.dataset.s = s; b.dataset.ref = r.ref;
+        const i = H.el('i'); if (r.approx) i.className = 'ap';
+        const l = H.el('span', 'l', loc(r)); l.append(H.el('span', null, res(r)));
+        b.append(i, H.el('span', 'r', r.ref), l);
+        b.title = r.approx ? L('Approximate location', 'Vị trí ước lượng') : coord(r);
+        b.addEventListener('click', () => select(r, 'list'));
+        b.addEventListener('mouseenter', () => { hover = r; touch(); kick(); if (!raf) draw(performance.now()); });
+        b.addEventListener('mouseleave', () => { hover = null; touch(); kick(); });
+        out.push(b);
+      });
+    });
+    list.replaceChildren(...out);
+    if (sel) sel = rows.find((r) => r.ref === sel.ref) || null;
+    setFilter(filter);
+    if (sel) select(sel);
+  }
+
+  readPal();
+  fetch('assets/world-110m.json').then((r) => (r.ok ? r.json() : null)).then((t) => { if (t && t.objects && t.objects.countries) { world = topo(t, t.objects.countries); draw(performance.now()); kick(); } }).catch(() => {});
+  dash.onData(render);
+})();
+</script>
+
+<script>
 // Changes: compares every row of every table with the copy saved at the end of an earlier day.
 // Rows are matched on the columns that identify them (the same keys api/rollover uses).
 const H = window.opsH, L = dash.L, D = dash.D;
@@ -5154,7 +5489,7 @@ const AREAS = [ // [table, area title EN, VI, tab]
   ['pr_pipeline', 'PRs in progress', 'PR đang xử lý', 'contracts'], ['packages_no_pr', 'Packages without PR', 'Gói chưa có PR', 'contracts'], ['cmms', 'CMMS', 'CMMS', 'apps'],
   ['edms_reports', 'EDMS Portal weekly reports', 'Báo cáo tuần EDMS Portal', 'apps'], ['edms_schedule', 'EDMS Portal schedule', 'Lịch dự án EDMS Portal', 'apps'], ['edms_activities', 'EDMS Portal weekly activities', 'Hoạt động tuần EDMS Portal', 'apps'], ['aims_schedule', 'AIMS project schedule', 'Lịch dự án AIMS', 'apps'],
   ['workstreams', 'Workstreams', 'Trạng thái công việc', 'apps'], ['permits', 'Permits', 'Giấy phép', 'permits'], ['tender_schedule', 'Tender schedule', 'Tiến độ đấu thầu', 'logistics'],
-  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['preservation_failures', 'Preservation failures', 'Preservation failures', 'startup'], ['construction_certs', 'Construction certificates', 'Chứng nhận thi công', 'permits'], ['construction_cert_notes', 'Construction certificate conditions', 'Điều kiện chứng nhận thi công', 'permits'], ['pressure_vessels', 'Pressure vessel operation licences', 'Giấy phép vận hành bình áp lực', 'permits'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
+  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['preservation_failures', 'Preservation failures', 'Preservation failures', 'startup'], ['construction_certs', 'Construction certificates', 'Chứng nhận thi công', 'permits'], ['construction_cert_notes', 'Construction certificate conditions', 'Điều kiện chứng nhận thi công', 'permits'], ['pressure_vessels', 'Pressure vessel operation licences', 'Giấy phép vận hành bình áp lực', 'permits'], ['gas_fields', 'Major gas fields of the world', 'Các mỏ khí lớn trên thế giới', 'overview'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
 ];
 const KEYS = {
   manpower: ['month'], orr_curve: ['month'], startup_sequence: ['step'], procedures: ['id'], orr_elements: ['code'], orr_groups: ['group'],
@@ -5162,7 +5497,7 @@ const KEYS = {
   precom_plan: ['activity'], cbta: ['platform', 'team'], mandatory: ['team'], staffing: ['group'], manpower_groups: ['group', 'month'], cmms: ['package'],
   workstreams: ['area', 'item'], permits: ['team', 'permit', 'facility', 'description'], tender_schedule: ['package', 'no'], readiness: ['area'], milestones: ['milestone'],
   hse_matrix: ['course'], cbta_modules: ['platform', 'team', 'no'], orr_team_plan: ['team', 'month'], orr_departments: ['department', 'month'], orr_risks: ['item'], contract_packages: ['package'],
-  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'], construction_certs: ['doc_no'], construction_cert_notes: ['ref'], pressure_vessels: ['seq'],
+  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'], construction_certs: ['doc_no'], construction_cert_notes: ['ref'], pressure_vessels: ['seq'], gas_fields: ['ref'],
 };
 const FIELDS = {
   raised: ['Raised', 'Đã raise'], closed: ['Closed', 'Đã đóng'], total_plan: ['Total plan', 'KH tổng'], total_actual: ['Total actual', 'TT tổng'], onshore_plan: ['Onshore plan', 'KH trên bờ'], onshore_actual: ['Onshore actual', 'TT trên bờ'],
@@ -5199,7 +5534,7 @@ const rowLabel = {
   orr_departments: (r) => `${r.department}${r.month ? ' · ' + H.fmtMonth(H.month(r.month)) : ''}`,
   orr_risks: (r) => `${r.item}. ${r.activity || ''}`,
   contract_packages: (r) => `${r.package} · ${r.current_status || ''}`,
-  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`, preservation_failures: (r) => `${r.platform} · trip ${r.trip}`, construction_certs: (r) => r.doc_no, construction_cert_notes: (r) => `${r.ref} ${r.topic}`, pressure_vessels: (r) => `${r.seq} ${r.equipment}`,
+  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`, preservation_failures: (r) => `${r.platform} · trip ${r.trip}`, construction_certs: (r) => r.doc_no, construction_cert_notes: (r) => `${r.ref} ${r.topic}`, pressure_vessels: (r) => `${r.seq} ${r.equipment}`, gas_fields: (r) => `${r.ref} ${r.location}`,
 };
 const label = (t, r) => (rowLabel[t] ? rowLabel[t](r) : String(r[KEYS[t][0]] ?? '—'));
 const fieldName = (f) => (FIELDS[f] ? L(FIELDS[f][0], FIELDS[f][1]) : f);

@@ -142,5 +142,9 @@
  "pressure_vessels": {
   "database": "439522d7e51f8194a5a2c73c349d834b",
   "data_source": "439522d7-e51f-8167-8196-000bc1160fdc"
+ },
+ "gas_fields": {
+  "database": "439522d7e51f81ff9d4ddccb713acb8a",
+  "data_source": "439522d7-e51f-81d3-9749-000ba414d829"
  }
 }

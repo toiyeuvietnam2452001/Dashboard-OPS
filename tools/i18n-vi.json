@@ -321,7 +321,20 @@
   "Pressure vessel operation licences": "Giấy phép vận hành bình áp lực",
   "List": "Danh sách",
   "Expand all": "Mở tất cả",
-  "Overall % complete on the cover page of each weekly report, in report order.": "Tiến độ tổng (% hoàn thành) ghi ở trang bìa của từng báo cáo tuần, theo thứ tự báo cáo."
+  "Overall % complete on the cover page of each weekly report, in report order.": "Tiến độ tổng (% hoàn thành) ghi ở trang bìa của từng báo cáo tuần, theo thứ tự báo cáo.",
+  "Major gas fields of the world": "Các mỏ khí lớn trên thế giới",
+  "Giant gas fields, new gas discoveries 2025–2026 and the main gas fields of Viet Nam. Each dot marks the field area; coordinates are approximate.": "Các mỏ khí khổng lồ, các phát hiện khí mới 2025–2026 và các mỏ khí chính của Việt Nam. Mỗi chấm đặt ở khu vực mỏ, toạ độ chỉ gần đúng.",
+  "Drag to rotate · select a field to fly to it": "Kéo để xoay · chọn một mỏ để bay tới",
+  "Zoom in": "Phóng to",
+  "Zoom out": "Thu nhỏ",
+  "Reset view": "Về góc nhìn ban đầu",
+  "Interactive globe of major gas fields. Drag or use the arrow keys to rotate; plus and minus keys zoom.": "Quả địa cầu tương tác các mỏ khí lớn. Kéo hoặc dùng phím mũi tên để xoay; phím cộng và trừ để phóng to, thu nhỏ.",
+  "Filter by group": "Lọc theo nhóm",
+  "Giant gas fields": "Các mỏ khí khổng lồ",
+  "New gas discoveries 2025–2026": "Phát hiện khí mới 2025–2026",
+  "Viet Nam": "Việt Nam",
+  "Published coordinates": "Có toạ độ công bố",
+  "Approximate location": "Vị trí ước lượng"
  },
  "data": {
   "Manpower": "Nhân sự",
@@ -418,6 +431,9 @@
   "Seastate for jacket on-bottom condition": "Trạng thái biển khi chân đế đặt đáy",
   "Vietnam Register position on ship collision": "Ý kiến của Đăng kiểm Việt Nam về va chạm tàu",
   "Contractor": "Nhà thầu",
-  "Other: PQPOC": "Khác: PQPOC"
+  "Other: PQPOC": "Khác: PQPOC",
+  "Giant gas fields": "Các mỏ khí khổng lồ",
+  "New gas discoveries 2025–2026": "Phát hiện khí mới 2025–2026",
+  "Viet Nam": "Việt Nam"
  }
 }
