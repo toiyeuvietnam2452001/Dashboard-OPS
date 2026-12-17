@@ -65,6 +65,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 
 **Nội dung từng tab (tóm tắt):**
 - **Overview**: 2 khối lớn (ORR, Manpower), thẻ 10 hạng mục có RAG, mục Cần chú ý, mục Mốc tiến độ.
+  - Khối cuối "Major gas fields of the world" (17/12/2026, `#card-gasmap`, bảng `gas_fields`): quả địa cầu canvas (d3 `geoOrthographic`), ranh giới quốc gia từ `assets/world-110m.json` (world-atlas 2.0.2, Natural Earth, giải mã TopoJSON ngay trong trang, không thêm thư viện). Kéo xoay có quán tính, tự xoay chậm khi không thao tác (tắt khi người xem chọn giảm chuyển động), nút phóng to/thu nhỏ/về ban đầu, phím mũi tên và +/−. Ô tổng hợp đếm theo `section`; lọc theo nhóm; danh sách bấm để bay tới mỏ và mở thẻ thông tin (trữ lượng, toạ độ, vị trí ước lượng). Chấm đặc = có toạ độ công bố, vòng = `approx`. Chỉ vẽ lại khi khối đang hiện trên màn hình.
 - **Manpower** (`manpower`, `manpower_groups`, `staffing`):
   - Nguồn chính: Excel "Mob Plan and Actual OPS 11Nov2026", sheet Ramp Up Chart_02.
   - Ô Outsource (Offshore) **tạm lấy từ file Presentation** (9/38), dùng bảng `staffing`.
@@ -119,6 +120,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - **Mandatory HSE (offshore)**: tổng 700/1.385 khóa.
 - **Construction certs** (người dùng gửi 17/12/2026): 4 Design Appraisal Document của Lloyd's Register (LR-DAD-PQ-AQWA/CVWA/KLWA/KLWB-0002, 30/09/2025, jacket and piles) và file scan NBR-OD1 gồm 3 báo cáo kiểm tra của VR: 01421/25VT (jacket CPP, 20/11/2025–02/01/2026, 25 chứng chỉ thợ hàn MEI-BB-… chưa có xác nhận của bên thứ ba thuộc IACS); "1418/25VT; 1416/25VT" (jacket AQWA & KLWA, 19/8–22/9/2025); 01416/25, 01417/25, 01424/25 (jacket CVWA, KLWB và topside CVWA, KLWA, KLWB, 23/9–31/10/2025). Câu tiếng Anh của báo cáo VR là bản dịch của Claude; bản tiếng Việt trên dashboard theo câu gốc. Điều kiện 2.1 và điểm 3.1–3.4 của LR giống nhau ở cả 4 tài liệu, chỉ khác số Performance Standard. **Chưa rõ**: số báo cáo viết tay "1418/25VT" (có thể đọc 1418/28VT) và số 1416 xuất hiện ở hai báo cáo. Các tài liệu này không phải giấy chứng nhận phân cấp giàn (Platform Classification Certificate) trong danh mục `permits`.
 - **Permit register** (file Offshore_Platform_Permit_Register.xlsx, người dùng gửi 17/12/2026): sheet Master khớp hoàn toàn 54 dòng trên dashboard (chỉ đổi "hook,...." thành "hook,…" ở dòng 27 theo file). Sheet Pre.Ves.Cert: 10 bình áp lực ở CPP; Register No. "72-AL-XXXX.27", Tag No. "aaa-XXXX", Cert. No. "XXXX.XX" (chỉ dòng 1) là giá trị giữ chỗ; chưa có ngày nào; "Production Hydrocyclone" xuất hiện 2 lần (STT 5 và 6), hai dòng giống hệt nhau: người dùng xác nhận trùng (17/12/2026), đã xoá dòng 6 trên Notion (trong Trash) và đánh lại STT, còn 9 thiết bị; cột Ref. Document Number gộp ô G3:G8 ghi "can be 1 scan file for each VR issue" (nay là STT 1–5).
+- **Gas fields** (`gas_fields`, file "Bản đồ các mỏ khí lớn trên thế giới.md" người dùng gửi 17/12/2026): 49 điểm (32 mỏ khổng lồ & vùng khí lớn, 9 phát hiện 2025–2026, 8 mỏ/cụm mỏ Việt Nam), dữ liệu đến 17/12/2026. Cột `location_vi`/`reserves_vi` giữ nguyên văn file; `location`/`reserves` là bản dịch tiếng Anh (dấu thập phân đổi sang dấu chấm). **Cột "Mỏ" (tên mỏ) trong file trống ở cả 49 dòng**: cột `name` để trống, chờ người dùng gửi tên; không tự điền. Ranh giới quốc gia dùng bản 110m (file ghi 50m).
 - **Preservation** (mục 2.3 báo cáo OPS, ảnh người dùng gửi 16/12/2026): trip 11/2026; failures đã raise 178, đã đóng 29; AQWA 16/52, CVWA 6/55, KLWA 7/71 (đã đóng/đã raise, kiểm tra tổng khớp). Người dùng duyệt câu tiếng Anh cho workstreams 10.1 (gồm cả câu "Next: …") và bảng `preservation_failures` (cột platform, trip dạng YYYY-MM, seq, raised, closed; mỗi trip một dòng cho mỗi giàn). Trip sau: thêm dòng mới, không sửa dòng cũ. Không đưa tên người phụ trách lên dashboard.
 
 ## 5. Việc đang chờ người dùng trả lời (không tự quyết)
@@ -133,6 +135,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - Giữ hay hoàn tác các bản viết lại của HRIS, EAM/SAP, OMS?
 - AIMS: lưu file tiến độ lên Drive thư mục nào?
 - Construction certs: số báo cáo viết tay "1418/25VT; 1416/25VT" (AQWA & KLWA) đọc đúng chưa, vì số 1416 cũng có ở báo cáo CVWA/KLWB (01416/25)?
+- Gas fields: gửi lại tên mỏ cho 49 dòng (cột "Mỏ" trong file .md bị trống).
 - Ngưỡng RAG và ghi chú các mốc (MC, RFSU còn TBC).
 - Danh mục Lab cho Onshore/Offshore trong mẫu quy trình.
 - Bị chặn: tự đồng bộ SharePoint và Power BI.
