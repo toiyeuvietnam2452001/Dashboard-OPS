@@ -637,6 +637,44 @@
    "month": "2028-12"
   }
  ],
+ "mandatory": [
+  {
+   "planned": 72,
+   "balance": 49,
+   "earned": 23,
+   "team": "CPP Deck crew"
+  },
+  {
+   "planned": 270,
+   "balance": 144,
+   "earned": 126,
+   "team": "CPP E&I"
+  },
+  {
+   "planned": 210,
+   "balance": 94,
+   "earned": 116,
+   "team": "CPP M&R"
+  },
+  {
+   "planned": 328,
+   "balance": 127,
+   "earned": 201,
+   "team": "CPP P&P"
+  },
+  {
+   "planned": 263,
+   "balance": 175,
+   "earned": 88,
+   "team": "Management"
+  },
+  {
+   "planned": 242,
+   "balance": 96,
+   "earned": 146,
+   "team": "WHP team"
+  }
+ ],
  "vendor_training": [
   {
    "period": "2026-09",
@@ -798,44 +836,6 @@
    "team": "Production Eng"
   }
  ],
- "mandatory": [
-  {
-   "planned": 72,
-   "balance": 49,
-   "earned": 23,
-   "team": "CPP Deck crew"
-  },
-  {
-   "planned": 270,
-   "balance": 144,
-   "earned": 126,
-   "team": "CPP E&I"
-  },
-  {
-   "planned": 210,
-   "balance": 94,
-   "earned": 116,
-   "team": "CPP M&R"
-  },
-  {
-   "planned": 328,
-   "balance": 127,
-   "earned": 201,
-   "team": "CPP P&P"
-  },
-  {
-   "planned": 263,
-   "balance": 175,
-   "earned": 88,
-   "team": "Management"
-  },
-  {
-   "planned": 242,
-   "balance": 96,
-   "earned": 146,
-   "team": "WHP team"
-  }
- ],
  "orr_groups": [
   {
    "progress_pct": 66.3,
@@ -856,53 +856,6 @@
    "progress_pct": 65.6,
    "items": 698,
    "group": "TOTAL"
-  }
- ],
- "orr_curve": [
-  {
-   "actual_pct": 71.3,
-   "plan_pct": 66.7,
-   "month": "2026-10"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 71,
-   "month": "2026-11"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 75,
-   "month": "2026-12"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 79,
-   "month": "2027-01"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 83,
-   "month": "2027-02"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 87,
-   "month": "2027-03"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 90,
-   "month": "2027-04"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 93,
-   "month": "2027-05"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 95,
-   "month": "2027-06"
   }
  ],
  "orr_elements": [
@@ -1075,6 +1028,53 @@
    "code": "PR-14"
   }
  ],
+ "orr_curve": [
+  {
+   "actual_pct": 71.3,
+   "plan_pct": 66.7,
+   "month": "2026-10"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 71,
+   "month": "2026-11"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 75,
+   "month": "2026-12"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 79,
+   "month": "2027-01"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 83,
+   "month": "2027-02"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 87,
+   "month": "2027-03"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 90,
+   "month": "2027-04"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 93,
+   "month": "2027-05"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 95,
+   "month": "2027-06"
+  }
+ ],
  "pr_pipeline": [
   {
    "count": 1,
@@ -1127,6 +1127,1073 @@
    "stage": "6 Contract Signing"
   }
  ],
+ "procedures": [
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-01",
+   "code": null,
+   "remark": "Issued on 19 Feb 25",
+   "document": "Use and inspection of utility hoses and fittings"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-02",
+   "code": null,
+   "remark": "Issued",
+   "document": "Offshore Crane Operating and Maintenance Guideline"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "NN Thanh",
+   "expected": "Dec-26",
+   "completion_pct": 0,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-03",
+   "code": null,
+   "remark": "Waiting for mooring system",
+   "document": "Mooring Guidelines at PQPOC field"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "NN Thanh",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-04",
+   "code": null,
+   "remark": "In Marine Operations Manual (section 8.13)",
+   "document": "Fast Rescue Craft (OSV)"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-05",
+   "code": null,
+   "remark": "Issued on 19 Feb 25",
+   "document": "Portable and Temporary Equipment Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "NN Thanh",
+   "expected": "Jul-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-06",
+   "code": null,
+   "remark": "In Marine Operations Manual (section 8)",
+   "document": "Safety Standby/Lifting Support Vessel Operations"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Aug-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-07",
+   "code": null,
+   "remark": "Issued",
+   "document": "Handover Guidelines for Personnel at Crew & Shift Changes"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Anh HT Kiet",
+   "expected": "Sep-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-08",
+   "code": null,
+   "remark": "Issued",
+   "document": "Maintenance, inspection, repair & overhaul of electrical installations in Hazardous Areas"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "DCD",
+   "expected": "Sep-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-09",
+   "code": null,
+   "remark": null,
+   "document": "Well Handover Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Sep-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-10",
+   "code": null,
+   "remark": "Issued",
+   "document": "Instrument Calibration Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "DCD",
+   "expected": "Sep-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-11",
+   "code": null,
+   "remark": "Issued",
+   "document": "Well Integrity Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "NN Thanh",
+   "expected": "Sep-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-12",
+   "code": null,
+   "remark": "Issued",
+   "document": "Errant Vessel Response Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "NN Thanh",
+   "expected": "Dec-26",
+   "completion_pct": 75,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-13",
+   "code": null,
+   "remark": "Ongoing",
+   "document": "Fuel management and bunkering procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Dec-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-14",
+   "code": null,
+   "remark": "Issued on 19 Feb 25",
+   "document": "Platform Standing Instruction"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Dec-26",
+   "completion_pct": 60,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-15",
+   "code": null,
+   "remark": "Ongoing",
+   "document": "Shutdown and start up procedure including field start up"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "HT Kiet",
+   "expected": "Dec-25",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-16",
+   "code": null,
+   "remark": "Issued",
+   "document": "E&I Tools Re-Certification Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jan-26",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-17",
+   "code": null,
+   "remark": "Issued",
+   "document": "Coating Maintenance & Repair Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Anh HT Kiet + Offshore",
+   "expected": "Dec-26",
+   "completion_pct": 0,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-18",
+   "code": null,
+   "remark": "DX lead to work with Biên",
+   "document": "CPP Export Gas Metering procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Offshore + Thuy",
+   "expected": "Dec-26",
+   "completion_pct": 50,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-19",
+   "code": null,
+   "remark": "Ongoing",
+   "document": "Controlled Gas Offspec Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-26",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-20",
+   "code": null,
+   "remark": "Issued 27 May 25",
+   "document": "Hot bolting procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Dec-26",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-21",
+   "code": null,
+   "remark": "Issued on 11 Jan 25",
+   "document": "Housekeeping Guidelines"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "NN Thanh",
+   "expected": "Dec-26",
+   "completion_pct": 50,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-22",
+   "code": null,
+   "remark": "Waiting for lifeboat manual from vendor",
+   "document": "Lifeboat Launching Recovery and Stowage"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Thuy + Offshore",
+   "expected": "Dec-26",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-23",
+   "code": null,
+   "remark": "Issued",
+   "document": "Laboratory Operations General"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Thuy + Offshore",
+   "expected": "Dec-26",
+   "completion_pct": 65,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-24",
+   "code": null,
+   "remark": "Preparation ongoing",
+   "document": "Lab sampling and Testing"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "HT Kiet + Offshore",
+   "expected": "Dec-26",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-25",
+   "code": null,
+   "remark": "On E-office",
+   "document": "Control Override / Bypass / Suppression Management"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "HT Kiet + Thuy",
+   "expected": "Dec-26",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-26",
+   "code": null,
+   "remark": null,
+   "document": "Alarm & Trip Setting Procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Quy NT",
+   "expected": "Dec-27",
+   "completion_pct": 0,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-27",
+   "code": null,
+   "remark": "Discussing with potential vendors (Rosen, TDWilliamson, …)",
+   "document": "Pigging and batch pigging procedure"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "TN Nguyen",
+   "expected": "Jun-27",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-28",
+   "code": null,
+   "remark": null,
+   "document": "Pressure Safety Valve Testing and Recertification"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "E&I Sup",
+   "expected": "Jun-27",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-29",
+   "code": null,
+   "remark": "Issued",
+   "document": "E&I CFT"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "WH Sup",
+   "expected": "Jun-27",
+   "completion_pct": 75,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-30",
+   "code": null,
+   "remark": "Reviewing",
+   "document": "WH CFT"
+  },
+  {
+   "start_date": null,
+   "category": "General operations",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-27",
+   "completion_pct": 75,
+   "site": null,
+   "hierarchy": null,
+   "id": "GEN-31",
+   "code": null,
+   "remark": "Reviewing",
+   "document": "P&P Critical Function Testing"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Offshore",
+   "expected": "Jan-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-01",
+   "code": "TBA",
+   "remark": "Issued on 25-Mar-25",
+   "document": "Permit to Work Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Offshore",
+   "expected": "Jan-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-02",
+   "code": "TBA",
+   "remark": null,
+   "document": "Equipment Isolation Philosophy"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Offshore",
+   "expected": "Jan-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-03",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Lock-out Tag-out Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jan-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-04",
+   "code": "TBA",
+   "remark": "Issued on 25-Mar-25",
+   "document": "Hot work control procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Mar-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-05",
+   "code": "TBA",
+   "remark": "Issued 09 Jun 25",
+   "document": "Respirator Protection procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Kiet HT",
+   "expected": "Mar-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-06",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "HV/MV procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Offshore",
+   "expected": "Mar-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-07",
+   "code": "TBA",
+   "remark": "Issued on 17 Jan 25",
+   "document": "ToolBox Talk procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Kiet HT",
+   "expected": "Jun-26",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-08",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Electrical Code of Practice"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Offshore",
+   "expected": "Mar-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-09",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "H2S procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Mar-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-10",
+   "code": "TBA",
+   "remark": "Issued on 22/01/25",
+   "document": "Scaffolding Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Kiet HT",
+   "expected": "Mar-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-11",
+   "code": "TBA",
+   "remark": "Issued on Oct 24",
+   "document": "Electrical safety procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Thanh NN",
+   "expected": "Mar-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-12",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Marine Operations Manual"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Apr-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-13",
+   "code": "TBA",
+   "remark": "Issued on 22/01/25",
+   "document": "Working at Height Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Apr-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-14",
+   "code": "TBA",
+   "remark": "Issued on 22/01/25",
+   "document": "Overside Working Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "May-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-15",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Pressure and Leak Testing Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "May-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-16",
+   "code": "TBA",
+   "remark": "Issued on 22/01/25",
+   "document": "Compressed Air procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "HSE Onshore",
+   "expected": "Dec-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-17",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Noise exposure and hearing protection"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "May-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-18",
+   "code": "TBA",
+   "remark": "Issued on 15 Feb 25",
+   "document": "Vibration Impact procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-19",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Catering food safety & hygiene management procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Nguyen Minh Hoang",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-20",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Mercury Hazard Control Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-21",
+   "code": "TBA",
+   "remark": "PQ1-00-HSE-PCD-PQC-00004-00_H01",
+   "document": "HSE Risk Management Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jul-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-22",
+   "code": "TBA",
+   "remark": "Issued on 15 Feb 25",
+   "document": "Tools and Equipment Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-23",
+   "code": "TBA",
+   "remark": null,
+   "document": "Confined Space Entry Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Offshore",
+   "expected": "Jun-26",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Procedures",
+   "id": "HSE-24",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "HSE Recording and Reporting Guideline"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Nguyen TN",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-25",
+   "code": "TBA",
+   "remark": null,
+   "document": "Inspection and Certification of Lifting Equipment"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Kiet HT",
+   "expected": "Jun-26",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-26",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Portable Appliance Testing Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-27",
+   "code": "TBA",
+   "remark": "Issued on 17 Jan 25",
+   "document": "Gas Testing procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-28",
+   "code": "TBA",
+   "remark": "Issued on 15 Feb 25",
+   "document": "Offshore facility procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Offshore HSE",
+   "expected": "Dec-26",
+   "completion_pct": 75,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-29",
+   "code": "TBA",
+   "remark": "Review ongoing",
+   "document": "Simultaneous Operations procedure (SIMOP)"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Thanh NN/HSE",
+   "expected": "Dec-26",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Plan",
+   "id": "HSE-30",
+   "code": "TBA",
+   "remark": "Included in vessel service contract",
+   "document": "Emergency response plan for supply vessels"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore/HSE",
+   "expected": "Jul-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-31",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Domestic Water Control & Monitoring"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jul-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-32",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "POB List and control procedure incl. T-Card control"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Drilling Dep",
+   "expected": "Aug-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-33",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Radio Silence Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Jun-26",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-34",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Safety Standdown Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "HSE Onshore",
+   "expected": "Apr-27",
+   "completion_pct": 0,
+   "site": "Offshore",
+   "hierarchy": "HSE Plan",
+   "id": "HSE-35",
+   "code": "TBA",
+   "remark": "Bid submission deadline extended from 14 Oct to 19 Oct 2026",
+   "document": "Emergency response Procedure for HUB/WHP"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Thanh NN",
+   "expected": "Oct-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-36",
+   "code": "TBA",
+   "remark": "Issued",
+   "document": "Operating and guideline for Security vessel"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Company",
+   "responsible": "Ngoc NV",
+   "expected": "Dec-25",
+   "completion_pct": 100,
+   "site": "Offshore",
+   "hierarchy": "HSE Procedures",
+   "id": "HSE-37",
+   "code": "PQ-MS-HSE-PCD-0020",
+   "remark": "Issued",
+   "document": "Management of Change Procedure"
+  },
+  {
+   "start_date": "2024-11-25",
+   "category": "HSE",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "HSE Onshore",
+   "expected": "Apr-27",
+   "completion_pct": 0,
+   "site": "Offshore",
+   "hierarchy": "HSE Plan",
+   "id": "HSE-38",
+   "code": "TBA",
+   "remark": "Bid submission deadline extended from 14 Oct to 19 Oct 2026",
+   "document": "Emergency response Procedure for CPP complex"
+  },
+  {
+   "start_date": "2025-05-25",
+   "category": "HSE",
+   "issued": "No",
+   "level": "Department",
+   "responsible": "Onshore",
+   "expected": "Dec-26",
+   "completion_pct": 90,
+   "site": "Offshore",
+   "hierarchy": "HSE Operation Procedures",
+   "id": "HSE-39",
+   "code": "TBA",
+   "remark": "Completed for ECP2; ECP1 in EDMS for review",
+   "document": "Operation Performance Standard"
+  },
+  {
+   "start_date": null,
+   "category": "HSE",
+   "issued": "Yes",
+   "level": "Department",
+   "responsible": "Offshore",
+   "expected": "Dec-26",
+   "completion_pct": 100,
+   "site": null,
+   "hierarchy": null,
+   "id": "HSE-40",
+   "code": null,
+   "remark": "Issued",
+   "document": "Pressure cylinder management Procedure"
+  }
+ ],
  "packages_no_pr": [
   {
    "count": 19,
@@ -1174,789 +2241,6 @@
    "category": "This month"
   }
  ],
- "procedures": [
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "GEN-01",
-   "remark": "Issued on 19 Feb 25",
-   "document": "Use and inspection of utility hoses and fittings"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "GEN-02",
-   "remark": "Issued",
-   "document": "Offshore Crane Operating and Maintenance Guideline"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "NN Thanh",
-   "expected": "Dec-26",
-   "completion_pct": 0,
-   "id": "GEN-03",
-   "remark": "Waiting for mooring system",
-   "document": "Mooring Guidelines at PQPOC field"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "NN Thanh",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "GEN-04",
-   "remark": "In Marine Operations Manual (section 8.13)",
-   "document": "Fast Rescue Craft (OSV)"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "GEN-05",
-   "remark": "Issued on 19 Feb 25",
-   "document": "Portable and Temporary Equipment Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "NN Thanh",
-   "expected": "Jul-25",
-   "completion_pct": 100,
-   "id": "GEN-06",
-   "remark": "In Marine Operations Manual (section 8)",
-   "document": "Safety Standby/Lifting Support Vessel Operations"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Aug-25",
-   "completion_pct": 100,
-   "id": "GEN-07",
-   "remark": "Issued",
-   "document": "Handover Guidelines for Personnel at Crew & Shift Changes"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Anh HT Kiet",
-   "expected": "Sep-25",
-   "completion_pct": 100,
-   "id": "GEN-08",
-   "remark": "Issued",
-   "document": "Maintenance, inspection, repair & overhaul of electrical installations in Hazardous Areas"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "DCD",
-   "expected": "Sep-25",
-   "completion_pct": 100,
-   "id": "GEN-09",
-   "remark": null,
-   "document": "Well Handover Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Sep-25",
-   "completion_pct": 100,
-   "id": "GEN-10",
-   "remark": "Issued",
-   "document": "Instrument Calibration Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "DCD",
-   "expected": "Sep-25",
-   "completion_pct": 100,
-   "id": "GEN-11",
-   "remark": "Issued",
-   "document": "Well Integrity Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "NN Thanh",
-   "expected": "Sep-25",
-   "completion_pct": 100,
-   "id": "GEN-12",
-   "remark": "Issued",
-   "document": "Errant Vessel Response Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "NN Thanh",
-   "expected": "Dec-26",
-   "completion_pct": 75,
-   "id": "GEN-13",
-   "remark": "Ongoing",
-   "document": "Fuel management and bunkering procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Dec-25",
-   "completion_pct": 100,
-   "id": "GEN-14",
-   "remark": "Issued on 19 Feb 25",
-   "document": "Platform Standing Instruction"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Dec-26",
-   "completion_pct": 60,
-   "id": "GEN-15",
-   "remark": "Ongoing",
-   "document": "Shutdown and start up procedure including field start up"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "HT Kiet",
-   "expected": "Dec-25",
-   "completion_pct": 100,
-   "id": "GEN-16",
-   "remark": "Issued",
-   "document": "E&I Tools Re-Certification Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jan-26",
-   "completion_pct": 100,
-   "id": "GEN-17",
-   "remark": "Issued",
-   "document": "Coating Maintenance & Repair Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Anh HT Kiet + Offshore",
-   "expected": "Dec-26",
-   "completion_pct": 0,
-   "id": "GEN-18",
-   "remark": "DX lead to work with Biên",
-   "document": "CPP Export Gas Metering procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Offshore + Thuy",
-   "expected": "Dec-26",
-   "completion_pct": 50,
-   "id": "GEN-19",
-   "remark": "Ongoing",
-   "document": "Controlled Gas Offspec Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-26",
-   "completion_pct": 100,
-   "id": "GEN-20",
-   "remark": "Issued 27 May 25",
-   "document": "Hot bolting procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Dec-26",
-   "completion_pct": 100,
-   "id": "GEN-21",
-   "remark": "Issued on 11 Jan 25",
-   "document": "Housekeeping Guidelines"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "NN Thanh",
-   "expected": "Dec-26",
-   "completion_pct": 50,
-   "id": "GEN-22",
-   "remark": "Waiting for lifeboat manual from vendor",
-   "document": "Lifeboat Launching Recovery and Stowage"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Thuy + Offshore",
-   "expected": "Dec-26",
-   "completion_pct": 100,
-   "id": "GEN-23",
-   "remark": "Issued",
-   "document": "Laboratory Operations General"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Thuy + Offshore",
-   "expected": "Dec-26",
-   "completion_pct": 65,
-   "id": "GEN-24",
-   "remark": "Preparation ongoing",
-   "document": "Lab sampling and Testing"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "HT Kiet + Offshore",
-   "expected": "Dec-26",
-   "completion_pct": 100,
-   "id": "GEN-25",
-   "remark": "On E-office",
-   "document": "Control Override / Bypass / Suppression Management"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "HT Kiet + Thuy",
-   "expected": "Dec-26",
-   "completion_pct": 100,
-   "id": "GEN-26",
-   "remark": null,
-   "document": "Alarm & Trip Setting Procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Quy NT",
-   "expected": "Dec-27",
-   "completion_pct": 0,
-   "id": "GEN-27",
-   "remark": "Discussing with potential vendors (Rosen, TDWilliamson, …)",
-   "document": "Pigging and batch pigging procedure"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "TN Nguyen",
-   "expected": "Jun-27",
-   "completion_pct": 100,
-   "id": "GEN-28",
-   "remark": null,
-   "document": "Pressure Safety Valve Testing and Recertification"
-  },
-  {
-   "category": "General operations",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "E&I Sup",
-   "expected": "Jun-27",
-   "completion_pct": 100,
-   "id": "GEN-29",
-   "remark": "Issued",
-   "document": "E&I CFT"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "WH Sup",
-   "expected": "Jun-27",
-   "completion_pct": 75,
-   "id": "GEN-30",
-   "remark": "Reviewing",
-   "document": "WH CFT"
-  },
-  {
-   "category": "General operations",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-27",
-   "completion_pct": 75,
-   "id": "GEN-31",
-   "remark": "Reviewing",
-   "document": "P&P Critical Function Testing"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Offshore",
-   "expected": "Jan-25",
-   "completion_pct": 100,
-   "id": "HSE-01",
-   "remark": "Issued on 25-Mar-25",
-   "document": "Permit to Work Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Offshore",
-   "expected": "Jan-25",
-   "completion_pct": 100,
-   "id": "HSE-02",
-   "remark": null,
-   "document": "Equipment Isolation Philosophy"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Offshore",
-   "expected": "Jan-25",
-   "completion_pct": 100,
-   "id": "HSE-03",
-   "remark": "Issued",
-   "document": "Lock-out Tag-out Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jan-25",
-   "completion_pct": 100,
-   "id": "HSE-04",
-   "remark": "Issued on 25-Mar-25",
-   "document": "Hot work control procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Mar-25",
-   "completion_pct": 100,
-   "id": "HSE-05",
-   "remark": "Issued 09 Jun 25",
-   "document": "Respirator Protection procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Kiet HT",
-   "expected": "Mar-25",
-   "completion_pct": 100,
-   "id": "HSE-06",
-   "remark": "Issued",
-   "document": "HV/MV procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Offshore",
-   "expected": "Mar-25",
-   "completion_pct": 100,
-   "id": "HSE-07",
-   "remark": "Issued on 17 Jan 25",
-   "document": "ToolBox Talk procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Kiet HT",
-   "expected": "Jun-26",
-   "completion_pct": 100,
-   "id": "HSE-08",
-   "remark": "Issued",
-   "document": "Electrical Code of Practice"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Offshore",
-   "expected": "Mar-25",
-   "completion_pct": 100,
-   "id": "HSE-09",
-   "remark": "Issued",
-   "document": "H2S procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Mar-25",
-   "completion_pct": 100,
-   "id": "HSE-10",
-   "remark": "Issued on 22/01/25",
-   "document": "Scaffolding Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Kiet HT",
-   "expected": "Mar-25",
-   "completion_pct": 100,
-   "id": "HSE-11",
-   "remark": "Issued on Oct 24",
-   "document": "Electrical safety procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Thanh NN",
-   "expected": "Mar-25",
-   "completion_pct": 100,
-   "id": "HSE-12",
-   "remark": "Issued",
-   "document": "Marine Operations Manual"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Apr-25",
-   "completion_pct": 100,
-   "id": "HSE-13",
-   "remark": "Issued on 22/01/25",
-   "document": "Working at Height Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Apr-25",
-   "completion_pct": 100,
-   "id": "HSE-14",
-   "remark": "Issued on 22/01/25",
-   "document": "Overside Working Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "May-25",
-   "completion_pct": 100,
-   "id": "HSE-15",
-   "remark": "Issued",
-   "document": "Pressure and Leak Testing Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "May-25",
-   "completion_pct": 100,
-   "id": "HSE-16",
-   "remark": "Issued on 22/01/25",
-   "document": "Compressed Air procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "HSE Onshore",
-   "expected": "Dec-25",
-   "completion_pct": 100,
-   "id": "HSE-17",
-   "remark": "Issued",
-   "document": "Noise exposure and hearing protection"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "May-25",
-   "completion_pct": 100,
-   "id": "HSE-18",
-   "remark": "Issued on 15 Feb 25",
-   "document": "Vibration Impact procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "HSE-19",
-   "remark": "Issued",
-   "document": "Catering food safety & hygiene management procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Nguyen Minh Hoang",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "HSE-20",
-   "remark": "Issued",
-   "document": "Mercury Hazard Control Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "HSE-21",
-   "remark": "PQ1-00-HSE-PCD-PQC-00004-00_H01",
-   "document": "HSE Risk Management Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jul-25",
-   "completion_pct": 100,
-   "id": "HSE-22",
-   "remark": "Issued on 15 Feb 25",
-   "document": "Tools and Equipment Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "HSE-23",
-   "remark": null,
-   "document": "Confined Space Entry Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Offshore",
-   "expected": "Jun-26",
-   "completion_pct": 100,
-   "id": "HSE-24",
-   "remark": "Issued",
-   "document": "HSE Recording and Reporting Guideline"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Nguyen TN",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "HSE-25",
-   "remark": null,
-   "document": "Inspection and Certification of Lifting Equipment"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Kiet HT",
-   "expected": "Jun-26",
-   "completion_pct": 100,
-   "id": "HSE-26",
-   "remark": "Issued",
-   "document": "Portable Appliance Testing Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "HSE-27",
-   "remark": "Issued on 17 Jan 25",
-   "document": "Gas Testing procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-25",
-   "completion_pct": 100,
-   "id": "HSE-28",
-   "remark": "Issued on 15 Feb 25",
-   "document": "Offshore facility procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Offshore HSE",
-   "expected": "Dec-26",
-   "completion_pct": 75,
-   "id": "HSE-29",
-   "remark": "Review ongoing",
-   "document": "Simultaneous Operations procedure (SIMOP)"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Thanh NN/HSE",
-   "expected": "Dec-26",
-   "completion_pct": 100,
-   "id": "HSE-30",
-   "remark": "Included in vessel service contract",
-   "document": "Emergency response plan for supply vessels"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore/HSE",
-   "expected": "Jul-25",
-   "completion_pct": 100,
-   "id": "HSE-31",
-   "remark": "Issued",
-   "document": "Domestic Water Control & Monitoring"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jul-25",
-   "completion_pct": 100,
-   "id": "HSE-32",
-   "remark": "Issued",
-   "document": "POB List and control procedure incl. T-Card control"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Drilling Dep",
-   "expected": "Aug-25",
-   "completion_pct": 100,
-   "id": "HSE-33",
-   "remark": "Issued",
-   "document": "Radio Silence Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Jun-26",
-   "completion_pct": 100,
-   "id": "HSE-34",
-   "remark": "Issued",
-   "document": "Safety Standdown Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "HSE Onshore",
-   "expected": "Apr-27",
-   "completion_pct": 0,
-   "id": "HSE-35",
-   "remark": "Bid submission deadline extended from 14 Oct to 19 Oct 2026",
-   "document": "Emergency response Procedure for HUB/WHP"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Thanh NN",
-   "expected": "Oct-25",
-   "completion_pct": 100,
-   "id": "HSE-36",
-   "remark": "Issued",
-   "document": "Operating and guideline for Security vessel"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Company",
-   "responsible": "Ngoc NV",
-   "expected": "Dec-25",
-   "completion_pct": 100,
-   "id": "HSE-37",
-   "remark": "Issued",
-   "document": "Management of Change Procedure"
-  },
-  {
-   "category": "HSE",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "HSE Onshore",
-   "expected": "Apr-27",
-   "completion_pct": 0,
-   "id": "HSE-38",
-   "remark": "Bid submission deadline extended from 14 Oct to 19 Oct 2026",
-   "document": "Emergency response Procedure for CPP complex"
-  },
-  {
-   "category": "HSE",
-   "issued": "No",
-   "level": "Department",
-   "responsible": "Onshore",
-   "expected": "Dec-26",
-   "completion_pct": 90,
-   "id": "HSE-39",
-   "remark": "Completed for ECP2; ECP1 in EDMS for review",
-   "document": "Operation Performance Standard"
-  },
-  {
-   "category": "HSE",
-   "issued": "Yes",
-   "level": "Department",
-   "responsible": "Offshore",
-   "expected": "Dec-26",
-   "completion_pct": 100,
-   "id": "HSE-40",
-   "remark": "Issued",
-   "document": "Pressure cylinder management Procedure"
-  }
- ],
  "cmms": [
   {
    "actual_pct": 82.11,
@@ -1967,6 +2251,122 @@
    "actual_pct": 41.58,
    "plan_pct": 42.3,
    "package": "EPCI#1"
+  }
+ ],
+ "workstreams": [
+  {
+   "area": "Manpower",
+   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
+   "no": "1",
+   "item": "Vacant positions"
+  },
+  {
+   "area": "Training",
+   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
+   "no": "2.2",
+   "item": "CBTA"
+  },
+  {
+   "area": "Applications",
+   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 27 Jul – 2 Aug 2027; handover planned for 5 Jan – 3 Feb 2028.",
+   "no": "3.2",
+   "item": "AIMS"
+  },
+  {
+   "area": "Applications",
+   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
+   "no": "3.5",
+   "item": "EAM/SAP"
+  },
+  {
+   "area": "Applications",
+   "status": "Functional configuration completed. NGS is finalising the reporting module.",
+   "no": "3.4",
+   "item": "HRIS"
+  },
+  {
+   "area": "Applications",
+   "status": "Phase 1: blueprint completed; platform development in progress.",
+   "no": "3.7",
+   "item": "OMS"
+  },
+  {
+   "area": "Applications",
+   "status": "ITB issued 06 Nov 26",
+   "no": "3.3",
+   "item": "OSCC"
+  },
+  {
+   "area": "Applications",
+   "status": "TER approved. Awaiting commercial bid opening.",
+   "no": "3.1",
+   "item": "PDMS"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
+   "no": "6.6",
+   "item": "Catering services"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
+   "no": "6.5",
+   "item": "Crew change service to Nam Can"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
+   "no": "6.1",
+   "item": "Helicopter"
+  },
+  {
+   "area": "Logistics & services",
+   "status": null,
+   "no": "6.7",
+   "item": "Medical services"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
+   "no": "6.4",
+   "item": "MGO"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
+   "no": "6.2",
+   "item": "Supply vessel, FCB, security boat"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "Covered under the company-wide contract.",
+   "no": "6.3",
+   "item": "Vessel inspection"
+  },
+  {
+   "area": "Coordination",
+   "status": "Drafts of both procedures have been completed at the working level. The official letters are currently under internal approval for formal submission to the relevant parties for management review and feedback.",
+   "no": "8.1",
+   "item": "Coordination procedure"
+  },
+  {
+   "area": "Coordination",
+   "status": "No further updates since the last version circulated on 28-Oct-26.",
+   "no": "8.2",
+   "item": "Production profile"
+  },
+  {
+   "area": "Commissioning",
+   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
+   "no": "10.2",
+   "item": "Installation, pre-com, com"
+  },
+  {
+   "area": "Commissioning",
+   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
+   "no": "10.1",
+   "item": "Offshore preservation"
   }
  ],
  "permits": [
@@ -3267,120 +3667,62 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "workstreams": [
+ "readiness": [
   {
-   "area": "Manpower",
-   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
-   "no": "1",
-   "item": "Vacant positions"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 1,
+   "area": "Manpower"
   },
   {
-   "area": "Training",
-   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
-   "no": "2.2",
-   "item": "CBTA"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 2,
+   "area": "Training & Competence"
   },
   {
-   "area": "Applications",
-   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 27 Jul – 2 Aug 2027; handover planned for 5 Jan – 3 Feb 2028.",
-   "no": "3.2",
-   "item": "AIMS"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 3,
+   "area": "ORR Checklist"
   },
   {
-   "area": "Applications",
-   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
-   "no": "3.5",
-   "item": "EAM/SAP"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 4,
+   "area": "Procedures"
   },
   {
-   "area": "Applications",
-   "status": "Functional configuration completed. NGS is finalising the reporting module.",
-   "no": "3.4",
-   "item": "HRIS"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 5,
+   "area": "Contracts & Procurement"
   },
   {
-   "area": "Applications",
-   "status": "Phase 1: blueprint completed; platform development in progress.",
-   "no": "3.7",
-   "item": "OMS"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 6,
+   "area": "Permits & Licences"
   },
   {
-   "area": "Applications",
-   "status": "ITB issued 06 Nov 26",
-   "no": "3.3",
-   "item": "OSCC"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 7,
+   "area": "Applications & Systems"
   },
   {
-   "area": "Applications",
-   "status": "TER approved. Awaiting commercial bid opening.",
-   "no": "3.1",
-   "item": "PDMS"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
-   "no": "6.6",
-   "item": "Catering services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
-   "no": "6.5",
-   "item": "Crew change service to Nam Can"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
-   "no": "6.1",
-   "item": "Helicopter"
-  },
-  {
-   "area": "Logistics & services",
-   "status": null,
-   "no": "6.7",
-   "item": "Medical services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
-   "no": "6.4",
-   "item": "MGO"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
-   "no": "6.2",
-   "item": "Supply vessel, FCB, security boat"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Covered under the company-wide contract.",
-   "no": "6.3",
-   "item": "Vessel inspection"
-  },
-  {
-   "area": "Coordination",
-   "status": "Drafts of both procedures have been completed at the working level. The official letters are currently under internal approval for formal submission to the relevant parties for management review and feedback.",
-   "no": "8.1",
-   "item": "Coordination procedure"
-  },
-  {
-   "area": "Coordination",
-   "status": "No further updates since the last version circulated on 28-Oct-26.",
-   "no": "8.2",
-   "item": "Production profile"
-  },
-  {
-   "area": "Commissioning",
-   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
-   "no": "10.2",
-   "item": "Installation, pre-com, com"
-  },
-  {
-   "area": "Commissioning",
-   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
-   "no": "10.1",
-   "item": "Offshore preservation"
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 8,
+   "area": "Commissioning & Start-up"
   }
  ],
  "precom_plan": [
@@ -3583,64 +3925,6 @@
    "phase": "Condensate & PW"
   }
  ],
- "readiness": [
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 1,
-   "area": "Manpower"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 2,
-   "area": "Training & Competence"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 3,
-   "area": "ORR Checklist"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 4,
-   "area": "Procedures"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 5,
-   "area": "Contracts & Procurement"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 6,
-   "area": "Permits & Licences"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 7,
-   "area": "Applications & Systems"
-  },
-  {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 8,
-   "area": "Commissioning & Start-up"
-  }
- ],
  "milestones": [
   {
    "plan_date": "2026-10-13",
@@ -3681,678 +3965,6 @@
    "actual_date": null,
    "order": 5,
    "milestone": "First Gas (sales gas)"
-  }
- ],
- "cbta_modules": [
-  {
-   "no": 1,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-01",
-   "module": "WHP Process and Facilities Overview"
-  },
-  {
-   "no": 2,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-02",
-   "module": "Wellheads, Manifolds and Test Separator System"
-  },
-  {
-   "no": 3,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-03",
-   "module": "Gas Process, Receiving and Export System"
-  },
-  {
-   "no": 4,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-04",
-   "module": "Gas Booster Compresor System"
-  },
-  {
-   "no": 5,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-05",
-   "module": "Water Injection System"
-  },
-  {
-   "no": 6,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-06",
-   "module": "Gas Analyzer System"
-  },
-  {
-   "no": 7,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-07",
-   "module": "WHCP and HPU System"
-  },
-  {
-   "no": 8,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-08",
-   "module": "Vent System"
-  },
-  {
-   "no": 9,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-09",
-   "module": "Drain System"
-  },
-  {
-   "no": 10,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Process CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-10",
-   "module": "Chemical Injection System"
-  },
-  {
-   "no": 11,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Utility CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-11",
-   "module": "Utility and Instrument Air System"
-  },
-  {
-   "no": 12,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Utility CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-12",
-   "module": "Utility and Instrument Gas System"
-  },
-  {
-   "no": 13,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Utility CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-13",
-   "module": "Diesel Storage and Distribution"
-  },
-  {
-   "no": 14,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "Utility CBTA",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-14",
-   "module": "Utility Fresh Water And Sanitary System"
-  },
-  {
-   "no": 15,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "ESD, F&G, Control, Communication",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-15",
-   "module": "Process Control System"
-  },
-  {
-   "no": 16,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "ESD, F&G, Control, Communication",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-16",
-   "module": "Communication And Surveillance System"
-  },
-  {
-   "no": 17,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "ESD, F&G, Control, Communication",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-17",
-   "module": "Emergency Shutdown System"
-  },
-  {
-   "no": 18,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "ESD, F&G, Control, Communication",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-18",
-   "module": "Platform Control Shutdown"
-  },
-  {
-   "no": 19,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "ESD, F&G, Control, Communication",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-19",
-   "module": "Platform Start Up"
-  },
-  {
-   "no": 20,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "ESD, F&G, Control, Communication",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-20",
-   "module": "SIMOP for P&P"
-  },
-  {
-   "no": 21,
-   "status": "Completed",
-   "team": "P&P",
-   "developer": "HOANGPD",
-   "platform": "WHP",
-   "area": "ESD, F&G, Control, Communication",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-21",
-   "module": "Emergency Response"
-  },
-  {
-   "no": 1,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-01",
-   "module": "Hazardous Area Classification"
-  },
-  {
-   "no": 2,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-02",
-   "module": "Electrical Safety"
-  },
-  {
-   "no": 3,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "ICSS System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-03",
-   "module": "ICSS System Overview"
-  },
-  {
-   "no": 4,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "ICSS System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-04",
-   "module": "ICSS Software System"
-  },
-  {
-   "no": 5,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "ICSS System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-05",
-   "module": "ICSS Hardware System and Communication Network"
-  },
-  {
-   "no": 6,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Electrical System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-06",
-   "module": "Electrical System Overview"
-  },
-  {
-   "no": 7,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Electrical System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-07",
-   "module": "Diesel Engine Generator"
-  },
-  {
-   "no": 8,
-   "status": null,
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Electrical System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-08",
-   "module": "Gas Engine Generator"
-  },
-  {
-   "no": 9,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Electrical System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-09",
-   "module": "Electrical Black Start"
-  },
-  {
-   "no": 10,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Electrical System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-10",
-   "module": "Navigation Aid and Fog Horn System"
-  },
-  {
-   "no": 11,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Electrical System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-11",
-   "module": "LV Switchgear and Distribution system"
-  },
-  {
-   "no": 12,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Electrical System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-12",
-   "module": "24VDC UPS System"
-  },
-  {
-   "no": 13,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Instrument System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-13",
-   "module": "WHCP and HPU System"
-  },
-  {
-   "no": 14,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Instrument System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-14",
-   "module": "Choke, SDV, Control Valve"
-  },
-  {
-   "no": 15,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Instrument System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-15",
-   "module": "Fire & Gas System"
-  },
-  {
-   "no": 16,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Instrument System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-16",
-   "module": "Level/Pressure/Temperature and Flow Meter Transmitters"
-  },
-  {
-   "no": 17,
-   "status": "Review & Approval",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Instrument System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-17",
-   "module": "Emergency Shutdown System"
-  },
-  {
-   "no": 18,
-   "status": "Completed",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Instrument System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-18",
-   "module": "Utility and Instrument Gas System"
-  },
-  {
-   "no": 19,
-   "status": "Developing",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Telecom System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-19",
-   "module": "Telecom System Overview"
-  },
-  {
-   "no": 20,
-   "status": "Developing",
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Telecom System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-20",
-   "module": "Communication, CCTV And Surveillance System"
-  },
-  {
-   "no": 21,
-   "status": null,
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Package Maintenance",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-21",
-   "module": "Gas Booster Compressor Maintenance"
-  },
-  {
-   "no": 22,
-   "status": null,
-   "team": "E&I",
-   "developer": "NIN NH",
-   "platform": "WHP",
-   "area": "Package Maintenance",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-22",
-   "module": "Crane Maintenance"
-  },
-  {
-   "no": 23,
-   "status": "Review & Approval",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Package Maintenance",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-23",
-   "module": "Gas Chromatograph System"
-  },
-  {
-   "no": 24,
-   "status": "Review & Approval",
-   "team": "E&I",
-   "developer": "QUYNH NH",
-   "platform": "WHP",
-   "area": "Package Maintenance",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-24",
-   "module": "AQWA PAGA System"
-  },
-  {
-   "no": 1,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-01",
-   "module": "Spool- Flanges, Bolts, Fittings and Gaskets"
-  },
-  {
-   "no": 2,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-02",
-   "module": "Lubrication Fundamental"
-  },
-  {
-   "no": 3,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-03",
-   "module": "Mechanical Measuring Tools"
-  },
-  {
-   "no": 4,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-04",
-   "module": "Coupling Aligment"
-  },
-  {
-   "no": 5,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-05",
-   "module": "Filters"
-  },
-  {
-   "no": 6,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-06",
-   "module": "Power Tooling"
-  },
-  {
-   "no": 7,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-07",
-   "module": "Valves Operation and Maintenance"
-  },
-  {
-   "no": 8,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-08",
-   "module": "Pressure Safety Valve"
-  },
-  {
-   "no": 9,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "General",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-09",
-   "module": "Choke Valve"
-  },
-  {
-   "no": 10,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Utility System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-10",
-   "module": "Portable Water System"
-  },
-  {
-   "no": 11,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "Utility System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-11",
-   "module": "Diesel Storage and Distribution"
-  },
-  {
-   "no": 12,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "Utility System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-12",
-   "module": "Safety Equipment"
-  },
-  {
-   "no": 13,
-   "status": "Review & Approval",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Utility System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-13",
-   "module": "Chemical Storage and Distribution System"
-  },
-  {
-   "no": 14,
-   "status": "Developing",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Utility System",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-14",
-   "module": "Mechanical Handling System"
-  },
-  {
-   "no": 15,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Rotating Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-15",
-   "module": "Positive Displacement Pump"
-  },
-  {
-   "no": 16,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "Rotating Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-16",
-   "module": "Diesel Engine Generator"
-  },
-  {
-   "no": 17,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "Rotating Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-17",
-   "module": "Gas Engine Generator"
-  },
-  {
-   "no": 18,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Rotating Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-18",
-   "module": "Gas Booster Compressor"
-  },
-  {
-   "no": 19,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Rotating Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-19",
-   "module": "Cooling & Exhaust Fans"
-  },
-  {
-   "no": 20,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Static Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-20",
-   "module": "Air Fin Coolers"
-  },
-  {
-   "no": 21,
-   "status": "Completed",
-   "team": "M&R",
-   "developer": "QUANPH",
-   "platform": "WHP",
-   "area": "Static Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-21",
-   "module": "Drums & Vessels"
-  },
-  {
-   "no": 22,
-   "status": "Developing",
-   "team": "M&R",
-   "developer": "MINHCA",
-   "platform": "WHP",
-   "area": "Static Equipment",
-   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-22",
-   "module": "Pig Laucher/ Receiver"
   }
  ],
  "hse_matrix": [
@@ -6062,6 +5674,678 @@
    "course": "Electrical safety"
   }
  ],
+ "cbta_modules": [
+  {
+   "no": 1,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-01",
+   "module": "WHP Process and Facilities Overview"
+  },
+  {
+   "no": 2,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-02",
+   "module": "Wellheads, Manifolds and Test Separator System"
+  },
+  {
+   "no": 3,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-03",
+   "module": "Gas Process, Receiving and Export System"
+  },
+  {
+   "no": 4,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-04",
+   "module": "Gas Booster Compresor System"
+  },
+  {
+   "no": 5,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-05",
+   "module": "Water Injection System"
+  },
+  {
+   "no": 6,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-06",
+   "module": "Gas Analyzer System"
+  },
+  {
+   "no": 7,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-07",
+   "module": "WHCP and HPU System"
+  },
+  {
+   "no": 8,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-08",
+   "module": "Vent System"
+  },
+  {
+   "no": 9,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-09",
+   "module": "Drain System"
+  },
+  {
+   "no": 10,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Process CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-10",
+   "module": "Chemical Injection System"
+  },
+  {
+   "no": 11,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Utility CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-11",
+   "module": "Utility and Instrument Air System"
+  },
+  {
+   "no": 12,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Utility CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-12",
+   "module": "Utility and Instrument Gas System"
+  },
+  {
+   "no": 13,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Utility CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-13",
+   "module": "Diesel Storage and Distribution"
+  },
+  {
+   "no": 14,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "Utility CBTA",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-14",
+   "module": "Utility Fresh Water And Sanitary System"
+  },
+  {
+   "no": 15,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "ESD, F&G, Control, Communication",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-15",
+   "module": "Process Control System"
+  },
+  {
+   "no": 16,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "ESD, F&G, Control, Communication",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-16",
+   "module": "Communication And Surveillance System"
+  },
+  {
+   "no": 17,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "ESD, F&G, Control, Communication",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-17",
+   "module": "Emergency Shutdown System"
+  },
+  {
+   "no": 18,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "ESD, F&G, Control, Communication",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-18",
+   "module": "Platform Control Shutdown"
+  },
+  {
+   "no": 19,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "ESD, F&G, Control, Communication",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-19",
+   "module": "Platform Start Up"
+  },
+  {
+   "no": 20,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "ESD, F&G, Control, Communication",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-20",
+   "module": "SIMOP for P&P"
+  },
+  {
+   "no": 21,
+   "status": "Completed",
+   "team": "P&P",
+   "developer": "HOANGPD",
+   "platform": "WHP",
+   "area": "ESD, F&G, Control, Communication",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00001-21",
+   "module": "Emergency Response"
+  },
+  {
+   "no": 1,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-01",
+   "module": "Hazardous Area Classification"
+  },
+  {
+   "no": 2,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-02",
+   "module": "Electrical Safety"
+  },
+  {
+   "no": 3,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "ICSS System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-03",
+   "module": "ICSS System Overview"
+  },
+  {
+   "no": 4,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "ICSS System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-04",
+   "module": "ICSS Software System"
+  },
+  {
+   "no": 5,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "ICSS System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-05",
+   "module": "ICSS Hardware System and Communication Network"
+  },
+  {
+   "no": 6,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Electrical System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-06",
+   "module": "Electrical System Overview"
+  },
+  {
+   "no": 7,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Electrical System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-07",
+   "module": "Diesel Engine Generator"
+  },
+  {
+   "no": 8,
+   "status": null,
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Electrical System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-08",
+   "module": "Gas Engine Generator"
+  },
+  {
+   "no": 9,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Electrical System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-09",
+   "module": "Electrical Black Start"
+  },
+  {
+   "no": 10,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Electrical System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-10",
+   "module": "Navigation Aid and Fog Horn System"
+  },
+  {
+   "no": 11,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Electrical System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-11",
+   "module": "LV Switchgear and Distribution system"
+  },
+  {
+   "no": 12,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Electrical System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-12",
+   "module": "24VDC UPS System"
+  },
+  {
+   "no": 13,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Instrument System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-13",
+   "module": "WHCP and HPU System"
+  },
+  {
+   "no": 14,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Instrument System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-14",
+   "module": "Choke, SDV, Control Valve"
+  },
+  {
+   "no": 15,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Instrument System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-15",
+   "module": "Fire & Gas System"
+  },
+  {
+   "no": 16,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Instrument System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-16",
+   "module": "Level/Pressure/Temperature and Flow Meter Transmitters"
+  },
+  {
+   "no": 17,
+   "status": "Review & Approval",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Instrument System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-17",
+   "module": "Emergency Shutdown System"
+  },
+  {
+   "no": 18,
+   "status": "Completed",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Instrument System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-18",
+   "module": "Utility and Instrument Gas System"
+  },
+  {
+   "no": 19,
+   "status": "Developing",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Telecom System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-19",
+   "module": "Telecom System Overview"
+  },
+  {
+   "no": 20,
+   "status": "Developing",
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Telecom System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-20",
+   "module": "Communication, CCTV And Surveillance System"
+  },
+  {
+   "no": 21,
+   "status": null,
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Package Maintenance",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-21",
+   "module": "Gas Booster Compressor Maintenance"
+  },
+  {
+   "no": 22,
+   "status": null,
+   "team": "E&I",
+   "developer": "NIN NH",
+   "platform": "WHP",
+   "area": "Package Maintenance",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-22",
+   "module": "Crane Maintenance"
+  },
+  {
+   "no": 23,
+   "status": "Review & Approval",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Package Maintenance",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-23",
+   "module": "Gas Chromatograph System"
+  },
+  {
+   "no": 24,
+   "status": "Review & Approval",
+   "team": "E&I",
+   "developer": "QUYNH NH",
+   "platform": "WHP",
+   "area": "Package Maintenance",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00002-24",
+   "module": "AQWA PAGA System"
+  },
+  {
+   "no": 1,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-01",
+   "module": "Spool- Flanges, Bolts, Fittings and Gaskets"
+  },
+  {
+   "no": 2,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-02",
+   "module": "Lubrication Fundamental"
+  },
+  {
+   "no": 3,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-03",
+   "module": "Mechanical Measuring Tools"
+  },
+  {
+   "no": 4,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-04",
+   "module": "Coupling Aligment"
+  },
+  {
+   "no": 5,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-05",
+   "module": "Filters"
+  },
+  {
+   "no": 6,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-06",
+   "module": "Power Tooling"
+  },
+  {
+   "no": 7,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-07",
+   "module": "Valves Operation and Maintenance"
+  },
+  {
+   "no": 8,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-08",
+   "module": "Pressure Safety Valve"
+  },
+  {
+   "no": 9,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "General",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-09",
+   "module": "Choke Valve"
+  },
+  {
+   "no": 10,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Utility System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-10",
+   "module": "Portable Water System"
+  },
+  {
+   "no": 11,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "Utility System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-11",
+   "module": "Diesel Storage and Distribution"
+  },
+  {
+   "no": 12,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "Utility System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-12",
+   "module": "Safety Equipment"
+  },
+  {
+   "no": 13,
+   "status": "Review & Approval",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Utility System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-13",
+   "module": "Chemical Storage and Distribution System"
+  },
+  {
+   "no": 14,
+   "status": "Developing",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Utility System",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-14",
+   "module": "Mechanical Handling System"
+  },
+  {
+   "no": 15,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Rotating Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-15",
+   "module": "Positive Displacement Pump"
+  },
+  {
+   "no": 16,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "Rotating Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-16",
+   "module": "Diesel Engine Generator"
+  },
+  {
+   "no": 17,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "Rotating Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-17",
+   "module": "Gas Engine Generator"
+  },
+  {
+   "no": 18,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Rotating Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-18",
+   "module": "Gas Booster Compressor"
+  },
+  {
+   "no": 19,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Rotating Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-19",
+   "module": "Cooling & Exhaust Fans"
+  },
+  {
+   "no": 20,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Static Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-20",
+   "module": "Air Fin Coolers"
+  },
+  {
+   "no": 21,
+   "status": "Completed",
+   "team": "M&R",
+   "developer": "QUANPH",
+   "platform": "WHP",
+   "area": "Static Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-21",
+   "module": "Drums & Vessels"
+  },
+  {
+   "no": 22,
+   "status": "Developing",
+   "team": "M&R",
+   "developer": "MINHCA",
+   "platform": "WHP",
+   "area": "Static Equipment",
+   "doc_no": "PQ-HWP0-OPS-TRN-PQC-00003-22",
+   "module": "Pig Laucher/ Receiver"
+  }
+ ],
  "orr_departments": [
   {
    "order": 1,
@@ -6194,188 +6478,6 @@
    "actual_pct": 66.3,
    "weight_pct": 100,
    "department": "TOTAL"
-  }
- ],
- "tender_schedule": [
-  {
-   "planned_date": "2026-12-16",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
-  },
-  {
-   "planned_date": "2026-12-17",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "RFQ Issuance"
-  },
-  {
-   "planned_date": "2026-12-28",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 7,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
-  },
-  {
-   "planned_date": "2027-01-12",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Preparation of Change to Contract Approval (CCA)"
-  },
-  {
-   "planned_date": "2027-01-15",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's Approval of CCA"
-  },
-  {
-   "planned_date": "2027-02-12",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 15,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
-  },
-  {
-   "planned_date": "2027-02-19",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Signing of Contract Addendum No. 02"
-  },
-  {
-   "planned_date": "2027-03-28",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": null,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Expiry of RFQ Validity"
-  },
-  {
-   "planned_date": "2026-10-13",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s endorsement of CSP"
-  },
-  {
-   "planned_date": "2026-10-27",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Contractor Parties’ approval of Bidder List"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 14,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 0,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Issuance"
-  },
-  {
-   "planned_date": "2026-12-30",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": "2027-01-11",
-   "duration_days": 30,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Submission Deadline"
-  },
-  {
-   "planned_date": "2026-12-31",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Bid Opening"
-  },
-  {
-   "planned_date": "2027-01-29",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 20,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Evaluation"
-  },
-  {
-   "planned_date": "2027-02-03",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s approval of Technical Evaluation Report"
-  },
-  {
-   "planned_date": "2027-02-11",
-   "actual_date": null,
-   "no": 9,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Bid Opening"
-  },
-  {
-   "planned_date": "2027-02-25",
-   "actual_date": null,
-   "no": 10,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Evaluation"
   }
  ],
  "orr_team_plan": [
@@ -6864,6 +6966,188 @@
    "plan_pct": null,
    "actual_pct": null,
    "team": "Production OPS"
+  }
+ ],
+ "tender_schedule": [
+  {
+   "planned_date": "2026-12-16",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
+  },
+  {
+   "planned_date": "2026-12-17",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "RFQ Issuance"
+  },
+  {
+   "planned_date": "2026-12-28",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 7,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
+  },
+  {
+   "planned_date": "2027-01-12",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Preparation of Change to Contract Approval (CCA)"
+  },
+  {
+   "planned_date": "2027-01-15",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's Approval of CCA"
+  },
+  {
+   "planned_date": "2027-02-12",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 15,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
+  },
+  {
+   "planned_date": "2027-02-19",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Signing of Contract Addendum No. 02"
+  },
+  {
+   "planned_date": "2027-03-28",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": null,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Expiry of RFQ Validity"
+  },
+  {
+   "planned_date": "2026-10-13",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s endorsement of CSP"
+  },
+  {
+   "planned_date": "2026-10-27",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Contractor Parties’ approval of Bidder List"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 14,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 0,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Issuance"
+  },
+  {
+   "planned_date": "2026-12-30",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": "2027-01-11",
+   "duration_days": 30,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Submission Deadline"
+  },
+  {
+   "planned_date": "2026-12-31",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Bid Opening"
+  },
+  {
+   "planned_date": "2027-01-29",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 20,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Evaluation"
+  },
+  {
+   "planned_date": "2027-02-03",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s approval of Technical Evaluation Report"
+  },
+  {
+   "planned_date": "2027-02-11",
+   "actual_date": null,
+   "no": 9,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Bid Opening"
+  },
+  {
+   "planned_date": "2027-02-25",
+   "actual_date": null,
+   "no": 10,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Evaluation"
   }
  ],
  "contract_packages": [
@@ -13224,169 +13508,6 @@
    "task": "Support & Maintenance Services Period (Effective until Feb 28, 2030)"
   }
  ],
- "construction_certs": [
-  {
-   "contractor": null,
-   "subject": "Design Verification – AQWA Wellhead Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-AQAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "AQWA – WBS 3.2 – AQAJ/AQAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "AQWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 1,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01_AQWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01",
-   "doc_no": "LR-DAD-PQ-AQWA-0002"
-  },
-  {
-   "contractor": null,
-   "subject": "Design Verification – CVWA Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-CVAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "CVWA – WBS 5.2 – CVAJ/CVAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "CVWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 2,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01_CVWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01",
-   "doc_no": "LR-DAD-PQ-CVWA-0002"
-  },
-  {
-   "contractor": null,
-   "subject": "Design Verification – KLWA Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "KLWA – WBS 4.2 - KLAJ/KLAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "KLWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 3,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01_KLWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01",
-   "doc_no": "LR-DAD-PQ-KLWA-0002"
-  },
-  {
-   "contractor": null,
-   "subject": "Design Verification – KLWB Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLBT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "KLWB – WBS 6.2 – KLBJ/KLBP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "KLWB|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 4,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01_KLWB.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01",
-   "doc_no": "LR-DAD-PQ-KLWB-0002"
-  },
-  {
-   "contractor": "McDermott",
-   "subject": "Survey of jacket installation",
-   "basis": null,
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": null,
-   "notice_to": "Other: PQPOC",
-   "issue_date": null,
-   "survey_from": "2025-11-20",
-   "kind": "Survey report",
-   "pending_ids": "MEI-BB-67; MEI-BB-69; MEI-BB-74; MEI-BB-76; MEI-BB-81; MEI-BB-82; MEI-BB-83; MEI-BB-85; MEI-BB-87; MEI-BB-88; MEI-BB-89; MEI-BB-91; MEI-BB-92; MEI-BB-94; MEI-BB-96; MEI-BB-99; MEI-BB-100; MEI-BB-104; MEI-BB-106; MEI-BB-107; MEI-BB-108; MEI-BB-109; MEI-BB-111; MEI-BB-112; MEI-BB-114",
-   "installation": "Jacket CPP",
-   "result": "Jacket position after installation is within the allowable tolerance. Completed items are confirmed to meet technical requirements, except for the certificates of the welders listed, which are not yet compliant because they have not been confirmed by an IACS third party.",
-   "coverage": "CPP|jacket",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 5,
-   "positions": "CPP|255742.74|924052.06|190|280",
-   "source_file": "NBR-OD1.PDF, page 1",
-   "survey_to": "2026-01-02",
-   "outstanding": "The figures and measurements above are not the final measurements.\nThe welders listed shall provide appropriate certificates for their welds to be accepted.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) under the ITP shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "01421/25VT"
-  },
-  {
-   "contractor": "PTSC MC",
-   "subject": "Survey of jacket installation",
-   "basis": "Procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01",
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": "Job numbers are handwritten. The first may also read 1418/28VT, and job number 1416 also appears on the CVWA and KLWB report (01416/25). To be confirmed.",
-   "notice_to": "Contractor",
-   "issue_date": null,
-   "survey_from": "2025-08-19",
-   "kind": "Survey report",
-   "pending_ids": null,
-   "installation": "Jacket AQWA & KLWA",
-   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Completed items are confirmed to meet technical requirements.",
-   "coverage": "AQWA|jacket;KLWA|jacket",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 6,
-   "positions": "AQWA|255614.55|924054.38|34|36;KLWA|259107.51|940146.54|46|57",
-   "source_file": "NBR-OD1.PDF, page 2",
-   "survey_to": "2025-09-22",
-   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "1418/25VT; 1416/25VT"
-  },
-  {
-   "contractor": "PTSC MC",
-   "subject": "Survey of jacket and topside installation",
-   "basis": "Jacket: procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01; topside: procedure PQ-HWP0-TIN-PCD-PMC-00037-00 Rev. No. N01",
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": "Job numbers are handwritten.",
-   "notice_to": "Contractor",
-   "issue_date": null,
-   "survey_from": "2025-09-23",
-   "kind": "Survey report",
-   "pending_ids": null,
-   "installation": "Jacket, Topside of CVWA,KLWA,&KLWB",
-   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Topsides were installed successfully. Completed items are confirmed to meet technical requirements.",
-   "coverage": "CVWA|jacket;KLWB|jacket;CVWA|topside;KLWA|topside;KLWB|topside",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 7,
-   "positions": null,
-   "source_file": "NBR-OD1.PDF, page 3",
-   "survey_to": "2025-10-31",
-   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "01416/25, 01417/25, 01424/25"
-  }
- ],
  "preservation_failures": [
   {
    "seq": 1,
@@ -14098,6 +14219,169 @@
    "task": "Upload of 3D models from Antea (OPTIONAL)"
   }
  ],
+ "construction_certs": [
+  {
+   "contractor": null,
+   "subject": "Design Verification – AQWA Wellhead Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-AQAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "AQWA – WBS 3.2 – AQAJ/AQAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "AQWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 1,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01_AQWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01",
+   "doc_no": "LR-DAD-PQ-AQWA-0002"
+  },
+  {
+   "contractor": null,
+   "subject": "Design Verification – CVWA Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-CVAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "CVWA – WBS 5.2 – CVAJ/CVAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "CVWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 2,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01_CVWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01",
+   "doc_no": "LR-DAD-PQ-CVWA-0002"
+  },
+  {
+   "contractor": null,
+   "subject": "Design Verification – KLWA Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "KLWA – WBS 4.2 - KLAJ/KLAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "KLWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 3,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01_KLWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01",
+   "doc_no": "LR-DAD-PQ-KLWA-0002"
+  },
+  {
+   "contractor": null,
+   "subject": "Design Verification – KLWB Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLBT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "KLWB – WBS 6.2 – KLBJ/KLBP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "KLWB|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 4,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01_KLWB.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01",
+   "doc_no": "LR-DAD-PQ-KLWB-0002"
+  },
+  {
+   "contractor": "McDermott",
+   "subject": "Survey of jacket installation",
+   "basis": null,
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": null,
+   "notice_to": "Other: PQPOC",
+   "issue_date": null,
+   "survey_from": "2025-11-20",
+   "kind": "Survey report",
+   "pending_ids": "MEI-BB-67; MEI-BB-69; MEI-BB-74; MEI-BB-76; MEI-BB-81; MEI-BB-82; MEI-BB-83; MEI-BB-85; MEI-BB-87; MEI-BB-88; MEI-BB-89; MEI-BB-91; MEI-BB-92; MEI-BB-94; MEI-BB-96; MEI-BB-99; MEI-BB-100; MEI-BB-104; MEI-BB-106; MEI-BB-107; MEI-BB-108; MEI-BB-109; MEI-BB-111; MEI-BB-112; MEI-BB-114",
+   "installation": "Jacket CPP",
+   "result": "Jacket position after installation is within the allowable tolerance. Completed items are confirmed to meet technical requirements, except for the certificates of the welders listed, which are not yet compliant because they have not been confirmed by an IACS third party.",
+   "coverage": "CPP|jacket",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 5,
+   "positions": "CPP|255742.74|924052.06|190|280",
+   "source_file": "NBR-OD1.PDF, page 1",
+   "survey_to": "2026-01-02",
+   "outstanding": "The figures and measurements above are not the final measurements.\nThe welders listed shall provide appropriate certificates for their welds to be accepted.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) under the ITP shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "01421/25VT"
+  },
+  {
+   "contractor": "PTSC MC",
+   "subject": "Survey of jacket installation",
+   "basis": "Procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01",
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": "Job numbers are handwritten. The first may also read 1418/28VT, and job number 1416 also appears on the CVWA and KLWB report (01416/25). To be confirmed.",
+   "notice_to": "Contractor",
+   "issue_date": null,
+   "survey_from": "2025-08-19",
+   "kind": "Survey report",
+   "pending_ids": null,
+   "installation": "Jacket AQWA & KLWA",
+   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Completed items are confirmed to meet technical requirements.",
+   "coverage": "AQWA|jacket;KLWA|jacket",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 6,
+   "positions": "AQWA|255614.55|924054.38|34|36;KLWA|259107.51|940146.54|46|57",
+   "source_file": "NBR-OD1.PDF, page 2",
+   "survey_to": "2025-09-22",
+   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "1418/25VT; 1416/25VT"
+  },
+  {
+   "contractor": "PTSC MC",
+   "subject": "Survey of jacket and topside installation",
+   "basis": "Jacket: procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01; topside: procedure PQ-HWP0-TIN-PCD-PMC-00037-00 Rev. No. N01",
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": "Job numbers are handwritten.",
+   "notice_to": "Contractor",
+   "issue_date": null,
+   "survey_from": "2025-09-23",
+   "kind": "Survey report",
+   "pending_ids": null,
+   "installation": "Jacket, Topside of CVWA,KLWA,&KLWB",
+   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Topsides were installed successfully. Completed items are confirmed to meet technical requirements.",
+   "coverage": "CVWA|jacket;KLWB|jacket;CVWA|topside;KLWA|topside;KLWB|topside",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 7,
+   "positions": null,
+   "source_file": "NBR-OD1.PDF, page 3",
+   "survey_to": "2025-10-31",
+   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "01416/25, 01417/25, 01424/25"
+  }
+ ],
  "pressure_vessels": [
   {
    "ref_doc_no": "can be 1 scan file for each VR issue",
@@ -14260,53 +14544,6 @@
    "facility": "CPP",
    "seq": 9,
    "equipment": "HP Fuel Gas Scrubber"
-  }
- ],
- "construction_cert_notes": [
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 1,
-   "kind": "Condition of acceptance",
-   "topic": "Ship collision procedures",
-   "text": "Ship Collision Procedures: Standard Operating Procedures (SOP) are to incorporate the agreed, maximum vessel velocity of 0.7 m/s for a vessel mass of 2,600 MT.",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "2.1"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 2,
-   "kind": "Point for information",
-   "topic": "Splash zone limit",
-   "text": "The upper limit of splash zone is limited to 3.05 m LAT as advised by COMPANY. As the assumed upper splash zone limit is lower than that recommended by DNV-OS-C101, this note serves as a place holder to note that some of the analyses named below need to be revisited if the splash zone in the field exceeds the assumed value of 3.05 m LAT. Changes in splash zone elevation will imply change in the upper zone of Corrosion allowance considered in Jacket In-place Analysis, Jacket Spectral Fatigue Analysis, Jacket Pushover Analysis and Jacket Boat Impact Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.1"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 3,
-   "kind": "Point for information",
-   "topic": "Hook load in extreme storm",
-   "text": "During extreme storm condition 0% hook load for drilling / well servicing activities has been considered based on designer/company agreement. Operating manuals to ensure that during drilling / well servicing activities no hook loads are applied on topside structure in case of an extreme storm event. If 0% Hook pull loads cannot be ensured during extreme storm events, then Topside In-place Analysis and Jacket in-place Analysis are to be re-checked with hook pull loads for verification of Jacket and Topside Structural Integrity (SI001-01 and SI001-02 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.2"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 4,
-   "kind": "Point for information",
-   "topic": "Seastate for jacket on-bottom condition",
-   "text": "A limiting seastate for on-bottom condition has been considered as Hmax = 3.91m & Tmax = 7.0s . An window for jacket installation should be selected when forecast seastate are within the referenced condition assumed. Failing to ensure the referenced sea-state will require modification in environmental load assessment during installation in Jacket On-bottom Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.3"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 5,
-   "kind": "Point for information",
-   "topic": "Vietnam Register position on ship collision",
-   "text": "Regarding Condition of Acceptance 2.1, it has been advised to LR that Vietnam Register has not raised any objections to the identified ship collision aspects for the platform, against the referenced requirements of Section 6.2 of TCVN 6170-3:2017",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.4"
   }
  ],
  "gas_fields": [
@@ -14948,6 +15185,53 @@
    "ref": "3.8"
   }
  ],
+ "construction_cert_notes": [
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 1,
+   "kind": "Condition of acceptance",
+   "topic": "Ship collision procedures",
+   "text": "Ship Collision Procedures: Standard Operating Procedures (SOP) are to incorporate the agreed, maximum vessel velocity of 0.7 m/s for a vessel mass of 2,600 MT.",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "2.1"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 2,
+   "kind": "Point for information",
+   "topic": "Splash zone limit",
+   "text": "The upper limit of splash zone is limited to 3.05 m LAT as advised by COMPANY. As the assumed upper splash zone limit is lower than that recommended by DNV-OS-C101, this note serves as a place holder to note that some of the analyses named below need to be revisited if the splash zone in the field exceeds the assumed value of 3.05 m LAT. Changes in splash zone elevation will imply change in the upper zone of Corrosion allowance considered in Jacket In-place Analysis, Jacket Spectral Fatigue Analysis, Jacket Pushover Analysis and Jacket Boat Impact Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.1"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 3,
+   "kind": "Point for information",
+   "topic": "Hook load in extreme storm",
+   "text": "During extreme storm condition 0% hook load for drilling / well servicing activities has been considered based on designer/company agreement. Operating manuals to ensure that during drilling / well servicing activities no hook loads are applied on topside structure in case of an extreme storm event. If 0% Hook pull loads cannot be ensured during extreme storm events, then Topside In-place Analysis and Jacket in-place Analysis are to be re-checked with hook pull loads for verification of Jacket and Topside Structural Integrity (SI001-01 and SI001-02 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.2"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 4,
+   "kind": "Point for information",
+   "topic": "Seastate for jacket on-bottom condition",
+   "text": "A limiting seastate for on-bottom condition has been considered as Hmax = 3.91m & Tmax = 7.0s . An window for jacket installation should be selected when forecast seastate are within the referenced condition assumed. Failing to ensure the referenced sea-state will require modification in environmental load assessment during installation in Jacket On-bottom Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.3"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 5,
+   "kind": "Point for information",
+   "topic": "Vietnam Register position on ship collision",
+   "text": "Regarding Condition of Acceptance 2.1, it has been advised to LR that Vietnam Register has not raised any objections to the identified ship collision aspects for the platform, against the referenced requirements of Section 6.2 of TCVN 6170-3:2017",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.4"
+  }
+ ],
  "meta": [
   {
    "report_date": "2026-12-17",
@@ -14963,6 +15247,6 @@
    "classification": "Internal"
   }
  ],
- "_updated_at": "2026-12-17T08:44:00.000Z",
+ "_updated_at": "2026-12-17T10:10:00.000Z",
  "_source": "notion"
 }
