@@ -82,6 +82,9 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
   - Thẻ "Pressure vessel operation licences" (17/12/2026, hàm `drawPressureVessels`, bảng `pressure_vessels`, sheet Pre.Ves.Cert của Offshore Platform Permit Register): ô tổng hợp; ma trận thiết bị × trường (số đăng ký, tag, số GCN, ngày cấp, hết hạn, kiểm tra ngoài, kiểm tra trong): đã ghi / giữ chỗ (giá trị chứa "XXX", nhận bằng `PV_PH`) / chưa ghi; ô ngày tô màu theo ngày ghi (đã qua, trong 180 ngày, sau đó); danh sách mốc sắp tới (tự hiện khi có ngày). Giá trị giữ chỗ lưu nguyên văn trên Notion để team thay bằng số thật.
   - Nhóm hồ sơ (`pmRec`) chỉ dựa vào ngày đã ghi, không suy diễn: có ngày hết hạn / chỉ có ngày cấp / ghi "not issued yet" / chưa ghi ngày. Cột `status` trên Notion hiện trống; khi có giá trị, thẻ hiển thị nguyên văn.
 - **Procedures** (`procedures`): HSE và General operation.
+  - Thiết kế lại 17/12/2026 (người dùng yêu cầu chỉ chia 2 loại Offshore và Onshore, gửi file Procedure_Preparation_1.xlsx, sheet "Procedures Offshore"): nút chuyển Offshore | Onshore (`#pc-site`, `pcSite`); mỗi khu vực có ô KPI (tổng, HSE, General operation, Lab), thẻ HSE và General operation dạng danh sách `.ops-pcl` (STT, tên, mã tài liệu, Document Hierarchy, Level, phụ trách, ghi chú, Start → Due, % hoàn thành), thanh tỷ lệ Issued/In progress/Not started, tìm kiếm và lọc; thẻ "Lab sampling and testing procedures" (22 phép thử, nguyên văn file, chỉ 4 dòng có trạng thái). Onshore chưa có file: hiện thẻ trống "not been provided yet".
+  - Dữ liệu: Notion vẫn là nguồn cho trạng thái. Người dùng chốt **không cập nhật Notion** cho lần này (17/12/2026), sau khi Claude đã thêm 4 cột `site`, `code`, `hierarchy`, `start_date` vào bảng procedures và điền cho HSE-01…HSE-39; HSE-40 và GEN-01…31 chưa điền. Phần còn thiếu lấy từ hằng `PROC_FILE` trong page.html (`rows`: mã, hierarchy, ngày bắt đầu theo file; `lab`: danh mục Lab). `procFix()` (gắn vào `window`) ghép hai nguồn: giá trị Notion ưu tiên, thiếu thì lấy file; `site` trống = Offshore. `PROC_OVR`: GEN-31 theo file là Issued, 100%, "Issued" (Notion còn No/75%/"Reviewing"), chỉ áp dụng khi Notion còn thấp hơn. `proc_summary`, RAG, Cần chú ý và KPI Overview đều dùng `procFix`.
+  - Cột L của file có "X" ở HSE-01, 03, 04, chưa rõ nghĩa, chưa hiển thị. Ghi chú và tên trong file khác chữ dashboard (lỗi chính tả, cách viết): giữ chữ dashboard. Tên phép thử Lab giữ nguyên văn (kể cả "Measurment", "Spectrophotmeter").
 - **Logistics & services**: thẻ dịch vụ, tiến độ đấu thầu (`tender_schedule`).
 - **Contracts** (`contract_packages`, `pr_pipeline`, `packages_no_pr`): thanh bước theo trạng thái, danh sách gói, biểu đồ ROS.
   - Khối "Contract packages by current status" (17/12/2026, người dùng yêu cầu hiện đại, đơn giản, giữ đủ thông tin): khối kính `.ops-cp-stepbox`, mỗi trạng thái một cột theo thứ tự bước 1–9: số gói, thanh cao theo số gói (so với bước nhiều gói nhất), dải màu nối các bước, số bước, tên trạng thái. Bấm cột để lọc bảng; dòng đầu khối ghi tổng số gói hoặc trạng thái đang lọc, nút "Show all steps" bỏ lọc. Trên điện thoại chuyển thành danh sách dọc (bước, tên, thanh ngang, số).
@@ -142,7 +145,8 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 - Construction certs: số báo cáo viết tay "1418/25VT; 1416/25VT" (AQWA & KLWA) đọc đúng chưa, vì số 1416 cũng có ở báo cáo CVWA/KLWB (01416/25)?
 - Gas fields: gửi lại tên mỏ cho 49 dòng (cột "Mỏ" trong file .md bị trống).
 - Ngưỡng RAG và ghi chú các mốc (MC, RFSU còn TBC).
-- Danh mục Lab cho Onshore/Offshore trong mẫu quy trình.
+- Danh mục Lab cho Onshore trong mẫu quy trình; file Procedures Onshore.
+- Procedures: cột L ghi "X" (HSE-01, 03, 04) nghĩa là gì? Có đưa tên người trong cột Responsible/Remark lên dashboard không (repo public)? Có cập nhật Notion cho GEN-31 và phần còn lại không?
 - Bị chặn: tự đồng bộ SharePoint và Power BI.
 
 ## 6. Sản phẩm ngoài dashboard đã làm

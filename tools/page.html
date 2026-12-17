@@ -1417,6 +1417,67 @@
 .ops-cpl-r .up .k { padding: 1px 0; color: var(--acc); }
 .ops-cpl-r .up > .ops-none { font-size: 12px; }
 .ops-cpl-empty { padding: 14px 4px; }
+/* Procedures: Offshore / Onshore lists */
+.ops-pc-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: var(--cds-gap-sm, 12px); }
+.ops-pc-top .ops-note { flex: 1 1 18rem; margin: 0; }
+.ops-pc-site { display: inline-flex; padding: 4px; gap: 4px; border-radius: 14px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); }
+.ops-pc-site button { font: inherit; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border: 0; border-radius: 10px; background: none; color: var(--color-fg-muted); cursor: pointer; transition: background .2s, color .2s; }
+.ops-pc-site button b { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+.ops-pc-site button span { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--acc); font-variant-numeric: tabular-nums; }
+.ops-pc-site button[aria-selected="true"] { background: var(--acc); color: var(--color-panel); box-shadow: 0 6px 16px -8px var(--acc); }
+.ops-pc-site button[aria-selected="true"] span { background: color-mix(in srgb, var(--color-panel) 24%, transparent); color: var(--color-panel); }
+.ops-pc-site button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.ops-pc-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; margin: 6px 0 10px; background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+.ops-pc-bar i { display: block; height: 100%; background: var(--c); }
+.ops-pc-bar i + i { box-shadow: inset 2px 0 0 var(--color-panel); }
+.ops-pc-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--color-fg-muted); margin: -2px 0 10px; }
+.ops-pc-leg span { display: inline-flex; align-items: center; gap: 6px; } .ops-pc-leg span::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+.ops-pc-leg b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.ops-pcl { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); overflow: hidden; }
+.ops-pcl-r { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 10.5rem 8.5rem; gap: 16px; align-items: start; padding: 13px 18px 13px 14px; border-top: 1px solid var(--color-border-line); box-shadow: inset 4px 0 0 var(--c); }
+.ops-pcl-r:first-child { border-top: 0; }
+.ops-pcl-r:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+.ops-pcl-r .no { justify-self: center; min-width: 2rem; padding: 3px 0; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); font-variant-numeric: tabular-nums; }
+.ops-pcl-r .mn { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ops-pcl-r h4 { margin: 0; font-size: 14px; font-weight: 650; line-height: 1.35; color: var(--color-fg); letter-spacing: 0; text-transform: none; }
+.ops-pcl-r .tg { display: flex; flex-wrap: wrap; gap: 5px; }
+.ops-pcl-r .tg span { font-size: 11px; line-height: 1.5; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); background: color-mix(in srgb, var(--color-panel) 50%, transparent); }
+.ops-pcl-r .tg .cd { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); color: var(--color-fg); }
+.ops-pcl-r .tg .cd.tba { font-family: inherit; font-style: italic; }
+.ops-pcl-r .tg .hi { border-color: color-mix(in srgb, var(--acc) 40%, transparent); color: var(--acc); }
+.ops-pcl-r .rm { font-size: 12.5px; line-height: 1.45; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.ops-pcl-r .rm b { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); margin-right: 6px; }
+.ops-pcl-r .tl { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--color-fg-muted); }
+.ops-pcl-r .tl .k { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ops-pcl-r .tl b { font-size: 13.5px; font-weight: 650; color: var(--color-fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ops-pcl-r .pg { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.ops-pcl-r .pg .v { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--c); }
+.ops-pcl-r .pg .v b { font-size: 18px; font-weight: 700; color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.ops-pcl-r .pg .tr { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 9%, transparent); overflow: hidden; }
+.ops-pcl-r .pg .tr i { display: block; height: 100%; width: var(--p); border-radius: inherit; background: var(--c); }
+.ops-pcl-r .pg .ok { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--color-ok); color: var(--color-panel); }
+.ops-pcl-empty { padding: 14px 18px; }
+.ops-pclab { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 8px; }
+.ops-pclab .it { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); position: relative; overflow: hidden; }
+.ops-pclab .it::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+.ops-pclab .it b { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--color-fg); }
+.ops-pclab .it .s { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--c); }
+.ops-pclab .it .s em { font-style: normal; color: var(--color-fg-muted); font-weight: 500; }
+.ops-pclab .it .tr { height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 9%, transparent); overflow: hidden; }
+.ops-pclab .it .tr i { display: block; height: 100%; width: var(--p); background: var(--c); }
+.ops-pclab .it.nr::before { display: none; } .ops-pclab .it.nr b { font-weight: 500; color: var(--color-fg-muted); }
+.ops-pc-empty { text-align: center; padding: 44px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ops-pc-empty h3 { margin: 6px 0 0; font-size: 18px; font-weight: 700; color: var(--color-fg); text-transform: none; letter-spacing: 0; }
+.ops-pc-empty p { margin: 0; max-width: 34rem; color: var(--color-fg-muted); }
+.ops-pc-empty-i { width: 52px; height: 52px; border-radius: 16px; background: color-mix(in srgb, var(--acc) 14%, transparent); position: relative; }
+.ops-pc-empty-i::before { content: ""; position: absolute; inset: 13px 15px; border: 2px solid var(--acc); border-radius: 4px; }
+.ops-pc-empty-i::after { content: ""; position: absolute; left: 20px; right: 20px; top: 21px; height: 9px; border-top: 2px solid var(--acc); border-bottom: 2px solid var(--acc); }
+@media (max-width: 760px) {
+  .ops-pcl-r { grid-template-columns: 2.4rem minmax(0, 1fr); gap: 10px 12px; }
+  .ops-pcl-r .tl, .ops-pcl-r .pg { grid-column: 2; }
+  .ops-pcl-r .tl { flex-direction: row; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+}
+@media print { .ops-pc-site { display: none; } }
 @media (max-width: 960px) {
   .ops-cpl-g > summary { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px 12px; }
   .ops-cpl-g .rr { grid-column: 2 / -1; } .ops-cpl-g .nms { grid-column: 2 / -1; }
@@ -1655,13 +1716,13 @@
 .gl :is(.ops-svc-card, .ops-ring-card, .ops-cbta-g, .ops-coord-sum, .ops-com-card, .ops-month, .ops-rag-tile, .ops-seq li, .ops-tender) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), var(--gl-bg2) 60%); border-color: var(--gl-line); border-radius: 16px; box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .4); }
 /* every inner card is frosted glass too: neutral surfaces take the glass fill, coloured ones keep their tint */
-.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-stepbox, .ops-cpl-g, .ops-cpl-flat,
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-stepbox, .ops-cpl-g, .ops-cpl-flat, .ops-pcl, .ops-pclab .it, .ops-pc-site,
   .ops-cc-panel, .ops-cc-rep, .ops-pv-up .u, .ops-pv-empty, .ops-vt-m li, .ops-tablebox) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 7%, transparent), var(--gl-bg2) 55%);
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .38); }
 .gl :is(.ops-ed-wait, .ops-ai-ms .it, .ops-risk-how, .ops-mp-def, .ops-coord-call, .ops-cc-cond, .ops-dept-diff) {
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .32); }
-.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox, .ops-cpl-g, .ops-cpl-flat, .ops-cp-stepbox) { border-color: var(--gl-line); }
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox, .ops-cpl-g, .ops-cpl-flat, .ops-cp-stepbox, .ops-pcl, .ops-pclab .it, .ops-pc-site) { border-color: var(--gl-line); }
 .gl :is(.ops-precom-sum .it, .ops-risk-sum .it, .ops-vt-m li) { border-top-color: var(--gl-line); border-right-color: var(--gl-line); border-bottom-color: var(--gl-line); }
 .gl :is(.ops-cc-rep, .ops-pv-up .u, .ops-cc-panel, .ops-pv-empty) { border: 1px solid var(--gl-line); }
 .gl .ops-cc-cond { border: 1px solid color-mix(in srgb, var(--color-warn) 35%, transparent); }
@@ -1977,37 +2038,41 @@
 
   <!-- PROCEDURES -->
   <section class="ops-page gl" id="procedures" data-page="procedures" hidden>
-    <div class="ops-tiles">
-      <div class="ops-tile"><span class="ops-tile-label">HSE procedures · <span data-source="proc_summary" data-where="category=HSE" data-field="docs">—</span> documents</span><span class="ops-big" data-source="proc_summary" data-where="category=HSE" data-field="completion_pct">—</span><span class="ops-tile-note"><span data-source="proc_summary" data-where="category=HSE" data-field="open">—</span> not yet issued</span></div>
-      <div class="ops-tile"><span class="ops-tile-label">General operations procedures · <span data-source="proc_summary" data-where="category=General%20operations" data-field="docs">—</span> documents</span><span class="ops-big" data-source="proc_summary" data-where="category=General%20operations" data-field="completion_pct">—</span><span class="ops-tile-note"><span data-source="proc_summary" data-where="category=General%20operations" data-field="open">—</span> not yet issued</span></div>
+    <div class="ops-pc-top">
+      <div class="ops-pc-site" role="tablist" aria-label="Site" id="pc-site">
+        <button type="button" role="tab" data-site="Offshore" aria-selected="true"><b>Offshore</b><span id="pc-site-off">—</span></button>
+        <button type="button" role="tab" data-site="Onshore" aria-selected="false"><b>Onshore</b><span id="pc-site-on">—</span></button>
+      </div>
+      <p class="ops-note">Procedures are now tracked in two lists, Offshore and Onshore. Open procedures are listed first, lowest % complete at the top.</p>
     </div>
-    <div class="ops-card ops-proc-card" id="card-proc-hse">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">HSE procedures</span><span class="ops-banner-n"><span data-source="proc_summary" data-where="category=HSE" data-field="docs">—</span> <span>documents</span> · <span data-source="proc_summary" data-where="category=HSE" data-field="completion_pct">—</span></span></h2>
-      <p class="ops-note">Sorted by % complete, lowest first, so open procedures sit at the top.</p>
+    <div class="ops-tiles" id="pc-kpis"></div>
+    <div class="ops-card ops-proc-card" id="card-proc-hse" data-pc>
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">HSE procedures</span><span class="ops-banner-n" id="pc-hse-n">—</span></h2>
+      <div class="ops-pc-bar" id="pc-hse-bar" aria-hidden="true"></div>
       <div class="ops-tools">
-        <input type="search" id="proc-hse-q" placeholder="Search name, owner, remark…" aria-label="Search procedures">
+        <input type="search" id="proc-hse-q" placeholder="Search name, code, owner, remark…" aria-label="Search procedures">
         <select id="proc-hse-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not issued</option><option value="done">Issued</option></select>
       </div>
-      <div class="ops-tablebox">
-        <table class="ops-proc" id="table-proc-hse" data-category="HSE" data-source="procedures" data-row-key="id">
-          <thead><tr><th data-field="id">No.</th><th data-field="document">Document</th><th class="hide-sm" data-field="responsible">Owner</th><th data-field="expected">Due</th><th data-field="completion_pct">Completed</th><th class="hide-sm" data-field="remark">Remark</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <div class="ops-pcl" id="pc-list-hse"></div>
     </div>
-    <div class="ops-card ops-proc-card" id="card-proc-gen">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">General operation procedures</span><span class="ops-banner-n"><span data-source="proc_summary" data-where="category=General%20operations" data-field="docs">—</span> <span>documents</span> · <span data-source="proc_summary" data-where="category=General%20operations" data-field="completion_pct">—</span></span></h2>
-      <p class="ops-note">Sorted by % complete, lowest first, so open procedures sit at the top.</p>
+    <div class="ops-card ops-proc-card" id="card-proc-gen" data-pc>
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">General operation procedures</span><span class="ops-banner-n" id="pc-gen-n">—</span></h2>
+      <div class="ops-pc-bar" id="pc-gen-bar" aria-hidden="true"></div>
       <div class="ops-tools">
-        <input type="search" id="proc-gen-q" placeholder="Search name, owner, remark…" aria-label="Search procedures">
+        <input type="search" id="proc-gen-q" placeholder="Search name, code, owner, remark…" aria-label="Search procedures">
         <select id="proc-gen-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not issued</option><option value="done">Issued</option></select>
       </div>
-      <div class="ops-tablebox">
-        <table class="ops-proc" id="table-proc-gen" data-category="General operations" data-source="procedures" data-row-key="id">
-          <thead><tr><th data-field="id">No.</th><th data-field="document">Document</th><th class="hide-sm" data-field="responsible">Owner</th><th data-field="expected">Due</th><th data-field="completion_pct">Completed</th><th class="hide-sm" data-field="remark">Remark</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <div class="ops-pcl" id="pc-list-gen"></div>
+    </div>
+    <div class="ops-card ops-proc-card" id="card-proc-lab" data-pc>
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Lab sampling and testing procedures</span><span class="ops-banner-n" id="pc-lab-n">—</span></h2>
+      <p class="ops-note">Listed in the notes of the Offshore procedure file. The file gives a status and progress for 4 of the 22 tests; the others are shown as not reported.</p>
+      <div class="ops-pclab" id="pc-lab"></div>
+    </div>
+    <div class="ops-card ops-pc-empty" id="card-proc-on" hidden>
+      <span class="ops-pc-empty-i" aria-hidden="true"></span>
+      <h3>Onshore procedures</h3>
+      <p>The Onshore procedure list has not been provided yet. It will appear here, in the same layout as Offshore, once the file is received.</p>
     </div>
   </section>
 
@@ -2247,6 +2312,17 @@
 </div>
 
 <script>
+// ---- procedures: Offshore file (Procedure_Preparation_1.xlsx, sheet "Procedures Offshore") ----
+// rows: id -> [Document Code, Document Hierarchy, Start Date], used when Notion has no value.
+// lab: the "LAB Sampling & Testing Procedure" notes list, [test, status, progress %], verbatim.
+const PROC_FILE = window.PROC_FILE = {"rows":{"HSE-01":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-02":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-03":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-04":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-05":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-06":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-07":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-08":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-09":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-10":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-11":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-12":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-13":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-14":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-15":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-16":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-17":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-18":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-19":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-20":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-21":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-22":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-23":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-24":["TBA","HSE Procedures","2024-11-25"],"HSE-25":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-26":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-27":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-28":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-29":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-30":["TBA","HSE Plan","2024-11-25"],"HSE-31":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-32":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-33":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-34":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-35":["TBA","HSE Plan","2024-11-25"],"HSE-36":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-37":["PQ-MS-HSE-PCD-0020","HSE Procedures","2024-11-25"],"HSE-38":["TBA","HSE Plan","2024-11-25"],"HSE-39":["TBA","HSE Operation Procedures","2025-05-25"],"HSE-40":[null,null,"2025-12-25"],"GEN-01":[null,null,"2024-12-24"],"GEN-02":[null,null,"2024-12-24"],"GEN-03":[null,null,"2024-12-24"],"GEN-04":[null,null,"2024-12-24"],"GEN-05":[null,null,"2024-12-24"],"GEN-06":[null,null,"2024-12-24"],"GEN-07":[null,null,"2024-12-24"],"GEN-08":[null,null,"2024-12-24"],"GEN-09":[null,null,"2024-12-24"],"GEN-10":[null,null,"2024-12-24"],"GEN-11":[null,null,"2024-12-24"],"GEN-12":[null,null,"2024-12-24"],"GEN-13":[null,null,"2024-12-24"],"GEN-14":[null,null,"2024-12-24"],"GEN-15":[null,null,"2024-12-24"],"GEN-16":[null,null,"2024-12-24"],"GEN-17":[null,null,"2024-12-24"],"GEN-18":[null,null,"2024-12-24"],"GEN-19":[null,null,"2024-12-24"],"GEN-20":[null,null,"2024-12-24"],"GEN-21":[null,null,"2024-12-24"],"GEN-22":[null,null,"2024-12-24"],"GEN-23":[null,null,"2024-12-24"],"GEN-24":[null,null,"2024-12-24"],"GEN-25":[null,null,"2024-12-24"],"GEN-26":[null,null,"2024-12-24"],"GEN-27":[null,null,"2024-12-24"],"GEN-28":[null,null,"2024-12-24"],"GEN-29":[null,null,"2026-01-24"],"GEN-30":[null,null,"2026-01-24"],"GEN-31":[null,null,"2024-12-24"]},"lab":[["Relative Density By Hydrometer Method","Not start yet",0],["Water And Sediment In Oil Centrifuge Test","Preparation Ongoing",50],["Water In Oil Titration Test","Under Review",75],["Oil in Produced Water testing procedure","Issued",100],["Measurement Of Hydrogen Sulphide",null,null],["Total Iron Determination By Hach Method",null,null],["Measurement Of Carbon Dioxide",null,null],["Reid Vapour Pressure (Rvp) Determination",null,null],["Pour Point Determination",null,null],["Dissolved Oxygen In Injection Water By Chemets Method",null,null],["Determination Of Sulphide Content In Produced Water",null,null],["Chlorine Determination",null,null],["Determination Of Barium In Produced Water",null,null],["Measurment Of The Fouling Index For Injection Water",null,null],["Injection Water Total Suspended Solids",null,null],["PH Measurement",null,null],["Measurement Of Water In Gas",null,null],["Determination Of Srb And Gab By Api Bottles",null,null],["OIW Standard Curve For Hach Spectrophotmeter Calibration",null,null],["Measurement Of Benzene Vapor",null,null],["Measurement Of Mercury Vapor",null,null],["Norm Measurement",null,null]]};
+// Rows where the file is newer than Notion (applied only while Notion shows less progress).
+const PROC_OVR = { 'GEN-31': { issued: 'Yes', completion_pct: 100, remark: 'Issued' } };
+const procFix = window.procFix = (list) => (list || []).map((r) => {
+  const f = PROC_FILE.rows[r.id] || [], o = PROC_OVR[r.id];
+  const x = { ...r, site: r.site || 'Offshore', code: r.code ?? f[0] ?? null, hierarchy: r.hierarchy ?? f[1] ?? null, start_date: r.start_date ?? f[2] ?? null };
+  return o && (x.completion_pct ?? 0) < o.completion_pct ? { ...x, ...o } : x;
+});
 // ---- calculations ----
 dash.calc('kpi_manpower', {
   inputs: ['manpower'], title: 'Latest month manpower',
@@ -2298,7 +2374,8 @@ dash.calc('mandatory_summary', {
 dash.calc('proc_summary', {
   inputs: ['procedures'], title: 'Procedures by type',
   description: 'Document count, not-yet-issued count and average % complete by type and in total.',
-  fn: (procedures) => {
+  fn: (raw) => {
+    const procedures = procFix(raw);
     const sum = (cat, rows) => ({ category: cat, docs: rows.length, open: rows.filter((d) => d.issued !== 'Yes').length,
       completion_pct: rows.reduce((s, d) => s + d.completion_pct, 0) / rows.length / 100 });
     return [sum('HSE', procedures.filter((d) => d.category === 'HSE')), sum('General operations', procedures.filter((d) => d.category === 'General operations')), sum('All', procedures)];
@@ -3250,26 +3327,103 @@ function drawOrrElements() {
 // ---------- procedures ----------
 ['hse', 'gen'].forEach((k) => ['q', 'open'].forEach((f) => document.getElementById(`proc-${k}-${f}`).addEventListener('input', drawProcedures)));
 // The source file numbers each list from 1 (column "No."); show that number.
-const procNo = (r) => String(r.id ?? '').replace(/^(HSE|GEN)-0*/, '');
+const procNo = (r) => String(r.id ?? '').replace(/^[A-Z]+-0*/, '');
+let pcSite = 'Offshore';
+document.querySelectorAll('#pc-site [data-site]').forEach((b) => b.addEventListener('click', () => {
+  pcSite = b.dataset.site;
+  document.querySelectorAll('#pc-site [data-site]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  drawProcedures();
+  // blocks shown by the switch were hidden when scroll-reveal was set up: reveal those already on screen
+  requestAnimationFrame(() => document.querySelectorAll('#procedures .rv:not(.rv-in)').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight) e.classList.add('rv-in'); }));
+}));
+document.getElementById('pc-site').addEventListener('keydown', (e) => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const bs = [...document.querySelectorAll('#pc-site [data-site]')], i = bs.findIndex((x) => x.dataset.site === pcSite);
+  const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click(); e.preventDefault();
+});
+const pcCol = (p) => (p >= 100 ? 'var(--color-ok)' : p > 0 ? 'var(--color-warn)' : 'var(--color-bad)');
+const pcDate = (v) => (v && /^\d{4}-\d{2}-\d{2}/.test(v) ? H.fmtDay(H.day(v.slice(0, 10))) : null);
+const PC_CAT = { hse: 'HSE', gen: 'General operations' };
+function pcStats(list) {
+  const done = list.filter((r) => r.issued === 'Yes').length;
+  const prog = list.filter((r) => r.issued !== 'Yes' && (r.completion_pct || 0) > 0).length;
+  return { n: list.length, done, prog, none: list.length - done - prog, avg: list.length ? list.reduce((a, r) => a + (r.completion_pct || 0), 0) / list.length / 100 : null };
+}
+function pcRow(r) {
+  const p = r.completion_pct || 0, row = H.el('div', 'ops-pcl-r');
+  row.style.setProperty('--c', pcCol(r.issued === 'Yes' ? 100 : p));
+  const mn = H.el('div', 'mn'), tg = H.el('div', 'tg');
+  mn.append(H.el('h4', null, r.document));
+  if (r.code) { const c = H.el('span', 'cd' + (r.code === 'TBA' ? ' tba' : ''), r.code === 'TBA' ? L('Code TBA', 'Mã TBA') : r.code); c.title = L('Document code', 'Mã tài liệu'); tg.append(c); }
+  if (r.hierarchy) tg.append(H.el('span', 'hi', D(r.hierarchy)));
+  if (r.level) tg.append(H.el('span', null, D(r.level) + L(' level', '')));
+  if (r.responsible) { const o = H.el('span', null, r.responsible); o.title = L('Responsible', 'Phụ trách'); tg.append(o); }
+  if (tg.childNodes.length) mn.append(tg);
+  if (r.remark) { const rm = H.el('div', 'rm'); rm.append(H.el('b', null, L('Remark', 'Ghi chú')), document.createTextNode(r.remark)); mn.append(rm); }
+  const tl = H.el('div', 'tl'), st = pcDate(r.start_date);
+  tl.append(H.el('span', 'k', L('Start → due', 'Bắt đầu → hạn')), H.el('b', null, (st || '—') + ' → ' + (r.expected || '—')));
+  const pg = H.el('div', 'pg');
+  if (r.issued === 'Yes' && p >= 100) pg.append(H.el('span', 'ok', '✓ ' + L('Issued', 'Đã ban hành')));
+  else {
+    const v = H.el('div', 'v'), b = H.el('b', null, p + '%');
+    v.append(b, H.el('span', null, r.issued === 'Yes' ? L('Issued', 'Đã ban hành') : p ? L('In progress', 'Đang thực hiện') : L('Not started', 'Chưa bắt đầu')));
+    const t = H.el('div', 'tr'), i = H.el('i'); i.style.setProperty('--p', p + '%'); t.append(i); pg.append(v, t);
+  }
+  row.append(H.el('span', 'no', procNo(r)), mn, tl, pg);
+  return row;
+}
 function drawProcedures() {
   const d = dash.data('procedures');
-  ['hse', 'gen'].forEach((k) => {
-    const table = document.getElementById('table-proc-' + k), tb = table.tBodies[0];
-    if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    const q = document.getElementById(`proc-${k}-q`).value.trim().toLowerCase();
-    const op = document.getElementById(`proc-${k}-open`).value;
-    const rows = d.data.filter((r) => r.category === table.dataset.category && (!op || (op === 'open') === (r.issued !== 'Yes'))
-      && (!q || [r.document, r.responsible, r.remark, procNo(r)].join(' ').toLowerCase().includes(q)))
-      .sort((a, b) => a.completion_pct - b.completion_pct || procNo(a) - procNo(b));
-    tb.replaceChildren(...rows.map((r) => {
-      const tr = H.el('tr');
-      const c = r.completion_pct === 100 ? 'ops-good' : r.completion_pct === 0 ? 'ops-bad' : 'ops-warn';
-      const pill = H.el('span', 'ops-pill ' + c + (r.completion_pct === 100 ? ' issued' : ''), r.completion_pct === 100 ? '✓ ' + L('Issued', 'Đã ban hành') : r.completion_pct + '%');
-      const td = H.el('td'); td.append(pill);
-      tr.append(H.el('td', 'num', procNo(r)), H.el('td', null, r.document), H.el('td', 'hide-sm', r.responsible), H.el('td', null, r.expected), td, H.el('td', 'hide-sm', r.remark));
-      return tr;
-    }));
+  const all = d.status === 'ok' ? procFix(d.data) : [];
+  const bySite = (s) => all.filter((r) => r.site === s);
+  document.getElementById('pc-site-off').textContent = bySite('Offshore').length;
+  document.getElementById('pc-site-on').textContent = bySite('Onshore').length || '—';
+  const list = bySite(pcSite), empty = !list.length;
+  document.querySelectorAll('#procedures [data-pc]').forEach((c) => { c.hidden = empty; });
+  document.getElementById('card-proc-lab').hidden = pcSite !== 'Offshore';
+  document.getElementById('card-proc-on').hidden = !(empty && d.status === 'ok');
+  const kp = document.getElementById('pc-kpis');
+  if (empty) { kp.replaceChildren(); kp.hidden = true; return; }
+  kp.hidden = false;
+  const site = pcSite === 'Offshore' ? 'Offshore' : 'Onshore', siteVi = pcSite === 'Offshore' ? 'Offshore' : 'Onshore';
+  const tot = pcStats(list), tiles = [kpiTile(L(`${site} procedures · ${tot.n} documents`, `Quy trình ${siteVi} · ${tot.n} tài liệu`), H.pct0(tot.avg),
+    L(`${tot.done} issued · ${tot.n - tot.done} not yet issued`, `${tot.done} đã ban hành · ${tot.n - tot.done} chưa ban hành`), { frac: tot.avg })];
+  Object.entries(PC_CAT).forEach(([k, cat]) => {
+    const rs = list.filter((r) => r.category === cat), s = pcStats(rs);
+    tiles.push(kpiTile(k === 'hse' ? L(`HSE procedures · ${s.n} documents`, `Quy trình HSE · ${s.n} tài liệu`) : L(`General operation procedures · ${s.n} documents`, `Quy trình vận hành chung · ${s.n} tài liệu`),
+      s.n ? H.pct0(s.avg) : '—', L(`${s.n - s.done} not yet issued`, `${s.n - s.done} chưa ban hành`), { frac: s.avg }));
+    document.getElementById(`pc-${k}-n`).textContent = L(`${s.done} of ${s.n} issued · ${s.n ? H.pct0(s.avg) : '—'}`, `${s.done}/${s.n} đã ban hành · ${s.n ? H.pct0(s.avg) : '—'}`);
+    const bar = document.getElementById(`pc-${k}-bar`);
+    bar.replaceChildren(...[[s.done, 100], [s.prog, 50], [s.none, 0]].filter(([v]) => v).map(([v, p]) => { const i = H.el('i'); i.style.setProperty('--c', pcCol(p)); i.style.width = v / s.n * 100 + '%'; return i; }));
+    let leg = bar.nextElementSibling;
+    if (!leg || !leg.classList.contains('ops-pc-leg')) { leg = H.el('div', 'ops-pc-leg'); bar.after(leg); }
+    leg.replaceChildren(...[[s.done, 100, L('Issued', 'Đã ban hành')], [s.prog, 50, L('In progress', 'Đang thực hiện')], [s.none, 0, L('Not started', 'Chưa bắt đầu')]].map(([v, p, t]) => {
+      const e = H.el('span'); e.style.setProperty('--c', pcCol(p)); e.append(H.el('b', null, String(v)), document.createTextNode(' ' + t)); return e; }));
+    const q = document.getElementById(`proc-${k}-q`).value.trim().toLowerCase(), op = document.getElementById(`proc-${k}-open`).value;
+    const shown = rs.filter((r) => (!op || (op === 'open') === (r.issued !== 'Yes'))
+      && (!q || [r.document, r.code, r.hierarchy, r.responsible, r.remark, procNo(r)].join(' ').toLowerCase().includes(q)))
+      .sort((a, b) => (a.issued === 'Yes') - (b.issued === 'Yes') || (a.completion_pct || 0) - (b.completion_pct || 0) || procNo(a) - procNo(b));
+    const box = document.getElementById(`pc-list-${k}`);
+    box.replaceChildren(...(shown.length ? shown.map(pcRow) : [H.el('p', 'ops-none ops-pcl-empty', L('No procedures match this filter.', 'Không có quy trình phù hợp bộ lọc.'))]));
   });
+  if (pcSite === 'Offshore') {
+    const lab = PROC_FILE.lab, rep = lab.filter((x) => x[1]), iss = lab.filter((x) => x[1] === 'Issued').length;
+    tiles.push(kpiTile(L(`Lab sampling and testing · ${lab.length} tests`, `Lấy mẫu và thử nghiệm · ${lab.length} phép thử`), `${iss}/${lab.length}`,
+      L(`issued · ${rep.length} of ${lab.length} have a reported status`, `đã ban hành · ${rep.length}/${lab.length} có báo cáo trạng thái`), { frac: iss / lab.length }));
+    document.getElementById('pc-lab-n').textContent = L(`${iss} of ${lab.length} issued`, `${iss}/${lab.length} đã ban hành`);
+    document.getElementById('pc-lab').replaceChildren(...lab.map(([n, st, p]) => {
+      const it = H.el('div', 'it' + (st ? '' : ' nr'));
+      it.style.setProperty('--c', pcCol(st === 'Issued' ? 100 : p || 0));
+      const sl = H.el('div', 's');
+      if (st) {
+        sl.append(H.el('span', null, st === 'Issued' ? L('Issued', 'Đã ban hành') : D(st)), H.el('em', null, p == null ? '' : p + '%'));
+        const t = H.el('div', 'tr'), i = H.el('i'); i.style.setProperty('--p', (p || 0) + '%'); t.append(i);
+        it.append(H.el('b', null, n), sl, t);
+      } else { sl.append(H.el('em', null, L('Status not reported', 'Chưa có trạng thái'))); it.append(H.el('b', null, n), sl); }
+      return it;
+    }));
+  }
+  kp.replaceChildren(...tiles);
 }
 
 // ---------- contracts ----------
@@ -5245,7 +5399,7 @@ function metrics(src) {
   const orr = lastWith(rows(src, 'orr_curve'), 'actual_pct');
   const cb = ['CPP', 'WHP'].map((p) => { const t = rows(src, 'cbta').filter((r) => r.platform === p); const m = t.reduce((s, r) => s + (r.modules || 0), 0); return m ? t.reduce((s, r) => s + (r.completed || 0), 0) / m : null; }).filter((v) => v != null);
   const md = rows(src, 'mandatory'); const planned = md.reduce((s, r) => s + (r.planned || 0), 0);
-  const pr = rows(src, 'procedures');
+  const pr = src === 'cur' ? procFix(rows(src, 'procedures')) : rows(src, 'procedures');
   return {
     manpower: mp ? mp.total_actual : null, manpowerPlan: mp ? mp.total_plan : null,
     orr: orr ? orr.actual_pct : null, orrPlan: orr ? orr.plan_pct : null,
@@ -5276,7 +5430,7 @@ function rag() {
       rule: L('Mandatory training: green ≥ 80%, amber ≥ 50%', 'Đào tạo bắt buộc: xanh ≥ 80%, vàng ≥ 50%'), tab: 'training' },
     'ORR Checklist': { s: lvl(orrGap, 0, -5), why: `<em>${p1(m.orr)}</em> ` + L('vs plan', 'so với KH') + ` ${p1(m.orrPlan)} (${ptsTxt(orrGap)})`,
       rule: L('Green on or ahead of plan, amber up to 5 pts behind', 'Xanh khi đạt hoặc vượt kế hoạch, vàng khi chậm tối đa 5 điểm'), tab: 'orr' },
-    'Procedures': { s: lvl(m.procedures, 0.95, 0.85), why: `<em>${pctTxt(m.procedures)}</em> ` + L('average completion', 'hoàn thành trung bình') + ` · ${rows('cur', 'procedures').filter((r) => r.issued !== 'Yes').length} ` + L('not issued', 'chưa ban hành'),
+    'Procedures': { s: lvl(m.procedures, 0.95, 0.85), why: `<em>${pctTxt(m.procedures)}</em> ` + L('average completion', 'hoàn thành trung bình') + ` · ${procFix(rows('cur', 'procedures')).filter((r) => r.issued !== 'Yes').length} ` + L('not issued', 'chưa ban hành'),
       rule: L('Average completion: green ≥ 95%, amber ≥ 85%', 'Hoàn thành trung bình: xanh ≥ 95%, vàng ≥ 85%'), tab: 'procedures' },
     'Contracts & Procurement': { s: lvl(m.prLate, 0, 2, false), why: `<em>${m.prLate}</em> ` + L('PRs late', 'PR trễ hạn'),
       rule: L('Green no late PR, amber 1–2 late', 'Xanh khi không có PR trễ, vàng khi trễ 1–2'), tab: 'contracts' },
@@ -5465,7 +5619,7 @@ function drawAttention() {
     .forEach(([stage, n]) => add('r', L(`<b>${n}</b> PR late at stage <b>${esc(stage)}</b>`, `<b>${n}</b> PR trễ hạn ở bước <b>${esc(D(stage))}</b>`), 'contracts'));
   rows('cur', 'precom_plan').filter((r) => r.plan_finish && !r.actual_finish && H.day(r.plan_finish) < R)
     .forEach((r) => add('r', L('Pre-com overdue: ', 'Pre-com quá hạn: ') + `<b>${esc(r.activity)}</b> (` + L('plan finish ', 'kết thúc theo KH ') + `${H.fmtDay(H.day(r.plan_finish))})`, 'startup'));
-  rows('cur', 'procedures').filter((r) => r.issued !== 'Yes').forEach((r) => {
+  procFix(rows('cur', 'procedures')).filter((r) => r.issued !== 'Yes').forEach((r) => {
     const due = endOfMonthText(r.expected);
     if (due && due < R) add('r', L('Procedure overdue: ', 'Quy trình quá hạn: ') + `<b>${esc((r.category === 'HSE' ? 'HSE' : L('General operation', 'Vận hành chung')) + ' · ' + L('No. ', 'STT ') + String(r.id ?? '').replace(/^(HSE|GEN)-0*/, ''))}</b> ${esc(r.document)} (` + L('due ', 'hạn ') + `${esc(r.expected)}, ${r.completion_pct ?? 0}%)`, 'procedures');
     else if (!r.completion_pct) add('a', L('Procedure not started: ', 'Quy trình chưa bắt đầu: ') + `<b>${esc((r.category === 'HSE' ? 'HSE' : L('General operation', 'Vận hành chung')) + ' · ' + L('No. ', 'STT ') + String(r.id ?? '').replace(/^(HSE|GEN)-0*/, ''))}</b> ${esc(r.document)} (` + L('due ', 'hạn ') + `${esc(r.expected)})`, 'procedures');
