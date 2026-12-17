@@ -1459,6 +1459,8 @@
 .ops-pc-head .ops-note { margin: 0; flex: 1 1 22rem; }
 .ops-pc-teams { display: grid; gap: 6px; }
 .ops-pc-tm { --c: var(--acc); font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) 4.2rem 6rem; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 12px; border: 1px solid transparent; background: none; transition: background .15s, border-color .15s; }
+.ops-pc-tm.off { margin-bottom: 6px; position: relative; }
+.ops-pc-tm.off::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -7px; border-bottom: 1px dashed var(--color-border-line); }
 .ops-pc-tm:hover { background: color-mix(in srgb, var(--acc) 7%, transparent); }
 .ops-pc-tm[aria-pressed="true"] { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
 .ops-pc-tm .nm { display: flex; flex-direction: column; min-width: 0; } .ops-pc-tm .nm b { font-size: 14px; font-weight: 650; color: var(--color-fg); } .ops-pc-tm .nm small { font-size: 11.5px; color: var(--color-fg-muted); }
@@ -2095,6 +2097,11 @@
   <!-- PROCEDURES -->
   <section class="ops-page gl" id="procedures" data-page="procedures" hidden>
     <div class="ops-pc-all" id="pc-all" aria-label="Overall, Offshore and Onshore"></div>
+    <div class="ops-card ops-proc-card" id="card-proc-team">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Progress by OPS team</span><span class="ops-banner-n" id="pc-team-n">—</span></h2>
+      <p class="ops-note">Bar length is the average completion of each list; the figure on the right is procedures at 100%. Offshore is one list; Onshore is shown by OPS team. Click a row to open its procedures.</p>
+      <div class="ops-pc-teams" id="pc-teams"></div>
+    </div>
     <div class="ops-pc-hero" role="tablist" aria-label="Procedure lists" id="pc-site">
       <button type="button" role="tab" class="ops-pc-sw" data-site="Offshore" aria-selected="true" aria-controls="pc-sec-off" id="pc-sw-off"></button>
       <button type="button" role="tab" class="ops-pc-sw" data-site="Onshore" aria-selected="false" aria-controls="pc-sec-on" id="pc-sw-on"></button>
@@ -2129,11 +2136,6 @@
     <div class="ops-pc-sec" id="pc-sec-on" role="tabpanel" aria-labelledby="pc-sw-on" hidden>
       <div class="ops-pc-head"><h2>Onshore procedures</h2></div>
       <div class="ops-tiles" id="pc-kpis-on"></div>
-      <div class="ops-card ops-proc-card" id="card-proc-team">
-        <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Progress by OPS team</span><span class="ops-banner-n" id="pc-team-n">—</span></h2>
-        <p class="ops-note">Bar length is the average actual % of the team's procedures; the figure on the right is procedures at 100%. Click a team to show only its procedures.</p>
-        <div class="ops-pc-teams" id="pc-teams"></div>
-      </div>
       <div class="ops-card ops-proc-card" id="card-proc-onl">
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Onshore procedure register</span><span class="ops-banner-n" id="pc-onl-n">—</span></h2>
         <div class="ops-pc-bar" id="pc-on-bar" aria-hidden="true"></div>
@@ -3470,6 +3472,7 @@ function drawProcedures() {
   const list = bySite('Offshore');
   pcHero(list);
   pcAll(list);
+  pcTeamsDraw(list);
   document.getElementById('pc-sec-off').hidden = pcSite !== 'Offshore';
   document.getElementById('pc-sec-on').hidden = pcSite !== 'Onshore';
   if (pcSite === 'Onshore') { drawOnshore(); return; }
@@ -3529,6 +3532,30 @@ function pcAll(off) {
   box.replaceChildren(hd, body);
 }
 
+function pcTeamsDraw(off) {
+  const st = (rs) => pcStats(rs.map((r) => ({ issued: r.pct >= 100 ? 'Yes' : 'No', completion_pct: r.pct })));
+  const mk = (name, sub, s, on, click) => {
+    const b = H.el('button', 'ops-pc-tm' + (sub === null ? '' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(on));
+    b.style.setProperty('--c', pcCol(s.avg >= 1 ? 100 : s.avg > 0 ? 50 : 0));
+    const nm = H.el('span', 'nm'); nm.append(H.el('b', null, name), H.el('small', null, sub));
+    const tr = H.el('span', 'tr'), i = H.el('i'); i.style.setProperty('--p', (s.avg || 0) * 100 + '%'); tr.append(i);
+    const dn = H.el('span', 'dn'); dn.append(H.el('b', null, `${s.done}/${s.n}`), document.createTextNode(L(' at 100%', ' đạt 100%')));
+    b.append(nm, tr, H.el('span', 'pv', s.n ? H.pct0(s.avg) : '—'), dn); b.addEventListener('click', click);
+    return b;
+  };
+  const so = pcStats(off.map((r) => ({ issued: r.issued, completion_pct: r.completion_pct || 0 })));
+  const go = (id) => requestAnimationFrame(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const rows = [mk('Offshore', L(`${so.n} procedures`, `${so.n} quy trình`), so, false, () => { pcSwitch('Offshore'); go('pc-sec-off'); })];
+  rows[0].classList.add('off');
+  PC_TEAMS.forEach((t) => {
+    const s = st(PC_ON.filter((r) => r.team === t));
+    rows.push(mk(t, L(`Onshore · ${s.n} procedures`, `Onshore · ${s.n} quy trình`), s, pcSite === 'Onshore' && pcTeam === t, () => {
+      pcTeam = pcTeam === t && pcSite === 'Onshore' ? '' : t; document.getElementById('pc-on-team').value = pcTeam; pcSwitch('Onshore'); go('card-proc-onl'); }));
+  });
+  document.getElementById('pc-team-n').textContent = L(`Offshore + ${PC_TEAMS.length} Onshore teams · ${so.n + PC_ON.length} procedures`, `Offshore + ${PC_TEAMS.length} team Onshore · ${so.n + PC_ON.length} quy trình`);
+  document.getElementById('pc-teams').replaceChildren(...rows);
+}
+
 function pcBar(bar, s) {
   bar.replaceChildren(...[[s.done, 100], [s.prog, 50], [s.none, 0]].filter(([v]) => v).map(([v, p]) => { const i = H.el('i'); i.style.setProperty('--c', pcCol(p)); i.style.width = v / s.n * 100 + '%'; return i; }));
 }
@@ -3581,18 +3608,6 @@ function drawOnshore() {
     kpiTile(L('Complete (100%)', 'Hoàn thành (100%)'), `${all.done}/${all.n}`, L(`${H.pct0(all.done / all.n)} of the Onshore list`, `${H.pct0(all.done / all.n)} danh mục Onshore`), { frac: all.done / all.n }),
     kpiTile(L('In progress', 'Đang thực hiện'), String(all.prog), L(`started, below 100% · ${all.none} not started`, `đã bắt đầu, dưới 100% · ${all.none} chưa bắt đầu`)),
     kpiTile(L('Past estimated finish', 'Quá ngày dự kiến hoàn thành'), String(late.length), L(`open items whose estimated finish is before ${rd}`, `mục chưa xong có ngày dự kiến hoàn thành trước ${rd}`), { cls: late.length ? 'ops-bad' : '' }));
-  const CT = PC_TEAMS, ctN = PC_ON.length;
-  document.getElementById('pc-team-n').textContent = L(`${CT.length} teams · ${ctN} procedures`, `${CT.length} team · ${ctN} quy trình`);
-  document.getElementById('pc-teams').replaceChildren(...CT.map((t) => {
-    const rs = PC_ON.filter((r) => r.team === t), s = st(rs), b = H.el('button', 'ops-pc-tm');
-    b.type = 'button'; b.setAttribute('aria-pressed', String(pcTeam === t)); b.style.setProperty('--c', pcCol(s.avg >= 1 ? 100 : s.avg > 0 ? 50 : 0));
-    const nm = H.el('span', 'nm'); nm.append(H.el('b', null, t), H.el('small', null, L(`${s.n} procedures`, `${s.n} quy trình`)));
-    const tr = H.el('span', 'tr'), i = H.el('i'); i.style.setProperty('--p', (s.avg || 0) * 100 + '%'); tr.append(i);
-    const dn = H.el('span', 'dn'); dn.append(H.el('b', null, `${s.done}/${s.n}`), document.createTextNode(L(' at 100%', ' đạt 100%')));
-    b.append(nm, tr, H.el('span', 'pv', H.pct0(s.avg)), dn);
-    b.addEventListener('click', () => { pcTeam = pcTeam === t ? '' : t; document.getElementById('pc-on-team').value = pcTeam; drawProcedures(); document.getElementById('card-proc-onl').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    return b;
-  }));
   pcBar(document.getElementById('pc-on-bar'), all);
   const bar = document.getElementById('pc-on-bar');
   let leg = bar.nextElementSibling;
