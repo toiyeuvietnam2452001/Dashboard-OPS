@@ -779,36 +779,74 @@
 .ops-pm-view button { font: inherit; font-size: 12px; padding: 4px 14px; border: 0; border-radius: 999px; background: none; color: var(--color-fg); cursor: pointer; }
 .ops-pm-view button[aria-pressed="true"] { background: var(--acc); color: var(--color-panel); font-weight: 600; }
 .ops-pm-view button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
-.ops-pm-cards { display: grid; gap: 18px; margin-top: 12px; }
-.ops-pm-cards .tg h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 13.5px; color: var(--acc); padding-bottom: 6px; border-bottom: 2px solid var(--acc-line); }
-.ops-pm-cards .tg h3 .c { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--acc-tint); }
-.ops-pm-cards .tg h3 .mini { margin-left: auto; display: flex; width: 90px; height: 6px; gap: 1px; border-radius: 3px; overflow: hidden; }
-.ops-pm-cards .sg { margin: 10px 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--color-fg-muted); }
-.ops-pm-cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 10px; }
-.ops-pm-c { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 11px 13px 11px 16px; border-radius: 12px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 70%, transparent); overflow: hidden; min-width: 0; }
-.ops-pm-c::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--k); }
-.ops-pm-c.dated { --k: var(--color-ok); } .ops-pm-c.noexp { --k: var(--pm-c3); } .ops-pm-c.notiss { --k: var(--color-warn); } .ops-pm-c.none { --k: var(--pm-none); }
-.ops-pm-c.exp { --k: var(--color-bad); }
-.ops-pm-c .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.ops-pm-c .no { font-size: 11px; font-weight: 700; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-.ops-pm-c .st { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--k) 16%, transparent); color: var(--color-fg); white-space: nowrap; }
-.ops-pm-c.none .st { background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); color: var(--color-fg-muted); }
-.ops-pm-c .st i { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
-.ops-pm-c.none .st i { background: var(--color-fg-muted); opacity: .5; }
-.ops-pm-c h4 { margin: 0; font-size: 13.5px; line-height: 1.3; font-weight: 650; white-space: pre-line; overflow-wrap: anywhere; }
-.ops-pm-c .ds { margin: -2px 0 0; font-size: 11.5px; line-height: 1.35; color: var(--color-fg-muted); white-space: pre-line; overflow-wrap: anywhere; }
-.ops-pm-c .mt { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; color: var(--color-fg-muted); }
-.ops-pm-c .mt span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
-.ops-pm-c .mt svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.ops-pm-c .mt .fc { padding: 0 6px; border-radius: 5px; background: var(--acc-tint); color: var(--color-fg); font-weight: 600; font-size: 11px; }
-.ops-pm-c .vb { margin-top: 2px; }
-.ops-pm-c .vb .tr { position: relative; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--k) 20%, transparent); overflow: hidden; }
-.ops-pm-c .vb .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--k); border-radius: 4px; }
-.ops-pm-c .vb .dd { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-.ops-pm-c .vb .dd b { color: var(--color-fg); font-weight: 600; }
-.ops-pm-c .ft { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 2px; }
-.ops-pm-c .ft .ops-pm-chip { font-size: 11px; }
-.ops-pm-c .ft .ops-pm-chip.w { border-color: color-mix(in srgb, var(--color-warn) 50%, transparent); background: color-mix(in srgb, var(--color-warn) 12%, transparent); }
+.ops-pm-x { font: inherit; font-size: 12px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--acc-line); background: var(--color-panel); color: var(--acc); font-weight: 600; cursor: pointer; }
+.ops-pm-x:hover { background: var(--acc-tint); } .ops-pm-x:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.ops-pm-cards { display: grid; gap: 10px; margin-top: 12px; }
+/* team section: a glass summary bar that opens to the permit lines */
+.ops-pm-lg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--color-fg-muted); padding: 0 4px; }
+.ops-pm-lg span { display: inline-flex; align-items: center; gap: 6px; } .ops-pm-lg i { width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+.ops-pm-lg .dated { --k: var(--color-ok); } .ops-pm-lg .noexp { --k: var(--pm-c3); } .ops-pm-lg .notiss { --k: var(--color-warn); } .ops-pm-lg .none { --k: var(--pm-none); }
+.ops-pm-tm { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); overflow: hidden; }
+.ops-pm-tm > summary { list-style: none; display: grid; grid-template-columns: 22px minmax(0, 1fr) 140px 10.5rem 10.5rem; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; user-select: none; }
+.ops-pm-tm > summary::-webkit-details-marker { display: none; }
+.ops-pm-tm > summary:hover { background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.ops-pm-tm > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 16px; }
+.ops-pm-tm .cv { width: 22px; height: 22px; border-radius: 7px; background: var(--acc-tint); position: relative; }
+.ops-pm-tm .cv::after { content: ""; position: absolute; left: 7px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: rotate(-45deg); transition: transform var(--cds-dur-slow, .2s); }
+.ops-pm-tm[open] .cv::after { transform: translate(1px, -1px) rotate(45deg); }
+.ops-pm-tm .nm { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.ops-pm-tm .nm b { font-size: 14px; font-weight: 650; color: var(--color-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ops-pm-tm .nm .c { font-size: 11.5px; color: var(--color-fg-muted); white-space: nowrap; }
+.ops-pm-tm .mini { display: flex; height: 7px; gap: 2px; border-radius: 4px; overflow: hidden; }
+.ops-pm-tm .cnt { display: flex; gap: 10px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-fg); }
+.ops-pm-tm .cnt .k { display: inline-flex; align-items: center; gap: 5px; }
+.ops-pm-tm .cnt i, .ops-pm-r .st i { width: 8px; height: 8px; border-radius: 50%; background: var(--k); flex: none; }
+.ops-pm-tm .nx { font-size: 11.5px; color: var(--color-fg-muted); text-align: right; white-space: nowrap; }
+.ops-pm-tm .nx b { color: var(--color-fg); font-weight: 600; }
+.ops-pm-tm .bd { border-top: 1px solid var(--color-border-line); padding: 4px 0 6px; }
+.ops-pm-tm .sg { padding: 12px 16px 4px 52px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--acc); }
+:is(.ops-pm-tm .cnt .k, .ops-pm-r).dated { --k: var(--color-ok); } :is(.ops-pm-tm .cnt .k, .ops-pm-r).noexp { --k: var(--pm-c3); }
+:is(.ops-pm-tm .cnt .k, .ops-pm-r).notiss { --k: var(--color-warn); } :is(.ops-pm-tm .cnt .k, .ops-pm-r).none { --k: var(--pm-none); } .ops-pm-r.exp { --k: var(--color-bad); }
+/* permit line */
+.ops-pm-r { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) 9rem 9.5rem 12.5rem; gap: 14px; align-items: start; padding: 11px 16px; }
+.ops-pm-r + .ops-pm-r { border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); }
+.ops-pm-r:hover { background: color-mix(in srgb, var(--acc) 5%, transparent); }
+.ops-pm-r .no { font-size: 11.5px; font-weight: 700; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; text-align: center; padding-top: 1px; }
+.ops-pm-r .mn { min-width: 0; display: grid; gap: 2px; }
+.ops-pm-r h4 { margin: 0; font-size: 13.5px; line-height: 1.35; font-weight: 620; white-space: pre-line; overflow-wrap: anywhere; }
+.ops-pm-r .ds { margin: 0; font-size: 12px; line-height: 1.4; color: var(--color-fg-muted); white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ops-pm-r .mt { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-pm-r .mt span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.ops-pm-r .mt svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ops-pm-r .mt .w { color: color-mix(in srgb, var(--color-warn) 70%, var(--color-fg)); }
+.ops-pm-r .fc { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 1px; }
+.ops-pm-r .fc span { padding: 1px 7px; border-radius: 6px; background: var(--acc-tint); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.ops-pm-r .au { font-size: 12px; color: var(--color-fg-muted); line-height: 1.4; padding-top: 1px; overflow-wrap: anywhere; }
+.ops-pm-r .va { display: grid; gap: 4px; min-width: 0; }
+.ops-pm-r .st { display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--k) 14%, transparent); white-space: nowrap; }
+.ops-pm-r.none .st { color: var(--color-fg-muted); background: color-mix(in srgb, var(--color-fg-muted) 9%, transparent); }
+.ops-pm-r .tr { position: relative; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--k) 18%, transparent); overflow: hidden; }
+.ops-pm-r .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--k); }
+.ops-pm-r .dd { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ops-pm-r .dd b { color: var(--color-fg); font-weight: 600; }
+.ops-pm-r .dd .w { color: color-mix(in srgb, var(--color-warn) 75%, var(--color-fg)); font-weight: 600; }
+.ops-pm-r .di { font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 1100px) {
+  .ops-pm-r { grid-template-columns: 22px minmax(0, 1fr) 12rem; }
+  .ops-pm-r .fc { grid-column: 2; grid-row: 2; } .ops-pm-r .au { grid-column: 2; grid-row: 3; padding: 0; }
+  .ops-pm-r .fc:empty, .ops-pm-r .au:empty { display: none; }
+  .ops-pm-r .va { grid-column: 3; grid-row: 1 / span 3; }
+}
+@media (max-width: 760px) {
+  .ops-pm-tm > summary { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px; }
+  .ops-pm-tm .mini { grid-column: 2 / -1; grid-row: 2; } .ops-pm-tm .cnt { grid-column: 3; grid-row: 1; }
+  .ops-pm-tm .nx { grid-column: 2 / -1; grid-row: 3; text-align: left; } .ops-pm-tm .nx:empty { display: none; }
+  .ops-pm-tm .nm { flex-wrap: wrap; gap: 0 8px; }
+  .ops-pm-tm .sg { padding-left: 46px; }
+  .ops-pm-r { grid-template-columns: 22px minmax(0, 1fr); gap: 6px 12px; padding: 11px 12px; }
+  .ops-pm-r :is(.fc, .au, .va) { grid-column: 2; grid-row: auto; }
+  .ops-pm-r .va { padding-top: 2px; }
+}
 /* Construction certificates: coverage matrix, timeline, conditions, survey reports */
 .ops-cc { display: grid; gap: 18px; }
 .ops-cc .ops-tiles { margin: 0; }
@@ -963,7 +1001,7 @@
   .ops-pm-vt .ln .val, .ops-pm-vt .ln .ren { top: 8px; } .ops-pm-vt .ln .dia { top: 8px; } .ops-pm-vt .ln .end { top: 6px; }
   .ops-pm-donut { width: 140px; height: 140px; }
 }
-@media print { .ops-pm-view { display: none; } .ops-pm-c { break-inside: avoid; } }
+@media print { .ops-pm-view, .ops-pm-x { display: none; } .ops-pm-r { break-inside: avoid; } }
 @media (max-width: 560px) {
   .ops-ring-card { gap: 12px; } .ops-ring { width: 66px; height: 66px; } .ops-ring .v { font-size: 15px; }
   .ops-pc .bar { display: none; }
@@ -1397,6 +1435,22 @@
   box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent), inset 0 -1px 0 color-mix(in srgb, #000000 8%, transparent); }
 .gl :is(.ops-svc-card, .ops-ring-card, .ops-cbta-g, .ops-coord-sum, .ops-com-card, .ops-month, .ops-rag-tile, .ops-seq li, .ops-tender) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), var(--gl-bg2) 60%); border-color: var(--gl-line); border-radius: 16px; box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .4); }
+/* every inner card is frosted glass too: neutral surfaces take the glass fill, coloured ones keep their tint */
+.gl :is(.ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-flow .st,
+  .ops-cc-panel, .ops-cc-rep, .ops-pv-up .u, .ops-pv-empty, .ops-vt-m li, .ops-tablebox) {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 7%, transparent), var(--gl-bg2) 55%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .38); }
+.gl :is(.ops-ed-wait, .ops-ai-ms .it, .ops-risk-how, .ops-mp-def, .ops-coord-call, .ops-cc-cond, .ops-dept-diff) {
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .32); }
+.gl :is(.ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox) { border-color: var(--gl-line); }
+.gl :is(.ops-precom-sum .it, .ops-risk-sum .it, .ops-vt-m li) { border-top-color: var(--gl-line); border-right-color: var(--gl-line); border-bottom-color: var(--gl-line); }
+.gl :is(.ops-cc-rep, .ops-pv-up .u, .ops-cc-panel, .ops-pv-empty) { border: 1px solid var(--gl-line); }
+.gl .ops-cc-cond { border: 1px solid color-mix(in srgb, var(--color-warn) 35%, transparent); }
+.gl .ops-cp-flow .st.on { box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 30%, transparent); }
+.gl .ops-cc-rep { border-top: 3px solid var(--cc); }
+.gl .ops-pm-tm[open] { background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), var(--gl-bg) 50%); }
+.gl .ops-pm-tm .bd { border-top-color: var(--gl-line); }
+.gl :is(.ops-pm-x, .ops-pm-view) { background: var(--gl-bg2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .gl .ops-ring-card.low { background: linear-gradient(160deg, color-mix(in srgb, var(--color-bad) 10%, transparent), var(--gl-bg2) 60%); }
 .gl .ops-svc-card.empty { background: var(--gl-bg2); }
 .gl .ops-vt-m li { background: var(--gl-bg2); border-color: var(--gl-line); }
@@ -1405,7 +1459,7 @@
 .gl :is(input[type="search"], select) { background: var(--gl-bg2); border-color: var(--gl-line); }
 .ops-svc-head h3 { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 560px) { .ops-page.gl { margin-inline: -8px; padding: 10px 8px 16px; border-radius: 22px; } }
-@media print { .ops-page.gl { background: none; margin: 0; padding: 0; } .gl .ops-card, .gl .ops-tile { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--color-panel); box-shadow: none; } }
+@media print { .ops-page.gl { background: none; margin: 0; padding: 0; } .gl * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } .gl .ops-card, .gl .ops-tile { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--color-panel); box-shadow: none; } }
 </style>
 
 <div class="ops">
@@ -1655,7 +1709,8 @@
       <div class="ops-pm-teams" id="pm-teams" role="group" aria-label="Team"></div>
       <div class="ops-tools ops-pm-tools">
         <input type="search" id="pm-q" placeholder="Search permit, facility, authority, ref. no.…" aria-label="Search permits">
-        <div class="ops-pm-view" id="pm-view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
+        <button type="button" class="ops-pm-x" id="pm-expand">Expand all</button>
+        <div class="ops-pm-view" id="pm-view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">List</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
       </div>
       <div class="ops-pm-cards" id="pm-cards" data-source="permits"></div>
       <div class="ops-tablebox" id="pm-tablebox" hidden>
@@ -3628,6 +3683,7 @@ function drawTender() {
 // (expiry date recorded / issue date only / "not issued yet" / no date), the timeline draws the recorded
 // issue, renewal and expiry dates, and the register shows the rows in register order as cards or as a table.
 let pmTeam = '', pmView = 'cards';
+const pmOpen = new Set();
 const teamName = (t) => (t ? D(t).replace(/^\s*\d+\s*[.)]\s*/, '') : L('No team', 'Chưa có team'));
 const PM_REC = () => [
   ['dated', L('Issued · expiry date recorded', 'Đã cấp · có ngày hết hạn')],
@@ -3652,6 +3708,18 @@ document.getElementById('pm-q').addEventListener('input', drawPermits);
 document.getElementById('pm-teams').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   pmTeam = b.dataset.team; drawPermits();
+});
+document.getElementById('pm-cards').addEventListener('toggle', (e) => {
+  const t = e.target.closest('details.ops-pm-tm'); if (!t || pmTeam || document.getElementById('pm-q').value.trim()) return;
+  if (t.open) pmOpen.add(t.dataset.team); else pmOpen.delete(t.dataset.team);
+  const ds = [...document.querySelectorAll('#pm-cards details.ops-pm-tm')], xb = document.getElementById('pm-expand');
+  xb.textContent = ds.every((x) => x.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
+}, true);
+window.addEventListener('beforeprint', () => document.querySelectorAll('#pm-cards details.ops-pm-tm').forEach((x) => (x.open = true)));
+document.getElementById('pm-expand').addEventListener('click', () => {
+  const ds = [...document.querySelectorAll('#pm-cards details.ops-pm-tm')], open = !ds.every((x) => x.open);
+  ds.forEach((x) => { x.open = open; if (open) pmOpen.add(x.dataset.team); else pmOpen.delete(x.dataset.team); });
+  document.getElementById('pm-expand').textContent = open ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
 });
 document.getElementById('pm-view').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
@@ -3806,7 +3874,7 @@ function drawPermits() {
     b.append(H.el('span', null, label), H.el('b', null, String(n))); return b;
   };
   document.getElementById('pm-teams').replaceChildren(btn('', L('All teams', 'Tất cả team'), all.length), ...teams.map(([t, rs]) => btn(t, teamName(t), rs.length)));
-  document.querySelectorAll('#pm-view button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.view === pmView)); b.textContent = b.dataset.view === 'cards' ? L('Cards', 'Thẻ') : L('Table', 'Bảng'); });
+  document.querySelectorAll('#pm-view button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.view === pmView)); b.textContent = b.dataset.view === 'cards' ? L('List', 'Danh sách') : L('Table', 'Bảng'); });
 
   const q = document.getElementById('pm-q').value.trim().toLowerCase();
   const rows = all.filter((r) => (!pmTeam || (r.team || '') === pmTeam)
@@ -3816,48 +3884,56 @@ function drawPermits() {
   const cardsBox = boxes[4], tableBox = document.getElementById('pm-tablebox');
   cardsBox.hidden = pmView !== 'cards'; tableBox.hidden = pmView !== 'table';
 
-  // Cards, grouped by team then sub-group.
-  const tgs = d3.groups(rows, (r) => r.team || '');
+  // List, grouped by team: a collapsible summary row per team, then one compact line per permit.
+  const filtered = !!(pmTeam || q), tgs = d3.groups(rows, (r) => r.team || '');
+  const recLbl = (r, k, ex) => (r.status ? D(r.status) : k === 'dated' ? (ex < R ? L('Expired', 'Đã hết hạn') : L('Issued', 'Đã cấp')) : k === 'noexp' ? L('Issued', 'Đã cấp') : k === 'notiss' ? L('Not issued yet', 'Chưa cấp') : L('No dates recorded', 'Chưa ghi ngày'));
   const cOut = tgs.map(([t, rs]) => {
-    const tg = H.el('div', 'tg'), h = H.el('h3'); h.append(H.el('span', null, teamName(t)), H.el('span', 'c', L(`${rs.length} permits`, `${rs.length} giấy phép`)));
-    const mini = H.el('span', 'mini'); REC.forEach(([k]) => mini.append(seg(k, recN(rs, k)))); h.append(mini); tg.append(h);
-    let grp = null, cg = null;
+    const tg = H.el('details', 'ops-pm-tm'); tg.dataset.team = t; tg.open = filtered || pmOpen.has(t);
+    const sm = H.el('summary'), nm = H.el('span', 'nm');
+    nm.append(H.el('b', null, teamName(t)), H.el('span', 'c', L(`${rs.length} permit${rs.length === 1 ? '' : 's'}`, `${rs.length} giấy phép`)));
+    const bar = H.el('span', 'mini'); REC.forEach(([k]) => bar.append(seg(k, recN(rs, k))));
+    const cnt = H.el('span', 'cnt');
+    REC.forEach(([k, lbl]) => { const n = recN(rs, k); if (!n) return; const x = H.el('span', 'k ' + k); x.title = lbl; x.append(H.el('i'), String(n)); cnt.append(x); });
+    const nx = rs.filter((r) => r.expiry_date && H.day(r.expiry_date) >= R).map((r) => H.day(r.expiry_date)).sort((x, y) => x - y)[0];
+    const nxt = H.el('span', 'nx', nx ? L('Next expiry ', 'Hết hạn gần nhất ') : '');
+    if (nx) nxt.append(H.el('b', null, H.fmtDay(nx)));
+    sm.append(H.el('span', 'cv'), nm, bar, cnt, nxt); tg.append(sm);
+    const body = H.el('div', 'bd'); let grp;
     rs.forEach((r) => {
-      if (!cg || (r.group || null) !== grp) { grp = r.group || null; if (grp) tg.append(H.el('div', 'sg', D(grp))); cg = H.el('div', 'ops-pm-cg'); tg.append(cg); }
+      if ((r.group || null) !== grp) { grp = r.group || null; if (grp) body.append(H.el('div', 'sg', D(grp))); }
       const k = pmRec(r), ex = r.expiry_date ? H.day(r.expiry_date) : null, iss = r.issue_date ? H.day(r.issue_date) : null;
-      const c = H.el('article', 'ops-pm-c ' + k + (ex && ex < R ? ' exp' : ''));
-      const hd2 = H.el('div', 'hd'), st = H.el('span', 'st'); st.append(H.el('i'));
-      st.append(r.status ? D(r.status) : k === 'dated' ? (ex < R ? L('Expired', 'Đã hết hạn') : L('Issued', 'Đã cấp')) : k === 'noexp' ? L('Issued', 'Đã cấp') : k === 'notiss' ? L('Not issued yet', 'Chưa cấp') : L('No dates recorded', 'Chưa ghi ngày'));
-      hd2.append(H.el('span', 'no', r.no ? L('No. ', 'STT ') + r.no : ''), st);
-      c.append(hd2, H.el('h4', null, r.permit.trim()));
-      if (r.description) c.append(H.el('p', 'ds', r.description));
+      const row = H.el('article', 'ops-pm-r ' + k + (ex && ex < R ? ' exp' : ''));
+      row.append(H.el('span', 'no', r.no || ''));
+      const mn = H.el('div', 'mn'); mn.append(H.el('h4', null, r.permit.trim()));
+      if (r.description) { const ds = H.el('p', 'ds', r.description); ds.title = r.description; mn.append(ds); }
       const mt = H.el('div', 'mt');
-      if (r.facility) { const sp = H.el('span'); sp.innerHTML = PM_IC.fac; r.facility.split(/\s*,\s*/).forEach((f) => sp.append(H.el('span', 'fc', f))); mt.append(sp); }
-      const who = [r.authority, r.responsible].filter(Boolean).map(D).join(' · ');
-      if (who) { const sp = H.el('span'); sp.innerHTML = PM_IC.auth; sp.append(who); mt.append(sp); }
-      if (r.ref_no) { const sp = H.el('span'); sp.innerHTML = PM_IC.ref; sp.append(r.ref_no); sp.title = L('Ref. no.', 'Số hiệu'); mt.append(sp); }
-      if (mt.childNodes.length) c.append(mt);
+      if (r.ref_no) { const sp = H.el('span', 'rf'); sp.innerHTML = PM_IC.ref; sp.append(r.ref_no); sp.title = L('Ref. no.', 'Số hiệu'); mt.append(sp); }
+      if (r.renewal_date) mt.append(H.el('span', null, L('Renew by ', 'Gia hạn trước ') + H.fmtDay(H.day(r.renewal_date))));
+      else if (r.renewal_text) mt.append(H.el('span', null, L('Renewal: ', 'Gia hạn: ') + r.renewal_text));
+      if (r.expiry_text) mt.append(H.el('span', null, r.expiry_text));
+      if (r.remark) { const sp = H.el('span', 'rm' + (/waiting/i.test(r.remark) ? ' w' : '')); sp.innerHTML = PM_IC.note; sp.append(r.remark); mt.append(sp); }
+      if (mt.childNodes.length) mn.append(mt);
+      const fc = H.el('div', 'fc');
+      (r.facility || '').split(/\s*,\s*/).filter(Boolean).forEach((f) => fc.append(H.el('span', null, f)));
+      const au = H.el('div', 'au', [r.authority, r.responsible].filter(Boolean).map(D).join(' · '));
+      const va = H.el('div', 'va'), st = H.el('span', 'st'); st.append(H.el('i'), recLbl(r, k, ex)); va.append(st);
       if (iss && ex) {
-        const vb = H.el('div', 'vb'), trk = H.el('div', 'tr'), f = H.el('i'); f.style.width = Math.max(0, Math.min(1, (R - iss) / (ex - iss))) * 100 + '%'; trk.append(f);
-        const dd = H.el('div', 'dd'); const a = H.el('span'); a.append(L('Issued ', 'Cấp ') , H.el('b', null, H.fmtDay(iss)));
-        const b = H.el('span'); b.append(L('Expires ', 'Hết hạn '), H.el('b', null, H.fmtDay(ex)));
-        dd.append(a, b); vb.append(trk, dd); c.append(vb);
-      }
-      const ft = H.el('div', 'ft');
-      if (ex) ft.append(H.el('span', 'ops-pm-chip' + ((ex - R) / DAY <= 180 ? ' w' : ''), pmIn(ex, R)));
-      if (iss && !ex) ft.append(H.el('span', 'ops-pm-chip', L('Issued ', 'Cấp ') + H.fmtDay(iss)));
-      if (!iss && ex) ft.append(H.el('span', 'ops-pm-chip', L('Expires ', 'Hết hạn ') + H.fmtDay(ex)));
-      if (r.issue_text) ft.append(H.el('span', 'ops-pm-chip w', r.issue_text));
-      if (r.expiry_text) ft.append(H.el('span', 'ops-pm-chip', r.expiry_text));
-      if (r.renewal_date) ft.append(H.el('span', 'ops-pm-chip', L('Renew by ', 'Gia hạn trước ') + H.fmtDay(H.day(r.renewal_date))));
-      else if (r.renewal_text) ft.append(H.el('span', 'ops-pm-chip', L('Renewal: ', 'Gia hạn: ') + r.renewal_text));
-      if (r.remark) { const ch = H.el('span', 'ops-pm-chip' + (/waiting/i.test(r.remark) ? ' w' : '')); ch.innerHTML = PM_IC.note; ch.querySelector('svg').setAttribute('style', 'width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2'); ch.append(r.remark); ft.append(ch); }
-      if (ft.childNodes.length) c.append(ft);
-      cg.append(c);
+        const trk = H.el('div', 'tr'), f = H.el('i'); f.style.width = Math.max(0, Math.min(1, (R - iss) / (ex - iss))) * 100 + '%'; trk.append(f);
+        trk.title = `${H.fmtDay(iss)} → ${H.fmtDay(ex)}`; va.append(trk);
+        const dd = H.el('div', 'dd'); dd.append(H.el('b', null, H.fmtDay(ex)), H.el('span', (ex - R) / DAY <= 180 ? 'w' : null, pmIn(ex, R))); va.append(dd);
+      } else if (iss) va.append(H.el('div', 'dd', L('Issued ', 'Cấp ') + H.fmtDay(iss)));
+      else if (ex) va.append(H.el('div', 'dd', L('Expires ', 'Hết hạn ') + H.fmtDay(ex)));
+      else if (r.issue_text && k !== 'notiss') va.append(H.el('div', 'dd', r.issue_text));
+      if (iss && ex) { const di = H.el('div', 'di', L('Issued ', 'Cấp ') + H.fmtDay(iss)); va.append(di); }
+      row.append(mn, fc, au, va); body.append(row);
     });
-    return tg;
+    tg.append(body); return tg;
   });
+  if (rows.length) { const lg = H.el('div', 'ops-pm-lg'); REC.forEach(([k, lbl]) => { const x = H.el('span', k); x.append(H.el('i'), lbl); lg.append(x); }); cOut.unshift(lg); }
   if (!rows.length) cOut.push(H.el('p', 'ops-note', L('No permit matches the filter.', 'Không có giấy phép nào khớp bộ lọc.')));
+  const allOpen = tgs.length && tgs.every(([t]) => filtered || pmOpen.has(t));
+  const xb = document.getElementById('pm-expand'); xb.hidden = pmView !== 'cards' || filtered || !tgs.length;
+  xb.textContent = allOpen ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
   cardsBox.replaceChildren(...cOut);
 
   // Table view.
@@ -3865,7 +3941,7 @@ function drawPermits() {
   let team = null, group = null;
   const head = (cls, text, n) => {
     const tr = H.el('tr', cls), td = H.el('td'); td.colSpan = ncol;
-    td.append(H.el('span', 't', text)); if (n != null) td.append(H.el('span', 'c', L(`${n} permits`, `${n} giấy phép`)));
+    td.append(H.el('span', 't', text)); if (n != null) td.append(H.el('span', 'c', L(`${n} permit${n === 1 ? '' : 's'}`, `${n} giấy phép`)));
     tr.append(td); return tr;
   };
   const when = (date, text, cls) => {
