@@ -637,42 +637,82 @@
    "month": "2028-12"
   }
  ],
- "mandatory": [
+ "vendor_training": [
   {
-   "planned": 72,
-   "balance": 49,
-   "earned": 23,
-   "team": "CPP Deck crew"
+   "period": "2026-09",
+   "course": "ICSS – EPCI#2"
   },
   {
-   "planned": 270,
-   "balance": 144,
-   "earned": 126,
-   "team": "CPP E&I"
+   "period": "2026-10",
+   "course": "Asset Integrity Management"
   },
   {
-   "planned": 210,
-   "balance": 94,
-   "earned": 116,
-   "team": "CPP M&R"
+   "period": "2026-10",
+   "course": "E-house"
   },
   {
-   "planned": 328,
-   "balance": 127,
-   "earned": 201,
-   "team": "CPP P&P"
+   "period": "2026-10",
+   "course": "Gas Conditioning and Processing – G-4"
   },
   {
-   "planned": 263,
-   "balance": 175,
-   "earned": 88,
-   "team": "Management"
+   "period": "2026-11",
+   "course": "Gas Purification Technology: Mercury Removal"
   },
   {
-   "planned": 242,
-   "balance": 96,
-   "earned": 146,
-   "team": "WHP team"
+   "period": "2026-11",
+   "course": "ICSS – EPCI#1"
+  },
+  {
+   "period": "2026-12",
+   "course": "E-house"
+  },
+  {
+   "period": "2026-12",
+   "course": "ICSS – EPCI#1"
+  },
+  {
+   "period": "2027-01",
+   "course": "Telecom System (CPC0-TEL001)"
+  },
+  {
+   "period": "2027-03",
+   "course": "HVAC system (MEL 41 – HVAC)"
+  },
+  {
+   "period": "2027-04",
+   "course": "Analyser – Water in Oil & Gas Chromatography (CPC0-ICS017)"
+  },
+  {
+   "period": "2027-04",
+   "course": "Mark CS O&M"
+  },
+  {
+   "period": "2027-05",
+   "course": "Analyser – Moisture & Reid Vapor (CPC0-ICS031)"
+  },
+  {
+   "period": "2027-05",
+   "course": "Metering Skid (CPPT-ICS001)"
+  },
+  {
+   "period": "2027-11",
+   "course": "ECPI#2 – Gas booster compressor"
+  },
+  {
+   "period": "2027-12",
+   "course": "EDG (CLQU-MEC005)"
+  },
+  {
+   "period": "2028",
+   "course": "Gas Turbine Generator (GTG, MER 02)"
+  },
+  {
+   "period": "2028",
+   "course": "Turbo Expander (CPPT-MEC003)"
+  },
+  {
+   "period": "2028",
+   "course": "Vapour Recovery Compressor (CPPT-MEC005)"
   }
  ],
  "orr_teams": [
@@ -758,82 +798,42 @@
    "team": "Production Eng"
   }
  ],
- "vendor_training": [
+ "mandatory": [
   {
-   "period": "2026-09",
-   "course": "ICSS – EPCI#2"
+   "planned": 72,
+   "balance": 49,
+   "earned": 23,
+   "team": "CPP Deck crew"
   },
   {
-   "period": "2026-10",
-   "course": "Asset Integrity Management"
+   "planned": 270,
+   "balance": 144,
+   "earned": 126,
+   "team": "CPP E&I"
   },
   {
-   "period": "2026-10",
-   "course": "E-house"
+   "planned": 210,
+   "balance": 94,
+   "earned": 116,
+   "team": "CPP M&R"
   },
   {
-   "period": "2026-10",
-   "course": "Gas Conditioning and Processing – G-4"
+   "planned": 328,
+   "balance": 127,
+   "earned": 201,
+   "team": "CPP P&P"
   },
   {
-   "period": "2026-11",
-   "course": "Gas Purification Technology: Mercury Removal"
+   "planned": 263,
+   "balance": 175,
+   "earned": 88,
+   "team": "Management"
   },
   {
-   "period": "2026-11",
-   "course": "ICSS – EPCI#1"
-  },
-  {
-   "period": "2026-12",
-   "course": "E-house"
-  },
-  {
-   "period": "2026-12",
-   "course": "ICSS – EPCI#1"
-  },
-  {
-   "period": "2027-01",
-   "course": "Telecom System (CPC0-TEL001)"
-  },
-  {
-   "period": "2027-03",
-   "course": "HVAC system (MEL 41 – HVAC)"
-  },
-  {
-   "period": "2027-04",
-   "course": "Analyser – Water in Oil & Gas Chromatography (CPC0-ICS017)"
-  },
-  {
-   "period": "2027-04",
-   "course": "Mark CS O&M"
-  },
-  {
-   "period": "2027-05",
-   "course": "Analyser – Moisture & Reid Vapor (CPC0-ICS031)"
-  },
-  {
-   "period": "2027-05",
-   "course": "Metering Skid (CPPT-ICS001)"
-  },
-  {
-   "period": "2027-11",
-   "course": "ECPI#2 – Gas booster compressor"
-  },
-  {
-   "period": "2027-12",
-   "course": "EDG (CLQU-MEC005)"
-  },
-  {
-   "period": "2028",
-   "course": "Gas Turbine Generator (GTG, MER 02)"
-  },
-  {
-   "period": "2028",
-   "course": "Turbo Expander (CPPT-MEC003)"
-  },
-  {
-   "period": "2028",
-   "course": "Vapour Recovery Compressor (CPPT-MEC005)"
+   "planned": 242,
+   "balance": 96,
+   "earned": 146,
+   "team": "WHP team"
   }
  ],
  "orr_groups": [
@@ -1125,6 +1125,53 @@
    "count": 1,
    "status": "On time",
    "stage": "6 Contract Signing"
+  }
+ ],
+ "packages_no_pr": [
+  {
+   "count": 19,
+   "dimension": "status",
+   "category": "Open"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "PR Request"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "Screening"
+  },
+  {
+   "count": 15,
+   "dimension": "priority",
+   "category": "Priority 3"
+  },
+  {
+   "count": 8,
+   "dimension": "priority",
+   "category": "Priority 2"
+  },
+  {
+   "count": 3,
+   "dimension": "priority",
+   "category": "Priority 1"
+  },
+  {
+   "count": 16,
+   "dimension": "scr_timing",
+   "category": "Not set"
+  },
+  {
+   "count": 2,
+   "dimension": "scr_timing",
+   "category": "Next month"
+  },
+  {
+   "count": 1,
+   "dimension": "scr_timing",
+   "category": "This month"
   }
  ],
  "procedures": [
@@ -1910,53 +1957,6 @@
    "document": "Pressure cylinder management Procedure"
   }
  ],
- "packages_no_pr": [
-  {
-   "count": 19,
-   "dimension": "status",
-   "category": "Open"
-  },
-  {
-   "count": 7,
-   "dimension": "status",
-   "category": "PR Request"
-  },
-  {
-   "count": 7,
-   "dimension": "status",
-   "category": "Screening"
-  },
-  {
-   "count": 15,
-   "dimension": "priority",
-   "category": "Priority 3"
-  },
-  {
-   "count": 8,
-   "dimension": "priority",
-   "category": "Priority 2"
-  },
-  {
-   "count": 3,
-   "dimension": "priority",
-   "category": "Priority 1"
-  },
-  {
-   "count": 16,
-   "dimension": "scr_timing",
-   "category": "Not set"
-  },
-  {
-   "count": 2,
-   "dimension": "scr_timing",
-   "category": "Next month"
-  },
-  {
-   "count": 1,
-   "dimension": "scr_timing",
-   "category": "This month"
-  }
- ],
  "cmms": [
   {
    "actual_pct": 82.11,
@@ -1967,122 +1967,6 @@
    "actual_pct": 41.58,
    "plan_pct": 42.3,
    "package": "EPCI#1"
-  }
- ],
- "workstreams": [
-  {
-   "area": "Manpower",
-   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
-   "no": "1",
-   "item": "Vacant positions"
-  },
-  {
-   "area": "Training",
-   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
-   "no": "2.2",
-   "item": "CBTA"
-  },
-  {
-   "area": "Applications",
-   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 27 Jul – 2 Aug 2027; handover planned for 5 Jan – 3 Feb 2028.",
-   "no": "3.2",
-   "item": "AIMS"
-  },
-  {
-   "area": "Applications",
-   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
-   "no": "3.5",
-   "item": "EAM/SAP"
-  },
-  {
-   "area": "Applications",
-   "status": "Functional configuration completed. NGS is finalising the reporting module.",
-   "no": "3.4",
-   "item": "HRIS"
-  },
-  {
-   "area": "Applications",
-   "status": "Phase 1: blueprint completed; platform development in progress.",
-   "no": "3.7",
-   "item": "OMS"
-  },
-  {
-   "area": "Applications",
-   "status": "ITB issued 06 Nov 26",
-   "no": "3.3",
-   "item": "OSCC"
-  },
-  {
-   "area": "Applications",
-   "status": "TER approved. Awaiting commercial bid opening.",
-   "no": "3.1",
-   "item": "PDMS"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
-   "no": "6.6",
-   "item": "Catering services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
-   "no": "6.5",
-   "item": "Crew change service to Nam Can"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
-   "no": "6.1",
-   "item": "Helicopter"
-  },
-  {
-   "area": "Logistics & services",
-   "status": null,
-   "no": "6.7",
-   "item": "Medical services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
-   "no": "6.4",
-   "item": "MGO"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
-   "no": "6.2",
-   "item": "Supply vessel, FCB, security boat"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Covered under the company-wide contract.",
-   "no": "6.3",
-   "item": "Vessel inspection"
-  },
-  {
-   "area": "Coordination",
-   "status": "Drafts of both procedures have been completed at the working level. The official letters are currently under internal approval for formal submission to the relevant parties for management review and feedback.",
-   "no": "8.1",
-   "item": "Coordination procedure"
-  },
-  {
-   "area": "Coordination",
-   "status": "No further updates since the last version circulated on 28-Oct-26.",
-   "no": "8.2",
-   "item": "Production profile"
-  },
-  {
-   "area": "Commissioning",
-   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
-   "no": "10.2",
-   "item": "Installation, pre-com, com"
-  },
-  {
-   "area": "Commissioning",
-   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
-   "no": "10.1",
-   "item": "Offshore preservation"
   }
  ],
  "permits": [
@@ -3383,134 +3267,120 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "readiness": [
+ "workstreams": [
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 1,
-   "area": "Manpower"
+   "area": "Manpower",
+   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
+   "no": "1",
+   "item": "Vacant positions"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 2,
-   "area": "Training & Competence"
+   "area": "Training",
+   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
+   "no": "2.2",
+   "item": "CBTA"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 3,
-   "area": "ORR Checklist"
+   "area": "Applications",
+   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 27 Jul – 2 Aug 2027; handover planned for 5 Jan – 3 Feb 2028.",
+   "no": "3.2",
+   "item": "AIMS"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 4,
-   "area": "Procedures"
+   "area": "Applications",
+   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
+   "no": "3.5",
+   "item": "EAM/SAP"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 5,
-   "area": "Contracts & Procurement"
+   "area": "Applications",
+   "status": "Functional configuration completed. NGS is finalising the reporting module.",
+   "no": "3.4",
+   "item": "HRIS"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 6,
-   "area": "Permits & Licences"
+   "area": "Applications",
+   "status": "Phase 1: blueprint completed; platform development in progress.",
+   "no": "3.7",
+   "item": "OMS"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 7,
-   "area": "Applications & Systems"
+   "area": "Applications",
+   "status": "ITB issued 06 Nov 26",
+   "no": "3.3",
+   "item": "OSCC"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 8,
-   "area": "Commissioning & Start-up"
-  }
- ],
- "startup_sequence": [
-  {
-   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
-   "step": 1,
-   "phase": "Preparation"
+   "area": "Applications",
+   "status": "TER approved. Awaiting commercial bid opening.",
+   "no": "3.1",
+   "item": "PDMS"
   },
   {
-   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
-   "step": 2,
-   "phase": "Start up CPP"
+   "area": "Logistics & services",
+   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
+   "no": "6.6",
+   "item": "Catering services"
   },
   {
-   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
-   "step": 3,
-   "phase": "First well"
+   "area": "Logistics & services",
+   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
+   "no": "6.5",
+   "item": "Crew change service to Nam Can"
   },
   {
-   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
-   "step": 4,
-   "phase": "Pressurize CPP"
+   "area": "Logistics & services",
+   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
+   "no": "6.1",
+   "item": "Helicopter"
   },
   {
-   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
-   "step": 5,
-   "phase": "Gas & fuel gas"
+   "area": "Logistics & services",
+   "status": null,
+   "no": "6.7",
+   "item": "Medical services"
   },
   {
-   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
-   "step": 6,
-   "phase": "Second well"
+   "area": "Logistics & services",
+   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
+   "no": "6.4",
+   "item": "MGO"
   },
   {
-   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
-   "step": 7,
-   "phase": "GTG to fuel gas"
+   "area": "Logistics & services",
+   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
+   "no": "6.2",
+   "item": "Supply vessel, FCB, security boat"
   },
   {
-   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
-   "step": 8,
-   "phase": "Third well"
+   "area": "Logistics & services",
+   "status": "Covered under the company-wide contract.",
+   "no": "6.3",
+   "item": "Vessel inspection"
   },
   {
-   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
-   "step": 9,
-   "phase": "Ramp up wells"
+   "area": "Coordination",
+   "status": "Drafts of both procedures have been completed at the working level. The official letters are currently under internal approval for formal submission to the relevant parties for management review and feedback.",
+   "no": "8.1",
+   "item": "Coordination procedure"
   },
   {
-   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
-   "step": 10,
-   "phase": "GTC & WHRU"
+   "area": "Coordination",
+   "status": "No further updates since the last version circulated on 28-Oct-26.",
+   "no": "8.2",
+   "item": "Production profile"
   },
   {
-   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
-   "step": 11,
-   "phase": "Dew point"
+   "area": "Commissioning",
+   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
+   "no": "10.2",
+   "item": "Installation, pre-com, com"
   },
   {
-   "action": "Start MRU; close bypass line when gas dew point is on spec",
-   "step": 12,
-   "phase": "MRU"
-  },
-  {
-   "action": "Export gas to export gas pipeline",
-   "step": 13,
-   "phase": "Export gas"
-  },
-  {
-   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
-   "step": 14,
-   "phase": "Condensate & PW"
+   "area": "Commissioning",
+   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
+   "no": "10.1",
+   "item": "Offshore preservation"
   }
  ],
  "precom_plan": [
@@ -3639,6 +3509,136 @@
    "plan_finish": "2027-02-26",
    "plan_start": "2027-01-25",
    "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
+  }
+ ],
+ "startup_sequence": [
+  {
+   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
+   "step": 1,
+   "phase": "Preparation"
+  },
+  {
+   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
+   "step": 2,
+   "phase": "Start up CPP"
+  },
+  {
+   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
+   "step": 3,
+   "phase": "First well"
+  },
+  {
+   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
+   "step": 4,
+   "phase": "Pressurize CPP"
+  },
+  {
+   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
+   "step": 5,
+   "phase": "Gas & fuel gas"
+  },
+  {
+   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
+   "step": 6,
+   "phase": "Second well"
+  },
+  {
+   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
+   "step": 7,
+   "phase": "GTG to fuel gas"
+  },
+  {
+   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
+   "step": 8,
+   "phase": "Third well"
+  },
+  {
+   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
+   "step": 9,
+   "phase": "Ramp up wells"
+  },
+  {
+   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
+   "step": 10,
+   "phase": "GTC & WHRU"
+  },
+  {
+   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
+   "step": 11,
+   "phase": "Dew point"
+  },
+  {
+   "action": "Start MRU; close bypass line when gas dew point is on spec",
+   "step": 12,
+   "phase": "MRU"
+  },
+  {
+   "action": "Export gas to export gas pipeline",
+   "step": 13,
+   "phase": "Export gas"
+  },
+  {
+   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
+   "step": 14,
+   "phase": "Condensate & PW"
+  }
+ ],
+ "readiness": [
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 1,
+   "area": "Manpower"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 2,
+   "area": "Training & Competence"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 3,
+   "area": "ORR Checklist"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 4,
+   "area": "Procedures"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 5,
+   "area": "Contracts & Procurement"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 6,
+   "area": "Permits & Licences"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 7,
+   "area": "Applications & Systems"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 8,
+   "area": "Commissioning & Start-up"
   }
  ],
  "milestones": [
@@ -6062,6 +6062,140 @@
    "course": "Electrical safety"
   }
  ],
+ "orr_departments": [
+  {
+   "order": 1,
+   "acc_actual_pct": 71,
+   "plan_pct": 67,
+   "month": "2026-10",
+   "total_activities": 463,
+   "acc_plan_pct": 67,
+   "completed": 255,
+   "actual_pct": 68,
+   "weight_pct": 67.35,
+   "department": "OPS"
+  },
+  {
+   "order": 2,
+   "acc_actual_pct": 40,
+   "plan_pct": 29.6,
+   "month": "2026-10",
+   "total_activities": 131,
+   "acc_plan_pct": 30,
+   "completed": 33,
+   "actual_pct": 40.4,
+   "weight_pct": 17.76,
+   "department": "DEV"
+  },
+  {
+   "order": 3,
+   "acc_actual_pct": 91,
+   "plan_pct": 85.3,
+   "month": "2026-10",
+   "total_activities": 64,
+   "acc_plan_pct": 85,
+   "completed": 58,
+   "actual_pct": 90.5,
+   "weight_pct": 8.67,
+   "department": "HSE"
+  },
+  {
+   "order": 4,
+   "acc_actual_pct": 95,
+   "plan_pct": 97.8,
+   "month": "2026-10",
+   "total_activities": 18,
+   "acc_plan_pct": 98,
+   "completed": 16,
+   "actual_pct": 95,
+   "weight_pct": 2.45,
+   "department": "DCD"
+  },
+  {
+   "order": 5,
+   "acc_actual_pct": 81,
+   "plan_pct": 64.7,
+   "month": "2026-10",
+   "total_activities": 14,
+   "acc_plan_pct": 65,
+   "completed": 6,
+   "actual_pct": 81,
+   "weight_pct": 1.36,
+   "department": "SSF"
+  },
+  {
+   "order": 6,
+   "acc_actual_pct": 75,
+   "plan_pct": 66.7,
+   "month": "2026-10",
+   "total_activities": 6,
+   "acc_plan_pct": 67,
+   "completed": 2,
+   "actual_pct": 75,
+   "weight_pct": 0.82,
+   "department": "SCM"
+  },
+  {
+   "order": 7,
+   "acc_actual_pct": 71,
+   "plan_pct": 71,
+   "month": "2026-10",
+   "total_activities": 2,
+   "acc_plan_pct": 71,
+   "completed": 0,
+   "actual_pct": 71,
+   "weight_pct": 0.36,
+   "department": "DTD"
+  },
+  {
+   "order": 8,
+   "acc_actual_pct": 97,
+   "plan_pct": 87,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 87,
+   "completed": 2,
+   "actual_pct": 96.7,
+   "weight_pct": 0.41,
+   "department": "EPD"
+  },
+  {
+   "order": 9,
+   "acc_actual_pct": 100,
+   "plan_pct": 100,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 100,
+   "completed": 3,
+   "actual_pct": 100,
+   "weight_pct": 0.41,
+   "department": "HRA"
+  },
+  {
+   "order": 10,
+   "acc_actual_pct": 83,
+   "plan_pct": 82,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 82,
+   "completed": 1,
+   "actual_pct": 82.7,
+   "weight_pct": 0.41,
+   "department": "LCD"
+  },
+  {
+   "order": 99,
+   "acc_actual_pct": 68.5,
+   "plan_pct": 63,
+   "month": "2026-10",
+   "total_activities": 707,
+   "acc_plan_pct": 62.8,
+   "completed": 376,
+   "actual_pct": 66.3,
+   "weight_pct": 100,
+   "department": "TOTAL"
+  }
+ ],
  "tender_schedule": [
   {
    "planned_date": "2026-12-16",
@@ -6732,138 +6866,396 @@
    "team": "Production OPS"
   }
  ],
- "orr_departments": [
+ "contract_packages": [
   {
-   "order": 1,
-   "acc_actual_pct": 71,
-   "plan_pct": 67,
-   "month": "2026-10",
-   "total_activities": 463,
-   "acc_plan_pct": 67,
-   "completed": 255,
-   "actual_pct": 68,
-   "weight_pct": 67.35,
-   "department": "OPS"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 1,
+   "current_status": "Contract Signed",
+   "remarks": null,
+   "pic": null,
+   "seq": 2,
+   "ros_required": null,
+   "status": null,
+   "package": "V-SAT"
   },
   {
-   "order": 2,
-   "acc_actual_pct": 40,
-   "plan_pct": 29.6,
-   "month": "2026-10",
-   "total_activities": 131,
-   "acc_plan_pct": 30,
-   "completed": 33,
-   "actual_pct": 40.4,
-   "weight_pct": 17.76,
-   "department": "DEV"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 1,
+   "current_status": "Contract Signing",
+   "remarks": null,
+   "pic": "AOI_HieuNV",
+   "seq": 3,
+   "ros_required": "2027-09-01",
+   "status": "Contract document review.",
+   "package": "AIMS"
   },
   {
-   "order": 3,
-   "acc_actual_pct": 91,
-   "plan_pct": 85.3,
-   "month": "2026-10",
-   "total_activities": 64,
-   "acc_plan_pct": 85,
-   "completed": 58,
-   "actual_pct": 90.5,
-   "weight_pct": 8.67,
-   "department": "HSE"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 4,
+   "current_status": "Technical evaluation",
+   "remarks": "Preparing Technical Evaluation report",
+   "pic": "PE_ThuyNTP",
+   "seq": 4,
+   "ros_required": "2027-06-01",
+   "status": null,
+   "package": "PDMS"
   },
   {
-   "order": 4,
-   "acc_actual_pct": 95,
-   "plan_pct": 97.8,
-   "month": "2026-10",
-   "total_activities": 18,
-   "acc_plan_pct": 98,
-   "completed": 16,
-   "actual_pct": 95,
-   "weight_pct": 2.45,
-   "department": "DCD"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 4,
+   "current_status": "Technical evaluation",
+   "remarks": "Waiting for alternative Corrosion Inbibitor submission",
+   "pic": "PE_BacNV",
+   "seq": 5,
+   "ros_required": "2027-06-01",
+   "status": null,
+   "package": "Production Chemical"
   },
   {
-   "order": 5,
-   "acc_actual_pct": 81,
-   "plan_pct": 64.7,
-   "month": "2026-10",
-   "total_activities": 14,
-   "acc_plan_pct": 65,
-   "completed": 6,
-   "actual_pct": 81,
-   "weight_pct": 1.36,
-   "department": "SSF"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 4,
+   "current_status": "Technical evaluation",
+   "remarks": null,
+   "pic": "AOI_HieuNV",
+   "seq": 6,
+   "ros_required": "2027-09-01",
+   "status": "Technical evaluation is on-going. Waiting for Bidder response on TC No.1-R5 and MOM for TC.No.2. Due date for response is 10th Nov.",
+   "package": "Provision of Independent Assessment and Classification Support Service (IVB)"
   },
   {
-   "order": 6,
-   "acc_actual_pct": 75,
-   "plan_pct": 66.7,
-   "month": "2026-10",
-   "total_activities": 6,
-   "acc_plan_pct": 67,
-   "completed": 2,
-   "actual_pct": 75,
-   "weight_pct": 0.82,
-   "department": "SCM"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 4,
+   "current_status": "Technical evaluation",
+   "remarks": null,
+   "pic": "EnI_PhongPT",
+   "seq": 7,
+   "ros_required": "2027-07-31",
+   "status": "TBE ongoing",
+   "package": "Provision of E&I Equipment & Tools for First Gas and Operations (E&I Tools of GAP ECPI#1)"
   },
   {
-   "order": 7,
-   "acc_actual_pct": 71,
-   "plan_pct": 71,
-   "month": "2026-10",
-   "total_activities": 2,
-   "acc_plan_pct": 71,
-   "completed": 0,
-   "actual_pct": 71,
-   "weight_pct": 0.36,
-   "department": "DTD"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 2,
+   "current_status": "ITB/Bid Submission",
+   "remarks": null,
+   "pic": "MECH_HoangVD",
+   "seq": 8,
+   "ros_required": "2027-09-01",
+   "status": null,
+   "package": "LTSA for GTG"
   },
   {
-   "order": 8,
-   "acc_actual_pct": 97,
-   "plan_pct": 87,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 87,
-   "completed": 2,
-   "actual_pct": 96.7,
-   "weight_pct": 0.41,
-   "department": "EPD"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 2,
+   "current_status": "ITB/Bid Submission",
+   "remarks": null,
+   "pic": "MECH_HieuNV",
+   "seq": 9,
+   "ros_required": "2027-07-30",
+   "status": null,
+   "package": "Supply of Storage Lifting Gear Containers"
   },
   {
-   "order": 9,
-   "acc_actual_pct": 100,
-   "plan_pct": 100,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 100,
-   "completed": 3,
-   "actual_pct": 100,
-   "weight_pct": 0.41,
-   "department": "HRA"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 2,
+   "current_status": "ITB/Bid Submission",
+   "remarks": "ITB issued 06 Nov 26",
+   "pic": "APP_HungPH",
+   "seq": 10,
+   "ros_required": "2027-09-01",
+   "status": null,
+   "package": "OSCC"
   },
   {
-   "order": 10,
-   "acc_actual_pct": 83,
-   "plan_pct": 82,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 82,
-   "completed": 1,
-   "actual_pct": 82.7,
-   "weight_pct": 0.41,
-   "department": "LCD"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 3,
+   "current_status": "CSP Approval",
+   "remarks": "Waiting PVN approval (16 Nov)",
+   "pic": "Marine_ThanhNN",
+   "seq": 11,
+   "ros_required": "2027-06-01",
+   "status": null,
+   "package": "Vessel / Security Boat / Fast Crew Boat"
   },
   {
-   "order": 99,
-   "acc_actual_pct": 68.5,
-   "plan_pct": 63,
-   "month": "2026-10",
-   "total_activities": 707,
-   "acc_plan_pct": 62.8,
-   "completed": 376,
-   "actual_pct": 66.3,
-   "weight_pct": 100,
-   "department": "TOTAL"
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 3,
+   "current_status": "CSP Approval",
+   "remarks": null,
+   "pic": "EnI_BienNH",
+   "seq": 12,
+   "ros_required": "2027-07-31",
+   "status": "Waiting for Bid Submission",
+   "package": "Provision of Calibration and Carrier Gas"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 3,
+   "current_status": "CSP Approval",
+   "remarks": "waiting for CSP approval",
+   "pic": "PE_BacNV",
+   "seq": 13,
+   "ros_required": "2027-07-01",
+   "status": null,
+   "package": "Lab equipment and consumables (DDP)"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "CSP preparation",
+   "remarks": null,
+   "pic": "AOI_HieuNV",
+   "seq": 14,
+   "ros_required": "2027-09-01",
+   "status": "CSP preparation - Waiting for SCM & HSE to input.",
+   "package": "Topside Facilities Inspection"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "CSP preparation",
+   "remarks": null,
+   "pic": "PO_HungND",
+   "seq": 15,
+   "ros_required": "2027-06-01",
+   "status": null,
+   "package": "Offshore Catering Services"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "CSP preparation",
+   "remarks": null,
+   "pic": "EnI_ChinhLT\nSCM_Hà",
+   "seq": 16,
+   "ros_required": "2027-08-15",
+   "status": "CSP under preparation (DDP Term approved on 5-Nov-26)",
+   "package": "Provision of Telecom, Fire & Gas Equipment and Tools (DDP)"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "CSP preparation",
+   "remarks": null,
+   "pic": "MECH_HoangVD\nSCM_Hà",
+   "seq": 17,
+   "ros_required": "2027-07-10",
+   "status": null,
+   "package": "Supply of Tools, Safety Equipment and Consumable  for First Gas Activity (DAP)"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "CSP preparation",
+   "remarks": null,
+   "pic": "MECH_HieuNV",
+   "seq": 18,
+   "ros_required": "2027-07-01",
+   "status": null,
+   "package": "General Consumables & Lubricating Oils (Frame contract)"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 3,
+   "current_status": "PR processing",
+   "remarks": "Budget.\nConsider to separate Waste Container and mercury waste tempoary storage  in other contracts",
+   "pic": "PE_ThuyNTP",
+   "seq": 19,
+   "ros_required": "2027-08-01",
+   "status": null,
+   "package": "Mercury Handling Services"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 3,
+   "current_status": "PR processing",
+   "remarks": null,
+   "pic": "EnI_NamNH",
+   "seq": 20,
+   "ros_required": "2027-08-31",
+   "status": "Technical Specifications for Material Items (around 1,000) under preparation",
+   "package": "Provision of Maint. Consumables + Tubing & Fitting"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 3,
+   "current_status": "PR processing",
+   "remarks": null,
+   "pic": "PO_QuyNT",
+   "seq": 21,
+   "ros_required": "2027-06-01",
+   "status": null,
+   "package": "Offshore Medical Services"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "Bidder screening",
+   "remarks": "PR date forecast",
+   "pic": "AOI_HieuNV",
+   "seq": 22,
+   "ros_required": "2028-01-01",
+   "status": "Screening invitation sent out to all vendors. Waiting for Vendor to provide data.",
+   "package": "Facility Engineering and Process Safety Studies Services"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "Bidder screening",
+   "remarks": "Backup: Use FSR from DEV (120 Days after FG)",
+   "pic": "MECH_HoangVD",
+   "seq": 23,
+   "ros_required": "2028-01-01",
+   "status": null,
+   "package": "LTSA for GTCs"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "Bidder screening",
+   "remarks": "Backup: Use FSR from DEV (120 Days after FG)",
+   "pic": "EnI_HuyNV",
+   "seq": 24,
+   "ros_required": "2028-01-01",
+   "status": "Bidder Screening under reviewed and approved",
+   "package": "LTSA for WHP/HUB - ICSS"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "Bidder screening",
+   "remarks": "PR date forecast 20/11/26",
+   "pic": "MECH_GiangDT",
+   "seq": 25,
+   "ros_required": "2027-07-10",
+   "status": null,
+   "package": "Supply of Mechanical Tools & Material Handling Equipment  for First Gas"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "Bidder screening",
+   "remarks": "PR date forecast 20/11/26",
+   "pic": "MECH_GiangDT",
+   "seq": 26,
+   "ros_required": "2027-07-10",
+   "status": null,
+   "package": "Supply of Production, Hydraulic Tools & Equipment for First Gas Activity"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "SOW / PIA Preparation",
+   "remarks": "PR date forecast",
+   "pic": "PO_QuyNT",
+   "seq": 27,
+   "ros_required": "2027-09-15",
+   "status": null,
+   "package": "Provision of pigging services for pipeline"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "SOW / PIA Preparation",
+   "remarks": "Backup: Use FSR from DEV (120 Days after FG)\nHSE risk assessment preparation\nCompleted simplified SOW\nBudget: updating with vendors (PI, Cyber security)",
+   "pic": "EnI_HuyNV",
+   "seq": 28,
+   "ros_required": "2027-09-01",
+   "status": "IRA under review by HSE\nCost Model under preparation",
+   "package": "LTSA for CPP/LQ- ICSS"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "SOW / PIA Preparation",
+   "remarks": "HSE risk assessment under review by HSE\nCompleted simplified SOW, cost model",
+   "pic": "PE_BacNV",
+   "seq": 29,
+   "ros_required": "2027-08-01",
+   "status": null,
+   "package": "Provision of Onshore Lab Analysis"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "SOW / PIA Preparation",
+   "remarks": "HSE risk assessment under review by HSE\nCompleted simplified SOW, cost model",
+   "pic": "MECH",
+   "seq": 30,
+   "ros_required": "2027-09-01",
+   "status": "Cost Model/PIA ngồi cùng LĐP + NamVH sáng ngày 12 Nov",
+   "package": "Mechanical Equipment Maintenance Services  & Manpower Support"
+  },
+  {
+   "loa_required": null,
+   "step_due_date": null,
+   "package_note": null,
+   "stage_qty": 5,
+   "current_status": "SOW / PIA Preparation",
+   "remarks": "On hold, Waiting DTD confirm Starlink.",
+   "pic": "APP_HungPH",
+   "seq": 31,
+   "ros_required": "2027-06-01",
+   "status": null,
+   "package": "CMMS Replicator <Offshore Facility> (CMMS.REPA)"
   }
  ],
  "orr_risks": [
@@ -7152,398 +7544,6 @@
    "new_activity_name": null,
    "vendor": 1,
    "activity": "Commercial Part of OPS Contracts(refer to Element 20)"
-  }
- ],
- "contract_packages": [
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 1,
-   "current_status": "Contract Signed",
-   "remarks": null,
-   "pic": null,
-   "seq": 2,
-   "ros_required": null,
-   "status": null,
-   "package": "V-SAT"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 1,
-   "current_status": "Contract Signing",
-   "remarks": null,
-   "pic": "AOI_HieuNV",
-   "seq": 3,
-   "ros_required": "2027-09-01",
-   "status": "Contract document review.",
-   "package": "AIMS"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 4,
-   "current_status": "Technical evaluation",
-   "remarks": "Preparing Technical Evaluation report",
-   "pic": "PE_ThuyNTP",
-   "seq": 4,
-   "ros_required": "2027-06-01",
-   "status": null,
-   "package": "PDMS"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 4,
-   "current_status": "Technical evaluation",
-   "remarks": "Waiting for alternative Corrosion Inbibitor submission",
-   "pic": "PE_BacNV",
-   "seq": 5,
-   "ros_required": "2027-06-01",
-   "status": null,
-   "package": "Production Chemical"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 4,
-   "current_status": "Technical evaluation",
-   "remarks": null,
-   "pic": "AOI_HieuNV",
-   "seq": 6,
-   "ros_required": "2027-09-01",
-   "status": "Technical evaluation is on-going. Waiting for Bidder response on TC No.1-R5 and MOM for TC.No.2. Due date for response is 10th Nov.",
-   "package": "Provision of Independent Assessment and Classification Support Service (IVB)"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 4,
-   "current_status": "Technical evaluation",
-   "remarks": null,
-   "pic": "EnI_PhongPT",
-   "seq": 7,
-   "ros_required": "2027-07-31",
-   "status": "TBE ongoing",
-   "package": "Provision of E&I Equipment & Tools for First Gas and Operations (E&I Tools of GAP ECPI#1)"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 2,
-   "current_status": "ITB/Bid Submission",
-   "remarks": null,
-   "pic": "MECH_HoangVD",
-   "seq": 8,
-   "ros_required": "2027-09-01",
-   "status": null,
-   "package": "LTSA for GTG"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 2,
-   "current_status": "ITB/Bid Submission",
-   "remarks": null,
-   "pic": "MECH_HieuNV",
-   "seq": 9,
-   "ros_required": "2027-07-30",
-   "status": null,
-   "package": "Supply of Storage Lifting Gear Containers"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 2,
-   "current_status": "ITB/Bid Submission",
-   "remarks": "ITB issued 06 Nov 26",
-   "pic": "APP_HungPH",
-   "seq": 10,
-   "ros_required": "2027-09-01",
-   "status": null,
-   "package": "OSCC"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 3,
-   "current_status": "CSP Approval",
-   "remarks": "Waiting PVN approval (16 Nov)",
-   "pic": "Marine_ThanhNN",
-   "seq": 11,
-   "ros_required": "2027-06-01",
-   "status": null,
-   "package": "Vessel / Security Boat / Fast Crew Boat"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 3,
-   "current_status": "CSP Approval",
-   "remarks": null,
-   "pic": "EnI_BienNH",
-   "seq": 12,
-   "ros_required": "2027-07-31",
-   "status": "Waiting for Bid Submission",
-   "package": "Provision of Calibration and Carrier Gas"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 3,
-   "current_status": "CSP Approval",
-   "remarks": "waiting for CSP approval",
-   "pic": "PE_BacNV",
-   "seq": 13,
-   "ros_required": "2027-07-01",
-   "status": null,
-   "package": "Lab equipment and consumables (DDP)"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "CSP preparation",
-   "remarks": null,
-   "pic": "AOI_HieuNV",
-   "seq": 14,
-   "ros_required": "2027-09-01",
-   "status": "CSP preparation - Waiting for SCM & HSE to input.",
-   "package": "Topside Facilities Inspection"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "CSP preparation",
-   "remarks": null,
-   "pic": "PO_HungND",
-   "seq": 15,
-   "ros_required": "2027-06-01",
-   "status": null,
-   "package": "Offshore Catering Services"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "CSP preparation",
-   "remarks": null,
-   "pic": "EnI_ChinhLT\nSCM_Hà",
-   "seq": 16,
-   "ros_required": "2027-08-15",
-   "status": "CSP under preparation (DDP Term approved on 5-Nov-26)",
-   "package": "Provision of Telecom, Fire & Gas Equipment and Tools (DDP)"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "CSP preparation",
-   "remarks": null,
-   "pic": "MECH_HoangVD\nSCM_Hà",
-   "seq": 17,
-   "ros_required": "2027-07-10",
-   "status": null,
-   "package": "Supply of Tools, Safety Equipment and Consumable  for First Gas Activity (DAP)"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": "DEV comment: L.O cho GTCs / GTGs cần mua đúng Spec mà Maker required DEV để đủ điều kiện Warranty",
-   "stage_qty": 5,
-   "current_status": "CSP preparation",
-   "remarks": null,
-   "pic": "MECH_HieuNV",
-   "seq": 18,
-   "ros_required": "2027-07-01",
-   "status": null,
-   "package": "General Consumables & Lubricating Oils (Frame contract)"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 3,
-   "current_status": "PR processing",
-   "remarks": "Budget.\nConsider to separate Waste Container and mercury waste tempoary storage  in other contracts",
-   "pic": "PE_ThuyNTP",
-   "seq": 19,
-   "ros_required": "2027-08-01",
-   "status": null,
-   "package": "Mercury Handling Services"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 3,
-   "current_status": "PR processing",
-   "remarks": null,
-   "pic": "EnI_NamNH",
-   "seq": 20,
-   "ros_required": "2027-08-31",
-   "status": "Technical Specifications for Material Items (around 1,000) under preparation",
-   "package": "Provision of Maint. Consumables + Tubing & Fitting"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 3,
-   "current_status": "PR processing",
-   "remarks": null,
-   "pic": "PO_QuyNT",
-   "seq": 21,
-   "ros_required": "2027-06-01",
-   "status": null,
-   "package": "Offshore Medical Services"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "Bidder screening",
-   "remarks": "PR date forecast",
-   "pic": "AOI_HieuNV",
-   "seq": 22,
-   "ros_required": "2028-01-01",
-   "status": "Screening invitation sent out to all vendors. Waiting for Vendor to provide data.",
-   "package": "Facility Engineering and Process Safety Studies Services"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "Bidder screening",
-   "remarks": "Backup: Use FSR from DEV (120 Days after FG)",
-   "pic": "MECH_HoangVD",
-   "seq": 23,
-   "ros_required": "2028-01-01",
-   "status": null,
-   "package": "LTSA for GTCs"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "Bidder screening",
-   "remarks": "Backup: Use FSR from DEV (120 Days after FG)",
-   "pic": "EnI_HuyNV",
-   "seq": 24,
-   "ros_required": "2028-01-01",
-   "status": "Bidder Screening under reviewed and approved",
-   "package": "LTSA for WHP/HUB - ICSS"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "Bidder screening",
-   "remarks": "PR date forecast 20/11/26",
-   "pic": "MECH_GiangDT",
-   "seq": 25,
-   "ros_required": "2027-07-10",
-   "status": null,
-   "package": "Supply of Mechanical Tools & Material Handling Equipment  for First Gas"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "Bidder screening",
-   "remarks": "PR date forecast 20/11/26",
-   "pic": "MECH_GiangDT",
-   "seq": 26,
-   "ros_required": "2027-07-10",
-   "status": null,
-   "package": "Supply of Production, Hydraulic Tools & Equipment for First Gas Activity"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "SOW / PIA Preparation",
-   "remarks": "PR date forecast",
-   "pic": "PO_QuyNT",
-   "seq": 27,
-   "ros_required": "2027-09-15",
-   "status": null,
-   "package": "Provision of pigging services for pipeline"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "SOW / PIA Preparation",
-   "remarks": "Backup: Use FSR from DEV (120 Days after FG)\nHSE risk assessment preparation\nCompleted simplified SOW\nBudget: updating with vendors (PI, Cyber security)",
-   "pic": "EnI_HuyNV",
-   "seq": 28,
-   "ros_required": "2027-09-01",
-   "status": "IRA under review by HSE\nCost Model under preparation",
-   "package": "LTSA for CPP/LQ- ICSS"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": "DEV: L.O cho GTCs / GTGs cần test theo criteria mà Maker required DEV để đủ điều kiện Warranty",
-   "stage_qty": 5,
-   "current_status": "SOW / PIA Preparation",
-   "remarks": "HSE risk assessment under review by HSE\nCompleted simplified SOW, cost model",
-   "pic": "PE_BacNV",
-   "seq": 29,
-   "ros_required": "2027-08-01",
-   "status": null,
-   "package": "Provision of Onshore Lab Analysis"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "SOW / PIA Preparation",
-   "remarks": "HSE risk assessment under review by HSE\nCompleted simplified SOW, cost model",
-   "pic": "MECH",
-   "seq": 30,
-   "ros_required": "2027-09-01",
-   "status": "Cost Model/PIA ngồi cùng LĐP + NamVH sáng ngày 12 Nov",
-   "package": "Mechanical Equipment Maintenance Services  & Manpower Support"
-  },
-  {
-   "loa_required": null,
-   "step_due_date": null,
-   "package_note": null,
-   "stage_qty": 5,
-   "current_status": "SOW / PIA Preparation",
-   "remarks": "On hold, Waiting DTD confirm Starlink.",
-   "pic": "APP_HungPH",
-   "seq": 31,
-   "ros_required": "2027-06-01",
-   "status": null,
-   "package": "CMMS Replicator <Offshore Facility> (CMMS.REPA)"
   }
  ],
  "manpower_groups": [
@@ -14963,6 +14963,6 @@
    "classification": "Internal"
   }
  ],
- "_updated_at": "2026-12-17T08:17:00.000Z",
+ "_updated_at": "2026-12-17T08:44:00.000Z",
  "_source": "notion"
 }
