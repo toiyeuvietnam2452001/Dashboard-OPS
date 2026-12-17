@@ -487,19 +487,44 @@
 .ops-card h3.ops-ed-h { margin: 10px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); display: flex; align-items: center; gap: 10px; }
 .ops-card h3.ops-ed-h::after { content: ""; flex: 1; height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--acc-line), transparent); }
 .ops-ed-phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 10px 22px; }
-.ops-ed-trend { position: relative; margin: 6px 0 16px; }
-.ops-ed-trend svg { display: block; width: 100%; overflow: visible; }
-.ops-ed-trend .gr line { stroke: var(--color-border-line); stroke-dasharray: 2 3; }
-.ops-ed-trend .gr text, .ops-ed-trend .xa text { font-size: 11px; fill: var(--color-fg-muted); }
-.ops-ed-trend .xa .doc { font-weight: 700; fill: var(--color-fg); }
+.ops-ed-tp { margin: 8px 0 16px; padding: 18px 20px 14px; border-radius: 18px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); display: grid; gap: 16px; }
+.ops-ed-tp[hidden] { display: none; }
+.ops-ed-tp-hd h3 { margin: 0; font-size: 15px; font-weight: 650; color: var(--color-fg); letter-spacing: 0; text-transform: none; }
+.ops-ed-tp-hd p { margin: 3px 0 0; font-size: 12.5px; color: var(--color-fg-muted); }
+.ops-ed-tp-st { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ops-ed-tp-st .it { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 70%, transparent); min-width: 0; }
+.ops-ed-tp-st .k { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 550; color: var(--color-fg); }
+.ops-ed-tp-st .k svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--color-fg-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ops-ed-tp-st .v { margin-top: 8px; font-size: 24px; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--color-fg); }
+.ops-ed-tp-st .it.pos .v { color: var(--color-ok); } .ops-ed-tp-st .it.neg .v { color: var(--color-bad); }
+.ops-ed-tp-st .h { margin-top: 3px; font-size: 11.5px; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.ops-ed-trend { position: relative; }
+.ops-ed-trend svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.ops-ed-trend .gr line { stroke: var(--color-border-line); stroke-dasharray: 3 3; }
+.ops-ed-trend .gr text, .ops-ed-trend .xa text { font-size: 11px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ops-ed-trend .xa .doc { font-weight: 650; fill: var(--color-fg); }
 .ops-ed-trend .area { fill: url(#edTrendFill); }
-.ops-ed-trend .ln { fill: none; stroke: var(--acc); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.ops-ed-trend .pt { fill: var(--color-panel); stroke: var(--acc); stroke-width: 2.5; }
-.ops-ed-trend .pt.last { fill: var(--acc); }
-.ops-ed-trend .val { font-size: 12.5px; font-weight: 750; fill: var(--color-fg); font-variant-numeric: tabular-nums; }
-.ops-ed-trend .dl { font-size: 10.5px; font-weight: 700; fill: var(--color-ok); }
-.ops-ed-trend .dl.neg { fill: var(--color-bad); }
-.ops-ed-trend .gap { fill: none; stroke: var(--acc); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .55; }
+.ops-ed-trend .ln { fill: none; stroke: var(--acc); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ops-ed-trend .cur { stroke: var(--color-fg-muted); stroke-width: 1; stroke-dasharray: 3 3; transition: opacity .15s; pointer-events: none; }
+.ops-ed-trend .pt { fill: var(--color-panel); stroke: var(--acc); stroke-width: 2; transition: r .15s; }
+.ops-ed-trend .pt.last, .ops-ed-trend .pt.on { fill: var(--acc); }
+.ops-ed-trend .pg { outline: none; } .ops-ed-trend .pg:focus-visible .pt { stroke-width: 3; }
+.ops-ed-trend .val { font-size: 11.5px; font-weight: 650; fill: var(--color-fg); font-variant-numeric: tabular-nums; pointer-events: none; }
+.ops-ed-trend .hit { fill: transparent; cursor: crosshair; }
+.ops-ed-trend .tip { position: absolute; z-index: 3; min-width: 11.5rem; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 28px -14px rgba(15, 23, 42, .45); font-size: 12px; pointer-events: none; display: grid; gap: 4px; }
+.ops-ed-trend .tip[hidden] { display: none; }
+.ops-ed-trend .tip .hd { display: grid; gap: 1px; margin-bottom: 2px; } .ops-ed-trend .tip .hd span { font-size: 11px; color: var(--color-fg-muted); }
+.ops-ed-trend .tip .r { display: flex; justify-content: space-between; align-items: center; gap: 14px; color: var(--color-fg-muted); }
+.ops-ed-trend .tip .r span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-ed-trend .tip .r i { width: 10px; height: 10px; border-radius: 3px; background: var(--acc); }
+.ops-ed-trend .tip .r b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.ops-ed-trend .tip .r.pos b { color: var(--color-ok); } .ops-ed-trend .tip .r.neg b { color: var(--color-bad); }
+.ops-ed-trend .lgd { display: flex; justify-content: center; gap: 16px; margin-top: 4px; font-size: 12px; color: var(--color-fg-muted); }
+.ops-ed-trend .lgd span { display: inline-flex; align-items: center; gap: 6px; } .ops-ed-trend .lgd i { width: 10px; height: 10px; border-radius: 3px; background: var(--acc); }
+@media (max-width: 860px) { .ops-ed-tp-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ops-ed-tp { padding: 14px 12px 10px; } .ops-ed-tp-st .v { font-size: 20px; } }
+@media print { .ops-ed-trend .tip, .ops-ed-trend .cur { display: none; } }
 .ops-ed-earn { margin: 10px 0 14px; }
 .ops-ed-earn .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
 .ops-ed-earn .top b { font-size: 22px; font-weight: 750; color: var(--acc); font-variant-numeric: tabular-nums; }
@@ -1436,13 +1461,13 @@
 .gl :is(.ops-svc-card, .ops-ring-card, .ops-cbta-g, .ops-coord-sum, .ops-com-card, .ops-month, .ops-rag-tile, .ops-seq li, .ops-tender) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), var(--gl-bg2) 60%); border-color: var(--gl-line); border-radius: 16px; box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .4); }
 /* every inner card is frosted glass too: neutral surfaces take the glass fill, coloured ones keep their tint */
-.gl :is(.ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-flow .st,
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-flow .st,
   .ops-cc-panel, .ops-cc-rep, .ops-pv-up .u, .ops-pv-empty, .ops-vt-m li, .ops-tablebox) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 7%, transparent), var(--gl-bg2) 55%);
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .38); }
 .gl :is(.ops-ed-wait, .ops-ai-ms .it, .ops-risk-how, .ops-mp-def, .ops-coord-call, .ops-cc-cond, .ops-dept-diff) {
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .32); }
-.gl :is(.ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox) { border-color: var(--gl-line); }
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox) { border-color: var(--gl-line); }
 .gl :is(.ops-precom-sum .it, .ops-risk-sum .it, .ops-vt-m li) { border-top-color: var(--gl-line); border-right-color: var(--gl-line); border-bottom-color: var(--gl-line); }
 .gl :is(.ops-cc-rep, .ops-pv-up .u, .ops-cc-panel, .ops-pv-empty) { border: 1px solid var(--gl-line); }
 .gl .ops-cc-cond { border: 1px solid color-mix(in srgb, var(--color-warn) 35%, transparent); }
@@ -1654,8 +1679,14 @@
     <div class="ops-card ops-bcard" id="card-edms">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">EDMS Portal implementation</span><span class="ops-banner-n" id="edms-count">—</span></h2>
       <div class="ops-ed-meta" id="edms-meta" data-source="edms_reports"></div>
-      <h3 class="ops-ed-h">Overall progress by weekly report</h3>
-      <div class="ops-ed-trend" id="edms-trend" data-source="edms_reports"></div>
+      <section class="ops-ed-tp" id="edms-tp">
+        <div class="ops-ed-tp-hd">
+          <h3>Overall progress by weekly report</h3>
+          <p>Overall % complete on the cover page of each weekly report, in report order.</p>
+        </div>
+        <div class="ops-ed-tp-st" id="edms-tp-st"></div>
+        <div class="ops-ed-trend" id="edms-trend" data-source="edms_reports"></div>
+      </section>
       <h3 class="ops-ed-h">Progress by phase</h3>
       <p class="ops-note">Weighted % complete as written in the contractor's report. Bar width = phase weight.</p>
       <div class="ops-ed-phases" id="edms-phases" data-source="edms_schedule"></div>
@@ -3213,42 +3244,81 @@ function edPhaseViz(rep, phases) {
 // Overall % complete from each weekly report on the cover page, in report order (period end date).
 // Label = report number and period; the change from the previous report is shown above each point.
 function edTrend(box) {
-  const d = dash.data('edms_reports');
+  const d = dash.data('edms_reports'), sec = box.closest('.ops-ed-tp'), stBox = document.getElementById('edms-tp-st');
   const reps = (d.status === 'ok' ? d.data : []).filter((r) => r.period_to && r.overall_pct != null).slice().sort((a, b) => d3.ascending(a.period_to, b.period_to));
-  if (reps.length < 2) { box.replaceChildren(); box.hidden = true; box.previousElementSibling.hidden = true; return; }
-  box.hidden = false; box.previousElementSibling.hidden = false;
-  const W = Math.max(300, box.clientWidth || 800), small = W < 520, Hh = small ? 190 : 210, m = { t: 30, r: small ? 18 : 30, b: 42, l: 38 };
-  const x = d3.scaleUtc().domain(d3.extent(reps, (r) => H.day(r.period_to))).range([m.l + 18, W - m.r - 18]);
+  if (reps.length < 2) { box.replaceChildren(); stBox.replaceChildren(); sec.hidden = true; return; }
+  sec.hidden = false;
+  const no = (r) => r.doc_no.slice(-3), dlt = (v) => (v >= 0 ? '+' : '−') + L(d3.format('.1f')(Math.abs(v)), d3.format('.1f')(Math.abs(v)).replace('.', ',')) + L(' pts', ' điểm');
+  const first = reps[0], last = reps[reps.length - 1], prev = reps[reps.length - 2];
+  // Summary tiles: label with an icon, figure, one-line hint (all read from the reports).
+  const IC = {
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    bar: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+    up: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    list: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+  };
+  const tile = (ic, k, v, h, cls) => {
+    const t = H.el('div', 'it' + (cls ? ' ' + cls : '')), hd = H.el('div', 'k'); hd.append(H.el('span', null, k));
+    const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true'); sv.innerHTML = IC[ic]; hd.append(sv);
+    t.append(hd, H.el('div', 'v', v), H.el('div', 'h', h)); return t;
+  };
+  stBox.replaceChildren(
+    tile('bar', L('Overall progress', 'Tiến độ tổng'), edPct(last.overall_pct), L(`${dlt(last.overall_pct - prev.overall_pct)} from report ${no(prev)}`, `${dlt(last.overall_pct - prev.overall_pct)} so với báo cáo ${no(prev)}`)),
+    tile('doc', L('Latest report', 'Báo cáo mới nhất'), no(last), edPeriod(last)),
+    tile('up', L(`Change since report ${no(first)}`, `Thay đổi từ báo cáo ${no(first)}`), dlt(last.overall_pct - first.overall_pct), L(`${edPct(first.overall_pct)} → ${edPct(last.overall_pct)}`, `${edPct(first.overall_pct)} → ${edPct(last.overall_pct)}`), last.overall_pct < first.overall_pct ? 'neg' : 'pos'),
+    tile('list', L('Weekly reports', 'Báo cáo tuần'), String(reps.length), `${no(first)} – ${no(last)}`));
+
+  // Area chart: dashed horizontal grid, no axis lines, gradient fill, hover or focus shows the report card.
+  const W = Math.max(300, box.clientWidth || 800), small = W < 520, Hh = small ? 210 : 250, m = { t: 26, r: small ? 14 : 22, b: 44, l: 40 };
+  const x = d3.scaleUtc().domain(d3.extent(reps, (r) => H.day(r.period_to))).range([m.l + 22, W - m.r - 22]);
   const lo = Math.max(0, Math.floor((d3.min(reps, (r) => r.overall_pct) - 10) / 10) * 10);
   const y = d3.scaleLinear().domain([lo, 100]).range([Hh - m.b, m.t]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('height', Hh).attr('role', 'img')
-    .attr('aria-label', L('Overall progress by weekly report: ', 'Tiến độ tổng theo báo cáo tuần: ') + reps.map((r) => `${r.doc_no.slice(-3)} ${edPct(r.overall_pct)}`).join(', '));
+    .attr('aria-label', L('Overall progress by weekly report: ', 'Tiến độ tổng theo báo cáo tuần: ') + reps.map((r) => `${no(r)} ${edPct(r.overall_pct)}`).join(', '));
   const gd = svg.append('defs').append('linearGradient').attr('id', 'edTrendFill').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-  gd.append('stop').attr('offset', 0).style('stop-color', 'var(--acc)').style('stop-opacity', 0.28);
+  gd.append('stop').attr('offset', 0).style('stop-color', 'var(--acc)').style('stop-opacity', 0.3);
   gd.append('stop').attr('offset', 1).style('stop-color', 'var(--acc)').style('stop-opacity', 0.02);
   const gr = svg.append('g').attr('class', 'gr');
   y.ticks(small ? 3 : 5).forEach((t) => {
     gr.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
-    gr.append('text').attr('x', m.l - 8).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t + '%');
+    gr.append('text').attr('x', m.l - 10).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t + '%');
   });
-  const pts = reps.map((r) => ({ r, X: x(H.day(r.period_to)), Y: y(r.overall_pct) }));
+  const pts = reps.map((r, i) => ({ r, i, X: x(H.day(r.period_to)), Y: y(r.overall_pct) }));
   svg.append('path').attr('class', 'area').attr('d', d3.area().x((p) => p.X).y0(y(lo)).y1((p) => p.Y).curve(d3.curveMonotoneX)(pts));
+  const cur = svg.append('line').attr('class', 'cur').attr('y1', m.t - 6).attr('y2', Hh - m.b).style('opacity', 0);
   svg.append('path').attr('class', 'ln').attr('d', d3.line().x((p) => p.X).y((p) => p.Y).curve(d3.curveMonotoneX)(pts));
   const xa = svg.append('g').attr('class', 'xa');
-  pts.forEach((p, i) => {
-    const g = svg.append('g');
-    g.append('title').text(`${p.r.doc_no}\n${edPeriod(p.r)}\n${L('Overall progress', 'Tiến độ tổng')}: ${edPct(p.r.overall_pct)}`);
-    g.append('circle').attr('class', 'pt' + (i === pts.length - 1 ? ' last' : '')).attr('cx', p.X).attr('cy', p.Y).attr('r', i === pts.length - 1 ? 6 : 5);
-    g.append('text').attr('class', 'val').style('font-size', small ? '11px' : null).attr('x', p.X).attr('y', p.Y - 12).attr('text-anchor', 'middle').text(edPct(p.r.overall_pct));
-    if (i && !small) {
-      const dv = p.r.overall_pct - pts[i - 1].r.overall_pct;
-      g.append('text').attr('class', 'dl' + (dv < 0 ? ' neg' : '')).attr('x', (p.X + pts[i - 1].X) / 2).attr('y', (p.Y + pts[i - 1].Y) / 2 + 16).attr('text-anchor', 'middle')
-        .text((dv >= 0 ? '+' : '−') + d3.format('.1f')(Math.abs(dv)) + L(' pts', ' điểm'));
-    }
-    xa.append('text').attr('class', 'doc').attr('x', p.X).attr('y', Hh - m.b + 18).attr('text-anchor', 'middle').text(p.r.doc_no.slice(-3));
-    xa.append('text').attr('x', p.X).attr('y', Hh - m.b + 32).attr('text-anchor', 'middle').text(H.fmtDayShort(H.day(p.r.period_to)));
+  const dots = pts.map((p) => {
+    const g = svg.append('g').attr('class', 'pg').attr('tabindex', 0).attr('aria-label', `${p.r.doc_no}, ${edPeriod(p.r)}, ${edPct(p.r.overall_pct)}`);
+    const c = g.append('circle').attr('class', 'pt' + (p.i === pts.length - 1 ? ' last' : '')).attr('cx', p.X).attr('cy', p.Y).attr('r', 4.5);
+    g.append('text').attr('class', 'val').style('font-size', small ? '10.5px' : null).attr('x', p.X).attr('y', p.Y - 12).attr('text-anchor', 'middle').text(edPct(p.r.overall_pct));
+    xa.append('text').attr('class', 'doc').attr('x', p.X).attr('y', Hh - m.b + 20).attr('text-anchor', 'middle').text(no(p.r));
+    xa.append('text').attr('x', p.X).attr('y', Hh - m.b + 34).attr('text-anchor', 'middle').text(H.fmtDayShort(H.day(p.r.period_to)));
+    g.on('focus', () => show(p)).on('blur', () => hide());
+    return c;
   });
-  box.replaceChildren(svg.node());
+  // Tooltip card, in the style of the chart's own legend.
+  const tip = H.el('div', 'tip'); tip.hidden = true;
+  const show = (p) => {
+    cur.attr('x1', p.X).attr('x2', p.X).style('opacity', 1);
+    dots.forEach((c, i) => c.classed('on', i === p.i).attr('r', i === p.i ? 6 : 4.5));
+    const rw = (k, v, cls) => { const e = H.el('div', 'r' + (cls ? ' ' + cls : '')); e.append(H.el('span', null, k), H.el('b', null, v)); return e; };
+    const hd = H.el('div', 'hd'); hd.append(H.el('b', null, L('Report ', 'Báo cáo ') + no(p.r)), H.el('span', null, edPeriod(p.r)));
+    const ov = H.el('div', 'r'); const sw = H.el('i'); const sp = H.el('span'); sp.append(sw, L('Overall progress', 'Tiến độ tổng')); ov.append(sp, H.el('b', null, edPct(p.r.overall_pct)));
+    tip.replaceChildren(hd, ov);
+    if (p.i) { const dv = p.r.overall_pct - pts[p.i - 1].r.overall_pct; tip.append(rw(L(`Change from ${no(pts[p.i - 1].r)}`, `Thay đổi so với ${no(pts[p.i - 1].r)}`), dlt(dv), dv < 0 ? 'neg' : 'pos')); }
+    tip.hidden = false;
+    const bw = box.clientWidth, sc = bw / W, tw = tip.offsetWidth, left = p.X * sc;
+    tip.style.left = Math.max(0, Math.min(bw - tw, left + (left + 16 + tw > bw ? -tw - 16 : 16))) + 'px';
+    tip.style.top = Math.max(0, p.Y * sc - tip.offsetHeight / 2) + 'px';
+  };
+  const hide = () => { tip.hidden = true; cur.style('opacity', 0); dots.forEach((c) => c.classed('on', false).attr('r', 4.5)); };
+  svg.append('rect').attr('class', 'hit').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', Hh - m.b)
+    .on('pointermove', (e) => { const [mx] = d3.pointer(e); show(pts.reduce((a, q) => (Math.abs(q.X - mx) < Math.abs(a.X - mx) ? q : a))); })
+    .on('pointerleave', hide);
+  // Legend under the chart.
+  const lg = H.el('div', 'lgd'); const li = H.el('span'); li.append(H.el('i'), L('Overall progress (% complete)', 'Tiến độ tổng (% hoàn thành)')); lg.append(li);
+  box.replaceChildren(svg.node(), tip, lg);
 }
 
 // EDMS schedule (Appendix 1) as a Gantt: summary figures, then each phase with its tasks on a monthly axis.

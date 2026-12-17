@@ -320,7 +320,8 @@
   "Construction certificates": "Chứng nhận thi công",
   "Pressure vessel operation licences": "Giấy phép vận hành bình áp lực",
   "List": "Danh sách",
-  "Expand all": "Mở tất cả"
+  "Expand all": "Mở tất cả",
+  "Overall % complete on the cover page of each weekly report, in report order.": "Tiến độ tổng (% hoàn thành) ghi ở trang bìa của từng báo cáo tuần, theo thứ tự báo cáo."
  },
  "data": {
   "Manpower": "Nhân sự",
