@@ -546,6 +546,14 @@
 .ops-ed-pc .k { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
 .ops-ed-pc .k b { color: var(--color-fg); }
 .ops-ed-pc .k .w { color: var(--warn-fg, var(--color-warn)); font-weight: 700; }
+.ops-ed-pc .k button.w { padding: 0 2px; margin: 0 -2px; border: 0; border-radius: 4px; background: none; font: inherit; font-weight: 700; cursor: pointer;
+  text-decoration: underline dotted; text-underline-offset: 3px; transition: background var(--cds-dur-slow); }
+.ops-ed-pc .k button.w::after { content: " ↓"; }
+.ops-ed-pc .k button.w:hover, .ops-ed-pc .k button.w:focus-visible { background: color-mix(in srgb, var(--color-warn) 14%, transparent); text-decoration-style: solid; outline: none; }
+@keyframes ed-flash { 12%, 75% { background-color: color-mix(in srgb, var(--color-warn) 20%, transparent); box-shadow: inset 3px 0 0 var(--color-warn); } }
+.ops-ed-gt .flash { animation: ed-flash 2.6s ease both; border-radius: 6px; }
+.ops-ed-gt .tk.late { scroll-margin: 140px 0; } .ops-ed-gt .tk:focus { outline: none; }
+@media print { .ops-ed-pc .k button.w::after { content: none; } }
 .ops-ed-gn .ops-ed-gt { grid-template-columns: minmax(16rem, 38%) 1fr; }
 .ops-ed-gt .ph { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(16rem, 38%) 1fr; column-gap: 16px; align-items: center; margin-top: 10px; padding: 7px 0; border-radius: 10px; background: color-mix(in srgb, var(--acc) 8%, transparent); }
 .ops-ed-gt .ph .pl { display: flex; align-items: center; gap: 8px; padding-left: 8px; min-width: 0; }
@@ -3305,6 +3313,14 @@ const edState = (r, R) => {
   if (e && e < R) return 'late';
   return r.status === 'In Progress' ? 'prog' : 'todo';
 };
+function edJumpLate(ph) {
+  const rows = [...document.querySelectorAll('#edms-sched .tk.late:not(.sub)')].filter((r) => r.dataset.ph === String(ph));
+  if (!rows.length) return;
+  const smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  rows[0].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+  rows.forEach((r) => [r, r.nextElementSibling].forEach((e) => { if (!e) return; e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); }));
+  rows[0].tabIndex = -1; rows[0].focus({ preventScroll: true });
+}
 function edPhaseViz(rep, phases) {
   if (!phases.length) return [];
   const R = H.REPORT_DATE, tot = d3.sum(phases, (p) => p.weight_pct || 0) || 100;
@@ -3330,7 +3346,12 @@ function edPhaseViz(rep, phases) {
     const k = H.el('div', 'k');
     const w = H.el('span'); w.append(L('Weight ', 'Trọng số '), H.el('b', null, `${p.weight_pct}%`));
     const d = H.el('span'); d.append('✓ ', H.el('b', null, `${dn}/${tk.length}`));
-    k.append(w, d); if (lt) k.append(H.el('span', 'w', L(`${lt} overdue`, `${lt} quá hạn`)));
+    k.append(w, d);
+    if (lt) { // jumps to this phase's overdue tasks in the project schedule below and highlights them
+      const b = H.el('button', 'w', L(`${lt} overdue`, `${lt} quá hạn`)); b.type = 'button';
+      b.title = L('Show the overdue tasks of this phase in the project schedule', 'Xem các việc quá hạn của giai đoạn này trong lịch dự án');
+      b.addEventListener('click', () => edJumpLate(p.no)); k.append(b);
+    }
     const ts = tk.filter((t) => t.start && t.end && t.weight_pct != null), s0 = ts.length ? d3.min(ts, (t) => H.day(t.start)) : null, s1 = ts.length ? d3.max(ts, (t) => H.day(t.end)) : null;
     const k2 = H.el('div', 'k', s0 ? `${H.fmtDayShort(s0)} – ${H.fmtDay(s1)}` : '');
     c.append(ring, n, k, k2); return c;
@@ -3478,6 +3499,7 @@ function edGantt(sched, phases) {
     g.rows.forEach((r) => {
       const k = st(r), s = r.start ? H.day(r.start) : null, e = r.end ? H.day(r.end) : null, c = r.completed ? H.day(r.completed) : null, sub = r.level === 'Sub-task';
       const tk = H.el('div', 'tk ' + k + (sub ? ' sub' : ''));
+      tk.dataset.ph = g.no || '';
       const ic = H.el('span', 'ic ' + (k === 'todo' ? 'todo' : k)); ic.setAttribute('aria-hidden', 'true'); if (k === 'done') ic.innerHTML = ED_ICON.done;
       if ((k === 'prog' || k === 'late') && r.completed_pct != null) ic.style.setProperty('--f', r.completed_pct + '%');
       const bd = H.el('div', 'bd'), a = H.el('div', 'a', r.task); a.title = r.task;
