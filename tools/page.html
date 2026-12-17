@@ -809,6 +809,119 @@
 .ops-pm-c .ft { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 2px; }
 .ops-pm-c .ft .ops-pm-chip { font-size: 11px; }
 .ops-pm-c .ft .ops-pm-chip.w { border-color: color-mix(in srgb, var(--color-warn) 50%, transparent); background: color-mix(in srgb, var(--color-warn) 12%, transparent); }
+/* Construction certificates: coverage matrix, timeline, conditions, survey reports */
+.ops-cc { display: grid; gap: 18px; }
+.ops-cc .ops-tiles { margin: 0; }
+.ops-cc-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; }
+.ops-cc-h { margin: 0 0 10px; font-size: 13px; font-weight: 650; color: var(--color-fg); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ops-cc-h small { font-weight: 400; color: var(--color-fg-muted); font-size: 12px; }
+.ops-cc-panel { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--color-bg) 55%, transparent); box-shadow: inset 0 0 0 1px var(--color-border-line); min-width: 0; }
+/* coverage matrix */
+.ops-cc-mx { display: grid; grid-template-columns: minmax(3.6rem, auto) repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 12px; }
+.ops-cc-mx .ch { font-size: 11px; color: var(--color-fg-muted); line-height: 1.25; padding: 0 2px 4px; align-self: end; }
+.ops-cc-mx .ch b { display: block; color: var(--color-fg); font-weight: 600; font-size: 11.5px; }
+.ops-cc-mx .rh { font-weight: 700; align-self: center; letter-spacing: .02em; }
+.ops-cc-cell { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; min-height: 48px; padding: 7px 9px; border-radius: 10px; cursor: pointer; position: relative; overflow: hidden;
+  background: color-mix(in srgb, var(--cc) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cc) 45%, transparent); }
+.ops-cc-cell::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cc); }
+.ops-cc-cell:hover { background: color-mix(in srgb, var(--cc) 24%, transparent); }
+.ops-cc-cell:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.ops-cc-cell .s { display: flex; align-items: center; gap: 5px; font-weight: 650; color: var(--color-fg); font-size: 11.5px; }
+.ops-cc-cell .s svg { width: 13px; height: 13px; flex: none; stroke: var(--cc); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ops-cc-cell .d { color: var(--color-fg-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ops-cc-cell.ap { --cc: var(--pm-c3); } .ops-cc-cell.ok { --cc: var(--color-ok); } .ops-cc-cell.ex { --cc: var(--color-warn); }
+.ops-cc-cell.no { cursor: default; --cc: var(--pm-none); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-fg-muted) 10%, transparent) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--pm-none); align-items: center; justify-content: center; color: var(--color-fg-muted); font-size: 11px; }
+.ops-cc-cell.no::before { display: none; }
+.ops-cc-lg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-cc-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-cc-lg i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+/* timeline */
+.ops-cc-tl { position: relative; font-size: 11.5px; }
+.ops-cc-tl .ax { position: relative; height: 18px; margin-left: var(--lw); color: var(--color-fg-muted); font-size: 10.5px; }
+.ops-cc-tl .ax span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.ops-cc-tl .body { position: relative; }
+.ops-cc-tl .grid { position: absolute; top: 0; bottom: 0; left: var(--lw); right: 0; pointer-events: none; }
+.ops-cc-tl .grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-border-line); }
+.ops-cc-tl .row { display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); align-items: center; min-height: 34px; position: relative; }
+.ops-cc-tl .row .lb { padding-right: 10px; line-height: 1.2; }
+.ops-cc-tl .row .lb b { display: block; font-size: 11.5px; color: var(--color-fg); }
+.ops-cc-tl .row .lb span { color: var(--color-fg-muted); font-size: 10.5px; }
+.ops-cc-tl .tr { position: relative; height: 26px; }
+.ops-cc-tl .bar { all: unset; box-sizing: border-box; position: absolute; top: 6px; height: 14px; border-radius: 7px; background: var(--cc); cursor: pointer; min-width: 6px; box-shadow: 0 1px 4px color-mix(in srgb, var(--cc) 40%, transparent); }
+.ops-cc-tl .dm { all: unset; position: absolute; top: 6px; width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg); border-radius: 2px; background: var(--cc); cursor: pointer; }
+.ops-cc-tl .bar:focus-visible, .ops-cc-tl .dm:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-cc-tl .bar.ok { --cc: var(--color-ok); } .ops-cc-tl .bar.ex { --cc: var(--color-warn); } .ops-cc-tl .dm { --cc: var(--pm-c3); }
+.ops-cc-tl .tlg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-cc-tl .tlg span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-cc-tl .tlg i { width: 14px; height: 8px; border-radius: 4px; display: inline-block; }
+.ops-cc-tl .tlg i.d { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); }
+.ops-cc-tl .lbl { position: absolute; top: 5px; font-size: 10.5px; color: var(--color-fg-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* conditions */
+.ops-cc-cond { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--color-warn) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-warn) 35%, transparent); }
+.ops-cc-cond > svg { width: 26px; height: 26px; stroke: var(--color-warn); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.ops-cc-cond .tg { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; font-size: 11px; }
+.ops-cc-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: color-mix(in srgb, var(--cx, var(--color-fg-muted)) 14%, transparent); color: var(--color-fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cx, var(--color-fg-muted)) 35%, transparent); white-space: nowrap; }
+.ops-cc-chip.w { --cx: var(--color-warn); } .ops-cc-chip.b { --cx: var(--pm-c3); } .ops-cc-chip.g { --cx: var(--color-ok); }
+.ops-cc-cond .t { font-size: 13.5px; line-height: 1.5; color: var(--color-fg); }
+.ops-cc-cond .t b { font-weight: 650; }
+.ops-cc-cond .m { font-size: 11.5px; color: var(--color-fg-muted); margin-top: 4px; }
+.ops-cc-cond details { grid-column: 1 / -1; border-top: 1px dashed color-mix(in srgb, var(--color-warn) 35%, transparent); padding-top: 10px; }
+.ops-cc-cond summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--color-fg); }
+.ops-cc-pts { display: grid; gap: 10px; margin-top: 10px; }
+.ops-cc-pt { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 8px; font-size: 12.5px; line-height: 1.5; color: var(--color-fg); }
+.ops-cc-pt > b { font-variant-numeric: tabular-nums; color: var(--pm-c3); }
+.ops-cc-pt .tp { font-weight: 650; display: block; }
+/* LR design appraisal table */
+.ops-cc-lr { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ops-cc-lr th { text-align: left; font-weight: 600; color: var(--color-fg-muted); font-size: 11px; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
+.ops-cc-lr td { padding: 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.ops-cc-lr tr:last-child td { border-bottom: 0; }
+.ops-cc-lr .mono, .ops-cc-rep .mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11.5px; }
+.ops-cc-lr .pl { font-weight: 700; }
+.ops-cc-lr tr.hl td, .ops-cc-rep.hl { animation: ccHl 1.8s ease-out; }
+@keyframes ccHl { 0%, 30% { background: color-mix(in srgb, var(--acc) 22%, transparent); } 100% { background: transparent; } }
+.ops-cc-common { margin-top: 10px; font-size: 12px; color: var(--color-fg-muted); line-height: 1.5; }
+.ops-cc-common b { color: var(--color-fg); font-weight: 600; }
+/* VR survey report cards */
+.ops-cc-reps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.ops-cc-rep { border-radius: 14px; padding: 14px 16px; background: color-mix(in srgb, var(--color-bg) 55%, transparent); box-shadow: inset 0 0 0 1px var(--color-border-line); display: flex; flex-direction: column; gap: 10px; min-width: 0; border-top: 3px solid var(--cc); }
+.ops-cc-rep.ok { --cc: var(--color-ok); } .ops-cc-rep.ex { --cc: var(--color-warn); }
+.ops-cc-rep .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.ops-cc-rep .iss { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; font-weight: 800; font-size: 12px; color: #fff; background: var(--pm-c2); flex: none; }
+.ops-cc-rep .hd { flex: 1; min-width: 0; }
+.ops-cc-rep .hd b { display: block; font-size: 14px; color: var(--color-fg); line-height: 1.3; }
+.ops-cc-rep .hd span { font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-cc-rep .per { text-align: right; font-size: 11.5px; color: var(--color-fg-muted); white-space: nowrap; }
+.ops-cc-rep .per b { display: block; color: var(--color-fg); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ops-cc-rep .cov { display: flex; flex-wrap: wrap; gap: 5px; }
+.ops-cc-rep .res { font-size: 12.5px; line-height: 1.5; color: var(--color-fg); display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; }
+.ops-cc-rep .res svg { width: 16px; height: 16px; stroke: var(--cc); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.ops-cc-rep .sec { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; color: var(--color-fg-muted); margin-bottom: 5px; }
+.ops-cc-rep ul { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.5; color: var(--color-fg); }
+.ops-cc-rep ul li + li { margin-top: 3px; }
+.ops-cc-pos { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; table-layout: fixed; }
+.ops-cc-pos th:first-child, .ops-cc-pos td:first-child { width: 3.6rem; }
+.ops-cc-pos th { font-weight: 600; color: var(--color-fg-muted); font-size: 10.5px; text-align: right; padding: 3px 6px; line-height: 1.2; white-space: normal; vertical-align: bottom; }
+.ops-cc-pos th:first-child, .ops-cc-pos td:first-child { text-align: left; }
+.ops-cc-pos td { text-align: right; padding: 4px 6px; border-top: 1px solid var(--color-border-line); }
+.ops-cc-ids { display: flex; flex-wrap: wrap; gap: 4px; }
+.ops-cc-ids span { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 10.5px; padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--color-warn) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-warn) 35%, transparent); color: var(--color-fg); }
+.ops-cc-pend { border-radius: 10px; padding: 10px 12px; background: color-mix(in srgb, var(--color-warn) 7%, transparent); }
+.ops-cc-pend .sec b { color: var(--color-fg); font-size: 13px; margin-left: 4px; }
+.ops-cc-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; font-size: 11.5px; margin: 0; }
+.ops-cc-meta dt { color: var(--color-fg-muted); } .ops-cc-meta dd { margin: 0; color: var(--color-fg); overflow-wrap: anywhere; }
+.ops-cc-note { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; font-size: 11.5px; line-height: 1.45; padding: 8px 10px; border-radius: 9px; background: color-mix(in srgb, var(--color-warn) 10%, transparent); color: var(--color-fg); }
+.ops-cc-note svg { width: 16px; height: 16px; stroke: var(--color-warn); fill: none; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 860px) { .ops-cc-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .ops-cc-mx { grid-template-columns: 3rem repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .ops-cc-cell { padding: 6px 7px; min-height: 44px; } .ops-cc-cell .s span { display: none; }
+  .ops-cc-lr .hide-sm { display: none; }
+  .ops-cc-pos .hide-sm { display: none; }
+  .ops-cc-rep .top { flex-wrap: wrap; } .ops-cc-rep .hd { flex-basis: calc(100% - 46px); }
+  .ops-cc-rep .per { text-align: left; flex-basis: 100%; padding-left: 44px; }
+  .ops-cc-tl .lbl { font-size: 10px; }
+}
 @media (max-width: 860px) { .ops-pm-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .ops-pm-tr { grid-template-columns: minmax(0, 1fr) 3.6rem; row-gap: 5px; }
@@ -1500,6 +1613,10 @@
     <div class="ops-card ops-bcard" id="card-pm-validity">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Validity and renewal timeline</span><span class="ops-banner-n" id="pm-val-n">—</span></h2>
       <div id="pm-validity" data-source="permits"></div>
+    </div>
+    <div class="ops-card ops-bcard" id="card-cc">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Construction certificates</span><span class="ops-banner-n" id="cc-n">—</span></h2>
+      <div class="ops-cc" id="cc" data-source="construction_certs"></div>
     </div>
     <div class="ops-card ops-bcard" id="card-permits">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Offshore platform permit-license register list</span><span class="ops-banner-n" id="pm-count">—</span></h2>
@@ -4016,6 +4133,222 @@ function drawPresFailures() {
   box.replaceChildren(...out);
 }
 
+// Construction certificates: LR design appraisals and VR installation survey reports (construction_certs),
+// with the LR conditions of acceptance and points for information (construction_cert_notes).
+// States come from the documents only: LR = appraised; VR = completed items meet requirements, or with exceptions
+// when the report lists items that are not yet compliant (pending_ids).
+const CC_IC = {
+  ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  ex: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.3"/></svg>',
+  ap: '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M9.5 13.5l2 2 3.5-4"/></svg>',
+  sh: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v5M12 16v.4"/></svg>',
+  nt: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.4"/></svg>',
+};
+const ccPer = (a, b) => (a && b && a.slice(0, 4) !== b.slice(0, 4) ? `${H.fmtDay(H.day(a))} – ${H.fmtDay(H.day(b))}` : H.period(a, b));
+const CC_PLAT = ['CPP', 'AQWA', 'CVWA', 'KLWA', 'KLWB'];
+const ccCov = (r) => String(r.coverage || '').split(';').map((x) => x.trim()).filter(Boolean).map((x) => { const [p, k] = x.split('|'); return { p: (p || '').trim(), k: (k || '').trim() }; });
+const ccState = (r) => (r.kind === 'Design appraisal' ? 'ap' : r.pending_ids ? 'ex' : 'ok');
+const ccIds = (r) => String(r.pending_ids || '').split(';').map((x) => x.trim()).filter(Boolean);
+const ccKind = (k) => ({ design: L('Design verification', 'Thẩm định thiết kế'), jacket: L('Jacket installation', 'Lắp đặt chân đế'), topside: L('Topside installation', 'Lắp đặt topside') }[k] || k);
+const ccStLbl = (s) => ({ ap: L('Appraised', 'Đã thẩm định'), ok: L('Meets requirements', 'Đạt yêu cầu'), ex: L('With exceptions', 'Còn ngoại lệ') }[s]);
+const ccWhen = (r) => (r.issue_date ? H.fmtDay(H.day(r.issue_date)) : r.survey_to ? ccPer(r.survey_from, r.survey_to) : '—');
+const ccSvg = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+function ccFocus(seq) {
+  const el = document.getElementById('cc-doc-' + seq); if (!el) return;
+  el.scrollIntoView({ behavior: tabMotion ? 'smooth' : 'auto', block: 'center' });
+  el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl');
+}
+function drawConstruction() {
+  const box = document.getElementById('cc'), n = document.getElementById('cc-n');
+  if (dash.data('construction_certs').status === 'missing') { box.replaceChildren(H.el('p', 'ops-note', L('No information for this day', 'Chưa có thông tin cho ngày này'))); n.textContent = '—'; return; }
+  const docs = H.state('construction_certs', box);
+  if (!docs || !docs.length) { if (docs) box.replaceChildren(H.el('p', 'ops-note', L('No information yet', 'Chưa có thông tin'))); n.textContent = '—'; return; }
+  const nd = dash.data('construction_cert_notes'), notes = nd.status === 'ok' ? nd.data : [];
+  const lr = docs.filter((r) => r.kind === 'Design appraisal'), vr = docs.filter((r) => r.kind !== 'Design appraisal');
+  const plats = [...new Set(docs.flatMap((r) => ccCov(r).map((c) => c.p)))].sort((a, b) => (CC_PLAT.indexOf(a) + 1 || 99) - (CC_PLAT.indexOf(b) + 1 || 99));
+  const pend = docs.filter((r) => ccIds(r).length), nPend = d3.sum(pend, (r) => ccIds(r).length);
+  const conds = notes.filter((x) => x.kind === 'Condition of acceptance'), pts = notes.filter((x) => x.kind !== 'Condition of acceptance');
+  n.textContent = L(`${docs.length} documents`, `${docs.length} tài liệu`);
+
+  // Summary tiles
+  const tiles = H.el('div', 'ops-tiles');
+  tiles.append(
+    kpiTile(L('Documents received', 'Tài liệu đã nhận'), String(docs.length), L(`${lr.length} LR design appraisals · ${vr.length} VR survey reports`, `${lr.length} thẩm định thiết kế LR · ${vr.length} báo cáo giám sát VR`)),
+    kpiTile(L('Installations covered', 'Công trình có tài liệu'), String(plats.length), plats.join(', ')),
+    kpiTile(L('Welder certificates not yet confirmed', 'Chứng chỉ thợ hàn chưa được xác nhận'), String(nPend),
+      nPend ? L(`IACS third-party confirmation · ${pend.map((r) => r.installation).join(', ')}`, `Chưa có xác nhận của bên thứ ba thuộc IACS · ${pend.map((r) => r.installation).join(', ')}`) : L('None recorded in the reports', 'Báo cáo không ghi nhận'),
+      { cls: nPend ? 'ops-warn' : '' }),
+    kpiTile(L('Conditions of acceptance', 'Điều kiện chấp nhận'), String(conds.length),
+      L(`${pts.length} points for information · LR design appraisals`, `${pts.length} điểm lưu ý · thẩm định thiết kế LR`), { cls: conds.length ? 'ops-warn' : '' }));
+
+  // Coverage matrix: installation × scope
+  const cols = [['design', L('Jacket and piles · LR', 'Chân đế và cọc · LR')], ['jacket', L('Survey · VR', 'Giám sát · VR')], ['topside', L('Survey · VR', 'Giám sát · VR')]];
+  const mxP = H.el('div', 'ops-cc-panel'), mh = H.el('h3', 'ops-cc-h', L('Coverage by installation', 'Phạm vi theo công trình'));
+  mh.append(H.el('small', null, L('Select a cell to open the document', 'Bấm vào ô để mở tài liệu'))); mxP.append(mh);
+  const mx = H.el('div', 'ops-cc-mx'); mx.append(H.el('span'));
+  cols.forEach(([k, sub]) => { const c = H.el('div', 'ch'); c.append(H.el('b', null, ccKind(k)), sub); mx.append(c); });
+  const rank = { ex: 3, ok: 2, ap: 1 };
+  plats.forEach((p) => {
+    mx.append(H.el('div', 'rh', p));
+    cols.forEach(([k]) => {
+      const ds = docs.filter((r) => ccCov(r).some((c) => c.p === p && c.k === k));
+      if (!ds.length) { const e = H.el('div', 'ops-cc-cell no', '—'); e.title = L('No document among the files received', 'Chưa có tài liệu trong các file đã nhận'); mx.append(e); return; }
+      const st = ds.map(ccState).sort((a, b) => rank[b] - rank[a])[0], d0 = ds[0];
+      const b = H.el('button', 'ops-cc-cell ' + st); b.type = 'button'; b.dataset.seq = d0.seq;
+      b.title = ds.map((r) => `${r.doc_no} · ${ccWhen(r)}`).join('\n');
+      const s1 = H.el('span', 's'); s1.append(ccSvg(CC_IC[st === 'ap' ? 'ap' : st]), H.el('span', null, ccStLbl(st)));
+      b.append(s1, H.el('span', 'd', ds.map(ccWhen).join(' · ')));
+      mx.append(b);
+    });
+  });
+  mx.addEventListener('click', (e) => { const b = e.target.closest('.ops-cc-cell[data-seq]'); if (b) ccFocus(b.dataset.seq); });
+  const lg = H.el('div', 'ops-cc-lg');
+  [['var(--pm-c3)', L('Appraised by LR', 'LR đã thẩm định')], ['var(--color-ok)', L('Completed items meet technical requirements', 'Hạng mục đã hoàn thành đạt yêu cầu kỹ thuật')], ['var(--color-warn)', L('Except items listed in the report', 'Trừ các hạng mục báo cáo nêu')]]
+    .forEach(([c, t]) => { const sp = H.el('span'), i = H.el('i'); i.style.background = c; sp.append(i, t); lg.append(sp); });
+  const sp0 = H.el('span'), i0 = H.el('i', 'ops-pm-sw none'); sp0.append(i0, L('No document among the files received', 'Chưa có tài liệu trong các file đã nhận')); lg.append(sp0);
+  mxP.append(mx, lg);
+
+  // Timeline: survey periods (bars) and LR issue dates (diamonds)
+  const tlP = H.el('div', 'ops-cc-panel'); tlP.append(H.el('h3', 'ops-cc-h', L('Survey and appraisal timeline', 'Dòng thời gian giám sát và thẩm định')));
+  const dts = docs.flatMap((r) => [r.issue_date, r.survey_from, r.survey_to]).filter(Boolean).map(H.day);
+  const x0 = d3.utcMonth.floor(d3.min(dts)), x1 = d3.utcMonth.ceil(new Date(+d3.max(dts) + 864e5));
+  const pos = (d) => ((d - x0) / (x1 - x0)) * 100;
+  const tl = H.el('div', 'ops-cc-tl'); tl.style.setProperty('--lw', window.innerWidth < 560 ? '6.6rem' : '9.5rem');
+  const ax = H.el('div', 'ax'), grid = H.el('div', 'grid'), body = H.el('div', 'body');
+  const months = d3.utcMonth.range(x0, x1);
+  const narrow = window.innerWidth < 560;
+  months.forEach((m, i) => {
+    const mid = new Date((+m + +d3.utcMonth.offset(m, 1)) / 2), t = H.el('span', null, narrow ? d3.utcFormat(L('%b', 'T%m'))(m) : H.fmtMonthShort(m)); t.style.left = pos(mid) + '%'; if (!narrow || i % 2 === 0) ax.append(t);
+    const g = H.el('i'); g.style.left = pos(m) + '%'; grid.append(g);
+  });
+  body.append(grid);
+  const lbl = (tr, d0, d1, text) => {
+    const e = H.el('span', 'lbl', text), a = pos(d0), b = pos(d1);
+    if (b < 62) e.style.left = `calc(${b}% + 8px)`; else { e.style.right = `calc(${100 - a}% + 8px)`; }
+    tr.append(e);
+  };
+  if (lr.length) {
+    const row = H.el('div', 'row'), lb = H.el('div', 'lb'), tr = H.el('div', 'tr');
+    lb.append(H.el('b', null, L('LR design appraisals', 'Thẩm định thiết kế LR')), H.el('span', null, lr.flatMap((r) => ccCov(r).map((c) => c.p)).join(', ')));
+    d3.groups(lr.filter((r) => r.issue_date), (r) => r.issue_date).forEach(([d, rs]) => {
+      const dm = H.el('button', 'dm'); dm.type = 'button'; dm.style.left = pos(H.day(d)) + '%'; dm.dataset.seq = rs[0].seq;
+      dm.title = rs.map((r) => r.doc_no).join('\n'); tr.append(dm);
+      lbl(tr, H.day(d), H.day(d), `${H.fmtDay(H.day(d))} · ${rs.length}`);
+    });
+    row.append(lb, tr); body.append(row);
+  }
+  vr.filter((r) => r.survey_from && r.survey_to).sort((a, b) => d3.ascending(a.survey_from, b.survey_from)).forEach((r) => {
+    const row = H.el('div', 'row'), lb = H.el('div', 'lb'), tr = H.el('div', 'tr'), cv = ccCov(r);
+    const kinds = [...new Set(cv.map((c) => c.k))];
+    lb.append(H.el('b', null, [...new Set(cv.map((c) => c.p))].sort((a, b) => (CC_PLAT.indexOf(a) + 1 || 99) - (CC_PLAT.indexOf(b) + 1 || 99)).join(', ')), H.el('span', null, kinds.length > 1 ? L('Jacket and topside', 'Chân đế và topside') : ccKind(kinds[0])));
+    const a = H.day(r.survey_from), b = H.day(r.survey_to), bar = H.el('button', 'bar ' + ccState(r)); bar.type = 'button'; bar.dataset.seq = r.seq;
+    bar.style.left = pos(a) + '%'; bar.style.width = Math.max(0.8, pos(b) - pos(a)) + '%'; bar.title = `${r.doc_no}\n${ccPer(r.survey_from, r.survey_to)}`;
+    tr.append(bar); lbl(tr, a, b, ccPer(r.survey_from, r.survey_to)); row.append(lb, tr); body.append(row);
+  });
+  const tlg = H.el('div', 'tlg');
+  [['d', 'var(--pm-c3)', L('LR issue date', 'Ngày phát hành của LR')], ['', 'var(--color-ok)', L('VR survey period', 'Thời gian kiểm tra của VR')], ['', 'var(--color-warn)', L('VR survey period, with exceptions', 'Thời gian kiểm tra của VR, còn ngoại lệ')]]
+    .forEach(([c, col, t]) => { const sp = H.el('span'), i = H.el('i', c); i.style.background = col; sp.append(i, t); tlg.append(sp); });
+  tl.append(ax, body, tlg);
+  tl.addEventListener('click', (e) => { const b = e.target.closest('[data-seq]'); if (b) ccFocus(b.dataset.seq); });
+  tlP.append(tl);
+  const grid2 = H.el('div', 'ops-cc-grid'); grid2.append(mxP, tlP);
+
+  const out = [tiles, grid2];
+
+  // Conditions of acceptance and points for information (LR)
+  if (notes.length) {
+    const cd = H.el('div', 'ops-cc-cond'), main = H.el('div');
+    cd.append(ccSvg(CC_IC.sh));
+    const hh = H.el('h3', 'ops-cc-h', L('Requirements for operations stated by LR', 'Yêu cầu cho vận hành do LR nêu')); main.append(hh);
+    conds.forEach((x) => {
+      const tg = H.el('div', 'tg'); tg.append(H.el('span', 'ops-cc-chip w', `${L('Condition of acceptance', 'Điều kiện chấp nhận')} ${x.ref}`), H.el('span', 'ops-cc-chip', x.applies_to || ''));
+      const t = H.el('div', 't'), tx = String(x.text || ''), m = tx.match(/^([^:]{3,60}):\s*(.*)$/s);
+      if (m) t.append(H.el('b', null, m[1] + ': '), m[2]); else t.append(H.el('b', null, D(x.topic || '') + ' · '), tx);
+      main.append(tg, t);
+    });
+    if (conds[0] && conds[0].source) main.append(H.el('div', 'm', `${L('Source', 'Nguồn')}: ${conds[0].source}`));
+    cd.append(main);
+    if (pts.length) {
+      const det = H.el('details'), sm = H.el('summary', null, L(`Points for information (${pts.length})`, `Điểm lưu ý (${pts.length})`)), list = H.el('div', 'ops-cc-pts');
+      pts.forEach((x) => { const e = H.el('div', 'ops-cc-pt'), t = H.el('div'); t.append(H.el('span', 'tp', D(x.topic || '')), D(x.text || '')); e.append(H.el('b', null, x.ref), t); list.append(e); });
+      det.append(sm, list, H.el('div', 'm', L('The text is identical in the four LR documents; only the Performance Standard document number differs by platform.', 'Nội dung giống nhau ở cả bốn tài liệu LR; chỉ khác số tài liệu Performance Standard của từng giàn.')));
+      cd.append(det);
+    }
+    out.push(cd);
+  }
+
+  // LR design appraisal documents
+  if (lr.length) {
+    const P = H.el('div', 'ops-cc-panel'), hh = H.el('h3', 'ops-cc-h', L('Design appraisal documents', 'Tài liệu thẩm định thiết kế'));
+    hh.append(H.el('small', null, lr[0].issuer || '')); P.append(hh);
+    const tb = H.el('table', 'ops-cc-lr'), th = H.el('thead'), hr = H.el('tr');
+    [[L('Platform', 'Giàn'), ''], [L('Document no.', 'Số tài liệu'), ''], [L('PQPOC ref. no.', 'Số tham chiếu PQPOC'), 'hide-sm'], [L('Performance Standard', 'Performance Standard'), 'hide-sm'], [L('Date', 'Ngày'), '']]
+      .forEach(([t, c]) => { const e = H.el('th', c, t); hr.append(e); });
+    th.append(hr); const bd = H.el('tbody');
+    lr.forEach((r) => {
+      const tr = H.el('tr'); tr.id = 'cc-doc-' + r.seq;
+      const ps = (String(r.basis || '').match(/PQ-[A-Z0-9]{4}-PSE-RPT-PMC-\d{5}-\d{2}/) || [''])[0];
+      const dn = H.el('td'); dn.append(H.el('div', 'mono', r.doc_no), H.el('div', 'ops-tile-note', D(r.subject || '')));
+      tr.append(H.el('td', 'pl', ccCov(r).map((c) => c.p).join(', ')), dn, H.el('td', 'mono hide-sm', r.ref_no || '—'), H.el('td', 'mono hide-sm', ps || '—'), H.el('td', null, ccWhen(r)));
+      bd.append(tr);
+    });
+    tb.append(th, bd); P.append(tb);
+    const same = (k) => lr.every((r) => r[k] === lr[0][k]);
+    const cm = H.el('div', 'ops-cc-common');
+    if (same('result')) { cm.append(H.el('b', null, L('Result: ', 'Kết quả: ')), D(lr[0].result || ''), document.createElement('br')); }
+    if (lr[0].basis) { cm.append(H.el('b', null, L('Basis: ', 'Căn cứ: ')), String(lr[0].basis).replace(/;\s*Performance Standard Document .*$/, L('; the platform Performance Standard document', '; tài liệu Performance Standard của từng giàn'))); }
+    if (same('note') && lr[0].note) cm.append(document.createElement('br'), H.el('b', null, L('Note: ', 'Ghi chú: ')), D(lr[0].note));
+    P.append(cm); out.push(P);
+  }
+
+  // VR survey reports
+  if (vr.length) {
+    const wrap = H.el('div'), hh = H.el('h3', 'ops-cc-h', L('Installation survey reports', 'Báo cáo giám sát lắp đặt'));
+    hh.append(H.el('small', null, vr[0].issuer || '')); wrap.append(hh);
+    const grid = H.el('div', 'ops-cc-reps');
+    vr.slice().sort((a, b) => d3.descending(a.survey_to || '', b.survey_to || '')).forEach((r) => {
+      const st = ccState(r), c = H.el('article', 'ops-cc-rep ' + st); c.id = 'cc-doc-' + r.seq;
+      const top = H.el('div', 'top'), hd = H.el('div', 'hd'), per = H.el('div', 'per');
+      hd.append(H.el('b', null, D(r.subject || '')), H.el('span', 'mono', `${L('Job No.', 'Số')} ${r.doc_no}`));
+      per.append(H.el('b', null, r.survey_to ? ccPer(r.survey_from, r.survey_to) : '—'), L('Survey period', 'Thời gian kiểm tra'));
+      top.append(H.el('span', 'iss', 'VR'), hd, per); c.append(top);
+      const cov = H.el('div', 'cov');
+      ccCov(r).forEach((x) => cov.append(H.el('span', 'ops-cc-chip ' + (x.k === 'topside' ? 'b' : 'g'), `${x.p} · ${ccKind(x.k)}`)));
+      c.append(cov);
+      const res = H.el('div', 'res'); res.append(ccSvg(CC_IC[st]), H.el('span', null, D(r.result || ''))); c.append(res);
+      if (r.positions) {
+        const sec = H.el('div'), t = H.el('table', 'ops-cc-pos'), h = H.el('tr');
+        [[L('Jacket', 'Chân đế'), ''], ['Easting (m)', 'hide-sm'], ['Northing (m)', 'hide-sm'], [L('Between adjacent legs, max. (mm)', 'Giữa hai chân kề, max. (mm)'), ''], [L('Between diagonal legs, max. (mm)', 'Giữa hai chân chéo, max. (mm)'), '']].forEach(([x, k]) => h.append(H.el('th', k, x)));
+        const tb = H.el('tbody');
+        String(r.positions).split(';').map((x) => x.split('|').map((y) => y.trim())).filter((x) => x[0]).forEach((v) => {
+          const tr = H.el('tr'); [[v[0], ''], [v[1], 'hide-sm'], [v[2], 'hide-sm'], [v[3], ''], [v[4], '']].forEach(([x, k]) => tr.append(H.el('td', k, x ?? '—'))); tb.append(tr);
+        });
+        const thd = H.el('thead'); thd.append(h); t.append(thd, tb);
+        sec.append(H.el('div', 'sec', L('Jacket position after installation', 'Vị trí chân giàn sau khi lắp đặt')), t); c.append(sec);
+      }
+      const ids = ccIds(r);
+      if (ids.length) {
+        const pd = H.el('div', 'ops-cc-pend'), s2 = H.el('div', 'sec', L('Welder certificates not yet confirmed by an IACS third party', 'Chứng chỉ thợ hàn chưa có xác nhận của bên thứ ba thuộc IACS'));
+        s2.append(H.el('b', null, String(ids.length)));
+        const ch = H.el('div', 'ops-cc-ids'); ids.forEach((x) => ch.append(H.el('span', null, x)));
+        pd.append(s2, ch); c.append(pd);
+      }
+      const os = String(r.outstanding || '').split('\n').map((x) => x.trim()).filter(Boolean);
+      if (os.length) { const sec = H.el('div'), ul = H.el('ul'); os.forEach((x) => ul.append(H.el('li', null, D(x)))); sec.append(H.el('div', 'sec', L('Outstanding recommendations', 'Tồn tại / khuyến nghị')), ul); c.append(sec); }
+      const dl = H.el('dl', 'ops-cc-meta');
+      [[L('Procedure', 'Quy trình'), r.basis], [L('Contractor', 'Nhà thầu'), r.contractor], [L('Vessel', 'Sà lan'), r.vessel], [L('Notice to', 'Gửi tới'), r.notice_to], [L('Source', 'Nguồn'), r.source_file]]
+        .filter(([, v]) => v).forEach(([k, v]) => dl.append(H.el('dt', null, k), H.el('dd', null, D(v))));
+      c.append(dl);
+      if (r.note) { const nt = H.el('div', 'ops-cc-note'); nt.append(ccSvg(CC_IC.nt), H.el('span', null, D(r.note))); c.append(nt); }
+      grid.append(c);
+    });
+    wrap.append(grid); out.push(wrap);
+  }
+  out.push(H.el('p', 'ops-note', L('Taken from the LR design appraisal documents and the VR survey reports as received. These documents are not the platform classification certificates listed in the register below.',
+    'Lấy từ các tài liệu thẩm định thiết kế của LR và báo cáo kiểm tra của VR đã nhận. Các tài liệu này không phải giấy chứng nhận phân cấp giàn trong danh mục bên dưới.')));
+  box.replaceChildren(...out);
+}
+
 // Pre-commissioning plan as a Gantt chart. A bar's state comes from its dates only.
 function drawGantt() {
   const box = document.getElementById('gantt'), sum = document.getElementById('precom-sum'), n = document.getElementById('precom-n');
@@ -4081,7 +4414,7 @@ function draw() {
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
   if (currentPage === 'training') { drawTrnKpis(); drawCbtaUpdate(); drawMandatory(); drawVendor(); drawCbta(); drawCbtaModules(); }
   if (currentPage === 'apps') drawWorkstreams();
-  if (currentPage === 'permits') drawPermits();
+  if (currentPage === 'permits') { drawPermits(); drawConstruction(); }
   if (currentPage === 'procedures') drawProcedures();
   if (currentPage === 'logistics') { drawServices(); drawTender(); }
   if (currentPage === 'contracts') { drawContracts(); drawPr(); drawPackages(); }
@@ -4568,7 +4901,7 @@ const AREAS = [ // [table, area title EN, VI, tab]
   ['pr_pipeline', 'PRs in progress', 'PR đang xử lý', 'contracts'], ['packages_no_pr', 'Packages without PR', 'Gói chưa có PR', 'contracts'], ['cmms', 'CMMS', 'CMMS', 'apps'],
   ['edms_reports', 'EDMS Portal weekly reports', 'Báo cáo tuần EDMS Portal', 'apps'], ['edms_schedule', 'EDMS Portal schedule', 'Lịch dự án EDMS Portal', 'apps'], ['edms_activities', 'EDMS Portal weekly activities', 'Hoạt động tuần EDMS Portal', 'apps'], ['aims_schedule', 'AIMS project schedule', 'Lịch dự án AIMS', 'apps'],
   ['workstreams', 'Workstreams', 'Trạng thái công việc', 'apps'], ['permits', 'Permits', 'Giấy phép', 'permits'], ['tender_schedule', 'Tender schedule', 'Tiến độ đấu thầu', 'logistics'],
-  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['preservation_failures', 'Preservation failures', 'Preservation failures', 'startup'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
+  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['preservation_failures', 'Preservation failures', 'Preservation failures', 'startup'], ['construction_certs', 'Construction certificates', 'Chứng nhận thi công', 'permits'], ['construction_cert_notes', 'Construction certificate conditions', 'Điều kiện chứng nhận thi công', 'permits'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
 ];
 const KEYS = {
   manpower: ['month'], orr_curve: ['month'], startup_sequence: ['step'], procedures: ['id'], orr_elements: ['code'], orr_groups: ['group'],
@@ -4576,7 +4909,7 @@ const KEYS = {
   precom_plan: ['activity'], cbta: ['platform', 'team'], mandatory: ['team'], staffing: ['group'], manpower_groups: ['group', 'month'], cmms: ['package'],
   workstreams: ['area', 'item'], permits: ['team', 'permit', 'facility', 'description'], tender_schedule: ['package', 'no'], readiness: ['area'], milestones: ['milestone'],
   hse_matrix: ['course'], cbta_modules: ['platform', 'team', 'no'], orr_team_plan: ['team', 'month'], orr_departments: ['department', 'month'], orr_risks: ['item'], contract_packages: ['package'],
-  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'],
+  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'], construction_certs: ['doc_no'], construction_cert_notes: ['ref'],
 };
 const FIELDS = {
   raised: ['Raised', 'Đã raise'], closed: ['Closed', 'Đã đóng'], total_plan: ['Total plan', 'KH tổng'], total_actual: ['Total actual', 'TT tổng'], onshore_plan: ['Onshore plan', 'KH trên bờ'], onshore_actual: ['Onshore actual', 'TT trên bờ'],
@@ -4613,7 +4946,7 @@ const rowLabel = {
   orr_departments: (r) => `${r.department}${r.month ? ' · ' + H.fmtMonth(H.month(r.month)) : ''}`,
   orr_risks: (r) => `${r.item}. ${r.activity || ''}`,
   contract_packages: (r) => `${r.package} · ${r.current_status || ''}`,
-  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`, preservation_failures: (r) => `${r.platform} · trip ${r.trip}`,
+  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`, preservation_failures: (r) => `${r.platform} · trip ${r.trip}`, construction_certs: (r) => r.doc_no, construction_cert_notes: (r) => `${r.ref} ${r.topic}`,
 };
 const label = (t, r) => (rowLabel[t] ? rowLabel[t](r) : String(r[KEYS[t][0]] ?? '—'));
 const fieldName = (f) => (FIELDS[f] ? L(FIELDS[f][0], FIELDS[f][1]) : f);

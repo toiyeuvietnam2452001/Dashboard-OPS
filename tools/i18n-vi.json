@@ -316,7 +316,8 @@
   "Cards": "Thẻ",
   "Table": "Bảng",
   "Preservation failures": "Preservation failures",
-  "Overall progress by weekly report": "Tiến độ tổng theo báo cáo tuần"
+  "Overall progress by weekly report": "Tiến độ tổng theo báo cáo tuần",
+  "Construction certificates": "Chứng nhận thi công"
  },
  "data": {
   "Manpower": "Nhân sự",
@@ -391,6 +392,28 @@
   "Technical evaluation report in preparation.": "Đang lập báo cáo đánh giá kỹ thuật.",
   "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).": "Giai đoạn 2 (Bảo dưỡng thiết bị, Tồn kho & Kho bãi): đã hoàn thành đào tạo và UAT. Đang chuẩn bị khởi động giai đoạn 3 (KPI và báo cáo).",
   "Phase 1: blueprint completed; platform development in progress.": "Giai đoạn 1: đã hoàn thành blueprint; đang phát triển nền tảng.",
-  "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.": "Đang thực hiện trip 11/2026. Tổng số failures đã raise là 178, đã đóng 29 (AQWA 16/52, CVWA 6/55, KLWA 7/71). Tiếp theo: tiếp tục các hoạt động Preservation và security monitoring/reporting theo trip 11, tập trung vào KLWA, CVWA và các critical items."
+  "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.": "Đang thực hiện trip 11/2026. Tổng số failures đã raise là 178, đã đóng 29 (AQWA 16/52, CVWA 6/55, KLWA 7/71). Tiếp theo: tiếp tục các hoạt động Preservation và security monitoring/reporting theo trip 11, tập trung vào KLWA, CVWA và các critical items.",
+  "Survey of jacket installation": "Giám sát kiểm tra lắp đặt chân đế",
+  "Survey of jacket and topside installation": "Giám sát kiểm tra lắp đặt chân đế và topside",
+  "Jacket position after installation is within the allowable tolerance. Completed items are confirmed to meet technical requirements, except for the certificates of the welders listed, which are not yet compliant because they have not been confirmed by an IACS third party.": "Vị trí chân giàn sau khi lắp đặt nằm trong dung sai cho phép. Xác nhận các hạng mục đã hoàn thành đạt yêu cầu kỹ thuật, ngoại trừ các chứng chỉ thợ hàn có ID nêu dưới đây chưa phù hợp do chưa có xác nhận của bên thứ ba thuộc IACS.",
+  "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Completed items are confirmed to meet technical requirements.": "Việc lắp đặt đã được thực hiện theo quy trình và bản vẽ lắp đặt. Vị trí chân giàn sau khi lắp đặt có thông số nằm trong dung sai cho phép. Xác nhận các hạng mục đã hoàn thành đạt yêu cầu kỹ thuật.",
+  "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Topsides were installed successfully. Completed items are confirmed to meet technical requirements.": "Việc lắp đặt đã được thực hiện theo quy trình và bản vẽ lắp đặt. Vị trí chân giàn sau khi lắp đặt có thông số nằm trong dung sai cho phép. Các topside đã được lắp đặt thành công. Xác nhận các hạng mục đã hoàn thành đạt yêu cầu kỹ thuật.",
+  "The figures and measurements above are not the final measurements.": "Các số liệu, phép đo trên chưa phải là phép đo cuối cùng.",
+  "The welders listed shall provide appropriate certificates for their welds to be accepted.": "Các thợ hàn trên phải được cung cấp chứng chỉ phù hợp để công nhận kết quả mối hàn.",
+  "Records and reports related to the installation (levelling, dimensions, piling, NDT…) under the ITP shall be retained and submitted to VR.": "Các hồ sơ, biên bản và báo cáo liên quan đến công tác lắp đặt: cân bằng, kích thước, đóng cọc, NDT… theo ITP phải được lưu và nộp đăng kiểm.",
+  "Items in the punch list shall be completed as required.": "Các hạng mục nằm trong Punch list phải được thực hiện theo yêu cầu.",
+  "The figures and measurements recorded in the report are the final measurements.": "Các số liệu, phép đo ghi vào báo cáo là các phép đo cuối cùng.",
+  "Records and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.": "Các hồ sơ, biên bản và báo cáo liên quan đến công tác lắp đặt: cân bằng, kích thước, đóng cọc, NDT… phải được lưu và nộp đăng kiểm.",
+  "Job numbers are handwritten.": "Số báo cáo viết tay.",
+  "Job numbers are handwritten. The first may also read 1418/28VT, and job number 1416 also appears on the CVWA and KLWB report (01416/25). To be confirmed.": "Số báo cáo viết tay. Số thứ nhất cũng có thể đọc là 1418/28VT; số 1416 cũng xuất hiện trên báo cáo của CVWA và KLWB (01416/25). Cần xác nhận.",
+  "Issue number 1.": "Lần phát hành 1.",
+  "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).": "Các tài liệu trong Phụ lục đã được xem xét và gán trạng thái thẩm định (A: Chấp nhận; AC: Chấp nhận có điều kiện; RI: Lưu làm tài liệu tham khảo).",
+  "Ship collision procedures": "Quy trình va chạm tàu",
+  "Splash zone limit": "Giới hạn vùng sóng đánh (splash zone)",
+  "Hook load in extreme storm": "Tải móc khi có bão cực đoan",
+  "Seastate for jacket on-bottom condition": "Trạng thái biển khi chân đế đặt đáy",
+  "Vietnam Register position on ship collision": "Ý kiến của Đăng kiểm Việt Nam về va chạm tàu",
+  "Contractor": "Nhà thầu",
+  "Other: PQPOC": "Khác: PQPOC"
  }
 }

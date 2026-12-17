@@ -10,7 +10,7 @@ IDS = ['meta', 'manpower', 'staffing', 'cbta', 'mandatory', 'vendor_training', '
        'startup_sequence', 'readiness', 'milestones', 'hse_matrix', 'cbta_modules', 'orr_team_plan', 'tender_schedule',
        'orr_departments', 'orr_risks', 'contract_packages',
        'manpower_groups', 'edms_reports', 'edms_schedule', 'edms_activities', 'aims_schedule',
-       'preservation_failures']
+       'preservation_failures', 'construction_certs', 'construction_cert_notes']
 data = {i: json.load(open(os.path.join(D, i + '.json'))) for i in IDS}
 data['_updated_at'] = '2026-10-21T00:00:00Z'
 VI = json.load(open(os.path.join(G, 'i18n-vi.json'), encoding='utf-8'))

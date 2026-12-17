@@ -130,5 +130,13 @@
  "preservation_failures": {
   "database": "438522d7e51f81bf99ccc8fdddd31447",
   "data_source": "438522d7-e51f-8115-8587-000bc682c1cd"
+ },
+ "construction_certs": {
+  "database": "439522d7e51f81598bf0e9595d248ab8",
+  "data_source": "439522d7-e51f-81ea-b780-000b72c324e6"
+ },
+ "construction_cert_notes": {
+  "database": "439522d7e51f81ec8e45f3666cec7dd1",
+  "data_source": "439522d7-e51f-81c8-8eaa-000ba50b0cdc"
  }
 }
