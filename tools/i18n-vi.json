@@ -352,8 +352,7 @@
   "Not complete": "Chưa hoàn thành",
   "Past estimated finish": "Quá ngày dự kiến hoàn thành",
   "Complete (100%)": "Hoàn thành (100%)",
-  "Overall, Offshore and Onshore": "Tổng hợp, Offshore và Onshore",
-  "Bar length is the average completion of each list; the figure on the right is procedures at 100%. Offshore is one list; Onshore is shown by OPS team. Click a row to open its procedures.": "Độ dài thanh là % hoàn thành trung bình; số bên phải là số quy trình đạt 100%. Offshore là một danh mục; Onshore chia theo team OPS. Bấm vào dòng để mở danh mục tương ứng."
+  "Overall, Offshore and Onshore": "Tổng hợp, Offshore và Onshore"
  },
  "data": {
   "Manpower": "Nhân sự",
