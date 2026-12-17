@@ -637,122 +637,6 @@
    "month": "2028-12"
   }
  ],
- "vendor_training": [
-  {
-   "period": "2026-09",
-   "course": "ICSS – EPCI#2"
-  },
-  {
-   "period": "2026-10",
-   "course": "Asset Integrity Management"
-  },
-  {
-   "period": "2026-10",
-   "course": "E-house"
-  },
-  {
-   "period": "2026-10",
-   "course": "Gas Conditioning and Processing – G-4"
-  },
-  {
-   "period": "2026-11",
-   "course": "Gas Purification Technology: Mercury Removal"
-  },
-  {
-   "period": "2026-11",
-   "course": "ICSS – EPCI#1"
-  },
-  {
-   "period": "2026-12",
-   "course": "E-house"
-  },
-  {
-   "period": "2026-12",
-   "course": "ICSS – EPCI#1"
-  },
-  {
-   "period": "2027-01",
-   "course": "Telecom System (CPC0-TEL001)"
-  },
-  {
-   "period": "2027-03",
-   "course": "HVAC system (MEL 41 – HVAC)"
-  },
-  {
-   "period": "2027-04",
-   "course": "Analyser – Water in Oil & Gas Chromatography (CPC0-ICS017)"
-  },
-  {
-   "period": "2027-04",
-   "course": "Mark CS O&M"
-  },
-  {
-   "period": "2027-05",
-   "course": "Analyser – Moisture & Reid Vapor (CPC0-ICS031)"
-  },
-  {
-   "period": "2027-05",
-   "course": "Metering Skid (CPPT-ICS001)"
-  },
-  {
-   "period": "2027-11",
-   "course": "ECPI#2 – Gas booster compressor"
-  },
-  {
-   "period": "2027-12",
-   "course": "EDG (CLQU-MEC005)"
-  },
-  {
-   "period": "2028",
-   "course": "Gas Turbine Generator (GTG, MER 02)"
-  },
-  {
-   "period": "2028",
-   "course": "Turbo Expander (CPPT-MEC003)"
-  },
-  {
-   "period": "2028",
-   "course": "Vapour Recovery Compressor (CPPT-MEC005)"
-  }
- ],
- "mandatory": [
-  {
-   "planned": 72,
-   "balance": 49,
-   "earned": 23,
-   "team": "CPP Deck crew"
-  },
-  {
-   "planned": 270,
-   "balance": 144,
-   "earned": 126,
-   "team": "CPP E&I"
-  },
-  {
-   "planned": 210,
-   "balance": 94,
-   "earned": 116,
-   "team": "CPP M&R"
-  },
-  {
-   "planned": 328,
-   "balance": 127,
-   "earned": 201,
-   "team": "CPP P&P"
-  },
-  {
-   "planned": 263,
-   "balance": 175,
-   "earned": 88,
-   "team": "Management"
-  },
-  {
-   "planned": 242,
-   "balance": 96,
-   "earned": 146,
-   "team": "WHP team"
-  }
- ],
  "orr_teams": [
   {
    "weight_pct": 27.3,
@@ -836,6 +720,122 @@
    "team": "Production Eng"
   }
  ],
+ "mandatory": [
+  {
+   "planned": 72,
+   "balance": 49,
+   "earned": 23,
+   "team": "CPP Deck crew"
+  },
+  {
+   "planned": 270,
+   "balance": 144,
+   "earned": 126,
+   "team": "CPP E&I"
+  },
+  {
+   "planned": 210,
+   "balance": 94,
+   "earned": 116,
+   "team": "CPP M&R"
+  },
+  {
+   "planned": 328,
+   "balance": 127,
+   "earned": 201,
+   "team": "CPP P&P"
+  },
+  {
+   "planned": 263,
+   "balance": 175,
+   "earned": 88,
+   "team": "Management"
+  },
+  {
+   "planned": 242,
+   "balance": 96,
+   "earned": 146,
+   "team": "WHP team"
+  }
+ ],
+ "vendor_training": [
+  {
+   "period": "2026-09",
+   "course": "ICSS – EPCI#2"
+  },
+  {
+   "period": "2026-10",
+   "course": "Asset Integrity Management"
+  },
+  {
+   "period": "2026-10",
+   "course": "E-house"
+  },
+  {
+   "period": "2026-10",
+   "course": "Gas Conditioning and Processing – G-4"
+  },
+  {
+   "period": "2026-11",
+   "course": "Gas Purification Technology: Mercury Removal"
+  },
+  {
+   "period": "2026-11",
+   "course": "ICSS – EPCI#1"
+  },
+  {
+   "period": "2026-12",
+   "course": "E-house"
+  },
+  {
+   "period": "2026-12",
+   "course": "ICSS – EPCI#1"
+  },
+  {
+   "period": "2027-01",
+   "course": "Telecom System (CPC0-TEL001)"
+  },
+  {
+   "period": "2027-03",
+   "course": "HVAC system (MEL 41 – HVAC)"
+  },
+  {
+   "period": "2027-04",
+   "course": "Analyser – Water in Oil & Gas Chromatography (CPC0-ICS017)"
+  },
+  {
+   "period": "2027-04",
+   "course": "Mark CS O&M"
+  },
+  {
+   "period": "2027-05",
+   "course": "Analyser – Moisture & Reid Vapor (CPC0-ICS031)"
+  },
+  {
+   "period": "2027-05",
+   "course": "Metering Skid (CPPT-ICS001)"
+  },
+  {
+   "period": "2027-11",
+   "course": "ECPI#2 – Gas booster compressor"
+  },
+  {
+   "period": "2027-12",
+   "course": "EDG (CLQU-MEC005)"
+  },
+  {
+   "period": "2028",
+   "course": "Gas Turbine Generator (GTG, MER 02)"
+  },
+  {
+   "period": "2028",
+   "course": "Turbo Expander (CPPT-MEC003)"
+  },
+  {
+   "period": "2028",
+   "course": "Vapour Recovery Compressor (CPPT-MEC005)"
+  }
+ ],
  "orr_curve": [
   {
    "actual_pct": 71.3,
@@ -881,6 +881,28 @@
    "actual_pct": null,
    "plan_pct": 95,
    "month": "2027-06"
+  }
+ ],
+ "orr_groups": [
+  {
+   "progress_pct": 66.3,
+   "items": 48,
+   "group": "PEOPLE"
+  },
+  {
+   "progress_pct": 61.4,
+   "items": 60,
+   "group": "PLANT"
+  },
+  {
+   "progress_pct": 66,
+   "items": 590,
+   "group": "PROCESS"
+  },
+  {
+   "progress_pct": 65.6,
+   "items": 698,
+   "group": "TOTAL"
   }
  ],
  "orr_elements": [
@@ -1051,28 +1073,6 @@
    "element": "Design, Engineering, Operability & Maintainability Assurance",
    "group": "PROCESS",
    "code": "PR-14"
-  }
- ],
- "orr_groups": [
-  {
-   "progress_pct": 66.3,
-   "items": 48,
-   "group": "PEOPLE"
-  },
-  {
-   "progress_pct": 61.4,
-   "items": 60,
-   "group": "PLANT"
-  },
-  {
-   "progress_pct": 66,
-   "items": 590,
-   "group": "PROCESS"
-  },
-  {
-   "progress_pct": 65.6,
-   "items": 698,
-   "group": "TOTAL"
   }
  ],
  "packages_no_pr": [
@@ -1957,6 +1957,18 @@
    "document": "Pressure cylinder management Procedure"
   }
  ],
+ "cmms": [
+  {
+   "actual_pct": 82.11,
+   "plan_pct": 85,
+   "package": "EPCI#2"
+  },
+  {
+   "actual_pct": 41.58,
+   "plan_pct": 42.3,
+   "package": "EPCI#1"
+  }
+ ],
  "workstreams": [
   {
    "area": "Manpower",
@@ -2071,18 +2083,6 @@
    "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
    "no": "10.1",
    "item": "Offshore preservation"
-  }
- ],
- "cmms": [
-  {
-   "actual_pct": 82.11,
-   "plan_pct": 85,
-   "package": "EPCI#2"
-  },
-  {
-   "actual_pct": 41.58,
-   "plan_pct": 42.3,
-   "package": "EPCI#1"
   }
  ],
  "permits": [
@@ -6196,188 +6196,6 @@
    "department": "TOTAL"
   }
  ],
- "tender_schedule": [
-  {
-   "planned_date": "2026-12-16",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
-  },
-  {
-   "planned_date": "2026-12-17",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "RFQ Issuance"
-  },
-  {
-   "planned_date": "2026-12-28",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 7,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
-  },
-  {
-   "planned_date": "2027-01-12",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Preparation of Change to Contract Approval (CCA)"
-  },
-  {
-   "planned_date": "2027-01-15",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's Approval of CCA"
-  },
-  {
-   "planned_date": "2027-02-12",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 15,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
-  },
-  {
-   "planned_date": "2027-02-19",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Signing of Contract Addendum No. 02"
-  },
-  {
-   "planned_date": "2027-03-28",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": null,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Expiry of RFQ Validity"
-  },
-  {
-   "planned_date": "2026-10-13",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s endorsement of CSP"
-  },
-  {
-   "planned_date": "2026-10-27",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Contractor Parties’ approval of Bidder List"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 14,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 0,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Issuance"
-  },
-  {
-   "planned_date": "2026-12-30",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": "2027-01-11",
-   "duration_days": 30,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Submission Deadline"
-  },
-  {
-   "planned_date": "2026-12-31",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Bid Opening"
-  },
-  {
-   "planned_date": "2027-01-29",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 20,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Evaluation"
-  },
-  {
-   "planned_date": "2027-02-03",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s approval of Technical Evaluation Report"
-  },
-  {
-   "planned_date": "2027-02-11",
-   "actual_date": null,
-   "no": 9,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Bid Opening"
-  },
-  {
-   "planned_date": "2027-02-25",
-   "actual_date": null,
-   "no": 10,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Evaluation"
-  }
- ],
  "orr_team_plan": [
   {
    "month": "2026-10",
@@ -6866,6 +6684,476 @@
    "team": "Production OPS"
   }
  ],
+ "tender_schedule": [
+  {
+   "planned_date": "2026-12-16",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
+  },
+  {
+   "planned_date": "2026-12-17",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "RFQ Issuance"
+  },
+  {
+   "planned_date": "2026-12-28",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 7,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
+  },
+  {
+   "planned_date": "2027-01-12",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Preparation of Change to Contract Approval (CCA)"
+  },
+  {
+   "planned_date": "2027-01-15",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's Approval of CCA"
+  },
+  {
+   "planned_date": "2027-02-12",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 15,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
+  },
+  {
+   "planned_date": "2027-02-19",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Signing of Contract Addendum No. 02"
+  },
+  {
+   "planned_date": "2027-03-28",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": null,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Expiry of RFQ Validity"
+  },
+  {
+   "planned_date": "2026-10-13",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s endorsement of CSP"
+  },
+  {
+   "planned_date": "2026-10-27",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Contractor Parties’ approval of Bidder List"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 14,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 0,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Issuance"
+  },
+  {
+   "planned_date": "2026-12-30",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": "2027-01-11",
+   "duration_days": 30,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Submission Deadline"
+  },
+  {
+   "planned_date": "2026-12-31",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Bid Opening"
+  },
+  {
+   "planned_date": "2027-01-29",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 20,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Evaluation"
+  },
+  {
+   "planned_date": "2027-02-03",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s approval of Technical Evaluation Report"
+  },
+  {
+   "planned_date": "2027-02-11",
+   "actual_date": null,
+   "no": 9,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Bid Opening"
+  },
+  {
+   "planned_date": "2027-02-25",
+   "actual_date": null,
+   "no": 10,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Evaluation"
+  }
+ ],
+ "orr_risks": [
+  {
+   "resource": 2,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 241,
+   "interface": 2,
+   "new_activity_name": "Intergrated Plan",
+   "vendor": 1,
+   "activity": "OPS master schedule"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 332,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Operations Excellence Dashboard Updating Procedure"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
+   "avg_score": 1.6,
+   "scope": 1,
+   "contract": 1,
+   "item": 458,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 3,
+   "activity": "Identify spares based on 2 year operations spares from Project and recommend by OPS"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 481,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Vendor training & roll out"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 2,
+   "contract": 1,
+   "item": 491,
+   "interface": 2,
+   "new_activity_name": "Develop training system (HRIS)",
+   "vendor": 1,
+   "activity": "Training delivery"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": "Expedite POS to recruit personnel",
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 495,
+   "interface": 2,
+   "new_activity_name": "Recruitment offshore outsource manpower",
+   "vendor": 2,
+   "activity": "Review manpower contract and evaluate the performance"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 506,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Contractors Performance Review Meeting (Production, HSE, OPEX, and other milestone,...)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 511,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Incident reporting follow Incident investigation procedure (Incident Reporting and Investigation Procedure)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 515,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Internal and external audit program (PTW, IC, overside work, ..audit, Aviation fuel audit, ISO14001 audit,.....)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 522,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Implement preservation maintenance programme"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 524,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Develop Logistic Plan for commissioning Team (transfers to and from offshore)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
+   "avg_score": 1.6,
+   "scope": 1,
+   "contract": 1,
+   "item": 547,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 3,
+   "activity": "Additional Operating Spares to be purchased beyond Development purchased 2YOS"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 549,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "What monitoring equipment does Rig have and Safety Equipment"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 576,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "IT equipment"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Study / lesson learnt from Thailand Field. Contact Potetial Vendor/Supplier",
+   "avg_score": 2,
+   "scope": 4,
+   "contract": 1,
+   "item": 582,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Provision of chemical pigging services for pipeline"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 2,
+   "contract": 1,
+   "item": 610,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Provision of special PPE"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 631,
+   "interface": 2,
+   "new_activity_name": "Provision of Offshore Catering Services",
+   "vendor": 2,
+   "activity": "Catering contract Food/Drinking water/Fresh Water/cooking utensa…"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 632,
+   "interface": 2,
+   "new_activity_name": "Provision of Medical Services contract",
+   "vendor": 2,
+   "activity": "Provision of Offshore Medical Services"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 649,
+   "interface": 2,
+   "new_activity_name": "2027+4 WPB",
+   "vendor": 2,
+   "activity": "Operations WP&B"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 651,
+   "interface": 2,
+   "new_activity_name": "Operations Coordination Procedure",
+   "vendor": 1,
+   "activity": "TOSA(Coordination procedure)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 681,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Recruitment & Training  Coordination (base on training matrix)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 682,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Commercial Part of OPS Contracts(refer to Element 20)"
+  }
+ ],
  "contract_packages": [
   {
    "loa_required": null,
@@ -7256,294 +7544,6 @@
    "ros_required": "2027-06-01",
    "status": null,
    "package": "CMMS Replicator <Offshore Facility> (CMMS.REPA)"
-  }
- ],
- "orr_risks": [
-  {
-   "resource": 2,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 241,
-   "interface": 2,
-   "new_activity_name": "Intergrated Plan",
-   "vendor": 1,
-   "activity": "OPS master schedule"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 332,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Operations Excellence Dashboard Updating Procedure"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
-   "avg_score": 1.6,
-   "scope": 1,
-   "contract": 1,
-   "item": 458,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 3,
-   "activity": "Identify spares based on 2 year operations spares from Project and recommend by OPS"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 481,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Vendor training & roll out"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 2,
-   "contract": 1,
-   "item": 491,
-   "interface": 2,
-   "new_activity_name": "Develop training system (HRIS)",
-   "vendor": 1,
-   "activity": "Training delivery"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": "Expedite POS to recruit personnel",
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 495,
-   "interface": 2,
-   "new_activity_name": "Recruitment offshore outsource manpower",
-   "vendor": 2,
-   "activity": "Review manpower contract and evaluate the performance"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 506,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Contractors Performance Review Meeting (Production, HSE, OPEX, and other milestone,...)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 511,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Incident reporting follow Incident investigation procedure (Incident Reporting and Investigation Procedure)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 515,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Internal and external audit program (PTW, IC, overside work, ..audit, Aviation fuel audit, ISO14001 audit,.....)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 522,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Implement preservation maintenance programme"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 524,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Develop Logistic Plan for commissioning Team (transfers to and from offshore)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
-   "avg_score": 1.6,
-   "scope": 1,
-   "contract": 1,
-   "item": 547,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 3,
-   "activity": "Additional Operating Spares to be purchased beyond Development purchased 2YOS"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 549,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "What monitoring equipment does Rig have and Safety Equipment"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 576,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "IT equipment"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Study / lesson learnt from Thailand Field. Contact Potetial Vendor/Supplier",
-   "avg_score": 2,
-   "scope": 4,
-   "contract": 1,
-   "item": 582,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Provision of chemical pigging services for pipeline"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 2,
-   "contract": 1,
-   "item": 610,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Provision of special PPE"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 631,
-   "interface": 2,
-   "new_activity_name": "Provision of Offshore Catering Services",
-   "vendor": 2,
-   "activity": "Catering contract Food/Drinking water/Fresh Water/cooking utensa…"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 632,
-   "interface": 2,
-   "new_activity_name": "Provision of Medical Services contract",
-   "vendor": 2,
-   "activity": "Provision of Offshore Medical Services"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 649,
-   "interface": 2,
-   "new_activity_name": "2027+4 WPB",
-   "vendor": 2,
-   "activity": "Operations WP&B"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 651,
-   "interface": 2,
-   "new_activity_name": "Operations Coordination Procedure",
-   "vendor": 1,
-   "activity": "TOSA(Coordination procedure)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 681,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Recruitment & Training  Coordination (base on training matrix)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 682,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Commercial Part of OPS Contracts(refer to Element 20)"
   }
  ],
  "manpower_groups": [
@@ -13224,167 +13224,27 @@
    "task": "Support & Maintenance Services Period (Effective until Feb 28, 2030)"
   }
  ],
- "construction_certs": [
+ "preservation_failures": [
   {
-   "contractor": null,
-   "subject": "Design Verification – AQWA Wellhead Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-AQAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "AQWA – WBS 3.2 – AQAJ/AQAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "AQWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
    "seq": 1,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01_AQWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01",
-   "doc_no": "LR-DAD-PQ-AQWA-0002"
+   "trip": "2026-11",
+   "closed": 16,
+   "raised": 52,
+   "platform": "AQWA"
   },
   {
-   "contractor": null,
-   "subject": "Design Verification – CVWA Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-CVAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "CVWA – WBS 5.2 – CVAJ/CVAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "CVWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
    "seq": 2,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01_CVWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01",
-   "doc_no": "LR-DAD-PQ-CVWA-0002"
+   "trip": "2026-11",
+   "closed": 6,
+   "raised": 55,
+   "platform": "CVWA"
   },
   {
-   "contractor": null,
-   "subject": "Design Verification – KLWA Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "KLWA – WBS 4.2 - KLAJ/KLAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "KLWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
    "seq": 3,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01_KLWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01",
-   "doc_no": "LR-DAD-PQ-KLWA-0002"
-  },
-  {
-   "contractor": null,
-   "subject": "Design Verification – KLWB Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLBT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "KLWB – WBS 6.2 – KLBJ/KLBP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "KLWB|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 4,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01_KLWB.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01",
-   "doc_no": "LR-DAD-PQ-KLWB-0002"
-  },
-  {
-   "contractor": "McDermott",
-   "subject": "Survey of jacket installation",
-   "basis": null,
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": null,
-   "notice_to": "Other: PQPOC",
-   "issue_date": null,
-   "survey_from": "2025-11-20",
-   "kind": "Survey report",
-   "pending_ids": "MEI-BB-67; MEI-BB-69; MEI-BB-74; MEI-BB-76; MEI-BB-81; MEI-BB-82; MEI-BB-83; MEI-BB-85; MEI-BB-87; MEI-BB-88; MEI-BB-89; MEI-BB-91; MEI-BB-92; MEI-BB-94; MEI-BB-96; MEI-BB-99; MEI-BB-100; MEI-BB-104; MEI-BB-106; MEI-BB-107; MEI-BB-108; MEI-BB-109; MEI-BB-111; MEI-BB-112; MEI-BB-114",
-   "installation": "Jacket CPP",
-   "result": "Jacket position after installation is within the allowable tolerance. Completed items are confirmed to meet technical requirements, except for the certificates of the welders listed, which are not yet compliant because they have not been confirmed by an IACS third party.",
-   "coverage": "CPP|jacket",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 5,
-   "positions": "CPP|255742.74|924052.06|190|280",
-   "source_file": "NBR-OD1.PDF, page 1",
-   "survey_to": "2026-01-02",
-   "outstanding": "The figures and measurements above are not the final measurements.\nThe welders listed shall provide appropriate certificates for their welds to be accepted.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) under the ITP shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "01421/25VT"
-  },
-  {
-   "contractor": "PTSC MC",
-   "subject": "Survey of jacket installation",
-   "basis": "Procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01",
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": "Job numbers are handwritten. The first may also read 1418/28VT, and job number 1416 also appears on the CVWA and KLWB report (01416/25). To be confirmed.",
-   "notice_to": "Contractor",
-   "issue_date": null,
-   "survey_from": "2025-08-19",
-   "kind": "Survey report",
-   "pending_ids": null,
-   "installation": "Jacket AQWA & KLWA",
-   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Completed items are confirmed to meet technical requirements.",
-   "coverage": "AQWA|jacket;KLWA|jacket",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 6,
-   "positions": "AQWA|255614.55|924054.38|34|36;KLWA|259107.51|940146.54|46|57",
-   "source_file": "NBR-OD1.PDF, page 2",
-   "survey_to": "2025-09-22",
-   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "1418/25VT; 1416/25VT"
-  },
-  {
-   "contractor": "PTSC MC",
-   "subject": "Survey of jacket and topside installation",
-   "basis": "Jacket: procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01; topside: procedure PQ-HWP0-TIN-PCD-PMC-00037-00 Rev. No. N01",
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": "Job numbers are handwritten.",
-   "notice_to": "Contractor",
-   "issue_date": null,
-   "survey_from": "2025-09-23",
-   "kind": "Survey report",
-   "pending_ids": null,
-   "installation": "Jacket, Topside of CVWA,KLWA,&KLWB",
-   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Topsides were installed successfully. Completed items are confirmed to meet technical requirements.",
-   "coverage": "CVWA|jacket;KLWB|jacket;CVWA|topside;KLWA|topside;KLWB|topside",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 7,
-   "positions": null,
-   "source_file": "NBR-OD1.PDF, page 3",
-   "survey_to": "2025-10-31",
-   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "01416/25, 01417/25, 01424/25"
+   "trip": "2026-11",
+   "closed": 7,
+   "raised": 71,
+   "platform": "KLWA"
   }
  ],
  "aims_schedule": [
@@ -14075,74 +13935,167 @@
    "task": "Upload of 3D models from Antea (OPTIONAL)"
   }
  ],
- "preservation_failures": [
+ "construction_certs": [
   {
+   "contractor": null,
+   "subject": "Design Verification – AQWA Wellhead Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-AQAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "AQWA – WBS 3.2 – AQAJ/AQAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "AQWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
    "seq": 1,
-   "trip": "2026-11",
-   "closed": 16,
-   "raised": 52,
-   "platform": "AQWA"
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01_AQWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01",
+   "doc_no": "LR-DAD-PQ-AQWA-0002"
   },
   {
+   "contractor": null,
+   "subject": "Design Verification – CVWA Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-CVAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "CVWA – WBS 5.2 – CVAJ/CVAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "CVWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
    "seq": 2,
-   "trip": "2026-11",
-   "closed": 6,
-   "raised": 55,
-   "platform": "CVWA"
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01_CVWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01",
+   "doc_no": "LR-DAD-PQ-CVWA-0002"
   },
   {
+   "contractor": null,
+   "subject": "Design Verification – KLWA Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "KLWA – WBS 4.2 - KLAJ/KLAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "KLWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
    "seq": 3,
-   "trip": "2026-11",
-   "closed": 7,
-   "raised": 71,
-   "platform": "KLWA"
-  }
- ],
- "construction_cert_notes": [
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 1,
-   "kind": "Condition of acceptance",
-   "topic": "Ship collision procedures",
-   "text": "Ship Collision Procedures: Standard Operating Procedures (SOP) are to incorporate the agreed, maximum vessel velocity of 0.7 m/s for a vessel mass of 2,600 MT.",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "2.1"
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01_KLWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01",
+   "doc_no": "LR-DAD-PQ-KLWA-0002"
   },
   {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 2,
-   "kind": "Point for information",
-   "topic": "Splash zone limit",
-   "text": "The upper limit of splash zone is limited to 3.05 m LAT as advised by COMPANY. As the assumed upper splash zone limit is lower than that recommended by DNV-OS-C101, this note serves as a place holder to note that some of the analyses named below need to be revisited if the splash zone in the field exceeds the assumed value of 3.05 m LAT. Changes in splash zone elevation will imply change in the upper zone of Corrosion allowance considered in Jacket In-place Analysis, Jacket Spectral Fatigue Analysis, Jacket Pushover Analysis and Jacket Boat Impact Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.1"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 3,
-   "kind": "Point for information",
-   "topic": "Hook load in extreme storm",
-   "text": "During extreme storm condition 0% hook load for drilling / well servicing activities has been considered based on designer/company agreement. Operating manuals to ensure that during drilling / well servicing activities no hook loads are applied on topside structure in case of an extreme storm event. If 0% Hook pull loads cannot be ensured during extreme storm events, then Topside In-place Analysis and Jacket in-place Analysis are to be re-checked with hook pull loads for verification of Jacket and Topside Structural Integrity (SI001-01 and SI001-02 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.2"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "contractor": null,
+   "subject": "Design Verification – KLWB Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLBT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "KLWB – WBS 6.2 – KLBJ/KLBP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "KLWB|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
    "seq": 4,
-   "kind": "Point for information",
-   "topic": "Seastate for jacket on-bottom condition",
-   "text": "A limiting seastate for on-bottom condition has been considered as Hmax = 3.91m & Tmax = 7.0s . An window for jacket installation should be selected when forecast seastate are within the referenced condition assumed. Failing to ensure the referenced sea-state will require modification in environmental load assessment during installation in Jacket On-bottom Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.3"
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01_KLWB.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01",
+   "doc_no": "LR-DAD-PQ-KLWB-0002"
   },
   {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "contractor": "McDermott",
+   "subject": "Survey of jacket installation",
+   "basis": null,
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": null,
+   "notice_to": "Other: PQPOC",
+   "issue_date": null,
+   "survey_from": "2025-11-20",
+   "kind": "Survey report",
+   "pending_ids": "MEI-BB-67; MEI-BB-69; MEI-BB-74; MEI-BB-76; MEI-BB-81; MEI-BB-82; MEI-BB-83; MEI-BB-85; MEI-BB-87; MEI-BB-88; MEI-BB-89; MEI-BB-91; MEI-BB-92; MEI-BB-94; MEI-BB-96; MEI-BB-99; MEI-BB-100; MEI-BB-104; MEI-BB-106; MEI-BB-107; MEI-BB-108; MEI-BB-109; MEI-BB-111; MEI-BB-112; MEI-BB-114",
+   "installation": "Jacket CPP",
+   "result": "Jacket position after installation is within the allowable tolerance. Completed items are confirmed to meet technical requirements, except for the certificates of the welders listed, which are not yet compliant because they have not been confirmed by an IACS third party.",
+   "coverage": "CPP|jacket",
+   "issuer": "Vietnam Register (VR)",
    "seq": 5,
-   "kind": "Point for information",
-   "topic": "Vietnam Register position on ship collision",
-   "text": "Regarding Condition of Acceptance 2.1, it has been advised to LR that Vietnam Register has not raised any objections to the identified ship collision aspects for the platform, against the referenced requirements of Section 6.2 of TCVN 6170-3:2017",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.4"
+   "positions": "CPP|255742.74|924052.06|190|280",
+   "source_file": "NBR-OD1.PDF, page 1",
+   "survey_to": "2026-01-02",
+   "outstanding": "The figures and measurements above are not the final measurements.\nThe welders listed shall provide appropriate certificates for their welds to be accepted.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) under the ITP shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "01421/25VT"
+  },
+  {
+   "contractor": "PTSC MC",
+   "subject": "Survey of jacket installation",
+   "basis": "Procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01",
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": "Job numbers are handwritten. The first may also read 1418/28VT, and job number 1416 also appears on the CVWA and KLWB report (01416/25). To be confirmed.",
+   "notice_to": "Contractor",
+   "issue_date": null,
+   "survey_from": "2025-08-19",
+   "kind": "Survey report",
+   "pending_ids": null,
+   "installation": "Jacket AQWA & KLWA",
+   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Completed items are confirmed to meet technical requirements.",
+   "coverage": "AQWA|jacket;KLWA|jacket",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 6,
+   "positions": "AQWA|255614.55|924054.38|34|36;KLWA|259107.51|940146.54|46|57",
+   "source_file": "NBR-OD1.PDF, page 2",
+   "survey_to": "2025-09-22",
+   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "1418/25VT; 1416/25VT"
+  },
+  {
+   "contractor": "PTSC MC",
+   "subject": "Survey of jacket and topside installation",
+   "basis": "Jacket: procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01; topside: procedure PQ-HWP0-TIN-PCD-PMC-00037-00 Rev. No. N01",
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": "Job numbers are handwritten.",
+   "notice_to": "Contractor",
+   "issue_date": null,
+   "survey_from": "2025-09-23",
+   "kind": "Survey report",
+   "pending_ids": null,
+   "installation": "Jacket, Topside of CVWA,KLWA,&KLWB",
+   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Topsides were installed successfully. Completed items are confirmed to meet technical requirements.",
+   "coverage": "CVWA|jacket;KLWB|jacket;CVWA|topside;KLWA|topside;KLWB|topside",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 7,
+   "positions": null,
+   "source_file": "NBR-OD1.PDF, page 3",
+   "survey_to": "2025-10-31",
+   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "01416/25, 01417/25, 01424/25"
   }
  ],
  "pressure_vessels": [
@@ -14307,6 +14260,53 @@
    "facility": "CPP",
    "seq": 9,
    "equipment": "HP Fuel Gas Scrubber"
+  }
+ ],
+ "construction_cert_notes": [
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 1,
+   "kind": "Condition of acceptance",
+   "topic": "Ship collision procedures",
+   "text": "Ship Collision Procedures: Standard Operating Procedures (SOP) are to incorporate the agreed, maximum vessel velocity of 0.7 m/s for a vessel mass of 2,600 MT.",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "2.1"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 2,
+   "kind": "Point for information",
+   "topic": "Splash zone limit",
+   "text": "The upper limit of splash zone is limited to 3.05 m LAT as advised by COMPANY. As the assumed upper splash zone limit is lower than that recommended by DNV-OS-C101, this note serves as a place holder to note that some of the analyses named below need to be revisited if the splash zone in the field exceeds the assumed value of 3.05 m LAT. Changes in splash zone elevation will imply change in the upper zone of Corrosion allowance considered in Jacket In-place Analysis, Jacket Spectral Fatigue Analysis, Jacket Pushover Analysis and Jacket Boat Impact Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.1"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 3,
+   "kind": "Point for information",
+   "topic": "Hook load in extreme storm",
+   "text": "During extreme storm condition 0% hook load for drilling / well servicing activities has been considered based on designer/company agreement. Operating manuals to ensure that during drilling / well servicing activities no hook loads are applied on topside structure in case of an extreme storm event. If 0% Hook pull loads cannot be ensured during extreme storm events, then Topside In-place Analysis and Jacket in-place Analysis are to be re-checked with hook pull loads for verification of Jacket and Topside Structural Integrity (SI001-01 and SI001-02 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.2"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 4,
+   "kind": "Point for information",
+   "topic": "Seastate for jacket on-bottom condition",
+   "text": "A limiting seastate for on-bottom condition has been considered as Hmax = 3.91m & Tmax = 7.0s . An window for jacket installation should be selected when forecast seastate are within the referenced condition assumed. Failing to ensure the referenced sea-state will require modification in environmental load assessment during installation in Jacket On-bottom Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.3"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 5,
+   "kind": "Point for information",
+   "topic": "Vietnam Register position on ship collision",
+   "text": "Regarding Condition of Acceptance 2.1, it has been advised to LR that Vietnam Register has not raised any objections to the identified ship collision aspects for the platform, against the referenced requirements of Section 6.2 of TCVN 6170-3:2017",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.4"
   }
  ],
  "gas_fields": [
@@ -14689,11 +14689,11 @@
   },
   {
    "seq": 30,
-   "reserves": "—",
+   "reserves": "141.2 Tcf proved (year-end 2024, EIA)",
    "name": null,
    "location_vi": "Hoa Kỳ · Appalachia",
    "location": "United States · Appalachia",
-   "reserves_vi": "—",
+   "reserves_vi": "141,2 Tcf trữ lượng xác minh (cuối 2024, EIA)",
    "section": "Giant gas fields",
    "approx": true,
    "lon": -77,
@@ -14702,11 +14702,11 @@
   },
   {
    "seq": 31,
-   "reserves": "—",
+   "reserves": "34.0 Tcf proved (year-end 2024, EIA)",
    "name": null,
    "location_vi": "Hoa Kỳ · Louisiana/Texas",
    "location": "United States · Louisiana/Texas",
-   "reserves_vi": "—",
+   "reserves_vi": "34,0 Tcf trữ lượng xác minh (cuối 2024, EIA)",
    "section": "Giant gas fields",
    "approx": true,
    "lon": -93.8,
@@ -14715,11 +14715,11 @@
   },
   {
    "seq": 32,
-   "reserves": "—",
+   "reserves": "95.0 Tcf proved (year-end 2024, EIA)",
    "name": null,
    "location_vi": "Hoa Kỳ · Texas/New Mexico",
    "location": "United States · Texas/New Mexico",
-   "reserves_vi": "—",
+   "reserves_vi": "95,0 Tcf trữ lượng xác minh (cuối 2024, EIA)",
    "section": "Giant gas fields",
    "approx": true,
    "lon": -102.3,
@@ -14780,11 +14780,11 @@
   },
   {
    "seq": 37,
-   "reserves": "Not publicly disclosed",
+   "reserves": "~600 Bcf gas in place, upside above 1 Tcf (Eni, Dec 2025)",
    "name": null,
    "location_vi": "Indonesia · bể Kutei",
    "location": "Indonesia · Kutei Basin",
-   "reserves_vi": "Chưa công bố công khai",
+   "reserves_vi": "~600 Bcf khí tại chỗ, có thể trên 1 Tcf (Eni, 12/2025)",
    "section": "New gas discoveries 2025–2026",
    "approx": true,
    "lon": 117.85,
@@ -14793,11 +14793,11 @@
   },
   {
    "seq": 38,
-   "reserves": "Well test 60 MMscfd + ~1,000 bbl condensate/day",
+   "reserves": "~700 Bcf gas in place, up to ~1.5 Tcf (Eni, Dec 2026); well test 60 MMscfd + ~1,000 bbl condensate/day",
    "name": null,
    "location_vi": "Indonesia · Đông Kalimantan",
    "location": "Indonesia · East Kalimantan",
-   "reserves_vi": "Thử vỉa 60 MMscfd + ~1.000 thùng condensate/ngày",
+   "reserves_vi": "~700 Bcf khí tại chỗ, có thể ~1,5 Tcf (Eni, 12/2026); thử vỉa 60 MMscfd + ~1.000 thùng condensate/ngày",
    "section": "New gas discoveries 2025–2026",
    "approx": true,
    "lon": 118,
@@ -14845,11 +14845,11 @@
   },
   {
    "seq": 42,
-   "reserves": "✱ to be verified against PVN",
+   "reserves": "~107 bcm recoverable (3.78 Tcf) ✱ to be verified against PVN",
    "name": null,
    "location_vi": "Việt Nam · bể Malay – Thổ Chu",
    "location": "Viet Nam · Malay – Tho Chu Basin",
-   "reserves_vi": "✱ cần đối chiếu PVN",
+   "reserves_vi": "~107 tỷ m³ thu hồi (3,78 Tcf) ✱ cần đối chiếu PVN",
    "section": "Viet Nam",
    "approx": true,
    "lon": 103.3,
@@ -14858,11 +14858,11 @@
   },
   {
    "seq": 43,
-   "reserves": "✱ to be verified against PVN",
+   "reserves": "~150 bcm hydrocarbon gas (~248 bcm raw gas) ✱ to be verified against PVN",
    "name": null,
    "location_vi": "Việt Nam · ngoài khơi Quảng Nam",
    "location": "Viet Nam · offshore Quang Nam",
-   "reserves_vi": "✱ cần đối chiếu PVN",
+   "reserves_vi": "~150 tỷ m³ khí hydrocarbon (~248 tỷ m³ khí thô) ✱ cần đối chiếu PVN",
    "section": "Viet Nam",
    "approx": true,
    "lon": 109.4,
@@ -14963,6 +14963,6 @@
    "classification": "Internal"
   }
  ],
- "_updated_at": "2026-12-17T03:01:00.000Z",
+ "_updated_at": "2026-12-17T04:41:00.000Z",
  "_source": "notion"
 }
