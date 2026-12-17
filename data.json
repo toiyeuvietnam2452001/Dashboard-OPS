@@ -1,4 +1,21 @@
 {
+ "staffing": [
+  {
+   "filled": 47,
+   "required": 50,
+   "group": "Offshore"
+  },
+  {
+   "filled": 32,
+   "required": 34,
+   "group": "Onshore"
+  },
+  {
+   "filled": 9,
+   "required": 38,
+   "group": "Outsource (Offshore)"
+  }
+ ],
  "cbta": [
   {
    "ojt_modules": 11,
@@ -400,279 +417,224 @@
    "total_plan": 123,
    "offshore_actual": 47,
    "onshore_plan": 35,
-   "total_actual": 98,
+   "total_actual": 99,
    "month": "2026-12"
   },
   {
-   "offshore_plan": 98,
+   "offshore_plan": 99,
    "onshore_actual": null,
-   "total_plan": 133,
+   "total_plan": 134,
    "offshore_actual": null,
    "onshore_plan": 35,
    "total_actual": null,
    "month": "2027-01"
   },
   {
-   "offshore_plan": 98,
+   "offshore_plan": 99,
    "onshore_actual": null,
-   "total_plan": 133,
+   "total_plan": 134,
    "offshore_actual": null,
    "onshore_plan": 35,
    "total_actual": null,
    "month": "2027-02"
   },
   {
-   "offshore_plan": 118,
+   "offshore_plan": 119,
    "onshore_actual": null,
-   "total_plan": 153,
+   "total_plan": 154,
    "offshore_actual": null,
    "onshore_plan": 35,
    "total_actual": null,
    "month": "2027-03"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 131,
    "onshore_actual": null,
-   "total_plan": 165,
+   "total_plan": 166,
    "offshore_actual": null,
    "onshore_plan": 35,
    "total_actual": null,
    "month": "2027-04"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 131,
    "onshore_actual": null,
-   "total_plan": 165,
+   "total_plan": 166,
    "offshore_actual": null,
    "onshore_plan": 35,
    "total_actual": null,
    "month": "2027-05"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 131,
    "onshore_actual": null,
-   "total_plan": 165,
+   "total_plan": 166,
    "offshore_actual": null,
    "onshore_plan": 35,
    "total_actual": null,
    "month": "2027-06"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2027-07"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2027-08"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2027-09"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2027-10"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2027-11"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2027-12"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-01"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-02"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-03"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-04"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-05"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-06"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-07"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-08"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-09"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-10"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-11"
   },
   {
-   "offshore_plan": 130,
+   "offshore_plan": 132,
    "onshore_actual": null,
-   "total_plan": 166,
+   "total_plan": 168,
    "offshore_actual": null,
    "onshore_plan": 36,
    "total_actual": null,
    "month": "2028-12"
-  }
- ],
- "staffing": [
-  {
-   "filled": 47,
-   "required": 50,
-   "group": "Offshore"
-  },
-  {
-   "filled": 32,
-   "required": 34,
-   "group": "Onshore"
-  },
-  {
-   "filled": 9,
-   "required": 38,
-   "group": "Outsource (Offshore)"
-  }
- ],
- "mandatory": [
-  {
-   "planned": 72,
-   "balance": 49,
-   "earned": 23,
-   "team": "CPP Deck crew"
-  },
-  {
-   "planned": 270,
-   "balance": 144,
-   "earned": 126,
-   "team": "CPP E&I"
-  },
-  {
-   "planned": 210,
-   "balance": 94,
-   "earned": 116,
-   "team": "CPP M&R"
-  },
-  {
-   "planned": 328,
-   "balance": 127,
-   "earned": 201,
-   "team": "CPP P&P"
-  },
-  {
-   "planned": 263,
-   "balance": 175,
-   "earned": 88,
-   "team": "Management"
-  },
-  {
-   "planned": 242,
-   "balance": 96,
-   "earned": 146,
-   "team": "WHP team"
   }
  ],
  "orr_teams": [
@@ -758,6 +720,44 @@
    "team": "Production Eng"
   }
  ],
+ "mandatory": [
+  {
+   "planned": 72,
+   "balance": 49,
+   "earned": 23,
+   "team": "CPP Deck crew"
+  },
+  {
+   "planned": 270,
+   "balance": 144,
+   "earned": 126,
+   "team": "CPP E&I"
+  },
+  {
+   "planned": 210,
+   "balance": 94,
+   "earned": 116,
+   "team": "CPP M&R"
+  },
+  {
+   "planned": 328,
+   "balance": 127,
+   "earned": 201,
+   "team": "CPP P&P"
+  },
+  {
+   "planned": 263,
+   "balance": 175,
+   "earned": 88,
+   "team": "Management"
+  },
+  {
+   "planned": 242,
+   "balance": 96,
+   "earned": 146,
+   "team": "WHP team"
+  }
+ ],
  "vendor_training": [
   {
    "period": "2026-09",
@@ -836,51 +836,26 @@
    "course": "Vapour Recovery Compressor (CPPT-MEC005)"
   }
  ],
- "orr_curve": [
+ "orr_groups": [
   {
-   "actual_pct": 71.3,
-   "plan_pct": 66.7,
-   "month": "2026-10"
+   "progress_pct": 66.3,
+   "items": 48,
+   "group": "PEOPLE"
   },
   {
-   "actual_pct": null,
-   "plan_pct": 71,
-   "month": "2026-11"
+   "progress_pct": 61.4,
+   "items": 60,
+   "group": "PLANT"
   },
   {
-   "actual_pct": null,
-   "plan_pct": 75,
-   "month": "2026-12"
+   "progress_pct": 66,
+   "items": 590,
+   "group": "PROCESS"
   },
   {
-   "actual_pct": null,
-   "plan_pct": 79,
-   "month": "2027-01"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 83,
-   "month": "2027-02"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 87,
-   "month": "2027-03"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 90,
-   "month": "2027-04"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 93,
-   "month": "2027-05"
-  },
-  {
-   "actual_pct": null,
-   "plan_pct": 95,
-   "month": "2027-06"
+   "progress_pct": 65.6,
+   "items": 698,
+   "group": "TOTAL"
   }
  ],
  "orr_elements": [
@@ -1053,26 +1028,51 @@
    "code": "PR-14"
   }
  ],
- "orr_groups": [
+ "orr_curve": [
   {
-   "progress_pct": 66.3,
-   "items": 48,
-   "group": "PEOPLE"
+   "actual_pct": 71.3,
+   "plan_pct": 66.7,
+   "month": "2026-10"
   },
   {
-   "progress_pct": 61.4,
-   "items": 60,
-   "group": "PLANT"
+   "actual_pct": null,
+   "plan_pct": 71,
+   "month": "2026-11"
   },
   {
-   "progress_pct": 66,
-   "items": 590,
-   "group": "PROCESS"
+   "actual_pct": null,
+   "plan_pct": 75,
+   "month": "2026-12"
   },
   {
-   "progress_pct": 65.6,
-   "items": 698,
-   "group": "TOTAL"
+   "actual_pct": null,
+   "plan_pct": 79,
+   "month": "2027-01"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 83,
+   "month": "2027-02"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 87,
+   "month": "2027-03"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 90,
+   "month": "2027-04"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 93,
+   "month": "2027-05"
+  },
+  {
+   "actual_pct": null,
+   "plan_pct": 95,
+   "month": "2027-06"
   }
  ],
  "packages_no_pr": [
@@ -1967,6 +1967,122 @@
    "actual_pct": 41.58,
    "plan_pct": 42.3,
    "package": "EPCI#1"
+  }
+ ],
+ "workstreams": [
+  {
+   "area": "Manpower",
+   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
+   "no": "1",
+   "item": "Vacant positions"
+  },
+  {
+   "area": "Training",
+   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
+   "no": "2.2",
+   "item": "CBTA"
+  },
+  {
+   "area": "Applications",
+   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 27 Jul – 2 Aug 2027; handover planned for 5 Jan – 3 Feb 2028.",
+   "no": "3.2",
+   "item": "AIMS"
+  },
+  {
+   "area": "Applications",
+   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
+   "no": "3.5",
+   "item": "EAM/SAP"
+  },
+  {
+   "area": "Applications",
+   "status": "Functional configuration completed. NGS is finalising the reporting module.",
+   "no": "3.4",
+   "item": "HRIS"
+  },
+  {
+   "area": "Applications",
+   "status": "Phase 1: blueprint completed; platform development in progress.",
+   "no": "3.7",
+   "item": "OMS"
+  },
+  {
+   "area": "Applications",
+   "status": "ITB issued 06 Nov 26",
+   "no": "3.3",
+   "item": "OSCC"
+  },
+  {
+   "area": "Applications",
+   "status": "TER approved. Awaiting commercial bid opening.",
+   "no": "3.1",
+   "item": "PDMS"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
+   "no": "6.6",
+   "item": "Catering services"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
+   "no": "6.5",
+   "item": "Crew change service to Nam Can"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
+   "no": "6.1",
+   "item": "Helicopter"
+  },
+  {
+   "area": "Logistics & services",
+   "status": null,
+   "no": "6.7",
+   "item": "Medical services"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
+   "no": "6.4",
+   "item": "MGO"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
+   "no": "6.2",
+   "item": "Supply vessel, FCB, security boat"
+  },
+  {
+   "area": "Logistics & services",
+   "status": "Covered under the company-wide contract.",
+   "no": "6.3",
+   "item": "Vessel inspection"
+  },
+  {
+   "area": "Coordination",
+   "status": "Separated into two procedures. Already sent out to Parties for review (SWPOC, EVNGENCO2/NĐCT, PVN, MOECO). Plan to send to NSMO this week for review (the 2nd procedure).",
+   "no": "8.1",
+   "item": "Coordination procedure"
+  },
+  {
+   "area": "Coordination",
+   "status": "Last updated and sent out on 28-Oct-26",
+   "no": "8.2",
+   "item": "Production profile"
+  },
+  {
+   "area": "Commissioning",
+   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
+   "no": "10.2",
+   "item": "Installation, pre-com, com"
+  },
+  {
+   "area": "Commissioning",
+   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
+   "no": "10.1",
+   "item": "Offshore preservation"
   }
  ],
  "permits": [
@@ -3267,122 +3383,6 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "workstreams": [
-  {
-   "area": "Manpower",
-   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
-   "no": "1",
-   "item": "Vacant positions"
-  },
-  {
-   "area": "Training",
-   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
-   "no": "2.2",
-   "item": "CBTA"
-  },
-  {
-   "area": "Applications",
-   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 27 Jul – 2 Aug 2027; handover planned for 5 Jan – 3 Feb 2028.",
-   "no": "3.2",
-   "item": "AIMS"
-  },
-  {
-   "area": "Applications",
-   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
-   "no": "3.5",
-   "item": "EAM/SAP"
-  },
-  {
-   "area": "Applications",
-   "status": "Functional configuration completed. NGS is finalising the reporting module.",
-   "no": "3.4",
-   "item": "HRIS"
-  },
-  {
-   "area": "Applications",
-   "status": "Phase 1: blueprint completed; platform development in progress.",
-   "no": "3.7",
-   "item": "OMS"
-  },
-  {
-   "area": "Applications",
-   "status": "ITB issued 06 Nov 26",
-   "no": "3.3",
-   "item": "OSCC"
-  },
-  {
-   "area": "Applications",
-   "status": "TER approved. Awaiting commercial bid opening.",
-   "no": "3.1",
-   "item": "PDMS"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
-   "no": "6.6",
-   "item": "Catering services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
-   "no": "6.5",
-   "item": "Crew change service to Nam Can"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
-   "no": "6.1",
-   "item": "Helicopter"
-  },
-  {
-   "area": "Logistics & services",
-   "status": null,
-   "no": "6.7",
-   "item": "Medical services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
-   "no": "6.4",
-   "item": "MGO"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
-   "no": "6.2",
-   "item": "Supply vessel, FCB, security boat"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Covered under the company-wide contract.",
-   "no": "6.3",
-   "item": "Vessel inspection"
-  },
-  {
-   "area": "Coordination",
-   "status": "Separated into two procedures. Already sent out to Parties for review (SWPOC, EVNGENCO2/NĐCT, PVN, MOECO). Plan to send to NSMO this week for review (the 2nd procedure).",
-   "no": "8.1",
-   "item": "Coordination procedure"
-  },
-  {
-   "area": "Coordination",
-   "status": "Last updated and sent out on 28-Oct-26",
-   "no": "8.2",
-   "item": "Production profile"
-  },
-  {
-   "area": "Commissioning",
-   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
-   "no": "10.2",
-   "item": "Installation, pre-com, com"
-  },
-  {
-   "area": "Commissioning",
-   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
-   "no": "10.1",
-   "item": "Offshore preservation"
-  }
- ],
  "readiness": [
   {
    "owner": null,
@@ -3439,6 +3439,78 @@
    "status_override": null,
    "order": 8,
    "area": "Commissioning & Start-up"
+  }
+ ],
+ "startup_sequence": [
+  {
+   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
+   "step": 1,
+   "phase": "Preparation"
+  },
+  {
+   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
+   "step": 2,
+   "phase": "Start up CPP"
+  },
+  {
+   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
+   "step": 3,
+   "phase": "First well"
+  },
+  {
+   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
+   "step": 4,
+   "phase": "Pressurize CPP"
+  },
+  {
+   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
+   "step": 5,
+   "phase": "Gas & fuel gas"
+  },
+  {
+   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
+   "step": 6,
+   "phase": "Second well"
+  },
+  {
+   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
+   "step": 7,
+   "phase": "GTG to fuel gas"
+  },
+  {
+   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
+   "step": 8,
+   "phase": "Third well"
+  },
+  {
+   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
+   "step": 9,
+   "phase": "Ramp up wells"
+  },
+  {
+   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
+   "step": 10,
+   "phase": "GTC & WHRU"
+  },
+  {
+   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
+   "step": 11,
+   "phase": "Dew point"
+  },
+  {
+   "action": "Start MRU; close bypass line when gas dew point is on spec",
+   "step": 12,
+   "phase": "MRU"
+  },
+  {
+   "action": "Export gas to export gas pipeline",
+   "step": 13,
+   "phase": "Export gas"
+  },
+  {
+   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
+   "step": 14,
+   "phase": "Condensate & PW"
   }
  ],
  "precom_plan": [
@@ -3567,78 +3639,6 @@
    "plan_finish": "2027-02-26",
    "plan_start": "2027-01-25",
    "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
-  }
- ],
- "startup_sequence": [
-  {
-   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
-   "step": 1,
-   "phase": "Preparation"
-  },
-  {
-   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
-   "step": 2,
-   "phase": "Start up CPP"
-  },
-  {
-   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
-   "step": 3,
-   "phase": "First well"
-  },
-  {
-   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
-   "step": 4,
-   "phase": "Pressurize CPP"
-  },
-  {
-   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
-   "step": 5,
-   "phase": "Gas & fuel gas"
-  },
-  {
-   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
-   "step": 6,
-   "phase": "Second well"
-  },
-  {
-   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
-   "step": 7,
-   "phase": "GTG to fuel gas"
-  },
-  {
-   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
-   "step": 8,
-   "phase": "Third well"
-  },
-  {
-   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
-   "step": 9,
-   "phase": "Ramp up wells"
-  },
-  {
-   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
-   "step": 10,
-   "phase": "GTC & WHRU"
-  },
-  {
-   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
-   "step": 11,
-   "phase": "Dew point"
-  },
-  {
-   "action": "Start MRU; close bypass line when gas dew point is on spec",
-   "step": 12,
-   "phase": "MRU"
-  },
-  {
-   "action": "Export gas to export gas pipeline",
-   "step": 13,
-   "phase": "Export gas"
-  },
-  {
-   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
-   "step": 14,
-   "phase": "Condensate & PW"
   }
  ],
  "milestones": [
@@ -6062,140 +6062,6 @@
    "course": "Electrical safety"
   }
  ],
- "orr_departments": [
-  {
-   "order": 1,
-   "acc_actual_pct": 71,
-   "plan_pct": 67,
-   "month": "2026-10",
-   "total_activities": 463,
-   "acc_plan_pct": 67,
-   "completed": 255,
-   "actual_pct": 68,
-   "weight_pct": 67.35,
-   "department": "OPS"
-  },
-  {
-   "order": 2,
-   "acc_actual_pct": 40,
-   "plan_pct": 29.6,
-   "month": "2026-10",
-   "total_activities": 131,
-   "acc_plan_pct": 30,
-   "completed": 33,
-   "actual_pct": 40.4,
-   "weight_pct": 17.76,
-   "department": "DEV"
-  },
-  {
-   "order": 3,
-   "acc_actual_pct": 91,
-   "plan_pct": 85.3,
-   "month": "2026-10",
-   "total_activities": 64,
-   "acc_plan_pct": 85,
-   "completed": 58,
-   "actual_pct": 90.5,
-   "weight_pct": 8.67,
-   "department": "HSE"
-  },
-  {
-   "order": 4,
-   "acc_actual_pct": 95,
-   "plan_pct": 97.8,
-   "month": "2026-10",
-   "total_activities": 18,
-   "acc_plan_pct": 98,
-   "completed": 16,
-   "actual_pct": 95,
-   "weight_pct": 2.45,
-   "department": "DCD"
-  },
-  {
-   "order": 5,
-   "acc_actual_pct": 81,
-   "plan_pct": 64.7,
-   "month": "2026-10",
-   "total_activities": 14,
-   "acc_plan_pct": 65,
-   "completed": 6,
-   "actual_pct": 81,
-   "weight_pct": 1.36,
-   "department": "SSF"
-  },
-  {
-   "order": 6,
-   "acc_actual_pct": 75,
-   "plan_pct": 66.7,
-   "month": "2026-10",
-   "total_activities": 6,
-   "acc_plan_pct": 67,
-   "completed": 2,
-   "actual_pct": 75,
-   "weight_pct": 0.82,
-   "department": "SCM"
-  },
-  {
-   "order": 7,
-   "acc_actual_pct": 71,
-   "plan_pct": 71,
-   "month": "2026-10",
-   "total_activities": 2,
-   "acc_plan_pct": 71,
-   "completed": 0,
-   "actual_pct": 71,
-   "weight_pct": 0.36,
-   "department": "DTD"
-  },
-  {
-   "order": 8,
-   "acc_actual_pct": 97,
-   "plan_pct": 87,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 87,
-   "completed": 2,
-   "actual_pct": 96.7,
-   "weight_pct": 0.41,
-   "department": "EPD"
-  },
-  {
-   "order": 9,
-   "acc_actual_pct": 100,
-   "plan_pct": 100,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 100,
-   "completed": 3,
-   "actual_pct": 100,
-   "weight_pct": 0.41,
-   "department": "HRA"
-  },
-  {
-   "order": 10,
-   "acc_actual_pct": 83,
-   "plan_pct": 82,
-   "month": "2026-10",
-   "total_activities": 3,
-   "acc_plan_pct": 82,
-   "completed": 1,
-   "actual_pct": 82.7,
-   "weight_pct": 0.41,
-   "department": "LCD"
-  },
-  {
-   "order": 99,
-   "acc_actual_pct": 68.5,
-   "plan_pct": 63,
-   "month": "2026-10",
-   "total_activities": 707,
-   "acc_plan_pct": 62.8,
-   "completed": 376,
-   "actual_pct": 66.3,
-   "weight_pct": 100,
-   "department": "TOTAL"
-  }
- ],
  "tender_schedule": [
   {
    "planned_date": "2026-12-16",
@@ -6376,6 +6242,140 @@
    "source_doc": "PQPOC.2026.18601",
    "package": "Supply vessel, FCB, security boat",
    "activity": "Commercial Evaluation"
+  }
+ ],
+ "orr_departments": [
+  {
+   "order": 1,
+   "acc_actual_pct": 71,
+   "plan_pct": 67,
+   "month": "2026-10",
+   "total_activities": 463,
+   "acc_plan_pct": 67,
+   "completed": 255,
+   "actual_pct": 68,
+   "weight_pct": 67.35,
+   "department": "OPS"
+  },
+  {
+   "order": 2,
+   "acc_actual_pct": 40,
+   "plan_pct": 29.6,
+   "month": "2026-10",
+   "total_activities": 131,
+   "acc_plan_pct": 30,
+   "completed": 33,
+   "actual_pct": 40.4,
+   "weight_pct": 17.76,
+   "department": "DEV"
+  },
+  {
+   "order": 3,
+   "acc_actual_pct": 91,
+   "plan_pct": 85.3,
+   "month": "2026-10",
+   "total_activities": 64,
+   "acc_plan_pct": 85,
+   "completed": 58,
+   "actual_pct": 90.5,
+   "weight_pct": 8.67,
+   "department": "HSE"
+  },
+  {
+   "order": 4,
+   "acc_actual_pct": 95,
+   "plan_pct": 97.8,
+   "month": "2026-10",
+   "total_activities": 18,
+   "acc_plan_pct": 98,
+   "completed": 16,
+   "actual_pct": 95,
+   "weight_pct": 2.45,
+   "department": "DCD"
+  },
+  {
+   "order": 5,
+   "acc_actual_pct": 81,
+   "plan_pct": 64.7,
+   "month": "2026-10",
+   "total_activities": 14,
+   "acc_plan_pct": 65,
+   "completed": 6,
+   "actual_pct": 81,
+   "weight_pct": 1.36,
+   "department": "SSF"
+  },
+  {
+   "order": 6,
+   "acc_actual_pct": 75,
+   "plan_pct": 66.7,
+   "month": "2026-10",
+   "total_activities": 6,
+   "acc_plan_pct": 67,
+   "completed": 2,
+   "actual_pct": 75,
+   "weight_pct": 0.82,
+   "department": "SCM"
+  },
+  {
+   "order": 7,
+   "acc_actual_pct": 71,
+   "plan_pct": 71,
+   "month": "2026-10",
+   "total_activities": 2,
+   "acc_plan_pct": 71,
+   "completed": 0,
+   "actual_pct": 71,
+   "weight_pct": 0.36,
+   "department": "DTD"
+  },
+  {
+   "order": 8,
+   "acc_actual_pct": 97,
+   "plan_pct": 87,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 87,
+   "completed": 2,
+   "actual_pct": 96.7,
+   "weight_pct": 0.41,
+   "department": "EPD"
+  },
+  {
+   "order": 9,
+   "acc_actual_pct": 100,
+   "plan_pct": 100,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 100,
+   "completed": 3,
+   "actual_pct": 100,
+   "weight_pct": 0.41,
+   "department": "HRA"
+  },
+  {
+   "order": 10,
+   "acc_actual_pct": 83,
+   "plan_pct": 82,
+   "month": "2026-10",
+   "total_activities": 3,
+   "acc_plan_pct": 82,
+   "completed": 1,
+   "actual_pct": 82.7,
+   "weight_pct": 0.41,
+   "department": "LCD"
+  },
+  {
+   "order": 99,
+   "acc_actual_pct": 68.5,
+   "plan_pct": 63,
+   "month": "2026-10",
+   "total_activities": 707,
+   "acc_plan_pct": 62.8,
+   "completed": 376,
+   "actual_pct": 66.3,
+   "weight_pct": 100,
+   "department": "TOTAL"
   }
  ],
  "orr_team_plan": [
@@ -6866,294 +6866,6 @@
    "team": "Production OPS"
   }
  ],
- "orr_risks": [
-  {
-   "resource": 2,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 241,
-   "interface": 2,
-   "new_activity_name": "Intergrated Plan",
-   "vendor": 1,
-   "activity": "OPS master schedule"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 332,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Operations Excellence Dashboard Updating Procedure"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
-   "avg_score": 1.6,
-   "scope": 1,
-   "contract": 1,
-   "item": 458,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 3,
-   "activity": "Identify spares based on 2 year operations spares from Project and recommend by OPS"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 481,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Vendor training & roll out"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 2,
-   "contract": 1,
-   "item": 491,
-   "interface": 2,
-   "new_activity_name": "Develop training system (HRIS)",
-   "vendor": 1,
-   "activity": "Training delivery"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": "Expedite POS to recruit personnel",
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 495,
-   "interface": 2,
-   "new_activity_name": "Recruitment offshore outsource manpower",
-   "vendor": 2,
-   "activity": "Review manpower contract and evaluate the performance"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 506,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Contractors Performance Review Meeting (Production, HSE, OPEX, and other milestone,...)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 511,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Incident reporting follow Incident investigation procedure (Incident Reporting and Investigation Procedure)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 515,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Internal and external audit program (PTW, IC, overside work, ..audit, Aviation fuel audit, ISO14001 audit,.....)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 522,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Implement preservation maintenance programme"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 524,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Develop Logistic Plan for commissioning Team (transfers to and from offshore)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
-   "avg_score": 1.6,
-   "scope": 1,
-   "contract": 1,
-   "item": 547,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 3,
-   "activity": "Additional Operating Spares to be purchased beyond Development purchased 2YOS"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 549,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "What monitoring equipment does Rig have and Safety Equipment"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 576,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "IT equipment"
-  },
-  {
-   "resource": 1,
-   "risk_status": "YELLOW",
-   "action_plan": "Study / lesson learnt from Thailand Field. Contact Potetial Vendor/Supplier",
-   "avg_score": 2,
-   "scope": 4,
-   "contract": 1,
-   "item": 582,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 2,
-   "activity": "Provision of chemical pigging services for pipeline"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 2,
-   "contract": 1,
-   "item": 610,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Provision of special PPE"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 631,
-   "interface": 2,
-   "new_activity_name": "Provision of Offshore Catering Services",
-   "vendor": 2,
-   "activity": "Catering contract Food/Drinking water/Fresh Water/cooking utensa…"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 632,
-   "interface": 2,
-   "new_activity_name": "Provision of Medical Services contract",
-   "vendor": 2,
-   "activity": "Provision of Offshore Medical Services"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.4,
-   "scope": 1,
-   "contract": 1,
-   "item": 649,
-   "interface": 2,
-   "new_activity_name": "2027+4 WPB",
-   "vendor": 2,
-   "activity": "Operations WP&B"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 651,
-   "interface": 2,
-   "new_activity_name": "Operations Coordination Procedure",
-   "vendor": 1,
-   "activity": "TOSA(Coordination procedure)"
-  },
-  {
-   "resource": null,
-   "risk_status": null,
-   "action_plan": null,
-   "avg_score": null,
-   "scope": null,
-   "contract": null,
-   "item": 681,
-   "interface": null,
-   "new_activity_name": null,
-   "vendor": null,
-   "activity": "Recruitment & Training  Coordination (base on training matrix)"
-  },
-  {
-   "resource": 1,
-   "risk_status": "GREEN",
-   "action_plan": null,
-   "avg_score": 1.2,
-   "scope": 1,
-   "contract": 1,
-   "item": 682,
-   "interface": 2,
-   "new_activity_name": null,
-   "vendor": 1,
-   "activity": "Commercial Part of OPS Contracts(refer to Element 20)"
-  }
- ],
  "contract_packages": [
   {
    "loa_required": null,
@@ -7544,6 +7256,294 @@
    "ros_required": "2027-06-01",
    "status": null,
    "package": "CMMS Replicator <Offshore Facility> (CMMS.REPA)"
+  }
+ ],
+ "orr_risks": [
+  {
+   "resource": 2,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 241,
+   "interface": 2,
+   "new_activity_name": "Intergrated Plan",
+   "vendor": 1,
+   "activity": "OPS master schedule"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 332,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Operations Excellence Dashboard Updating Procedure"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
+   "avg_score": 1.6,
+   "scope": 1,
+   "contract": 1,
+   "item": 458,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 3,
+   "activity": "Identify spares based on 2 year operations spares from Project and recommend by OPS"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 481,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Vendor training & roll out"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 2,
+   "contract": 1,
+   "item": 491,
+   "interface": 2,
+   "new_activity_name": "Develop training system (HRIS)",
+   "vendor": 1,
+   "activity": "Training delivery"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": "Expedite POS to recruit personnel",
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 495,
+   "interface": 2,
+   "new_activity_name": "Recruitment offshore outsource manpower",
+   "vendor": 2,
+   "activity": "Review manpower contract and evaluate the performance"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 506,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Contractors Performance Review Meeting (Production, HSE, OPEX, and other milestone,...)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 511,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Incident reporting follow Incident investigation procedure (Incident Reporting and Investigation Procedure)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 515,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Internal and external audit program (PTW, IC, overside work, ..audit, Aviation fuel audit, ISO14001 audit,.....)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 522,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Implement preservation maintenance programme"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 524,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Develop Logistic Plan for commissioning Team (transfers to and from offshore)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Coordinate with DEV to expedite Vendor feedback and confirmation",
+   "avg_score": 1.6,
+   "scope": 1,
+   "contract": 1,
+   "item": 547,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 3,
+   "activity": "Additional Operating Spares to be purchased beyond Development purchased 2YOS"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 549,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "What monitoring equipment does Rig have and Safety Equipment"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 576,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "IT equipment"
+  },
+  {
+   "resource": 1,
+   "risk_status": "YELLOW",
+   "action_plan": "Study / lesson learnt from Thailand Field. Contact Potetial Vendor/Supplier",
+   "avg_score": 2,
+   "scope": 4,
+   "contract": 1,
+   "item": 582,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 2,
+   "activity": "Provision of chemical pigging services for pipeline"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 2,
+   "contract": 1,
+   "item": 610,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Provision of special PPE"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 631,
+   "interface": 2,
+   "new_activity_name": "Provision of Offshore Catering Services",
+   "vendor": 2,
+   "activity": "Catering contract Food/Drinking water/Fresh Water/cooking utensa…"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 632,
+   "interface": 2,
+   "new_activity_name": "Provision of Medical Services contract",
+   "vendor": 2,
+   "activity": "Provision of Offshore Medical Services"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.4,
+   "scope": 1,
+   "contract": 1,
+   "item": 649,
+   "interface": 2,
+   "new_activity_name": "2027+4 WPB",
+   "vendor": 2,
+   "activity": "Operations WP&B"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 651,
+   "interface": 2,
+   "new_activity_name": "Operations Coordination Procedure",
+   "vendor": 1,
+   "activity": "TOSA(Coordination procedure)"
+  },
+  {
+   "resource": null,
+   "risk_status": null,
+   "action_plan": null,
+   "avg_score": null,
+   "scope": null,
+   "contract": null,
+   "item": 681,
+   "interface": null,
+   "new_activity_name": null,
+   "vendor": null,
+   "activity": "Recruitment & Training  Coordination (base on training matrix)"
+  },
+  {
+   "resource": 1,
+   "risk_status": "GREEN",
+   "action_plan": null,
+   "avg_score": 1.2,
+   "scope": 1,
+   "contract": 1,
+   "item": 682,
+   "interface": 2,
+   "new_activity_name": null,
+   "vendor": 1,
+   "activity": "Commercial Part of OPS Contracts(refer to Element 20)"
   }
  ],
  "manpower_groups": [
@@ -8312,12 +8312,12 @@
    "plan": 42,
    "month": "2026-12",
    "order": 2,
-   "actual": 41,
+   "actual": 42,
    "key": "CPP 2026-12"
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 43,
    "month": "2027-01",
    "order": 2,
    "actual": null,
@@ -8325,7 +8325,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 43,
    "month": "2027-02",
    "order": 2,
    "actual": null,
@@ -8333,7 +8333,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 43,
    "month": "2027-03",
    "order": 2,
    "actual": null,
@@ -8341,7 +8341,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 43,
    "month": "2027-04",
    "order": 2,
    "actual": null,
@@ -8349,7 +8349,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 43,
    "month": "2027-05",
    "order": 2,
    "actual": null,
@@ -8357,7 +8357,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 43,
    "month": "2027-06",
    "order": 2,
    "actual": null,
@@ -8365,7 +8365,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2027-07",
    "order": 2,
    "actual": null,
@@ -8373,7 +8373,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2027-08",
    "order": 2,
    "actual": null,
@@ -8381,7 +8381,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2027-09",
    "order": 2,
    "actual": null,
@@ -8389,7 +8389,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2027-10",
    "order": 2,
    "actual": null,
@@ -8397,7 +8397,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2027-11",
    "order": 2,
    "actual": null,
@@ -8405,7 +8405,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2027-12",
    "order": 2,
    "actual": null,
@@ -8413,7 +8413,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-01",
    "order": 2,
    "actual": null,
@@ -8421,7 +8421,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-02",
    "order": 2,
    "actual": null,
@@ -8429,7 +8429,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-03",
    "order": 2,
    "actual": null,
@@ -8437,7 +8437,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-04",
    "order": 2,
    "actual": null,
@@ -8445,7 +8445,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-05",
    "order": 2,
    "actual": null,
@@ -8453,7 +8453,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-06",
    "order": 2,
    "actual": null,
@@ -8461,7 +8461,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-07",
    "order": 2,
    "actual": null,
@@ -8469,7 +8469,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-08",
    "order": 2,
    "actual": null,
@@ -8477,7 +8477,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-09",
    "order": 2,
    "actual": null,
@@ -8485,7 +8485,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-10",
    "order": 2,
    "actual": null,
@@ -8493,7 +8493,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-11",
    "order": 2,
    "actual": null,
@@ -8501,7 +8501,7 @@
   },
   {
    "group": "CPP",
-   "plan": 42,
+   "plan": 44,
    "month": "2028-12",
    "order": 2,
    "actual": null,
@@ -9948,53 +9948,6 @@
    "key": "Services Contract 2028-12"
   }
  ],
- "edms_reports": [
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 67.9,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-14",
-   "period_from": "2026-11-09",
-   "doc_no": "EDMS-WR-TT-PQPOC-008"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 73.7,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-21",
-   "period_from": "2026-11-16",
-   "doc_no": "EDMS-WR-TT-PQPOC-009"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 74.4,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-27",
-   "period_from": "2026-11-23",
-   "doc_no": "EDMS-WR-TT-PQPOC-010"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 76,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-12-04",
-   "period_from": "2026-11-30",
-   "doc_no": "EDMS-WR-TT-PQPOC-011"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 81.4,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-12-11",
-   "period_from": "2026-12-07",
-   "doc_no": "EDMS-WR-TT-PQPOC-012"
-  }
- ],
  "edms_activities": [
   {
    "group": "Licensing, Infrastructure Setup",
@@ -10295,6 +10248,53 @@
    "report": "EDMS-WR-TT-PQPOC-012",
    "note": "Schedule: 28 Dec 2026 – 08 Jan 2027",
    "activity": "Conduct end-user training."
+  }
+ ],
+ "edms_reports": [
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 67.9,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-14",
+   "period_from": "2026-11-09",
+   "doc_no": "EDMS-WR-TT-PQPOC-008"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 73.7,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-21",
+   "period_from": "2026-11-16",
+   "doc_no": "EDMS-WR-TT-PQPOC-009"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 74.4,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-27",
+   "period_from": "2026-11-23",
+   "doc_no": "EDMS-WR-TT-PQPOC-010"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 76,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-12-04",
+   "period_from": "2026-11-30",
+   "doc_no": "EDMS-WR-TT-PQPOC-011"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 81.4,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-12-11",
+   "period_from": "2026-12-07",
+   "doc_no": "EDMS-WR-TT-PQPOC-012"
   }
  ],
  "edms_schedule": [
@@ -13950,6 +13950,6 @@
    "classification": "Internal"
   }
  ],
- "_updated_at": "2026-12-16T08:53:00.000Z",
+ "_updated_at": "2026-12-17T01:16:00.000Z",
  "_source": "notion"
 }
