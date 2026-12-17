@@ -91,6 +91,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
   - Ngày 16/12/2026 người dùng gửi bản mới (cùng tên file), đã nhập: CPP Plan 42 từ tháng 10/2026 (Offshore Plan 88, Grand Total Plan 123); Onshore thực tế tháng 11 và 12 là 33; CPP thực tế tháng 11 là 41. Offshore, Total, WHP, OOSS, Services thực tế tháng 11–12 trong file để trống nên giữ trống. Bản mới có thêm sheet "Claude Log" (không đổi số liệu).
   - Ngày 16/12/2026 người dùng gửi ảnh chụp sheet Ramp Up Chart_02 (bản trên máy người dùng, mới hơn bản trên Drive), đã nhập thực tế tháng 11 và 12/2026: CPP 41/41, WHP 8/8, OOSS 16/16, Services 0/0, Offshore 47/47 (gõ tay, tổng các nhóm là 65), Grand Total 98/98. Toàn bộ năm 2026 trên dashboard đã đối chiếu khớp với ảnh.
   - Ngày 17/12/2026 người dùng gửi bản mới (cùng tên file, không còn sheet "Claude Log"). So với dashboard chỉ khác nhóm CPP: thực tế 12/2026 là 42 (Grand Total thực tế 99; Offshore thực tế vẫn gõ tay 47, tổng các nhóm là 66); CPP Plan 43 từ 01/2027 đến 06/2027 và 44 từ 07/2027 (Offshore Plan 99/99/119/131/131/131 rồi 132; Grand Total Plan 134/134/154/166/166/166 rồi 168). Services Contract 04/2027 vẫn 22. Đã nhập đủ trên Notion và tools/data.
+  - Offshore thực tế tháng 10–12/2026: người dùng chốt ngày 17/12/2026 **giữ số gõ tay 47** (không dùng tổng các nhóm 62/65/66). Grand Total thực tế vẫn lấy nguyên số trong file (94/98/99). Ghi chú trên dashboard nêu cả hai số vẫn giữ.
   - Drive: bản mới id `1R-w96PnhbRyZHwuYQr_HzWEGotIenbfM`; bản cũ `1JzyY3FJfXsy0xoxJpgS8c8bN0Vrm2NuS` kết nối không xoá được, người dùng tự xoá.
   - Tháng 04/2027, Services Contract (Plan): file ra 58 do ô AU320/AU321 sheet Staffing Actual_Plan chép nhầm công thức OOSS. Người dùng chốt **giữ 22** (Offshore Plan 130, Grand Total Plan 165). Không cập nhật theo file ở ô này. Bản 16/12/2026 của file đã ghi 22.
 - **Contracts**: từ 3 ảnh chụp (Overview 30 gói). PR = Purchase Requisition. Các bước: 1 CSP Preparation, 2 CSP Approval, 3 Bidding, 4 Evaluation, 5 TCEAR Approval, 6 Contract Signing. TCEAR thường hiểu là Technical & Commercial Evaluation and Award Recommendation, **chưa được xác nhận**; dashboard giữ nguyên chữ "TCEAR".
@@ -118,7 +119,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 
 - Đưa 4 việc EDMS đã qua hạn kế hoạch vào mục "Cần chú ý" trên Overview?
 - Số CBTA chính thức: cập nhật 98,5/84,5 hay tính theo module?
-- Manpower: Offshore tháng 10–12 là 47 (gõ tay trong file) hay tổng theo công thức (62 tháng 10; 65 tháng 11; 66 tháng 12 theo bản 17/12)? Onshore 32 hay 33? Outsource 9 hay 16? Số "thực tế" của các tháng tương lai?
+- Manpower: Onshore 32 hay 33? Outsource 9 hay 16? Số "thực tế" của các tháng tương lai?
 - ORR: bảng tổng nào là chính thức (hai bảng đang lệch nhau)? Các dòng Offshore và Production OPS chưa có số? Phạm vi bộ lọc ORR Checklist; nội dung đầy đủ dòng 631?
 - Q'TY của gói ITB là 2 hay 3? Ý nghĩa các màu trong Excel? Tên "EnI" hay "Enl"?
 - Dịch vụ y tế (Medical services) trong Logistics: có dùng gói Offshore Medical Services không?
