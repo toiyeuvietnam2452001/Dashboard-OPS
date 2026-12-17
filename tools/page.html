@@ -5569,7 +5569,9 @@ function metrics(src) {
     manpower: mp ? mp.total_actual : null, manpowerPlan: mp ? mp.total_plan : null,
     orr: orr ? orr.actual_pct : null, orrPlan: orr ? orr.plan_pct : null,
     cbta: avg(cb), mandatory: planned ? md.reduce((s, r) => s + (r.earned || 0), 0) / planned : null,
-    procedures: pr.length ? avg(pr.map((r) => r.completion_pct || 0)) / 100 : null,
+    // Offshore (Notion + file) and Onshore (PROC_ON) together, one value per procedure
+    procedures: pr.length ? avg([...pr.map((r) => r.completion_pct || 0), ...PROC_ON.map((r) => r[6])]) / 100 : null,
+    procOff: pr.length ? avg(pr.map((r) => r.completion_pct || 0)) / 100 : null, procOn: avg(PROC_ON.map((r) => r[6])) / 100,
     prLate: rows(src, 'pr_pipeline').filter((r) => r.status === 'Late').reduce((s, r) => s + (r.count || 0), 0),
   };
 }
@@ -5595,8 +5597,8 @@ function rag() {
       rule: L('Mandatory training: green ≥ 80%, amber ≥ 50%', 'Đào tạo bắt buộc: xanh ≥ 80%, vàng ≥ 50%'), tab: 'training' },
     'ORR Checklist': { s: lvl(orrGap, 0, -5), why: `<em>${p1(m.orr)}</em> ` + L('vs plan', 'so với KH') + ` ${p1(m.orrPlan)} (${ptsTxt(orrGap)})`,
       rule: L('Green on or ahead of plan, amber up to 5 pts behind', 'Xanh khi đạt hoặc vượt kế hoạch, vàng khi chậm tối đa 5 điểm'), tab: 'orr' },
-    'Procedures': { s: lvl(m.procedures, 0.95, 0.85), why: `<em>${pctTxt(m.procedures)}</em> ` + L('average completion', 'hoàn thành trung bình') + ` · ${procFix(rows('cur', 'procedures')).filter((r) => r.issued !== 'Yes').length} ` + L('not issued', 'chưa ban hành'),
-      rule: L('Average completion: green ≥ 95%, amber ≥ 85%', 'Hoàn thành trung bình: xanh ≥ 95%, vàng ≥ 85%'), tab: 'procedures' },
+    'Procedures': { s: lvl(m.procedures, 0.95, 0.85), why: `<em>${pctTxt(m.procedures)}</em> ` + L('average completion, Offshore and Onshore', 'hoàn thành trung bình, Offshore và Onshore') + ` (Offshore ${pctTxt(m.procOff)} · Onshore ${pctTxt(m.procOn)}) · ${procFix(rows('cur', 'procedures')).filter((r) => r.issued !== 'Yes').length + PROC_ON.filter((r) => r[6] < 100).length} ` + L('not yet complete', 'chưa hoàn thành'),
+      rule: L('Average completion of all Offshore and Onshore procedures: green ≥ 95%, amber ≥ 85%', 'Hoàn thành trung bình của toàn bộ quy trình Offshore và Onshore: xanh ≥ 95%, vàng ≥ 85%'), tab: 'procedures' },
     'Contracts & Procurement': { s: lvl(m.prLate, 0, 2, false), why: `<em>${m.prLate}</em> ` + L('PRs late', 'PR trễ hạn'),
       rule: L('Green no late PR, amber 1–2 late', 'Xanh khi không có PR trễ, vàng khi trễ 1–2'), tab: 'contracts' },
     'Permits & Licences': { s: expired ? 'r' : (soon || waiting) ? 'a' : permits.length ? 'g' : 'n',
@@ -5789,6 +5791,7 @@ function drawAttention() {
     if (due && due < R) add('r', L('Procedure overdue: ', 'Quy trình quá hạn: ') + `<b>${esc((r.category === 'HSE' ? 'HSE' : L('General operation', 'Vận hành chung')) + ' · ' + L('No. ', 'STT ') + String(r.id ?? '').replace(/^(HSE|GEN)-0*/, ''))}</b> ${esc(r.document)} (` + L('due ', 'hạn ') + `${esc(r.expected)}, ${r.completion_pct ?? 0}%)`, 'procedures');
     else if (!r.completion_pct) add('a', L('Procedure not started: ', 'Quy trình chưa bắt đầu: ') + `<b>${esc((r.category === 'HSE' ? 'HSE' : L('General operation', 'Vận hành chung')) + ' · ' + L('No. ', 'STT ') + String(r.id ?? '').replace(/^(HSE|GEN)-0*/, ''))}</b> ${esc(r.document)} (` + L('due ', 'hạn ') + `${esc(r.expected)})`, 'procedures');
   });
+  PROC_ON.filter((r) => r[6] < 100 && H.day(r[5]) < R).forEach((r) => add('r', L('Onshore procedure past estimated finish: ', 'Quy trình Onshore quá ngày dự kiến hoàn thành: ') + `<b>${esc(r[2] + ' · ' + L('Item ', 'Mục ') + r[0])}</b> ${esc(r[1])} (` + L('est. finish ', 'dự kiến ') + `${H.fmtDay(H.day(r[5]))}, ${r[6]}%)`, 'procedures'));
   rows('cur', 'permits').forEach((p) => {
     if (p.expiry_date && H.day(p.expiry_date) < R) add('r', L('Permit expired: ', 'Giấy phép đã hết hạn: ') + `<b>${esc(p.permit)}</b> (${H.fmtDay(H.day(p.expiry_date))})`, 'permits');
     else if (p.expiry_date && (H.day(p.expiry_date) - R) / DAY <= 180) add('a', L('Permit expires ', 'Giấy phép hết hạn ngày ') + `${H.fmtDay(H.day(p.expiry_date))}: <b>${esc(p.permit)}</b>`, 'permits');
