@@ -3835,6 +3835,8 @@ function appItems() {
   const ed = edmsLatest(); if (ed) items.push({ no: '9.9', item: 'EDMS Portal', edms: ed });
   return items.sort((a, b) => { const x = itemNo(a), y = itemNo(b); return (x[0] || 99) - (y[0] || 99) || (x[1] || 0) - (y[1] || 0); });
 }
+// Phase progress reported by the user (17 Dec 2026), not stored in Notion: item -> [% complete, phase]
+const APP_PROGRESS = { 'EAM/SAP': [100, 'Phase 2'], 'OMS': [85, 'Phase 1'] };
 function drawWorkstreams() {
   const box = document.getElementById('list-apps'), count = document.getElementById('app-count'), kpis = document.getElementById('app-kpis');
   const items = appItems();
@@ -3870,6 +3872,12 @@ function drawWorkstreams() {
       });
       card.append(cm);
     } else {
+      const ap = APP_PROGRESS[r.item];
+      if (ap) {
+        const cm = H.el('div', 'ops-cm'), row = H.el('div', 'ops-cm-r'), t = H.el('div', 't'), tr = H.el('div', 'ops-cm-track'), fill = H.el('i');
+        t.append(H.el('span', 'k', L(`${ap[1]} progress`, `Tiến độ ${ap[1].replace('Phase', 'giai đoạn')}`)), H.el('b', null, ap[0] + '%'));
+        fill.style.width = Math.min(100, ap[0]) + '%'; tr.append(fill); row.append(t, tr); cm.append(row); card.append(cm);
+      }
       card.append(H.el('p', null, r.status ? D(r.status) : L('No information yet', 'Chưa có thông tin')));
       if (/^aims$/i.test(r.item || '') && aimsRows()) {
         const go = H.el('a', 'ops-ed-go'); go.href = '#card-aims'; go.textContent = L('Project schedule ↓', 'Lịch dự án ↓');
