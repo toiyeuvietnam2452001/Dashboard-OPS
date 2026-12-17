@@ -344,8 +344,6 @@
   "Onshore procedures": "Quy trình Onshore",
   "Procedure lists": "Danh mục quy trình",
   "Offshore procedures": "Quy trình Offshore",
-  "Source: Offshore procedure file (Procedures Offshore). Open procedures are listed first, lowest % complete at the top.": "Nguồn: file quy trình Offshore (Procedures Offshore). Quy trình chưa ban hành xếp trước, % hoàn thành thấp nhất nằm trên cùng.",
-  "Source: ORR Checklist, items marked \"OPS Procedure\", grouped by OPS team; offshore items excluded. Actual is the highest monthly actual % recorded for each item.": "Nguồn: ORR Checklist, các mục đánh dấu \"OPS Procedure\", nhóm theo team OPS, không gồm mục offshore. Thực tế là % thực tế cao nhất trong các tháng của từng mục.",
   "Bar length is the average actual % of the team's procedures; the figure on the right is procedures at 100%. Click a team to show only its procedures.": "Độ dài thanh là % thực tế trung bình của các quy trình trong team; số bên phải là số quy trình đạt 100%. Bấm vào team để chỉ xem quy trình của team đó.",
   "Onshore procedure register": "Danh mục quy trình Onshore",
   "Search item, procedure, responsible…": "Tìm mục, quy trình, phụ trách…",
@@ -354,7 +352,8 @@
   "All OPS teams": "Tất cả team OPS",
   "Not complete": "Chưa hoàn thành",
   "Past estimated finish": "Quá ngày dự kiến hoàn thành",
-  "Complete (100%)": "Hoàn thành (100%)"
+  "Complete (100%)": "Hoàn thành (100%)",
+  "Overall, Offshore and Onshore": "Tổng hợp, Offshore và Onshore"
  },
  "data": {
   "Manpower": "Nhân sự",
