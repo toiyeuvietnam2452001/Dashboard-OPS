@@ -922,6 +922,34 @@
   .ops-cc-rep .per { text-align: left; flex-basis: 100%; padding-left: 44px; }
   .ops-cc-tl .lbl { font-size: 10px; }
 }
+/* Pressure vessel operation licences: record completeness matrix */
+.ops-pv { display: grid; gap: 16px; }
+.ops-pv .ops-tiles { margin: 0; }
+.ops-pv-mx { display: grid; grid-template-columns: minmax(11rem, 1.5fr) repeat(7, minmax(0, 1fr)); gap: 4px; font-size: 11.5px; }
+.ops-pv-mx .ch { font-size: 10.5px; color: var(--color-fg-muted); font-weight: 600; line-height: 1.2; padding: 0 2px 5px; align-self: end; text-align: center; }
+.ops-pv-mx .ch.l { text-align: left; }
+.ops-pv-mx .ch small { display: block; font-weight: 400; font-size: 10px; }
+.ops-pv-mx .eq { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; background: color-mix(in srgb, var(--color-bg) 55%, transparent); box-shadow: inset 0 0 0 1px var(--color-border-line); min-width: 0; }
+.ops-pv-mx .eq .n { flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--color-fg); background: color-mix(in srgb, var(--acc) 16%, transparent); font-variant-numeric: tabular-nums; }
+.ops-pv-mx .eq b { font-weight: 600; color: var(--color-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ops-pv-mx .eq span.f { margin-left: auto; font-size: 10.5px; color: var(--color-fg-muted); }
+.ops-pv-c { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 36px; padding: 4px; border-radius: 8px; font-size: 10.5px; line-height: 1.2; overflow-wrap: anywhere; color: var(--color-fg); }
+.ops-pv-c.ok { background: color-mix(in srgb, var(--color-ok) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ok) 40%, transparent); }
+.ops-pv-c.due { background: color-mix(in srgb, var(--color-warn) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-warn) 45%, transparent); }
+.ops-pv-c.bad { background: color-mix(in srgb, var(--color-bad) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-bad) 45%, transparent); }
+.ops-pv-c.ph { color: var(--color-fg-muted); background: color-mix(in srgb, var(--color-warn) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-warn) 45%, transparent); border: 0; outline: 1px dashed color-mix(in srgb, var(--color-warn) 60%, transparent); outline-offset: -3px; font-family: var(--font-mono, ui-monospace, Menlo, monospace); }
+.ops-pv-c.no { color: var(--color-fg-muted); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-fg-muted) 10%, transparent) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--pm-none); }
+.ops-pv-lg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-pv-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-pv-lg i { width: 14px; height: 11px; border-radius: 3px; display: inline-block; }
+.ops-pv-sec { font-size: 13px; font-weight: 650; color: var(--color-fg); margin: 0 0 8px; }
+.ops-pv-up { display: grid; gap: 6px; }
+.ops-pv-up .u { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 12px; padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--color-bg) 55%, transparent); box-shadow: inset 0 0 0 1px var(--color-border-line); }
+.ops-pv-up .u b { font-variant-numeric: tabular-nums; } .ops-pv-up .u span { color: var(--color-fg-muted); font-size: 11.5px; }
+.ops-pv-empty { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; font-size: 12.5px; color: var(--color-fg-muted); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-fg-muted) 6%, transparent) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1px var(--color-border-line); }
+.ops-pv-empty svg { width: 20px; height: 20px; flex: none; stroke: var(--color-fg-muted); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) { .ops-pv-scroll { overflow-x: auto; } .ops-pv-mx { min-width: 640px; } .ops-pv-mx .eq, .ops-pv-mx .ch.l { position: sticky; left: 0; z-index: 1; } .ops-pv-mx .eq { background: var(--color-bg); } .ops-pv-mx .ch.l { background: var(--color-bg); } }
+@media (max-width: 560px) { .ops-pv-mx { grid-template-columns: 9.5rem repeat(7, minmax(4.4rem, 1fr)); } .ops-pv-mx .eq span.f { display: none; } }
 @media (max-width: 860px) { .ops-pm-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .ops-pm-tr { grid-template-columns: minmax(0, 1fr) 3.6rem; row-gap: 5px; }
@@ -1617,6 +1645,10 @@
     <div class="ops-card ops-bcard" id="card-cc">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Construction certificates</span><span class="ops-banner-n" id="cc-n">—</span></h2>
       <div class="ops-cc" id="cc" data-source="construction_certs"></div>
+    </div>
+    <div class="ops-card ops-bcard" id="card-pv">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Pressure vessel operation licences</span><span class="ops-banner-n" id="pv-n">—</span></h2>
+      <div class="ops-pv" id="pv" data-source="pressure_vessels"></div>
     </div>
     <div class="ops-card ops-bcard" id="card-permits">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Offshore platform permit-license register list</span><span class="ops-banner-n" id="pm-count">—</span></h2>
@@ -4349,6 +4381,81 @@ function drawConstruction() {
   box.replaceChildren(...out);
 }
 
+
+// Pressure vessel operation licences (sheet Pre.Ves.Cert of the permit register): one row per vessel.
+// The matrix shows, per field, whether the register holds a value, a placeholder (e.g. XXXX) or nothing.
+// Date cells are coloured by the recorded date only: passed (red), within 180 days (amber), later (green).
+const PV_PH = /X{3,}/i;
+function drawPressureVessels() {
+  const box = document.getElementById('pv'), n = document.getElementById('pv-n');
+  if (dash.data('pressure_vessels').status === 'missing') { box.replaceChildren(H.el('p', 'ops-note', L('No information for this day', 'Chưa có thông tin cho ngày này'))); n.textContent = '—'; return; }
+  const rows = H.state('pressure_vessels', box);
+  if (!rows || !rows.length) { if (rows) box.replaceChildren(H.el('p', 'ops-note', L('No information yet', 'Chưa có thông tin'))); n.textContent = '—'; return; }
+  const R = H.REPORT_DATE, DAY = 864e5;
+  const real = (v) => v != null && String(v).trim() !== '' && !PV_PH.test(String(v));
+  const facs = [...new Set(rows.map((r) => r.facility).filter(Boolean))];
+  n.textContent = L(`${rows.length} vessels · ${facs.join(', ')}`, `${rows.length} bình · ${facs.join(', ')}`);
+  const cnt = (f) => rows.filter(f).length;
+  const nCert = cnt((r) => real(r.cert_no)), nPh = cnt((r) => r.cert_no && PV_PH.test(r.cert_no));
+  const nDates = cnt((r) => r.issue_date || r.expiry_date), nInsp = cnt((r) => r.next_external || r.next_internal);
+  const nIds = cnt((r) => real(r.register_no) && real(r.tag_no));
+  const tiles = H.el('div', 'ops-tiles');
+  tiles.append(
+    kpiTile(L('Vessels listed', 'Bình áp lực trong danh mục'), String(rows.length), L(`Facility: ${facs.join(', ')}`, `Công trình: ${facs.join(', ')}`)),
+    kpiTile(L('Register and tag no. recorded', 'Đã ghi số đăng ký và tag'), `${nIds} / ${rows.length}`, L('Values such as “XXXX” are placeholders', 'Giá trị dạng “XXXX” là chỗ trống chờ điền'), { frac: nIds / rows.length }),
+    kpiTile(L('Certificate no. recorded', 'Đã ghi số giấy chứng nhận'), `${nCert} / ${rows.length}`, nPh ? L(`${nPh} placeholder`, `${nPh} ô giữ chỗ`) : L('As recorded in the register', 'Theo danh mục'), { frac: nCert / rows.length }),
+    kpiTile(L('Issue or expiry date recorded', 'Đã ghi ngày cấp hoặc hết hạn'), `${nDates} / ${rows.length}`, L(`${nInsp} with an inspection due date`, `${nInsp} bình có hạn kiểm tra`), { frac: nDates / rows.length, cls: nDates ? '' : 'ops-warn' }));
+
+  const cols = [['register_no', L('Register no.', 'Số đăng ký'), 't'], ['tag_no', L('Tag no.', 'Số tag'), 't'], ['cert_no', L('Cert. no.', 'Số GCN'), 't'],
+    ['issue_date', L('Issued', 'Ngày cấp'), 'd0'], ['expiry_date', L('Expires', 'Hết hạn'), 'd'], ['next_external', L('Next external', 'Kiểm tra ngoài'), 'd'], ['next_internal', L('Next internal', 'Kiểm tra trong'), 'd']];
+  const mx = H.el('div', 'ops-pv-mx');
+  mx.append(H.el('div', 'ch l', L('Equipment', 'Thiết bị')));
+  cols.forEach(([, t, k]) => { const c = H.el('div', 'ch', t); if (k === 'd') c.append(H.el('small', null, L('due date', 'ngày đến hạn'))); mx.append(c); });
+  rows.forEach((r) => {
+    const eq = H.el('div', 'eq'); eq.append(H.el('span', 'n', String(r.seq ?? '')), H.el('b', null, r.equipment || '—'), H.el('span', 'f', r.facility || ''));
+    eq.title = [r.equipment, r.ref_doc_no, r.remark].filter(Boolean).join('\n'); mx.append(eq);
+    cols.forEach(([f, t, k]) => {
+      const v = r[f];
+      if (v == null || String(v).trim() === '') { const c = H.el('div', 'ops-pv-c no', '—'); c.title = `${t}: ${L('not recorded', 'chưa ghi')}`; mx.append(c); return; }
+      if (k === 't') { const c = H.el('div', 'ops-pv-c ' + (PV_PH.test(String(v)) ? 'ph' : 'ok'), String(v)); c.title = PV_PH.test(String(v)) ? L('Placeholder in the register', 'Giá trị giữ chỗ trong danh mục') : t; mx.append(c); return; }
+      const d = H.day(v), cls = k === 'd0' ? 'ok' : d < R ? 'bad' : (d - R) / DAY <= 180 ? 'due' : 'ok';
+      mx.append(H.el('div', 'ops-pv-c ' + cls, H.fmtDay(d)));
+    });
+  });
+  const sc = H.el('div', 'ops-pv-scroll'); sc.append(mx);
+  const lg = H.el('div', 'ops-pv-lg');
+  [['background:color-mix(in srgb, var(--color-ok) 30%, transparent)', L('Recorded', 'Đã ghi')],
+    ['outline:1px dashed var(--color-warn);outline-offset:-2px;background:color-mix(in srgb, var(--color-warn) 10%, transparent)', L('Placeholder (e.g. XXXX)', 'Giữ chỗ (ví dụ XXXX)')],
+    ['background:repeating-linear-gradient(135deg, var(--pm-none) 0 3px, transparent 3px 6px)', L('Not recorded', 'Chưa ghi')],
+    ['background:color-mix(in srgb, var(--color-warn) 40%, transparent)', L('Due within 180 days', 'Đến hạn trong 180 ngày')],
+    ['background:color-mix(in srgb, var(--color-bad) 40%, transparent)', L('Date passed', 'Đã qua ngày')]]
+    .forEach(([css, t]) => { const sp = H.el('span'), i = H.el('i'); i.setAttribute('style', css); sp.append(i, t); lg.append(sp); });
+
+  // Upcoming dates (expiry and inspections), nearest first
+  const up = rows.flatMap((r) => [['expiry_date', L('Expiry', 'Hết hạn')], ['next_external', L('External inspection', 'Kiểm tra ngoài')], ['next_internal', L('Internal inspection', 'Kiểm tra trong')], ['renewal_date', L('Renewal lead time', 'Hạn chuẩn bị gia hạn')]]
+    .filter(([f]) => r[f]).map(([f, t]) => ({ r, t, d: H.day(r[f]) }))).sort((a, b) => a.d - b.d);
+  const upBox = H.el('div');
+  upBox.append(H.el('h3', 'ops-pv-sec', L('Upcoming expiry and inspection dates', 'Các mốc hết hạn và kiểm tra sắp tới')));
+  if (!up.length) {
+    const e = H.el('div', 'ops-pv-empty');
+    e.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+    e.append(L('No issue, expiry or inspection dates have been recorded in the register yet. They will appear here, nearest first, once entered.', 'Danh mục chưa ghi ngày cấp, hết hạn hay kiểm tra. Khi được nhập, các mốc sẽ hiển thị tại đây theo thứ tự gần nhất.'));
+    upBox.append(e);
+  } else {
+    const ul = H.el('div', 'ops-pv-up');
+    up.slice(0, 8).forEach((x) => { const u = H.el('div', 'u'); u.append(H.el('b', null, H.fmtDay(x.d)), H.el('span', null, `${x.r.seq}. ${x.r.equipment} · ${x.t}`), H.el('span', null, pmIn(x.d, R))); ul.append(u); });
+    upBox.append(ul);
+  }
+  const notes = [];
+  const dup = d3.groups(rows, (r) => r.equipment).filter(([, rs]) => rs.length > 1);
+  dup.forEach(([e, rs]) => notes.push(L(`“${e}” is listed ${rs.length === 2 ? 'twice' : rs.length + ' times'} (No. ${rs.map((r) => r.seq).join(' and ')}), as in the register.`, `“${e}” xuất hiện ${rs.length} lần (STT ${rs.map((r) => r.seq).join(' và ')}), giữ đúng như danh mục.`)));
+  const refs = d3.groups(rows.filter((r) => r.ref_doc_no), (r) => r.ref_doc_no);
+  refs.forEach(([t, rs]) => notes.push(L(`Ref. document number, No. ${rs[0].seq}–${rs[rs.length - 1].seq}: “${t}”.`, `Cột Ref. Document Number, STT ${rs[0].seq}–${rs[rs.length - 1].seq}: “${t}”.`)));
+  const out = [tiles, sc, lg, upBox];
+  out.push(H.el('p', 'ops-note', [L('Sheet “Pre.Ves.Cert” of the Offshore Platform Permit Register; detail of the register item “Pressure Vessel Certification” (Asset integrity team).', 'Sheet “Pre.Ves.Cert” của Offshore Platform Permit Register; chi tiết cho hạng mục “Pressure Vessel Certification” (Asset integrity team).'), ...notes].join(' ')));
+  box.replaceChildren(...out);
+}
+
 // Pre-commissioning plan as a Gantt chart. A bar's state comes from its dates only.
 function drawGantt() {
   const box = document.getElementById('gantt'), sum = document.getElementById('precom-sum'), n = document.getElementById('precom-n');
@@ -4414,7 +4521,7 @@ function draw() {
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
   if (currentPage === 'training') { drawTrnKpis(); drawCbtaUpdate(); drawMandatory(); drawVendor(); drawCbta(); drawCbtaModules(); }
   if (currentPage === 'apps') drawWorkstreams();
-  if (currentPage === 'permits') { drawPermits(); drawConstruction(); }
+  if (currentPage === 'permits') { drawPermits(); drawConstruction(); drawPressureVessels(); }
   if (currentPage === 'procedures') drawProcedures();
   if (currentPage === 'logistics') { drawServices(); drawTender(); }
   if (currentPage === 'contracts') { drawContracts(); drawPr(); drawPackages(); }
@@ -4901,7 +5008,7 @@ const AREAS = [ // [table, area title EN, VI, tab]
   ['pr_pipeline', 'PRs in progress', 'PR đang xử lý', 'contracts'], ['packages_no_pr', 'Packages without PR', 'Gói chưa có PR', 'contracts'], ['cmms', 'CMMS', 'CMMS', 'apps'],
   ['edms_reports', 'EDMS Portal weekly reports', 'Báo cáo tuần EDMS Portal', 'apps'], ['edms_schedule', 'EDMS Portal schedule', 'Lịch dự án EDMS Portal', 'apps'], ['edms_activities', 'EDMS Portal weekly activities', 'Hoạt động tuần EDMS Portal', 'apps'], ['aims_schedule', 'AIMS project schedule', 'Lịch dự án AIMS', 'apps'],
   ['workstreams', 'Workstreams', 'Trạng thái công việc', 'apps'], ['permits', 'Permits', 'Giấy phép', 'permits'], ['tender_schedule', 'Tender schedule', 'Tiến độ đấu thầu', 'logistics'],
-  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['preservation_failures', 'Preservation failures', 'Preservation failures', 'startup'], ['construction_certs', 'Construction certificates', 'Chứng nhận thi công', 'permits'], ['construction_cert_notes', 'Construction certificate conditions', 'Điều kiện chứng nhận thi công', 'permits'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
+  ['precom_plan', 'Pre-commissioning', 'Pre-com', 'startup'], ['preservation_failures', 'Preservation failures', 'Preservation failures', 'startup'], ['construction_certs', 'Construction certificates', 'Chứng nhận thi công', 'permits'], ['construction_cert_notes', 'Construction certificate conditions', 'Điều kiện chứng nhận thi công', 'permits'], ['pressure_vessels', 'Pressure vessel operation licences', 'Giấy phép vận hành bình áp lực', 'permits'], ['startup_sequence', 'Start-up sequence', 'Trình tự khởi động', 'startup'],
 ];
 const KEYS = {
   manpower: ['month'], orr_curve: ['month'], startup_sequence: ['step'], procedures: ['id'], orr_elements: ['code'], orr_groups: ['group'],
@@ -4909,7 +5016,7 @@ const KEYS = {
   precom_plan: ['activity'], cbta: ['platform', 'team'], mandatory: ['team'], staffing: ['group'], manpower_groups: ['group', 'month'], cmms: ['package'],
   workstreams: ['area', 'item'], permits: ['team', 'permit', 'facility', 'description'], tender_schedule: ['package', 'no'], readiness: ['area'], milestones: ['milestone'],
   hse_matrix: ['course'], cbta_modules: ['platform', 'team', 'no'], orr_team_plan: ['team', 'month'], orr_departments: ['department', 'month'], orr_risks: ['item'], contract_packages: ['package'],
-  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'], construction_certs: ['doc_no'], construction_cert_notes: ['ref'],
+  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'], construction_certs: ['doc_no'], construction_cert_notes: ['ref'], pressure_vessels: ['seq'],
 };
 const FIELDS = {
   raised: ['Raised', 'Đã raise'], closed: ['Closed', 'Đã đóng'], total_plan: ['Total plan', 'KH tổng'], total_actual: ['Total actual', 'TT tổng'], onshore_plan: ['Onshore plan', 'KH trên bờ'], onshore_actual: ['Onshore actual', 'TT trên bờ'],
@@ -4946,7 +5053,7 @@ const rowLabel = {
   orr_departments: (r) => `${r.department}${r.month ? ' · ' + H.fmtMonth(H.month(r.month)) : ''}`,
   orr_risks: (r) => `${r.item}. ${r.activity || ''}`,
   contract_packages: (r) => `${r.package} · ${r.current_status || ''}`,
-  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`, preservation_failures: (r) => `${r.platform} · trip ${r.trip}`, construction_certs: (r) => r.doc_no, construction_cert_notes: (r) => `${r.ref} ${r.topic}`,
+  edms_reports: (r) => `${r.doc_no} · ${r.overall_pct}%`, edms_schedule: (r) => `${r.no} ${r.task}`, edms_activities: (r) => r.activity, aims_schedule: (r) => `${r.task_id} ${r.task}`, preservation_failures: (r) => `${r.platform} · trip ${r.trip}`, construction_certs: (r) => r.doc_no, construction_cert_notes: (r) => `${r.ref} ${r.topic}`, pressure_vessels: (r) => `${r.seq} ${r.equipment}`,
 };
 const label = (t, r) => (rowLabel[t] ? rowLabel[t](r) : String(r[KEYS[t][0]] ?? '—'));
 const fieldName = (f) => (FIELDS[f] ? L(FIELDS[f][0], FIELDS[f][1]) : f);
