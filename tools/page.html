@@ -2143,122 +2143,89 @@
   .ops .ops-pcl-r .tl .ln { flex-direction: column; gap: 2px; align-items: flex-start; }
   .ops .ops-pcl-r .pg .ok { align-self: flex-start; }
 }
-/* Certificates & licenses: Campaign 1 milestone and deliverable matrix (18/12/2026) */
-.ops-iv-sum .pns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.ops-iv-sum .pn { border: 1px solid var(--color-border-line); border-radius: 14px; padding: 12px 16px 8px; background: color-mix(in srgb, var(--color-panel) 60%, transparent); }
-.ops-iv-sum .hd, .ops-iv-sum .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, 9rem) minmax(6rem, 9rem); gap: 14px; align-items: center; }
-.ops-iv-sum .hd { padding-bottom: 8px; border-bottom: 1px solid var(--color-border-line); }
-.ops-iv-sum .hd b { font-size: 13px; color: var(--acc); }
-.ops-iv-sum .hd .k { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
-.ops-iv-sum .r { padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); }
-.ops-iv-sum .hd + .r { border-top: 0; }
-.ops-iv-sum .nm { font-size: 13px; line-height: 1.35; color: var(--color-fg); }
-.ops-iv-sum .r.tot .nm { font-weight: 700; letter-spacing: .04em; }
-.ops-iv-sum .c { position: relative; display: flex; align-items: center; gap: 8px; height: 22px; }
-.ops-iv-sum .c i { display: block; height: 8px; width: var(--w); min-width: 3px; border-radius: 999px; background: var(--s1); }
-.ops-iv-sum .c.o i { background: var(--s2); }
-.ops-iv-sum .c b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ops-iv-sum .r.tot .c b { font-size: 18px; }
-.ops-iv-sum .r.tot .c i { opacity: .55; }
-.ops-iv-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--color-fg-muted); margin: 2px 0 12px; }
-.ops-iv-leg span { display: inline-flex; align-items: center; gap: 6px; }
-.ops-iv-leg i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
-.ops-iv-leg .pst i { background: none; border: 2px solid var(--color-bad); border-radius: 50%; width: 8px; height: 8px; }
-.ops-iv-mx .g { display: flex; flex-direction: column; }
-.ops-iv-mx .u { display: grid; grid-template-columns: minmax(13rem, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; padding: 8px 4px; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 70%, transparent); }
-.ops-iv-mx .u.hd { border-top: 0; padding-bottom: 6px; position: sticky; top: calc(var(--stick-top, 0px) + 6px); z-index: 2; background: var(--color-panel); box-shadow: 0 -6px 0 var(--color-panel); }
-.ops-iv-mx .u.hd span { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
-.ops-iv-mx .u.hd .st { text-align: center; }
-.ops-iv-mx .u:not(.hd):hover { background: color-mix(in srgb, var(--acc) 5%, transparent); border-radius: 10px; }
-.ops-iv-mx .pt { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 2px; padding: 0 4px 6px; border-bottom: 2px solid var(--acc-line, var(--color-border-line)); }
-.ops-iv-mx .pt b { font-size: 14px; color: var(--acc); letter-spacing: .02em; }
-.ops-iv-mx .pt span { font-size: 12px; color: var(--color-fg-muted); }
-.ops-iv-mx .nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; justify-content: center; }
-.ops-iv-mx .nm .id { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11px; color: var(--color-fg-muted); }
-.ops-iv-mx .nm b { font-size: 13.5px; font-weight: 650; line-height: 1.3; color: var(--color-fg); }
-.ops-iv-mx .nm small { font-size: 11px; color: var(--acc); font-weight: 600; }
-.ops-iv-mx .cl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 8px 6px; border-radius: 12px; background: color-mix(in srgb, var(--color-fg) 3.5%, transparent); }
-.ops-iv-mx .cl.na { background: none; }
-.ops-iv-mx .cl > .na { color: var(--color-fg-muted); opacity: .6; }
-.ops-iv-mx .mks { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-.ops-iv-mx .mk, .ops-iv-mx .ps .mk { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 6px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); cursor: pointer; white-space: nowrap; transition: transform .15s, box-shadow .15s, background .15s; }
-.ops-iv-mx .mk i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-.ops-iv-mx .mk.past i { box-shadow: 0 0 0 2px var(--color-panel), 0 0 0 3.5px var(--color-bad); }
-.ops-iv-mx .mk:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--c) 20%, transparent); box-shadow: 0 4px 10px -6px var(--c); }
-.ops-iv-mx .mk:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-.ops-iv-mx .dt { font-size: 11.5px; font-weight: 600; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; text-align: center; }
-.ops-iv-mx .dt.past { color: var(--color-bad); }
-.ops-iv-mx .ps { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; align-items: stretch; margin-bottom: 12px; }
-.ops-iv-mx .ps .ph { align-self: center; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); padding-right: 6px; }
-.ops-iv-mx .ps .pc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); }
-.ops-iv-mx .ps .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ops-iv-mx .ps .id { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11px; color: var(--color-fg-muted); }
-.ops-iv-mx .ps .ds { font-size: 12.5px; font-weight: 600; line-height: 1.35; }
-.ops-iv-ax { position: relative; height: 74px; margin: 6px 12px 10px; }
-.ops-iv-ax .ln { position: absolute; left: 0; right: 0; top: 46px; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--acc) 30%, var(--color-border-line)); }
-.ops-iv-ax .pt { position: absolute; top: 47px; transform: translate(-50%, -50%); width: var(--s); height: var(--s); border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--color-panel), 0 4px 10px -4px var(--acc); }
-.ops-iv-ax .pt.past { background: color-mix(in srgb, var(--color-bad) 82%, var(--acc)); box-shadow: 0 0 0 3px var(--color-panel), 0 4px 10px -4px var(--color-bad); }
-.ops-iv-ax .pt b { font-size: 11px; font-weight: 750; line-height: 1; }
-.ops-iv-ax .pt small { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 600; color: var(--color-fg-muted); white-space: nowrap; }
-.ops-iv-ax .rdp { top: 8px; }
-.ops-iv-dt .cs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 12px; margin-top: 18px; }
-.ops-iv-dt .cd { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); box-shadow: inset 0 3px 0 var(--acc); }
-.ops-iv-dt .cd.past { box-shadow: inset 0 3px 0 var(--color-bad); }
-.ops-iv-dt .cd.tba { box-shadow: inset 0 3px 0 var(--color-fg-muted); border-style: dashed; }
-.ops-iv-dt .h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.ops-iv-dt .h b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ops-iv-dt .h .n { font-size: 12px; font-weight: 600; color: var(--color-fg-muted); white-space: nowrap; }
-.ops-iv-dt .ty { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--color-fg-muted); }
-.ops-iv-dt .ty b { color: var(--color-fg); font-size: 13px; }
-.ops-iv-dt .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
-.ops-iv-dt .bar i { display: block; height: 100%; transform-origin: left center; }
-.ops-iv-dt .bar i + i { box-shadow: inset 2px 0 0 var(--color-panel); }
-.ops-iv-dt .sts { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--color-fg-muted); }
-.ops-iv-dt .sts span { display: inline-flex; align-items: center; gap: 6px; }
-.ops-iv-dt .sts i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); flex: none; }
-.ops-iv-dt .flag { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 11%, transparent); }
-.ops .ops-pcl-r.iv { grid-template-columns: 6.6rem minmax(0, 1fr) minmax(12.5rem, 14rem) 12rem; }
-.ops .ops-pcl-r.iv .no { justify-self: stretch; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11.5px; padding: 4px 6px; }
-.ops .ops-pcl-r.iv .tg .ty { font-weight: 700; color: var(--color-fg); }
-.ops .ops-pcl-r.iv .pg .v { justify-content: flex-start; }
-.ops .ops-pcl-r.iv .pg .v .pl { white-space: normal; line-height: 1.35; border-radius: 10px; padding: 4px 10px; }
-/* Register levels: milestone band, WBS heading, indented deliverables with a tree guide */
-.ops .ops-pcl-r.iv { position: relative; padding-left: calc(16px + var(--d, 0) * 26px); }
-.ops .ops-pcl-r.iv .lvl { font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); }
-.ops .ops-pcl-r.iv.l1 { background: color-mix(in srgb, var(--acc) 13%, var(--color-panel)); box-shadow: inset 6px 0 0 var(--acc); padding-top: 14px; padding-bottom: 14px; }
-.ops .ops-pcl-r.iv.l1 .lvl { color: var(--acc); }
-.ops .ops-pcl-r.iv.l1 h4 { font-size: 15px; font-weight: 750; color: var(--color-fg); }
-.ops .ops-pcl-r.iv.l1 .no { background: var(--acc); color: #fff; }
-.ops .ops-pcl-r.iv.l1 .tl { background: color-mix(in srgb, var(--color-panel) 70%, transparent); }
-.ops .ops-pcl-r.iv.sub { background: color-mix(in srgb, var(--color-fg) 5%, var(--color-panel)); box-shadow: inset 4px 0 0 color-mix(in srgb, var(--acc) 45%, var(--color-fg-muted)); padding-top: 10px; padding-bottom: 10px; }
-.ops .ops-pcl-r.iv.sub h4 { font-size: 14px; font-weight: 700; color: var(--acc); }
-.ops .ops-pcl-r.iv.sub .no { background: transparent; color: var(--acc); border: 1.5px solid color-mix(in srgb, var(--acc) 55%, transparent); }
-.ops .ops-pcl-r.iv.sub .tl, .ops .ops-pcl-r.iv.sub .pg { opacity: .55; }
-.ops .ops-pcl-r.iv:not(.l1):not(.sub) { background: var(--color-panel); }
-.ops .ops-pcl-r.iv:not(.l1):not(.sub):hover { background: color-mix(in srgb, var(--c) 6%, var(--color-panel)); }
-.ops .ops-pcl-r.iv:not(.l1)::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(16px + (var(--d, 0) - 1) * 26px + 12px); width: 2px; background: color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); }
-.ops .ops-pcl-r.iv[style*="--d: 0"]::before { display: none; }
-.ops .ops-pcl-r.iv:not(.l1):not(.sub) .no::before { content: ""; position: absolute; left: -14px; top: 50%; width: 12px; height: 2px; background: color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); }
-.ops .ops-pcl-r.iv .no { position: relative; }
-.ops-pc-g.iv .hd b { font-size: 14.5px; line-height: 1.35; }
-.ops .ops-pc-g.iv > summary { grid-template-columns: 24px minmax(14rem, 1.4fr) minmax(6rem, 1fr) auto; }
+/* Certificates & licenses: Offshore Platform Permit-License Register (user file, 18/12/2026) */
+.ops-tile .ops-big.ops-bad { color: var(--color-bad); }
+.ops-pr-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--color-fg-muted); margin: 4px 0 12px; }
+.ops-pr-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-pr-leg i { width: 14px; height: 8px; border-radius: 999px; background: var(--c); }
+.ops-pr-leg .dm i { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); background: var(--color-panel); border: 2px solid var(--color-warn); }
+.ops-pr-leg .td i { width: 2px; height: 14px; border-radius: 1px; background: var(--acc); }
+.ops-pr-tl .w { --t: 0%; display: flex; flex-direction: column; }
+.ops-pr-tl .r { display: grid; grid-template-columns: minmax(12rem, 19rem) minmax(0, 1fr) 6.5rem; gap: 14px; align-items: center; padding: 7px 6px; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 65%, transparent); }
+.ops-pr-tl .r:not(.ax) { cursor: pointer; border-radius: 10px; }
+.ops-pr-tl .r:not(.ax):hover { background: color-mix(in srgb, var(--c) 7%, transparent); }
+.ops-pr-tl .r:not(.ax):focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.ops-pr-tl .r.ax { border-top: 0; padding-bottom: 2px; }
+.ops-pr-tl .lb { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ops-pr-tl .lb b { font-size: 13px; font-weight: 650; line-height: 1.3; color: var(--color-fg); }
+.ops-pr-tl .lb small { font-size: 11px; color: var(--color-fg-muted); }
+.ops-pr-tl .tk { position: relative; height: 30px; }
+.ops-pr-tl .r:not(.ax) .tk { background: linear-gradient(var(--acc), var(--acc)) no-repeat var(--t) 0 / 2px 100%; }
+.ops-pr-tl .r:not(.ax) .tk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: color-mix(in srgb, var(--color-border-line) 80%, transparent); }
+.ops-pr-tl .bar { position: absolute; top: 9px; height: 12px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), var(--c)); box-shadow: 0 3px 8px -5px var(--c); }
+.ops-pr-tl .dm { position: absolute; top: 15px; width: 10px; height: 10px; margin: -5px 0 0 -5px; transform: rotate(45deg); border-radius: 2px; background: var(--color-panel); border: 2px solid var(--color-warn); }
+.ops-pr-tl .ex { position: absolute; top: -3px; transform: translateX(-100%); font-size: 10.5px; font-weight: 600; color: var(--color-fg-muted); white-space: nowrap; font-variant-numeric: tabular-nums; padding-right: 2px; }
+.ops-pr-tl .ax .tk { height: 22px; }
+.ops-pr-tl .ax .tk span { position: absolute; top: 2px; transform: translateX(-50%); font-size: 10.5px; font-weight: 600; color: var(--color-fg-muted); white-space: nowrap; }
+.ops-pr-tl .ax .tk span::after { content: ""; position: absolute; left: 50%; top: 16px; width: 1px; height: 5px; background: var(--color-border-line); }
+.ops-pr-tl .ax .tk .now { color: #fff; background: var(--acc); padding: 1px 7px; border-radius: 999px; top: 0; z-index: 1; }
+.ops-pr-tl .ax .tk .now::after { display: none; }
+.ops-pr-tl .ax .eh { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); text-align: right; }
+.ops-pr-tl .r > .ops-pr-ed { justify-self: end; }
+.ops-pr-ed { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 12%, transparent); border: 1px solid color-mix(in srgb, var(--color-ok) 32%, transparent); }
+.ops-pr-ed b { font-size: 14px; font-weight: 750; }
+.ops-pr-ed small { font-size: 11px; font-weight: 600; }
+.ops-pr-ed.warn { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 13%, transparent); border-color: color-mix(in srgb, var(--color-warn) 35%, transparent); }
+.ops-pr-ed.bad { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 12%, transparent); border-color: color-mix(in srgb, var(--color-bad) 35%, transparent); }
+.ops-pr-ed.na { color: var(--color-fg-muted); background: none; border-color: transparent; padding: 0; }
+.ops-pr-teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 12px; }
+.ops-pr-teams .tm { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); box-shadow: inset 0 3px 0 var(--acc); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.ops-pr-teams .tm:hover { transform: translateY(-1px); border-color: var(--acc-line, var(--color-border-line)); box-shadow: inset 0 3px 0 var(--acc), 0 8px 18px -14px var(--acc); }
+.ops-pr-teams .tm[aria-pressed="true"] { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 8%, var(--color-panel)); }
+.ops-pr-teams .tm:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-pr-teams .hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ops-pr-teams .hd b { font-size: 13px; font-weight: 700; letter-spacing: .02em; line-height: 1.3; color: var(--color-fg); }
+.ops-pr-teams .hd .n { font-size: 22px; font-weight: 750; line-height: 1; color: var(--acc); font-variant-numeric: tabular-nums; }
+.ops-pr-teams .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+.ops-pr-teams .bar i + i { box-shadow: inset 2px 0 0 var(--color-panel); }
+.ops-pr-teams .st { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-pr-teams .st span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-pr-teams .st i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); flex: none; }
+.ops-pr-teams .sb { font-size: 11px; font-weight: 600; color: var(--acc); }
+.ops-pr-box { max-height: 44rem; border: 1px solid var(--color-border-line); }
+.ops .ops-pr-t { font-size: 12.5px; min-width: 100%; width: max-content; border-collapse: separate; border-spacing: 0; }
+.ops .ops-pr-t th { background: color-mix(in srgb, var(--acc) 14%, var(--color-panel)); color: var(--color-fg); font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.3;
+  padding: 10px 10px; vertical-align: bottom; border-bottom: 2px solid var(--acc); white-space: normal; min-width: 6.5rem; max-width: 10rem; z-index: 3; }
+.ops .ops-pr-t th.est { background: color-mix(in srgb, var(--acc) 26%, var(--color-panel)); color: var(--acc); }
+.ops .ops-pr-t td { padding: 8px 10px; vertical-align: top; line-height: 1.4; max-width: 16rem; background: var(--color-panel); }
+.ops .ops-pr-t td.lg { min-width: 14rem; max-width: 22rem; }
+.ops .ops-pr-t td.nm { min-width: 15rem; max-width: 20rem; font-weight: 600; color: var(--color-fg); }
+.ops .ops-pr-t td.dt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ops .ops-pr-t td.est { white-space: nowrap; background: color-mix(in srgb, var(--acc) 4%, var(--color-panel)); }
+.ops .ops-pr-t td .em { color: var(--color-fg-muted); opacity: .5; }
+.ops .ops-pr-t th.no, .ops .ops-pr-t td.no { position: sticky; left: 0; min-width: 3rem; width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+.ops .ops-pr-t th.no { z-index: 4; }
+.ops .ops-pr-t td.no { z-index: 1; box-shadow: inset 4px 0 0 var(--c); font-weight: 700; color: var(--color-fg-muted); }
+.ops .ops-pr-t th.nm, .ops .ops-pr-t td.nm { position: sticky; left: 3rem; }
+.ops .ops-pr-t th.nm { z-index: 4; }
+.ops .ops-pr-t td.nm { z-index: 1; box-shadow: 6px 0 8px -8px color-mix(in srgb, var(--color-fg) 40%, transparent); }
+.ops .ops-pr-t tr.it:hover td { background: color-mix(in srgb, var(--c) 6%, var(--color-panel)); }
+.ops .ops-pr-t tr.tm td { background: color-mix(in srgb, var(--acc) 12%, var(--color-panel)); padding: 10px 12px; border-bottom: 2px solid var(--acc-line, var(--acc)); }
+.ops .ops-pr-t tr.tm .in { position: sticky; left: 12px; display: inline-flex; align-items: center; }
+.ops .ops-pr-t tr.tm b { font-size: 13px; font-weight: 750; letter-spacing: .03em; color: var(--acc); }
+.ops .ops-pr-t tr.tm .c { margin-left: 10px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--color-panel); color: var(--acc); border: 1px solid var(--acc-line, var(--acc)); }
+.ops .ops-pr-t tr.sb td { background: color-mix(in srgb, var(--color-fg) 4%, var(--color-panel)); padding: 7px 12px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--color-fg-muted); }
+.ops .ops-pr-t tr.sb td { text-indent: 3rem; }
+.ops .ops-pr-t.key td.nm { max-width: 26rem; }
+.ops .ops-pr-t.pv td.eq { min-width: 11rem; font-weight: 600; color: var(--color-fg); }
 @media (max-width: 900px) {
-  .ops-iv-sum .pns { grid-template-columns: 1fr; }
-  .ops-iv-mx .ps { grid-template-columns: 1fr; }
-  .ops-iv-mx .u.hd { display: none; }
-  .ops-iv-mx .u { grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 2px; }
-  .ops-iv-mx .u .nm { grid-column: 1 / -1; }
-  .ops-iv-mx .cl::before { content: attr(data-st); font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-fg-muted); text-align: center; }
-  .ops-iv-mx .cl { justify-content: flex-start; }
-  .ops-iv-mx .cl.na { background: color-mix(in srgb, var(--color-fg) 2%, transparent); }
-  .ops .ops-pcl-r.iv { grid-template-columns: minmax(0, 1fr); }
-  .ops .ops-pcl-r.iv { padding-left: calc(12px + var(--d, 0) * 14px); }
-  .ops .ops-pcl-r.iv:not(.l1)::before { left: calc(12px + (var(--d, 0) - 1) * 14px + 4px); }
-  .ops .ops-pcl-r.iv:not(.l1):not(.sub) .no::before { display: none; }
-  .ops .ops-pcl-r.iv .no { justify-self: start; padding: 3px 10px; }
-  .ops .ops-pcl-r.iv .tl, .ops .ops-pcl-r.iv .pg { grid-column: 1; }
-  .ops .ops-pc-g.iv > summary { grid-template-columns: 22px minmax(0, 1fr); }
-  .ops-iv-sum .hd, .ops-iv-sum .r { grid-template-columns: minmax(0, 1fr) 5.5rem 5.5rem; gap: 10px; }
+  .ops-pr-tl .r { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .ops-pr-tl .r .tk { grid-column: 1 / -1; grid-row: 2; }
+  .ops-pr-tl .ax .lb, .ops-pr-tl .ax .eh { display: none; }
+  .ops-pr-tl .ax .tk { grid-row: 1; }
+  .ops .ops-pr-t th.nm, .ops .ops-pr-t td.nm { position: static; min-width: 12rem; }
 }
 /* First Gas card with an offshore jack-up rig illustration (user request 18/12/2026; drawn as SVG after the
    user's photo, so the public repo holds no third-party photo). Text on the left, rig and sea on the right. */
@@ -2662,31 +2629,30 @@
 
   <!-- 4 CERTIFICATES AND LICENSES -->
   <section class="ops-page gl" id="permits" data-page="permits" hidden>
-    <div class="ops-tiles" id="iv-kpis"></div>
-    <div class="ops-card ops-bcard" id="card-iv-sum">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Campaign 1 summary</span><span class="ops-banner-n" id="iv-sum-n">—</span></h2>
-      <div class="ops-sx" data-ic="phase"><h3>Block B IVS Services Project</h3><p>Milestone &amp; Deliverable Matrix</p></div>
-      <div class="ops-iv-sum" id="iv-sum"></div>
+    <div class="ops-tiles" id="pr-kpis"></div>
+    <div class="ops-card ops-bcard" id="card-pr-tl">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Validity timeline</span><span class="ops-banner-n" id="pr-tl-n">—</span></h2>
+      <p class="ops-note">Each bar runs from the Issue Date to the Expiry Date written in the register; the diamond marks the Renewal Lead Time Date. Estimated Day is the number of days from today to the Expiry Date.</p>
+      <div class="ops-pr-leg" id="pr-leg"></div>
+      <div class="ops-pr-tl" id="pr-tl"></div>
     </div>
-    <div class="ops-card ops-bcard" id="card-iv-mx">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Deliverables by facility and verification stage</span><span class="ops-banner-n" id="iv-mx-n">—</span></h2>
-      <div class="ops-iv-leg" id="iv-leg"></div>
-      <div class="ops-iv-mx" id="iv-mx"></div>
+    <div class="ops-card ops-bcard" id="card-pr-teams">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Register by team</span><span class="ops-banner-n" id="pr-teams-n">—</span></h2>
+      <div class="ops-pr-teams" id="pr-teams"></div>
     </div>
-    <div class="ops-card ops-bcard" id="card-iv-dt">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Target completion dates</span><span class="ops-banner-n" id="iv-dt-n">—</span></h2>
-      <div class="ops-iv-dt" id="iv-dt"></div>
-    </div>
-    <div class="ops-card ops-bcard ops-proc-card" id="card-iv-reg">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Milestone and deliverable register</span><span class="ops-banner-n" id="iv-reg-n">—</span></h2>
-      <div class="ops-ed-tools" id="iv-flt-box"></div>
+    <div class="ops-card ops-bcard" id="card-pr-reg">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Offshore platform permit-license register list</span><span class="ops-banner-n" id="pr-reg-n">—</span></h2>
+      <div class="ops-ed-tools" id="pr-flt-box"></div>
       <div class="ops-tools">
-        <input type="search" id="iv-q" placeholder="Search milestone number, description…" aria-label="Search milestones and deliverables">
-        <select id="iv-party" aria-label="Party"><option value="">All parties</option><option value="EPCI#1">EPCI#1</option><option value="EPCI#2">EPCI#2</option></select>
-        <select id="iv-type" aria-label="Type"><option value="">All types</option><option value="VAR">VAR</option><option value="CoC">CoC</option><option value="-">-</option></select>
-        <button type="button" class="ops-pm-x" id="iv-expand">Expand all</button>
+        <input type="search" id="pr-q" placeholder="Search name, facility, authority, reference…" aria-label="Search the permit register">
+        <select id="pr-team" aria-label="Team"><option value="">All teams</option></select>
+        <button type="button" class="ops-pm-x" id="pr-cols" aria-pressed="false">Key columns only</button>
       </div>
-      <div class="ops-pc-groups" id="iv-list"></div>
+      <div class="ops-tablebox ops-pr-box"><table class="ops-pr-t" id="pr-t"><thead></thead><tbody></tbody></table></div>
+    </div>
+    <div class="ops-card ops-bcard" id="card-pr-pv">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Pressure vessel operation licences</span><span class="ops-banner-n" id="pr-pv-n">—</span></h2>
+      <div class="ops-tablebox ops-pr-box"><table class="ops-pr-t pv" id="pr-pv"><thead></thead><tbody></tbody></table></div>
     </div>
   </section>
 
@@ -2985,16 +2951,15 @@
 // rows: id -> [Document Code, Document Hierarchy, Start Date], used when Notion has no value.
 // lab: the "LAB Sampling & Testing Procedure" notes list, [test, status, progress %], verbatim.
 const PROC_FILE = window.PROC_FILE = {"rows":{"HSE-01":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-02":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-03":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-04":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-05":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-06":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-07":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-08":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-09":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-10":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-11":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-12":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-13":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-14":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-15":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-16":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-17":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-18":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-19":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-20":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-21":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-22":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-23":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-24":["TBA","HSE Procedures","2024-11-25"],"HSE-25":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-26":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-27":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-28":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-29":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-30":["TBA","HSE Plan","2024-11-25"],"HSE-31":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-32":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-33":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-34":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-35":["TBA","HSE Plan","2024-11-25"],"HSE-36":["TBA","HSE Operation Procedures","2024-11-25"],"HSE-37":["PQ-MS-HSE-PCD-0020","HSE Procedures","2024-11-25"],"HSE-38":["TBA","HSE Plan","2024-11-25"],"HSE-39":["TBA","HSE Operation Procedures","2025-05-25"],"HSE-40":[null,null,"2025-12-25"],"GEN-01":[null,null,"2024-12-24"],"GEN-02":[null,null,"2024-12-24"],"GEN-03":[null,null,"2024-12-24"],"GEN-04":[null,null,"2024-12-24"],"GEN-05":[null,null,"2024-12-24"],"GEN-06":[null,null,"2024-12-24"],"GEN-07":[null,null,"2024-12-24"],"GEN-08":[null,null,"2024-12-24"],"GEN-09":[null,null,"2024-12-24"],"GEN-10":[null,null,"2024-12-24"],"GEN-11":[null,null,"2024-12-24"],"GEN-12":[null,null,"2024-12-24"],"GEN-13":[null,null,"2024-12-24"],"GEN-14":[null,null,"2024-12-24"],"GEN-15":[null,null,"2024-12-24"],"GEN-16":[null,null,"2024-12-24"],"GEN-17":[null,null,"2024-12-24"],"GEN-18":[null,null,"2024-12-24"],"GEN-19":[null,null,"2024-12-24"],"GEN-20":[null,null,"2024-12-24"],"GEN-21":[null,null,"2024-12-24"],"GEN-22":[null,null,"2024-12-24"],"GEN-23":[null,null,"2024-12-24"],"GEN-24":[null,null,"2024-12-24"],"GEN-25":[null,null,"2024-12-24"],"GEN-26":[null,null,"2024-12-24"],"GEN-27":[null,null,"2024-12-24"],"GEN-28":[null,null,"2024-12-24"],"GEN-29":[null,null,"2026-01-24"],"GEN-30":[null,null,"2026-01-24"],"GEN-31":[null,null,"2024-12-24"]},"lab":[["Relative Density By Hydrometer Method","Not start yet",0],["Water And Sediment In Oil Centrifuge Test","Preparation Ongoing",50],["Water In Oil Titration Test","Under Review",75],["Oil in Produced Water testing procedure","Issued",100],["Measurement Of Hydrogen Sulphide",null,null],["Total Iron Determination By Hach Method",null,null],["Measurement Of Carbon Dioxide",null,null],["Reid Vapour Pressure (Rvp) Determination",null,null],["Pour Point Determination",null,null],["Dissolved Oxygen In Injection Water By Chemets Method",null,null],["Determination Of Sulphide Content In Produced Water",null,null],["Chlorine Determination",null,null],["Determination Of Barium In Produced Water",null,null],["Measurment Of The Fouling Index For Injection Water",null,null],["Injection Water Total Suspended Solids",null,null],["PH Measurement",null,null],["Measurement Of Water In Gas",null,null],["Determination Of Srb And Gab By Api Bottles",null,null],["OIW Standard Curve For Hach Spectrophotmeter Calibration",null,null],["Measurement Of Benzene Vapor",null,null],["Measurement Of Mercury Vapor",null,null],["Norm Measurement",null,null]]};
+// Offshore Platform Permit Register (file Offshore_Platform_Permit_Register.xlsx sent by the user, 18 Dec 2026). The only
+// source of the Certificates & licenses tab. Sheet "Master": title, the 16 column headings of row 2 and, in file order, team
+// rows ['team', text], sub-group rows ['sub', text] and items ['row', excel row, A..P]; numbered rows with no other content
+// are left out. Dates are ISO (renewal lead time = the file's =I-180 result); any other text is kept as written.
+const PR_MASTER = window.PR_MASTER = {"title":"OFFSHORE PLATFORM PERMIT-LICENSE REGISTER LIST","cols":["No","License/Permit Name","Description","Application Facility","Regulatory Authority","Reference No","Ref. Document Number","Issue Date","Expiry Date","Renewal Lead Time Date","Status","Responsible Person","Supporting Documents","Compliance Requirement","Last Review Date","Remark"],"rows":[["team","1. MECHANICAL TEAM"],["row",5,1,"Fixed Lifting Equip. Certification","Crane and monorail appliances certified",null,"VR",null,null,null,null,null,null,null,null,null,null,"Issued by VR"],["row",6,2,"Portable Lifting Equip. Certification","Chain block, level block, etc",null,"Qualified 3rd party",null,null,null,null,null,null,null,null,null,null,"Issued by Third Contractor"],["row",7,3,"PSV certification",null,null,"Qualified 3rd party",null,null,null,null,null,null,null,null,null,null,null],["row",8,4,"lifeboat certificate (include lifeboat, telecom, communication, etc)",null,null,"Qualified 3rd party",null,null,null,null,null,null,null,null,null,null,null],["row",9,5,"Liferaft certificate",null,null,"Qualified 3rd party",null,null,null,null,null,null,null,null,null,null,null],["row",10,6,"Firefighting equipment ceriticate",null,null,"Qualified 3rd party",null,null,null,null,null,null,null,null,null,null,null],["team","2. E&I  TEAM"],["sub","TELECOMMUNICATION "],["row",17,1,"MMSI Registration (CPP)","MMSI, CALL SIGN","CPP","VISHIPEL","1170-25",null,"2025-03-07","Not expired","NA",null,null,null,null,null,null],["row",18,2,"MMSI Registration (KLWA)","MMSI, CALL SIGN","KLWA","VISHIPEL","1171-25",null,"2025-03-07","Not expired","NA",null,null,null,null,null,null],["row",19,3,"MMSI Registration (KLWB)","MMSI, CALL SIGN","KLWB","VISHIPEL","1172-25",null,"2025-03-07","Not expired","NA",null,null,null,null,null,null],["row",20,4,"MMSI Registration (CVWA)","MMSI, CALL SIGN","CVWA","VISHIPEL","1173-25",null,"2025-03-07","Not expired","NA",null,null,null,null,null,null],["row",21,5,"Ship station license  (CPP,LQ)","Frequency certficate for INMARSAT, VHF, HF, AIS, RACON, SART, EPIRB (CPP,LQ)","CPP, LQ","Cục tần số ","387981/GP",null,"2025-07-22","2028-07-21","2028-01-23",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",22,6,"Ship station license  (AQWA)","Frequency certficate for VHF CRANE RADIO  (AQWA)","AQWA","Cục tần số ","387301/GP",null,"2025-06-30","2028-06-29","2028-01-01",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",23,7,"Ship station license  (CVWA)","Frequency certficate for VHF CRANE RADIO  (CVWA)","CVWA","Cục tần số ","387289/GP",null,"2025-06-30","2028-06-29","2028-01-01",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",24,8,"Ship station license  (KLWA)","Frequency certficate for VHF CRANE RADIO  (KLWA)","KLWA","Cục tần số ","387299/GP",null,"2025-06-30","2028-06-29","2028-01-01",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",25,9,"Ship station license  (KLWB)","Frequency certficate for VHF CRANE RADIO (KLWB)","KLWB","Cục tần số ","387300/GP",null,"2025-06-30","2028-06-29","2028-01-01",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",26,10,"Frequency Certificate for SCADA DMR (CVWA)","Frequency license for Radio link between CPP-CVWA","CPP - CVWA","Cục tần số ","385050/GP-GH",null,"2025-07-31","2028-04-25","2027-10-28",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",27,11,"Frequency Certificate for SCADA DMR (KLWA)","Frequency license for Radio link between CPP-KLWA","CPP - KLWA","Cục tần số ","385052/GP-GH",null,"2025-07-31","2028-04-25","2027-10-28",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",28,12,"Frequency Certificate for SCADA DMR (KLWB)","Frequency license for Radio link between CPP-KLWB","CPP - KLWB","Cục tần số ","385051/GP-GH",null,"2025-07-31","2028-04-25","2027-10-28",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",29,13,"Frequency Certificate for FSO DMR (CPP)","Frequency license for Radio link between CPP-FSO","CPP - FSO","Cục tần số ","387989/GP",null,"2025-07-31","2028-07-30","2028-02-01",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",30,14,"Frequency Certificate for FSO DMR (LQ)","Frequency license for Radio link between LQ-FSO","LQ - FSO","Cục tần số ","387987/GP",null,"2025-07-31","2028-07-30","2028-02-01",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",31,15,"UHF radio frequency license ","Frequency license for UHF","CPP","Cục tần số ","387956/GP",null,"2025-07-21","2028-07-20","2028-01-22",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,null],["row",32,16,"Frequency license for VHF AIRBAND (CPP, LQ)","Frequency license for VHF Airband for Helicopter","CPP, LQ","Cục tần số ","Not available",null,"not issued yet",null,null,null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,"Waiting for Helideck license"],["row",33,17,"Frequency license for NDB ( LQ)","Frequency license for VHF Airband for Helicopter","LQ","Cục tần số ","Not available",null,"not issued yet",null,null,null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,"Waiting for Helideck license"],["row",34,17,"Frequency licenses for Temporary DMRs ","Frequency licenses for Temporary DMRs between AQWA  and CVWA, KLWA, KLWB","AQWA, KLWA, KLWB, CVWA","Cục tần số ","388609/GP, 388613/GP, 388614/GP",null,"2025-08-13","2027-08-12","Temporary. No need to renew ",null,null,null,"Luật Tần số vô tuyến điện ngày 23 tháng 11 năm 2009, Nghị định số 63/2023/NĐ-CP,  Quyết định số 159/QĐ-BKHCN",null,"Temporary DMR"],["sub","ELECTRICAL"],["row",36,1,"Electrical Hazardous Area Certification","Ex equipment certified",null,null,null,null,null,null,null,null,null,null,null,null,null],["row",37,2,"Pressure indicator (stand alone PI)",null,null,null,null,null,null,null,null,null,null,null,null,null,null],["row",38,3,"Electrical Safety equipment","Gloves, boots, jacket, hook,…",null,null,null,null,null,null,null,null,null,null,null,null,null],["team","3. MARINE/LIFTING TEAM"],["row",42,1,"FSO certificate","Monitor marine cert validity of FSO - Class & Flag state certification.",null,null,null,null,null,null,null,null,"PPS",null,null,null,null],["row",43,2,"Helideck Opeation Approval","Approval for helideck use",null,null,null,null,null,null,null,null,"MM Marine",null,null,null,null],["row",44,3,"ISPS ",null,null,null,null,null,null,null,null,null,"MM Marine",null,null,null,null],["row",45,4,"Port license",null,null,null,null,null,null,null,null,null,"MM Marine",null,null,null,null],["team","4. PRODUCTION ENIGNEERING TEAM"],["row",48,1,"Production Chemical Register",null,null,null,null,null,null,null,null,null,null,null,null,null,null],["row",49,2,"Mercury contaminated waste export/ import license:\n- Export country approval (MONRE/Bộ TNMT)\n- Transboundary movement approval\n- Import country approval",null,null,null,null,null,null,null,null,null,null,null,null,null,null],["row",50,3,"SCSSV, master valve, wing valve function test",null,null,null,null,null,null,null,null,null,null,null,null,null,null],["team","5. PRODUCTION OPERATIONS TEAM"],["row",54,1,"ESD, SSIV testing",null,null,null,null,null,null,null,null,null,null,null,null,null,null],["team","6. APPLICATION TEAM"],["row",60,1,"Maintenance Strategy (CMMS)","Maintenance system ready",null,null,null,null,null,null,null,null,null,null,null,null,null],["team","7. ASSET INTEGRITY TEAM"],["row",66,1,"Platform Classification Certificate ","CL, SE, IOPP, APP Certificate","CPP","VR",null,null,null,null,null,null,null,null,null,null,null],["row",67,null,"Platform Classification Certificate ","CL, SE, IOPP, APP Certificate","LQ","VR",null,null,null,null,null,null,null,null,null,null,null],["row",68,1,"Platform Classification Certificate ","CL, SE Certificate","AQWA","VR",null,null,null,null,null,null,null,null,null,null,null],["row",69,2,"Platform Classification Certificate ","CL, SE Certificate","CVWA","VR",null,null,null,null,null,null,null,null,null,null,null],["row",70,3,"Platform Classification Certificate ","CL, SE Certificate","KLWA","VR",null,null,null,null,null,null,null,null,null,null,null],["row",71,4,"Platform Classification Certificate ","CL, SE Certificate","KLWB","VR",null,null,null,null,null,null,null,null,null,null,null],["row",72,5,"Pipeline Classifcation certificate","20in KLWB-KLWA","Block.B","VR",null,null,null,null,null,null,null,null,null,null,null],["row",73,6,"Pipeline Classifcation certificate","20in KLWA-CPP","Block.B","VR",null,null,null,null,null,null,null,null,null,null,null],["row",74,7,"Pipeline Classifcation certificate","20in CVWA-CPP","Block.B","VR",null,null,null,null,null,null,null,null,null,null,null],["row",75,8,"Pipeline Classifcation certificate","8.875in CPP-FSO","Block.B","VR",null,null,null,null,null,null,null,null,null,null,null],["row",76,9,"Pipeline Classifcation certificate","28in CPP-SSIV","Block.B","VR",null,null,null,null,null,null,null,null,null,null,null],["row",77,10,"Pressure Vessel Certification","Certification of pressure equipment","Block.B","VR",null,null,null,null,null,null,null,null,null,null,null],["team","8. HSE TEAM"],["row",81,1,"QRA","update every 5-year or major modification",null,null,null,null,null,null,null,null,null,null,null,null,null],["row",82,2,"Emergency Response Plan Approval (include Safety Case / Major Hazard Report)","ERP approved",null,null,null,null,null,null,null,null,null,null,null,null,null],["row",83,3,"Livesaving appliances certificate (offshore HSE)",null,null,null,null,null,null,null,null,null,null,null,null,null,null],["row",84,4,"Hazardous Waste Management Permit","Permit for handling hazardous waste",null,null,null,null,null,null,null,null,null,null,null,null,null],["row",85,5,"Air Emission Permit","Permit for flaring and emissions",null,null,null,null,null,null,null,null,null,null,null,null,null],["row",86,6,"Fire Protection Approval (PCCC)","Fire safety system approved",null,null,null,null,null,null,null,null,null,null,null,null,null]]};
+// Sheet "Pre.Ves.Cert": title, headings, rows [excel row, A..P] as written (G3:G8 is one merged cell in the file).
+const PR_PV = window.PR_PV = {"title":"Pressure Vessel Operation Licences","cols":["No","Register No.","Tag No","Equipment Description","Application Facility","Cert. No","Ref. Document Number","Issue Date","Expiry Date","Next External due date","Next Internal due date","Status","Renewal Lead Time Date","Responsible Person","Compliance Requirement","Remark"],"rows":[[3,1,"72-AL-XXXX.27","aaa-XXXX","Test Separator","CPP","XXXX.XX","can be 1 scan file for each VR issue",null,null,null,null,null,null,null,null,null],[4,2,"72-AL-XXXX.27","aaa-XXXX","Exp Gas Pig Launcher","CPP",null,null,null,null,null,null,null,null,null,null,null],[5,3,"72-AL-XXXX.27","aaa-XXXX","HP Flare Scrubber","CPP",null,null,null,null,null,null,null,null,null,null,null],[6,4,"72-AL-XXXX.27","aaa-XXXX","LP Flare Scrubber","CPP",null,null,null,null,null,null,null,null,null,null,null],[7,5,"72-AL-XXXX.27","aaa-XXXX","Production Hydrocyclone","CPP",null,null,null,null,null,null,null,null,null,null,null],[8,6,"72-AL-XXXX.27","aaa-XXXX","Production Hydrocyclone","CPP",null,null,null,null,null,null,null,null,null,null,null],[9,7,"72-AL-XXXX.27","aaa-XXXX","Flotation Cell","CPP",null,null,null,null,null,null,null,null,null,null,null],[10,8,"72-AL-XXXX.27","aaa-XXXX","Glycol Flash Tank","CPP",null,null,null,null,null,null,null,null,null,null,null],[11,9,"72-AL-XXXX.27","aaa-XXXX","Cold Separator","CPP",null,null,null,null,null,null,null,null,null,null,null],[12,10,"72-AL-XXXX.27","aaa-XXXX","HP Fuel Gas Scrubber","CPP",null,null,null,null,null,null,null,null,null,null,null]],"merged":["G3:G8"]};
 // Onshore list (Book1.xlsx, ORR Checklist items marked "OPS Procedure", 17 Dec 2026), verbatim:
 // [item, activity, OPS team, responsible, estimated start, estimated finish, actual %, 1 = named individual (name not published)]
-// Campaign 1 Summary - Block B IVS Services Project - Milestone & Deliverable Matrix (file sent by the user, 18 Dec 2026),
-// sheet "C1 - Project Milestones List", rows 4–123, columns A–G as written: [Milestone Number, Party, Project Milestone
-// Description, Type, Milestone Status, Target Completion Date, Completed Date]. Dates are ISO; any other text is kept as written.
-// Not stored in Notion.
-const IVS_C1 = window.IVS_C1 = [["M002","EPCI#1","Verification Activity Report – EPCI#1 - Performance Standard & Safety Critical Element List","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M003","EPCI#2","Verification Activity Report – EPCI#2 - Design Verification - Performance Standard & Safety Critical Element List","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M004","EPCI#1","WBS 1.1 & 1.2 - CPP - Certificate of Fitness/Compliance","-","In Progress",null,null],["M004-02","EPCI#1","WBS 1.2 CPP Jacket & Piles","-","-","-","-"],["M004-02-01","EPCI#1","Verification Activity Report – Design Verification - CPP Jacket & Piles","VAR","Workscope in Progress","TBA",null],["M004-02-02","EPCI#1","Certificate of Conformance  – Design Verification - CPP Jacket & Piles","CoC","Workscope in Progress","TBA",null],["M004-02-03","EPCI#1","CPP Jacket & Piles – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#1 Packages Status","2026-08-30",null],["M004-02-04","EPCI#1","Verification Activity Report – Fabrication & Loadout - CPP Jacket & Piles","VAR","Workscope in Progress","2026-09-30",null],["M004-02-05","EPCI#1","Certificate of Conformance – Fabrication & Loadout - CPP Jacket & Piles","CoC","Workscope in Progress","2026-09-30",null],["M004-02-06","EPCI#1","Verification Activity Report  – Transport & Installation - CPP Jacket & Piles","VAR","Workscope in Progress","TBA",null],["M004-02-07","EPCI#1","Certificate of Conformance – Transport & Installation - CPP Jacket & Piles","CoC","Workscope in Progress","TBA",null],["M005","EPCI#1","WBS 1.3 & 1.4 - Flare Support Deck/Flare Jacket & Piles – Certificate of Fitness/Compliance","-","In Progress",null,null],["M005-02","EPCI#1","WBS 1.4 - Flare Jacket & Piles","-","-","-","-"],["M005-02-01","EPCI#1","Verification Activity Report – Design Verification - Flare Jacket & Piles","VAR","Workscope in Progress","TBA",null],["M005-02-02","EPCI#1","Certificate of Conformance – Design Verification - Flare Jacket & Piles","CoC","Workscope in Progress","TBA",null],["M005-02-03","EPCI#1","Flare Jacket & Piles – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#1 Packages Status","2026-08-30",null],["M005-02-04","EPCI#1","Verification Activity Report – Fabrication & Loadout - Flare Jacket & Piles","VAR","Workscope in Progress","2026-09-30",null],["M005-02-05","EPCI#1","Certificate of Conformance – Fabrication & Loadout - Flare Jacket & Piles","CoC","Workscope in Progress","2026-09-30",null],["M005-02-06","EPCI#1","Verification Activity Report  – Transport & Installation - Flare Jacket & Piles","VAR","Workscope in Progress","TBA",null],["M005-02-07","EPCI#1","Certificate of Conformance – Transport & Installation - Flare Jacket & Piles","CoC","Workscope in Progress","TBA",null],["M007","EPCI#1","WBS 2.1, 2.2 & 2.3 – Living Quarters – Certificate of Fitness/Compliance","-","In Progress",null,null],["M007-03","EPCI#1","WBS 2.3 LQ Jacket & Piles","-","-","-","-"],["M007-03-01","EPCI#1","Verification Activity Report – Design Verification - LQ Jacket & Piles","VAR","Workscope in Progress","TBA",null],["M007-03-02","EPCI#1","Certificate of Conformance – Design Verification - LQ Jacket & Piles","CoC","Workscope in Progress","TBA",null],["M007-03-03","EPCI#1","LQ Jacket & Piles – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#1 Packages Status","2026-08-30",null],["M007-03-04","EPCI#1","Verification Activity Report  – Fabrication & Loadout - LQ Jacket & Piles","VAR","Workscope in Progress","2026-09-30",null],["M007-03-05","EPCI#1","Certificate of Conformance – Fabrication & Loadout - LQ Jacket & Piles","CoC","Workscope in Progress","2026-09-30",null],["M007-03-06","EPCI#1","Verification Activity Report – Transport & Installation - LQ Jacket & Piles","VAR","Workscope in Progress","TBA",null],["M007-03-07","EPCI#1","Certificate of Conformance – Transport & Installation - LQ Jacket & Piles","CoC","Workscope in Progress","TBA",null],["M008","EPCI#2","WBS 3.1, 3.2  – AQWA Wellhead Platform - Certificate of Fitness/Compliance","-","In Progress",null,null],["M008-01","EPCI#2","WBS 3.1 AQWA Wellhead Platform Topsides","-","-","-","-"],["M008-01-01","EPCI#2","Verification Activity Report – Design Verification - AQWA Wellhead Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M008-01-02","EPCI#2","Certificate of Conformance – Design Verification - AQWA Wellhead Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M008-01-03","EPCI#2","AQWA Wellhead Platform Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M008-01-04","EPCI#2","Verification Activity Report  – Fabrication & Loadout - AQWA Wellhead Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M008-01-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - AQWA Wellhead Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M008-01-06","EPCI#2","Verification Activity Report – Transport & Installation - AQWA Wellhead Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M008-01-07","EPCI#2","Certificate of Conformance – Transport & Installation - AQWA Wellhead Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M008-02","EPCI#2","WBS 3.2 AQWA Wellhead Platform Jacket & Piles","-","-","-","-"],["M008-02-01","EPCI#2","Verification Activity Report – Design Verification – AQWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M008-02-02","EPCI#2","Certificate of Conformance – Design Verification – AQWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M008-02-03","EPCI#2","AQWA Jacket & Piles – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M008-02-04","EPCI#2","Verification Activity Report – Fabrication & Loadout - AQWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M008-02-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - AQWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M008-02-06","EPCI#2","Verification Activity Report – Transport & Installation - AQWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M008-02-07","EPCI#2","Certificate of Conformance – Transport & Installation - AQWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009","EPCI#2","WBS 4.1, 4.2  – KLWA HUB Platform - Certificate of Fitness/Compliance","-","In Progress",null,null],["M009-01","EPCI#2","WBS 4.1 KLWA HUB Platform Topsides","-","-","-","-"],["M009-01-01","EPCI#2","Verification Activity Report – Design Verification - KLWA HUB Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M009-01-02","EPCI#2","Certificate of Conformance – Design Verification - KLWA HUB Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M009-01-03","EPCI#2","KLWA HUB Platform Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M009-01-04","EPCI#2","Verification Activity Report  – Fabrication & Loadout - KLWA HUB Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009-01-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - KLWA HUB Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009-01-06","EPCI#2","Verification Activity Report – Transport & Installation - KLWA HUB Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009-01-07","EPCI#2","Certificate of Conformance – Transport & Installation - KLWA HUB Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009-02","EPCI#2","WBS 4.2 KLWA HUB Platform Jacket & Piles","-","-","-","-"],["M009-02-01","EPCI#2","Verification Activity Report - Design Verification – KLWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M009-02-02","EPCI#2","Certificate of Conformance - Design Verification – KLWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M009-02-03","EPCI#2","KLWA Jacket & Piles – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M009-02-04","EPCI#2","Verification Activity Report – Fabrication & Loadout - KLWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009-02-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - KLWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009-02-06","EPCI#2","Verification Activity Report – Transport & Installation - KLWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M009-02-07","EPCI#2","Certificate of Conformance – Transport & Installation - KLWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010","EPCI#2","WBS 5.1, 5.2  – CVWA HUB Platform - Certificate of Fitness/Compliance","-","In Progress",null,null],["M010-01","EPCI#2","WBS 5.1 CVWA HUB Platform Topsides","-","-","-","-"],["M010-01-01","EPCI#2","Verification Activity Report – Design Verification - CVWA HUB Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M010-01-02","EPCI#2","Certificate of Conformance – Design Verification - CVWA HUB Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M010-01-03","EPCI#2","CVWA HUB Platform Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M010-01-04","EPCI#2","Verification Activity Report  – Fabrication & Loadout - CVWA HUB Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010-01-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - CVWA HUB Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010-01-06","EPCI#2","Verification Activity Report – Transport & Installation - CVWA HUB Platform Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010-01-07","EPCI#2","Certificate of Conformance – Transport & Installation - CVWA HUB Platform Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010-02","EPCI#2","WBS 5.2 CVWA HUB Platform Jacket & Piles","-","-","-","-"],["M010-02-01","EPCI#2","Verification Activity Report – Design Verification - CVWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M010-02-02","EPCI#2","Certificate of Conformance – Design Verification - CVWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M010-02-03","EPCI#2","CVWA Jacket & Piles – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M010-02-04","EPCI#2","Verification Activity Report  – Fabrication & Loadout - CVWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010-02-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - CVWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010-02-06","EPCI#2","Verification Activity Report – Transport & Installation - CVWA Jacket & Piles","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M010-02-07","EPCI#2","Certificate of Conformance – Transport & Installation - CVWA Jacket & Piles","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M012","EPCI#2","WBS 7.1 - In-field Pipeline from CVWA to CPP - Certificate of Fitness/Compliance","-","In Progress",null,null],["M012-01","EPCI#2","Verification Activity Report – Design Verification - In-field Pipeline from CVWA to CPP Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M012-02","EPCI#2","Certificate of Conformance – Design Verification - In-field Pipeline from CVWA to CPP Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M012-03","EPCI#2","In-field Pipeline from CVWA to CPP Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M012-04","EPCI#2","Verification Activity Report – Fabrication & Loadout - In-field Pipeline from CVWA to CPP Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M012-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - In-field Pipeline from CVWA to CPP Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M012-06","EPCI#2","Verification Activity Report – Transport & Installation - In-field Pipeline from CVWA to CPP Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M012-07","EPCI#2","Certificate of Conformance – Transport & Installation - In-field Pipeline from CVWA to CPP Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M013","EPCI#2","WBS 7.2 - In-field Pipeline from KLWB to KLWA - Certificate of Fitness/Compliance","-","In Progress",null,null],["M013-01","EPCI#2","Verification Activity Report – Design Verification - In-field Pipeline from KLWB to KLWA Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M013-02","EPCI#2","Certificate of Conformance – Design Verification - In-field Pipeline from KLWB to KLWA Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M013-03","EPCI#2","In-field Pipeline from KLWB to KLWA Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M013-04","EPCI#2","Verification Activity Report – Fabrication & Loadout - In-field Pipeline from KLWB to KLWA Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M013-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - In-field Pipeline from KLWB to KLWA Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M013-06","EPCI#2","Verification Activity Report – Transport & Installation - In-field Pipeline from KLWB to KLWA Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M013-07","EPCI#2","Certificate of Conformance – Transport & Installation - In-field Pipeline from KLWB to KLWA Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M014","EPCI#2","WBS 7.3 - In-field Pipeline from KLWA to CPP - Certificate of Fitness/Compliance","-","In Progress",null,null],["M014-01","EPCI#2","Verification Activity Report – Design Verification - In-field Pipeline from KLWA to CPP Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M014-02","EPCI#2","Certificate of Conformance – Design Verification - In-field Pipeline from KLWA to CPP Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M014-03","EPCI#2","In-field Pipeline from KLWA to CPP Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M014-04","EPCI#2","Verification Activity Report – Fabrication & Loadout - In-field Pipeline from KLWA to CPP Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M014-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - In-field Pipeline from KLWA to CPP Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M014-06","EPCI#2","Verification Activity Report – Transport & Installation - In-field Pipeline from KLWA to CPP Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M014-07","EPCI#2","Certificate of Conformance – Transport & Installation - In-field Pipeline from KLWA to CPP Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M015","EPCI#2","WBS 7.4 - FSO Pipeline (CPP to FSO PLET/including PLET) - Certificate of Fitness/Compliance","-","In Progress",null,null],["M015-01","EPCI#2","Verification Activity Report – Design Verification - FSO Pipeline (CPP to FSO PLET/including PLET) Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M015-02","EPCI#2","Certificate of Conformance – Design Verification - FSO Pipeline (CPP to FSO PLET/including PLET) Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M015-03","EPCI#2","FSO Pipeline (CPP to FSO PLET/including PLET) Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M015-04","EPCI#2","Verification Activity Report – Fabrication & Loadout - FSO Pipeline (CPP to FSO PLET/including PLET) Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M015-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - FSO Pipeline (CPP to FSO PLET/including PLET) Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M015-06","EPCI#2","Verification Activity Report – Transport & Installation - FSO Pipeline (CPP to FSO PLET/including PLET) Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M015-07","EPCI#2","Certificate of Conformance – Transport & Installation - FSO Pipeline (CPP to FSO PLET/including PLET) Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M016","EPCI#2","WBS 7.5 - Sales Gas Export Pipeline from CPP to SSIV - Certificate of Fitness/Compliance","-","In Progress",null,null],["M016-01","EPCI#2","Verification Activity Report – Design Verification - Sales Gas Export Pipeline from CPP to SSIV Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M016-02","EPCI#2","Certificate of Conformance – Design Verification - Sales Gas Export Pipeline from CPP to SSIV Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-08-15",null],["M016-03","EPCI#2","Sales Gas Export Pipeline from CPP to SSIV Topsides – Procurement Verification – Certificates of Conformance (per package)","-","See EPCI#2 Packages Status","2026-08-30",null],["M016-04","EPCI#2","Verification Activity Report – Fabrication & Loadout - Sales Gas Export Pipeline from CPP to SSIV Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M016-05","EPCI#2","Certificate of Conformance – Fabrication & Loadout - Sales Gas Export Pipeline from CPP to SSIV Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M016-06","EPCI#2","Verification Activity Report – Transport & Installation - Sales Gas Export Pipeline from CPP to SSIV Topsides","VAR","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null],["M016-07","EPCI#2","Certificate of Conformance – Transport & Installation - Sales Gas Export Pipeline from CPP to SSIV Topsides","CoC","Verification Activity Complete - Deliverable ready to be drafted","2026-09-15",null]];
-// Summary table of the same sheet (columns J–L, rows 4–6 and 9–11): [group, label, VAR, CoC]; rows 4–6 are COUNTIFS on
-// columns B and D, rows 9–10 are typed in the file.
-const IVS_C1_SUM = window.IVS_C1_SUM = [["excl","EPCI#1 Campaign 1 (excluding Procurement)",10,9],["excl","EPCI#2 Campaign 1 (excluding Procurement)",34,33],["excl","TOTALS",44,42],["proc","EPCI#1 Campaign 1 (Procurement)",3,3],["proc","EPCI#2 Campaign 1 (Procurement)",30,30],["proc","TOTALS",33,33]];
 const PROC_ON = window.PROC_ON = [[37,"Management of Change (personnel & organizational) procedure","Manager OPS","OPS","2027-01-01","2027-03-31",100],[169,"Detailed Operating Procedures Strategy","Manager OPS","OPS","2025-03-01","2025-03-25",100],[24,"Availability of engineering design standards & procedures","Production OPS","Production Operations Team Leader","2024-01-01","2027-07-27",100],[78,"Pigging and batch pigging procedure","Production OPS","Senior Production Operations Engineer","2025-01-01","2027-05-01",100],[141,"Permit to Work Form","Production OPS","Production Operations Team Leader","2024-08-01","2025-05-01",100],[209,"Simultaneous Operations procedure (SIMOP procedure)","Production OPS","Production Operations Team Leader","2026-01-01","2027-07-27",100],[325,"Integrated Planning Procedure","Production OPS","Senior Maintenance Planner Engineer","2025-02-25","2027-07-27",100],[332,"Operations Excellence Dashboard Updating Procedure","Production OPS","Production Operations Team Leader/Snr Production Engineering/ Snr Application Engineer","2026-01-01","2027-07-27",0],[489,"Review Management System for offshore- System includes PTW, Audits etc (in Management HSE Review Procedure)","Production OPS","HSE Team Leader/ Production Operations Team Leader","2024-01-01","2027-07-01",100],[511,"Incident reporting follow Incident investigation procedure (Incident Reporting and Investigation Procedure)","Production OPS","HSE Team Leader/Production Operations Team Leader","2025-01-01","2027-07-01",100],[525,"HUC Plan / Develop dewatering/nitrogen and drying scope of work & installation procedures for infield pipeline. (Operations to review & have input)","Production OPS","T&I Manager","2024-01-01","2025-01-01",100],[533,"Review and comment on Existing SIMOP's to suit WHP.(WHP SIMOP'S Interface Specification, Simultaneous Operation – Drilling and Production Procedure, WHP -Rig Permitted Ops Matrix)","Production OPS","Snr Drilling Engineer/HSE Team Leader/OIM","2026-03-01","2026-07-01",100],[651,"TOSA(Coordination procedure)","Production OPS","LCD/Production Operations Team Leader","2025-05-01","2027-03-01",63.5],[30,"Replacement, storing, transporting and disposing of mercury procedure","Production Eng","HSE/SCM/Production Engineering Team Leader/Production Operations Team Leader","2027-01-27","2027-05-27",100],[89,"Mercury Hazard Control Procedure","Production Eng","HSE Team Leader/Production Engineering Team Leader/ Offshore P&P Sup","2025-02-25","2025-12-25",100],[121,"Controlled Gas Offspec Procedure","Production Eng","Production Engineering Team Leader/ Offshore P&P Sup","2026-07-27","2027-06-27",70],[202,"Chemical Treating Philosophy","Production Eng","Snr Production Engineer","2025-03-01","2025-03-25",100],[229,"Chemical Treating Management Plan","Production Eng","Snr Production Engineer","2026-11-26","2027-03-27",0],[234,"Laboratory Equipment Requirement and Utiliation Plan","Production Eng","Snr Production Engineer","2026-04-26","2026-06-26",100],[319,"Offshore Laboratory Procedure","Production Eng","Production Engineering Team Leader","2025-03-25","2026-12-26",90],[320,"Laboratory Operations General","Production Eng","Production Engineering Team Leader/ Offshore P&P Sup","2025-04-25","2025-06-25",100],[321,"Chemical selection procedure","Production Eng","Production Engineering Team Leader","2025-03-01","2025-03-25",100],[322,"Chemical injection procedure","Production Eng","Production Engineering Team Leader","2027-01-27","2027-05-27",0],[323,"Individual Well Process Map\nWell Operations Procedure","Production Eng","Production Engineering Team Leader","2026-06-26","2026-12-26",100],[328,"Integrated Fluid Flow Management Procedure","Production Eng","Production Engineering Team Leader","2026-06-26","2026-12-26",50],[329,"Deferred Production Tracking Procedure","Production Eng","Production Engineering Team Leader","2025-03-01","2025-03-25",100],[330,"Tank Top Management Procedure","Production Eng","Production Engineering Team Leader/ Marine & Lifing Sup","2027-02-01","2027-04-30",0],[331,"Production Forecast Procedure","Production Eng","Production Engineering Team Leader","2025-04-25","2025-06-25",100],[333,"Asset Efficiency Performance Procedure Asset Performance Evaluation Procedure","Production Eng","Production Engineering Team Leader","2026-01-26","2026-05-26",100],[337,"Well Data Management Procedure","Production Eng","Production Engineering Team Leader","2026-06-26","2026-08-26",100],[508,"Platform weekly KPI\nOperations Department KPI Management Procedure","Production Eng","Production Engineering Team Leader","2026-01-26","2026-12-26",100],[509,"SPA (Steps In the sport performance analytics) and process in place for data collection and reporting\nProduction Data Management Procedure","Production Eng","Snr Application Engineer/Production Engineering Team Leader/ Production Operations Team Leader","2027-01-26","2027-06-26",0],[517,"Production Management Plan","Production Eng","Production Engineering Team Leader","2026-01-26","2026-05-26",100],[20,"Legislative Regulatory Compliance Program ( Certificates, permits, standards...)","Asset Integrity","OPS related Team Leaders","2026-01-01","2027-07-27",80],[28,"VIRES Operating requirements (Safety inspection CPP, WHP, FSO)","Asset Integrity","Snr Asset Integrity Engineer","2025-04-01","2025-04-25",100],[110,"Management of Change Procedure(Operations Phase)","Asset Integrity","Asset Integrity Team Leader","2025-04-01","2025-05-31",100],[207,"Corrosion Monitoring Philosophy","Asset Integrity","Asset Integrity Team Leader/Production Engineering Team Leader","2025-09-25","2025-10-25",100],[212,"RBI Philosophy","Asset Integrity","Asset Integrity Team Leader","2026-04-25","2026-07-25",100],[220,"Asset Integrity Management Policy","Asset Integrity","Asset Integrity Team Leader","2025-03-01","2025-04-25",100],[221,"Asset Integrity Management Strategy","Asset Integrity","Asset Integrity Team Leader","2026-05-01","2026-12-31",100],[222,"Asset and Operating Integrity Management System Manual","Asset Integrity","Asset Integrity Team Leader","2025-03-01","2025-04-01",100],[231,"Corrosion Management Plan","Asset Integrity",null,"2028-01-01","2028-06-30",56.2,1],[244,"Workpack Process Procedure","Asset Integrity","Team Leaders","2025-07-01","2025-08-31",100],[248,"Procedure for Repairing, Fabrication & Alteration of Piping/Fitting & Vessel","Asset Integrity","Asset Integrity Team Leader","2025-05-01","2025-06-01",100],[253,"Asset & Operating Intergrity Management Review Procedure","Asset Integrity","Asset Integrity Team Leader","2027-03-01","2027-07-28",0],[254,"Asset&Operating Integrity Roles & Responsibilities And Competencies Procedure","Asset Integrity","Asset Integrity Team Leader","2027-03-01","2027-07-28",25],[255,"Baseline Data Collection For Pressure Systems Piping","Asset Integrity","Asset Integrity Team Leader","2025-06-01","2026-05-30",100],[256,"Baseline Data Collection For Pressure Vessels","Asset Integrity","Asset Integrity Team Leader","2026-12-01","2027-04-01",35],[258,"Field Known & Potential Critical Subsea Pipelines Spans Report","Asset Integrity","Asset Integrity Team Leader","2026-03-01","2026-04-30",100],[259,"Asset&Operating Integrity Strategic Improvement Plan","Asset Integrity","Asset Integrity Team Leader","2028-01-01","2028-06-30",0],[260,"Asset &Operating Integrity Vision Statement","Asset Integrity","Asset Integrity Team Leader","2025-07-01","2026-02-01",100],[261,"Baseline Data Collection for Structures","Asset Integrity",null,"2026-07-01","2027-02-28",90,1],[262,"Assets Chemical & Corrosion Control Strategy","Asset Integrity",null,"2027-01-01","2027-05-28",25,1],[263,"Assets Topsides Structural Integrity Management Strategy","Asset Integrity","Asset Integrity Team Leader","2026-05-01","2026-06-30",100],[264,"Pipeline & Structures Sub Sea Survey & Remedial Works Scope Of Work","Asset Integrity","Asset Integrity Team Leader","2026-03-01","2026-03-30",100],[265,"Independent Verification Authority - Scope Of Work","Asset Integrity","Asset Integrity Team Leader","2027-03-01","2027-07-28",75],[266,"To identify and manage pre-operations activities and contracts related to Asset Integrity assurance including the development of AIMS, baseline inspection, ad hoc QA inspections.","Asset Integrity",null,"2027-02-01","2027-08-31",60,1],[267,"Develop a process to monitor/audit/review of project contractor integrity work to ensure contractors complies with Asset Integrity Policy requirements with respect to technical integrity.","Asset Integrity","Asset Integrity Team Leader","2027-05-01","2028-02-28",55],[268,"Technical Work Instruction Ultrasonic Evaluation Of Welds Pressure Systems Pipework & Vessels","Asset Integrity","Asset Integrity Team Leader","2027-03-01","2027-07-28",75],[269,"Technical Work Instruction Ultrasonic Wall Thickness Evaluation For Pipework & Vessels","Asset Integrity","Asset Integrity Team Leader","2026-04-01","2026-05-30",100],[270,"Technical Work Instruction Identification And Remedial Action Forchloride Attack Of Stainless Steel","Asset Integrity",null,"2027-05-01","2027-06-30",30,1],[271,"Acceptance Criteria For Pressure Vessel Inspection Works","Asset Integrity","Asset Integrity Team Leader","2027-01-01","2027-07-30",50],[272,"SUBSEA PIPELINES inspection procedure","Asset Integrity","Asset Integrity Team Leader","2027-01-01","2027-08-30",20],[273,"Pressure Vessel RBI Inspection procedure","Asset Integrity","Asset Integrity Team Leader","2027-01-01","2027-09-30",25],[275,"Steel Structure And Piping Fabrication Procedure","Asset Integrity","Asset Integrity Team Leader","2025-03-25","2025-04-25",100],[279,"Equipment & Material Preservation, Transport, Handling & Storage Procedure","Asset Integrity","Asset Integrity Team Leader","2025-03-01","2025-04-01",100],[348,"ROV Underwater Survey Plan","Asset Integrity","Asset Integrity Team Leader","2026-08-01","2027-02-20",100],[349,"Jacket & Topsides STructural Inspection Plan","Asset Integrity",null,"2027-04-01","2027-08-30",50,1],[350,"Safety Critical Equipment Testing Plan","Asset Integrity",null,"2026-10-01","2027-03-30",90,1],[351,"Pressure Vessel Inspection Plan","Asset Integrity","Asset Integrity Team Leader","2027-03-01","2027-07-28",75],[352,"Piping Deadleg Register","Asset Integrity",null,"2026-06-01","2027-08-30",50,1],[354,"Visual Inspection Report CVI Inspection of Main Structure, Secondary Structure, Caissons, Risers, Walkways, Ladders, Supports, PFP & Doorways","Asset Integrity","Asset Integrity Team Leader","2026-03-01","2026-03-30",100],[355,"Visual Inspection -Thermal Insulation","Asset Integrity","Asset Integrity Team Leader/OIM","2026-03-01","2026-03-30",100],[356,"Tank Inspection-Ultrasonic Wall Thickness Survey","Asset Integrity",null,"2026-06-01","2027-08-30",100,1],[15,"Alarm and Trip Setting Management Procedure","E&I","E&I-Snr ICSS Engineer/ Production Engineer Team Leader","2025-02-25","2025-03-25",100],[27,"VIRES Operating Requirements( Navigation Aids/Lamps IALA)","E&I","E&I-Snr Electrical Engineer","2026-03-01","2026-03-31",100],[85,"Electrical Safety Procedure For Operations","E&I","Snr Electrical Engineer/ HSE Team Leader","2025-02-25","2025-03-25",100],[92,"Electrical HV/MV Procedure for Operations","E&I","E&I-Snr Electrical Engineer","2025-02-25","2025-03-25",100],[94,"Electrical Code of Practice","E&I","E&I","2026-08-26","2026-10-26",100],[113,"Procedure for Repair and Overhaul for Electrical Equipment in Hazardous Areas","E&I","E&I-Snr Instrument Engineer","2025-02-25","2025-04-25",100],[117,"E&I Tools Re-Certification Procedure","E&I","E&I-Snr Electrical Engineer","2025-03-01","2025-07-30",100],[119,"CPP Export Gas Metering Procedure","E&I","E&I-Snr Metering Engineer","2026-11-01","2027-01-31",0],[128,"Software Change Management (to be covered by MOC procedure)","E&I","E&I-Snr ICSS Engineer","2025-02-25","2025-04-25",100],[201,"Telecommunications Philosophy","E&I","E&I-Snr Telecommunication Engineer","2026-01-01","2026-01-31",100],[228,"Communications & IT Plan","E&I","E&I-Snr Telecommunication Engineer","2026-03-01","2026-03-31",100],[240,"Electrical Equipment Integrity Management","E&I","E&I-Snr Electrical Engineer","2025-02-25","2025-03-25",100],[243,"Safe Operating Limits And Settings Philosophy","E&I","E&I-Snr ICSS Engineer","2025-02-25","2025-04-25",100],[245,"Verification Of Design Software","E&I","E&I-Snr ICSS Engineer","2025-02-25","2025-06-25",100],[250,"Procedure for Maintenance and Inspection for Electrical Equipment in Hazardous Areas","E&I","E&I-Snr Instrument Engineer","2025-02-25","2025-03-25",100],[347,"Maintenance Procedures (Preventive Maintenance Routine) for WHP/ HUB","E&I","E&I Team Leader","2025-06-01","2027-07-01",56],[366,"Maintenance Procedures (Preventive Maintenance Routine) for CPP","E&I","E&I Team Leader","2025-06-01","2027-07-01",8],[492,"Develop Offshore Operations Communication Protocol (CPP, WHP/HUB & FSO)- radio frequency","E&I","E&I-Snr Telecommunication Engineer","2025-11-01","2026-01-01",100],[494,"Identify any GAPS - current comms based on VHF, HF radio and available satellite systems","E&I","E&I-Snr Telecommunication Engineer","2026-10-05","2026-10-31",100],[551,"Identify and develop maintenance procedures","E&I","OPS Team Leaders","2025-01-01","2027-08-01",57.9],[653,"Measurement Manual","E&I","E&I-Snr Metering Engineer/Production Engineering Team Leader/ LCD","2026-08-01","2026-12-30",90],[98,"Pressure and Leak Testing Procedure","M&R","M&R Team Leader","2024-11-25","2025-03-25",100],[103,"Inspection and Certification of Lifting Equipment","M&R","Snr Mechanical Engineer","2025-04-25","2025-06-15",100],[203,"Mechanical Handling Philosophy","M&R","Snr Mechanical Engineer","2025-04-25","2025-05-25",100],[213,"Spare parts Management Procedure","M&R","M&R Team Leader","2025-06-01","2025-07-31",100],[230,"Procedure for Mechanical Handling Equipment & Maintenance Plan","M&R","Snr Mechanical Engineer","2025-06-01","2025-07-01",100],[239,"Machinery Interity Management","M&R","Snr Rotating Engineer","2025-05-30","2025-06-30",100],[249,"Inspection & Quality Assurance Requirements - Valves","M&R","Snr Mechanical Engineer","2025-08-01","2025-09-01",100],[251,"Inspection And Quality Assurance Requirements – Loose Lifting Equipment","M&R","Snr Mechanical Engineer","2025-08-01","2025-09-01",100],[274,"Maintenance Audit Procedure","M&R","M&R Team Leader","2025-08-01","2025-08-31",100],[276,"Warehousing Positive Material Identification Required Procedure(Pmi)","M&R","Snr Rotating Engineer","2025-07-01","2025-08-01",100],[278,"Vibration Condition Mornitoring & Criteria of Vital Equipment Procedure","M&R","Snr Rotating Engineer","2025-03-01","2025-03-25",100],[280,"Procedure for Condition mornitoring of Vital Equipment","M&R","Snr Rotating Engineer","2025-02-15","2025-04-30",100],[281,"Lubrication & Sampling Procedure","M&R","Snr Rotating Engineer","2025-02-01","2025-03-25",100],[282,"Welding & Cutting procedure","M&R","Snr Mechanical Engineer","2025-05-01","2025-05-01",100],[86,"Diving Safety Procedure","Marine","Marine Sup","2026-10-01","2027-06-01",100],[284,"Mooring Guidelines And Fuel Consumption Management Of PQPOC Chartered Service Vessels (Fuel Management and Bunkering Procedure) (312)","Marine","Marine and Lifting Supervisor","2025-03-25","2027-05-01",100],[285,"Safety Standby/Lifting Support Vessel Operations (OSV Offloading Support Procedure)","Marine","Marine and Lifting Supervisor","2025-03-25","2026-08-25",100],[287,"Errant Vessel Response Procedure","Marine","Marine and Lifting Supervisor","2025-03-25","2025-05-25",100],[291,"Offtake Operational Procedure (Lifting Operation Procedure)","Marine","Marine and Lifting Supervisor","2025-04-01","2026-10-01",100],[296,"Use Of Supply Boat Static Tow During Offtake (OSV Offloading Support Procedure)","Marine","Marine and Lifting Supervisor","2025-03-01","2026-10-01",100],[312,"Diesel Bunkering Operations (Fuel Management and Bunkering Procedure) (284)","Marine","Marine and Lifting Supervisor","2025-03-25","2027-05-01",90],[317,"Operating Guidelines For Chase Boat (Operating and Guideline for Security vessel)","Marine","Marine and Lifting Supervisor","2025-03-01","2025-05-01",100],[318,"Export Cargo Transfer Procedure","Marine","Marine and Lifting Supervisor_FSO","2026-11-12","2027-06-01",30],[338,"WHP- Diesel Bunkering Procedure (Fuel Management and Bunkering Procedure)","Marine","Marine and Lifting Supervisor","2025-03-25","2027-05-01",90],[499,"Develop certificate of acceptance process/procedure for Ops sign off on systems","DEV","HUC Manager & OPS Team Leaders","2027-01-01","2027-03-31",0]].filter((r) => r[2] !== 'DEV'); // DEV interface item (499) removed at the user's request, 17 Dec 2026
 // Rows where the file is newer than Notion (applied only while Notion shows less progress).
 const PROC_OVR = { 'GEN-31': { issued: 'Yes', completion_pct: 100, remark: 'Issued' } };
@@ -5306,227 +5271,193 @@ function drawTender() {
   tdVis();
 }
 
-// 4. Certificates & licenses: Campaign 1 milestone and deliverable matrix (IVS_C1, IVS_C1_SUM). Every row, number and
-// wording is taken from the file; nothing is added. A row's stage is read from its description (Design Verification,
-// Procurement Verification, Fabrication & Loadout, Transport & Installation); its state from Milestone Status and
-// Completed Date only. Target dates are compared with the report date.
-const IV_ISO = /^\d{4}-\d\d-\d\d$/;
-const IV = IVS_C1.map(([no, party, desc, type, status, target, done], i) => {
-  const lv = no.split('-').length;
-  const stage = /Design Verification/i.test(desc) ? 'des' : /Procurement Verification/i.test(desc) ? 'pro' : /Fabrication & Loadout/i.test(desc) ? 'fab' : /Transport & Installation/i.test(desc) ? 'ti' : '';
-  return { i, no, party, desc, type, status, target, done, td: IV_ISO.test(target || '') ? target : null, cd: IV_ISO.test(done || '') ? done : null, lv, top: no.split('-')[0], stage };
-});
-window.IV = IV;
-const ivDel = window.ivDel = (r) => r.type === 'VAR' || r.type === 'CoC';
-const ivKey = window.ivKey = (r) => (r.cd ? 'done' : /ready to be drafted/i.test(r.status) ? 'ready' : /^Workscope in Progress$/i.test(r.status) ? 'wip'
-  : /Packages Status/i.test(r.status) ? 'pkg' : /^In Progress$/i.test(r.status) ? 'prog' : 'none');
-const IV_K = () => ({
-  done: [L('Completed date entered', 'Đã có ngày hoàn thành'), 'var(--color-ok)'],
-  ready: [L('Ready to be drafted', 'Sẵn sàng soạn'), 'var(--s2)'],
-  wip: [L('Workscope in progress', 'Đang thực hiện phạm vi'), 'var(--color-warn)'],
-  pkg: [L('See packages status', 'Xem trạng thái theo gói'), 'var(--s4)'],
-  prog: [L('In progress', 'Đang thực hiện'), 'var(--s1)'],
-  none: ['-', 'color-mix(in srgb, var(--acc) 40%, var(--color-fg-muted))'],
-});
-const IV_ST = () => [['des', 'Design Verification', 'Thẩm định thiết kế'], ['pro', 'Procurement Verification', 'Kiểm định mua sắm'], ['fab', 'Fabrication & Loadout', 'Chế tạo & Load-out'], ['ti', 'Transport & Installation', 'Vận chuyển & Lắp đặt']].map(([k, e, v]) => [k, L(e, v)]);
-const ivPast = window.ivPast = (r) => !!(r.td && !r.cd && H.day(r.td) < H.REPORT_DATE);
-const ivTgt = (r) => (r.td ? H.fmtDay(H.day(r.td)) : r.target == null ? '—' : r.target);
-let ivFlt = 'all';
-const ivOpen = new Set();
-// Matrix units: the WBS headers under a milestone (e.g. M004-02 WBS 1.2 CPP Jacket & Piles), or the milestone itself
-// when its deliverables sit directly under it (pipelines M012–M016).
-function ivUnits() {
-  const out = [];
-  IV.filter((r) => r.lv === 1 && r.type === '-').forEach((m) => {
-    const kids = IV.filter((r) => r.top === m.top && r !== m);
-    const heads = kids.filter((r) => r.lv === 2 && r.type === '-' && r.status === '-');
-    if (heads.length) heads.forEach((h) => out.push({ m, no: h.no, name: h.desc, party: h.party, rows: kids.filter((r) => r.no.startsWith(h.no + '-')) }));
-    else out.push({ m, no: m.no, name: m.desc.replace(/\s*[-–]\s*Certificate of Fitness\/Compliance\s*$/i, ''), party: m.party, rows: kids });
+// 4. Certificates & licenses: Offshore Platform Permit-License Register (PR_MASTER, PR_PV; user decision 18 Dec 2026:
+// this file is the only source). Every value is shown as written in the file. The only computed figures are Estimated
+// Day (days from today to an Expiry Date written as a date) and the row state used for colour and filters:
+// expired (Expiry Date before today), renewal (Renewal Lead Time Date reached), valid (an Expiry Date after today, or
+// the file's "Not expired"), notiss (Issue Date reads "not issued yet"), nodate (no Issue or Expiry Date in the row).
+const PR_ISO = /^\d{4}-\d\d-\d\d$/;
+const prDays = (v) => (PR_ISO.test(v || '') ? Math.round((H.day(v) - H.REPORT_DATE) / 864e5) : null);
+const PR = (() => {
+  const out = []; let team = null, sub = null;
+  PR_MASTER.rows.forEach((x) => {
+    if (x[0] === 'team') { team = x[1].trim(); sub = null; return; }
+    if (x[0] === 'sub') { sub = x[1].trim(); return; }
+    const v = x.slice(2), [no, name, desc, fac, auth, ref, refd, iss, exp, ren, st, resp, sup, comp, rev, rem] = v;
+    out.push({ xr: x[1], team, sub, v, no, name, desc, fac, auth, ref, iss, exp, ren, st, resp, rem, comp });
+  });
+  out.forEach((r) => {
+    r.ed = prDays(r.exp); r.rd = prDays(r.ren);
+    r.k = r.ed != null && r.ed < 0 ? 'expired' : r.rd != null && r.rd <= 0 ? 'renewal' : r.ed != null || /^not expired$/i.test(r.exp || '') ? 'valid'
+      : /not issued/i.test(String(r.iss || '')) ? 'notiss' : 'nodate';
+    r.wait = /waiting/i.test(`${r.st || ''} ${r.rem || ''}`);
   });
   return out;
+})();
+window.PR = PR;
+const PR_TEAMS = [...new Set(PR.map((r) => r.team))];
+const PR_K = () => ({
+  expired: [L('Expired', 'Đã hết hạn'), 'var(--color-bad)'],
+  renewal: [L('Renewal lead time reached', 'Đã đến hạn chuẩn bị gia hạn'), 'var(--color-warn)'],
+  valid: [L('Valid', 'Còn hiệu lực'), 'var(--color-ok)'],
+  notiss: [L('Not issued yet', 'Chưa cấp'), 'var(--s4)'],
+  nodate: [L('No dates in the register', 'Chưa có ngày trong danh mục'), 'color-mix(in srgb, var(--acc) 35%, var(--color-fg-muted))'],
+});
+const prDate = (v) => (PR_ISO.test(v || '') ? H.fmtDay(H.day(v)) : v == null ? '' : String(v));
+const prDayTxt = (d) => (d == null ? '' : d < 0 ? L(`${-d} days ago`, `${-d} ngày trước`) : d === 0 ? L('Today', 'Hôm nay') : L(`${d} days`, `${d} ngày`));
+let prFlt = 'all', prKey = false;
+function prEst(d, rd) {
+  // Estimated Day cell: days to the Expiry Date, coloured by how close it is.
+  const w = H.el('span', 'ops-pr-ed' + (d == null ? ' na' : d < 0 ? ' bad' : rd != null && rd <= 0 ? ' warn' : ''));
+  if (d == null) { w.textContent = '—'; return w; }
+  w.append(H.el('b', null, String(Math.abs(d))), H.el('small', null, d < 0 ? L('days overdue', 'ngày quá hạn') : L('days', 'ngày')));
+  return w;
 }
-function ivFocus(no) {
-  const r = IV.find((x) => x.no === no); if (!r) return;
-  ivFlt = 'all'; ['iv-q', 'iv-party', 'iv-type'].forEach((id) => { document.getElementById(id).value = ''; });
-  ivOpen.add(r.top); drawIvReg();
-  const el = document.querySelector(`#iv-list [data-no="${CSS.escape(no)}"]`); if (!el) return;
-  const st = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick-top')) || 0, tb = document.querySelector('.ops-tabs');
-  scrollTo({ top: scrollY + el.getBoundingClientRect().top - Math.max(st, tb ? tb.getBoundingClientRect().bottom : 0) - 48, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  el.classList.remove('ops-flash'); void el.offsetWidth; el.classList.add('ops-flash');
+function drawPrKpis() {
+  const c = (k) => PR.filter((r) => r.k === k).length;
+  const dated = PR.filter((r) => r.ed != null), nx = dated.filter((r) => r.ed >= 0).sort((a, b) => a.ed - b.ed)[0];
+  const rn = PR.filter((r) => r.rd != null && r.rd > 0).sort((a, b) => a.rd - b.rd), rn1 = rn[0], rnS = rn1 ? rn.filter((r) => r.ren === rn1.ren) : [];
+  const out = [
+    kpiTile(L('Permits and licences in the register', 'Giấy phép trong danh mục'), String(PR.length), L(`${PR_TEAMS.length} teams · ${PR_PV.rows.length} pressure vessels listed separately`, `${PR_TEAMS.length} team · ${PR_PV.rows.length} bình áp lực liệt kê riêng`)),
+    kpiTile(L('Expired · renewal lead time reached', 'Hết hạn · đến hạn chuẩn bị gia hạn'), `${c('expired')}<small> · ${c('renewal')}</small>`, L('Compared with today', 'So với ngày hôm nay'), { cls: c('expired') ? 'ops-bad' : c('renewal') ? 'ops-warn' : '' }),
+    kpiTile(L('Next expiry', 'Hết hạn gần nhất'), nx ? `${nx.ed}<small> ${L('days', 'ngày')}</small>` : '—', nx ? `${prDate(nx.exp)} · ${nx.name.trim()}` : ''),
+    kpiTile(L('Next renewal lead time date', 'Ngày chuẩn bị gia hạn gần nhất'), rn1 ? `${rn1.rd}<small> ${L('days', 'ngày')}</small>` : '—', rn1 ? `${prDate(rn1.ren)} · ${rnS.length} ${L(rnS.length > 1 ? 'licences' : 'licence', 'giấy phép')}` : ''),
+    kpiTile(L('Not issued yet', 'Chưa cấp'), String(c('notiss')), [...new Set(PR.filter((r) => r.k === 'notiss').map((r) => (r.rem || '').trim()).filter(Boolean))].join(' · ')),
+    kpiTile(L('No dates in the register', 'Chưa có ngày trong danh mục'), String(c('nodate')), L(`of ${PR.length} rows have no Issue or Expiry Date yet`, `/${PR.length} dòng chưa có ngày cấp hoặc ngày hết hạn`)),
+  ];
+  out.forEach((t) => { const b = t.querySelector('.ops-big'); if (b) b.innerHTML = b.textContent; });
+  document.getElementById('pr-kpis').replaceChildren(...out);
 }
-function ivMark(r, txt) {
-  const k = ivKey(r), b = H.el('button', 'mk' + (ivPast(r) ? ' past' : '')); b.type = 'button';
-  b.style.setProperty('--c', IV_K()[k][1]);
-  b.append(H.el('i'), H.el('span', null, txt || r.type));
-  b.title = `${r.no} · ${r.desc}\n${D(r.status)}\n` + L('Target completion date: ', 'Ngày hoàn thành mục tiêu: ') + ivTgt(r);
-  b.addEventListener('click', () => ivFocus(r.no));
-  return b;
-}
-function drawIvKpis() {
-  const del = IV.filter(ivDel), ready = del.filter((r) => ivKey(r) === 'ready').length, cdn = del.filter((r) => r.cd).length;
-  const past = del.filter(ivPast).length, tba = del.filter((r) => r.target === 'TBA').length;
-  const sm = (g, l) => IVS_C1_SUM.find((x) => x[0] === g && x[1] === l) || [0, 0, null, null];
-  const ex = IVS_C1_SUM.filter((x) => x[0] === 'excl' && x[1] !== 'TOTALS'), pr = IVS_C1_SUM.filter((x) => x[0] === 'proc' && x[1] !== 'TOTALS');
-  const tE = sm('excl', 'TOTALS'), tP = sm('proc', 'TOTALS');
-  document.getElementById('iv-kpis').replaceChildren(
-    kpiTile(L('VAR · Verification Activity Reports', 'VAR · Báo cáo hoạt động kiểm định'), String(tE[2]), ex.map((x) => `${x[1].split(' ')[0]} ${x[2]}`).join(' · ') + L(' · excluding procurement', ' · không gồm mua sắm')),
-    kpiTile(L('CoC · Certificates of Conformance', 'CoC · Chứng nhận hợp chuẩn'), String(tE[3]), ex.map((x) => `${x[1].split(' ')[0]} ${x[3]}`).join(' · ') + L(' · excluding procurement', ' · không gồm mua sắm')),
-    kpiTile(L('Procurement · per package', 'Mua sắm · theo gói'), `${tP[2]}<small> VAR</small> · ${tP[3]}<small> CoC</small>`, pr.map((x) => `${x[1].split(' ')[0]} ${x[2]}/${x[3]}`).join(' · ')),
-    kpiTile(L('Verification activity complete', 'Đã hoàn tất hoạt động kiểm định'), `${ready}<small> / ${del.length}</small>`, L('VAR and CoC deliverables ready to be drafted', 'deliverable VAR và CoC sẵn sàng soạn'), { frac: ready / del.length }),
-    kpiTile(L('Completed date entered', 'Đã có ngày hoàn thành'), `${cdn}<small> / ${del.length}</small>`,
-      L(`${past} past target date (${H.fmtDay(H.REPORT_DATE)}) · ${tba} TBA`, `${past} quá ngày mục tiêu (${H.fmtDay(H.REPORT_DATE)}) · ${tba} TBA`), { frac: cdn / del.length, cls: past ? 'ops-bad' : '' }));
-  document.querySelectorAll('#iv-kpis .ops-big').forEach((b) => { if (b.textContent.includes('<small>')) b.innerHTML = b.textContent; });
-}
-function drawIvSum() {
-  const box = document.getElementById('iv-sum');
-  const tE = IVS_C1_SUM.find((x) => x[0] === 'excl' && x[1] === 'TOTALS'), tP = IVS_C1_SUM.find((x) => x[0] === 'proc' && x[1] === 'TOTALS');
-  document.getElementById('iv-sum-n').textContent = L(`${tE[2]} VAR · ${tE[3]} CoC · procurement ${tP[2]} / ${tP[3]}`, `${tE[2]} VAR · ${tE[3]} CoC · mua sắm ${tP[2]} / ${tP[3]}`);
-  const mx = d3.max(IVS_C1_SUM, (x) => Math.max(x[2], x[3]));
-  const panel = (g, t) => {
-    const p = H.el('div', 'pn a-row'); p.style.setProperty('--i', g === 'excl' ? 0 : 1);
-    const hd = H.el('div', 'hd'); hd.append(H.el('b', null, t), H.el('span', 'k', 'VAR'), H.el('span', 'k', 'CoC')); p.append(hd);
-    IVS_C1_SUM.filter((x) => x[0] === g).forEach(([, lab, v, c], j) => {
-      const tot = lab === 'TOTALS', r = H.el('div', 'r' + (tot ? ' tot' : ''));
-      const nm = H.el('span', 'nm', lab);
-      const cell = (n, cls) => { const e = H.el('span', 'c ' + cls), br = H.el('i', 'a-bar'); br.style.setProperty('--w', (n / mx) * 100 + '%'); br.style.setProperty('--i', j + 1); e.append(br, H.el('b', null, String(n))); return e; };
-      r.append(nm, cell(v, 'v'), cell(c, 'o')); p.append(r);
-    });
-    return p;
-  };
-  const w = H.el('div', 'pns'); w.append(panel('excl', L('Excluding procurement', 'Không gồm mua sắm')), panel('proc', L('Procurement', 'Mua sắm')));
-  box.replaceChildren(edAnim(w, 'iv-sum'));
-}
-function drawIvMatrix() {
-  const K = IV_K(), ST = IV_ST(), units = ivUnits();
-  const keys = ['ready', 'wip', 'pkg', 'done'];
-  document.getElementById('iv-leg').replaceChildren(...keys.filter((k) => k !== 'done' || IV.some((r) => r.cd)).map((k) => { const e = H.el('span'); e.style.setProperty('--c', K[k][1]); e.append(H.el('i'), K[k][0]); return e; }),
-    (() => { const e = H.el('span', 'pst'); e.append(H.el('i'), L('Target date passed, no completed date', 'Đã qua ngày mục tiêu, chưa có ngày hoàn thành')); return e; })());
-  const nAll = IV.filter(ivDel).length;
-  document.getElementById('iv-mx-n').textContent = L(`${units.length} facilities · ${nAll} VAR / CoC`, `${units.length} hạng mục · ${nAll} VAR / CoC`);
-  const box = document.getElementById('iv-mx');
-  const w = H.el('div', 'g');
-  // Project-level reports (Performance Standard & Safety Critical Element List): no stage columns.
-  const ps = IV.filter((r) => r.lv === 1 && ivDel(r));
-  if (ps.length) {
-    const top = H.el('div', 'ps a-row'); top.style.setProperty('--i', 0);
-    top.append(H.el('span', 'ph', L('Project level', 'Cấp dự án')));
-    ps.forEach((r) => { const c = H.el('div', 'pc'); const t = H.el('div', 'tx'); t.append(H.el('span', 'id', `${r.no} · ${r.party}`), H.el('span', 'ds', r.desc.replace(/^Verification Activity Report\s*[-–]\s*/i, ''))); c.append(ivMark(r), t, H.el('span', 'dt' + (ivPast(r) ? ' past' : ''), ivTgt(r))); top.append(c); });
-    w.append(top);
-  }
-  const hd = H.el('div', 'u hd'); hd.append(H.el('span', 'nm', L('Facility (WBS)', 'Hạng mục (WBS)')), ...ST.map(([, t]) => H.el('span', 'st', t))); w.append(hd);
-  let party = '';
-  units.forEach((u, i) => {
-    if (u.party !== party) { party = u.party; const pr = H.el('div', 'pt'); pr.append(H.el('b', null, party), H.el('span', null, L(`${units.filter((x) => x.party === party).length} facilities`, `${units.filter((x) => x.party === party).length} hạng mục`))); w.append(pr); }
-    const row = H.el('div', 'u a-row'); row.style.setProperty('--i', i + 1);
-    const nm = H.el('div', 'nm'); nm.append(H.el('span', 'id', u.no), H.el('b', null, u.name.replace(/^WBS\s+[\d.]+\s*[-–]?\s*/, '')), H.el('small', null, (u.name.match(/^WBS\s+[\d.]+/) || [''])[0]));
-    row.append(nm);
-    ST.forEach(([k, t]) => {
-      const rs = u.rows.filter((r) => r.stage === k), c = H.el('div', 'cl'); c.dataset.st = t;
-      if (!rs.length) { c.classList.add('na'); c.append(H.el('span', 'na', '—')); row.append(c); return; }
-      const mk = H.el('div', 'mks');
-      rs.forEach((r) => mk.append(ivMark(r, ivDel(r) ? r.type : L('Per package', 'Theo gói'))));
-      const tg = [...new Set(rs.map(ivTgt))].join(' / ');
-      c.append(mk, H.el('span', 'dt' + (rs.some(ivPast) ? ' past' : ''), tg));
-      row.append(c);
-    });
+function drawPrTimeline() {
+  const K = PR_K(), rs = PR.filter((r) => PR_ISO.test(r.exp || '')).sort((a, b) => (a.exp < b.exp ? -1 : a.exp > b.exp ? 1 : a.xr - b.xr));
+  document.getElementById('pr-tl-n').textContent = L(`${rs.length} licences with an expiry date`, `${rs.length} giấy phép có ngày hết hạn`);
+  const leg = document.getElementById('pr-leg');
+  leg.replaceChildren(...['valid', 'renewal', 'expired'].map((k) => { const s = H.el('span'), i = H.el('i'); i.style.setProperty('--c', K[k][1]); s.append(i, K[k][0]); return s; }),
+    (() => { const s = H.el('span', 'dm'); s.append(H.el('i'), L('Renewal Lead Time Date', 'Ngày chuẩn bị gia hạn (Renewal Lead Time)')); return s; })(),
+    (() => { const s = H.el('span', 'td'); s.append(H.el('i'), L('Today', 'Hôm nay')); return s; })());
+  const box = document.getElementById('pr-tl');
+  if (!rs.length) { box.replaceChildren(H.el('p', 'ops-none', L('No expiry dates in the register.', 'Danh mục chưa có ngày hết hạn.'))); return; }
+  const t0 = d3.min(rs, (r) => (PR_ISO.test(r.iss || '') ? H.day(r.iss) : H.day(r.exp))), t1 = d3.max(rs, (r) => H.day(r.exp));
+  const lo = d3.utcMonth.floor(d3.min([t0, H.REPORT_DATE])), hi = d3.utcMonth.ceil(d3.utcDay.offset(d3.max([t1, H.REPORT_DATE]), 20));
+  const x = (d) => ((d - lo) / (hi - lo)) * 100;
+  const w = H.el('div', 'w'); w.style.setProperty('--t', x(H.REPORT_DATE) + '%');
+  const ax = H.el('div', 'r ax'); ax.append(H.el('span', 'lb'));
+  const tr = H.el('div', 'tk'); d3.utcMonth.range(lo, hi, 6).filter((m) => Math.abs(x(m) - x(H.REPORT_DATE)) > 6).forEach((m) => { const s = H.el('span', null, d3.utcFormat(L('%b %Y', '%m/%Y'))(m)); s.style.left = x(m) + '%'; tr.append(s); });
+  const tt = H.el('span', 'now', L('Today', 'Hôm nay')); tt.style.left = x(H.REPORT_DATE) + '%'; tr.append(tt);
+  ax.append(tr, H.el('span', 'eh', 'Estimated Day')); w.append(ax);
+  rs.forEach((r) => {
+    const row = H.el('div', 'r'); row.style.setProperty('--c', K[r.k][1]);
+    const lb = H.el('div', 'lb'); lb.append(H.el('b', null, r.name.trim()), H.el('small', null, [r.fac, r.sub || r.team].filter(Boolean).join(' · ')));
+    const tk = H.el('div', 'tk'), bar = H.el('i', 'bar');
+    const a = PR_ISO.test(r.iss || '') ? H.day(r.iss) : H.day(r.exp);
+    bar.style.left = x(a) + '%'; bar.style.width = Math.max(0.6, x(H.day(r.exp)) - x(a)) + '%';
+    bar.title = `${r.name.trim()}\n${L('Issue Date', 'Ngày cấp')}: ${prDate(r.iss) || '—'}\n${L('Expiry Date', 'Ngày hết hạn')}: ${prDate(r.exp)}\n${L('Renewal Lead Time Date', 'Ngày chuẩn bị gia hạn')}: ${prDate(r.ren) || '—'}`;
+    tk.append(bar);
+    if (r.rd != null) { const dm = H.el('i', 'dm'); dm.style.left = x(H.day(r.ren)) + '%'; dm.title = `${L('Renewal Lead Time Date', 'Ngày chuẩn bị gia hạn')}: ${prDate(r.ren)}`; tk.append(dm); }
+    const ex = H.el('span', 'ex', prDate(r.exp)); ex.style.left = x(H.day(r.exp)) + '%'; tk.append(ex);
+    row.append(lb, tk, prEst(r.ed, r.rd));
+    row.addEventListener('click', () => prFocus(r.xr)); row.tabIndex = 0; row.setAttribute('role', 'button');
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); prFocus(r.xr); } });
     w.append(row);
   });
-  box.replaceChildren(edAnim(w, 'iv-mx'));
+  box.replaceChildren(w);
 }
-function drawIvDates() {
-  const box = document.getElementById('iv-dt'), K = IV_K(), R = H.REPORT_DATE;
-  const rs = IV.filter((r) => r.td || r.target === 'TBA');
-  const dates = [...new Set(rs.filter((r) => r.td).map((r) => r.td))].sort();
-  const tba = rs.filter((r) => r.target === 'TBA');
-  document.getElementById('iv-dt-n').textContent = L(`${dates.length} dates · ${tba.length} TBA`, `${dates.length} mốc ngày · ${tba.length} TBA`);
-  const w = H.el('div', 'w');
-  if (dates.length) {
-    const a = H.day(dates[0]), b0 = H.day(dates[dates.length - 1]), b = R > b0 ? R : b0;
-    const pad = (b - a) * 0.06 || 864e5 * 7, x0 = +a - pad, x1 = +b + pad, x = (d) => ((+d - x0) / (x1 - x0)) * 100;
-    const ax = H.el('div', 'ops-iv-ax'), ln = H.el('div', 'ln'); ax.append(ln);
-    const n = (d) => rs.filter((r) => r.td === d).length, mx = d3.max(dates, n);
-    dates.forEach((d, i) => { const p = H.el('span', 'pt a-pop' + (H.day(d) < R ? ' past' : '')); p.style.left = x(H.day(d)) + '%'; p.style.setProperty('--i', i); p.style.setProperty('--s', 14 + (n(d) / mx) * 20 + 'px'); p.append(H.el('b', null, String(n(d))), H.el('small', null, H.fmtDayShort(H.day(d)))); ax.append(p); });
-    ax.append(edRdPill(x(R)));
-    w.append(ax);
-  }
-  const cards = H.el('div', 'cs');
-  [...dates, ...(tba.length ? ['TBA'] : [])].forEach((d, i) => {
-    const g = d === 'TBA' ? tba : rs.filter((r) => r.td === d), past = d !== 'TBA' && H.day(d) < R;
-    const c = H.el('div', 'cd a-row' + (past ? ' past' : '') + (d === 'TBA' ? ' tba' : '')); c.style.setProperty('--i', i);
-    const h = H.el('div', 'h'); h.append(H.el('b', null, d === 'TBA' ? 'TBA' : H.fmtDay(H.day(d))), H.el('span', 'n', L(`${g.length} items`, `${g.length} mục`)));
-    const by = [['VAR', g.filter((r) => r.type === 'VAR').length], ['CoC', g.filter((r) => r.type === 'CoC').length], [L('Per package', 'Theo gói'), g.filter((r) => !ivDel(r)).length]].filter(([, v]) => v);
-    const tl = H.el('div', 'ty'); by.forEach(([t, v]) => { const e = H.el('span'); e.append(H.el('b', null, String(v)), ' ' + t); tl.append(e); });
-    const bar = H.el('div', 'bar');
-    Object.keys(K).forEach((k) => { const v = g.filter((r) => ivKey(r) === k).length; if (!v) return; const s = H.el('i', 'a-bar'); s.style.flex = v; s.style.background = K[k][1]; s.style.setProperty('--i', i); s.title = `${K[k][0]}: ${v}`; bar.append(s); });
-    const st = H.el('div', 'sts'); Object.keys(K).forEach((k) => { const v = g.filter((r) => ivKey(r) === k).length; if (!v) return; const e = H.el('span'); e.style.setProperty('--c', K[k][1]); e.append(H.el('i'), `${v} ${K[k][0].toLowerCase()}`); st.append(e); });
-    c.append(h, tl, bar, st);
-    if (past) { const f = H.el('span', 'flag', L('Target date passed', 'Đã qua ngày mục tiêu')); f.title = L('No completed date in the file', 'File chưa có ngày hoàn thành'); c.append(f); }
-    cards.append(c);
-  });
-  w.append(cards);
-  box.replaceChildren(edAnim(w, 'iv-dt'));
-}
-function ivRow(r) {
-  // Three levels as in the file: milestone (M010), WBS heading (M010-01), deliverable (M010-01-01 or M012-01).
-  const k = ivKey(r), K = IV_K(), ms = r.lv === 1 && !ivDel(r), sub = r.type === '-' && r.status === '-';
-  const row = H.el('div', 'ops-pcl-r iv' + (ms ? ' l1' : sub ? ' sub' : ''));
-  row.dataset.no = r.no; row.style.setProperty('--c', K[k][1]); row.style.setProperty('--d', ms || r.lv === 1 ? 0 : r.lv - 1);
-  const mn = H.el('div', 'mn'), tg = H.el('div', 'tg');
-  if (ms || sub) mn.append(H.el('span', 'lvl', ms ? L('Milestone', 'Milestone') : L('WBS item', 'Hạng mục WBS')));
-  mn.append(H.el('h4', null, r.desc));
-  const pa = H.el('span', 'hi', r.party); pa.title = L('Party', 'Bên'); tg.append(pa);
-  if (r.type !== '-') { const t = H.el('span', 'ty', r.type); t.title = L('Type', 'Loại'); tg.append(t); }
-  if (ivPast(r)) tg.append(H.el('span', 'late', L('Target date passed', 'Đã qua ngày mục tiêu')));
-  mn.append(tg);
-  const tl = pcTl(L('Target', 'Mục tiêu'), ivTgt(r), L('Completed', 'Hoàn thành'), r.cd ? H.fmtDay(H.day(r.cd)) : r.done || '—', ivPast(r));
-  const pg = H.el('div', 'pg'), v = H.el('div', 'v'); v.append(H.el('span', 'pl', r.status === '-' ? '—' : D(r.status))); pg.append(v);
-  row.append(H.el('span', 'no', r.no), mn, tl, pg);
-  return row;
-}
-function drawIvReg() {
-  const K = IV_K(), q = document.getElementById('iv-q').value.trim().toLowerCase(), pa = document.getElementById('iv-party').value, ty = document.getElementById('iv-type').value;
-  const base = IV.filter((r) => (!pa || r.party === pa) && (!ty || r.type === ty) && (!q || [r.no, r.desc, r.party, r.type, r.status, r.target].join(' ').toLowerCase().includes(q)));
-  const cnt = (k) => base.filter((r) => ivKey(r) === k).length;
-  const fk = ['ready', 'wip', 'pkg', 'prog', 'done'].filter((k) => k !== 'done' || IV.some((r) => r.cd));
-  const dot = (c) => { const e = H.el('i', 'vdot'); e.style.background = c; return e; };
-  document.getElementById('iv-flt-box').replaceChildren(fltChips('iv-flt', ivFlt, [['all', null, L('All rows', 'Tất cả'), base.length], ...fk.map((k) => [k, dot(K[k][1]), K[k][0], cnt(k), K[k][1]])],
-    (o) => { ivFlt = o; drawIvReg(); }, L('Filter by milestone status', 'Lọc theo trạng thái')));
-  const shown = base.filter((r) => ivFlt === 'all' || ivKey(r) === ivFlt);
-  document.getElementById('iv-reg-n').textContent = shown.length === IV.length ? L(`${IV.length} rows · ${IV.filter((r) => r.lv === 1).length} milestones`, `${IV.length} dòng · ${IV.filter((r) => r.lv === 1).length} milestone`) : L(`${shown.length} of ${IV.length} rows shown`, `Hiển thị ${shown.length}/${IV.length} dòng`);
-  const filtered = !!(q || pa || ty || ivFlt !== 'all');
-  const box = document.getElementById('iv-list');
-  const tops = IV.filter((r) => r.lv === 1);
-  const groups = tops.filter((m) => shown.some((r) => r.top === m.top));
-  if (!groups.length) { box.replaceChildren(H.el('p', 'ops-none ops-pcl-empty', L('No rows match this filter.', 'Không có dòng phù hợp bộ lọc.'))); ivSyncBtn(); return; }
-  box.replaceChildren(...groups.map((m) => {
-    const all = IV.filter((r) => r.top === m.top), rs = shown.filter((r) => r.top === m.top), del = all.filter(ivDel);
-    const g = H.el('details', 'ops-pc-g iv'); g.open = filtered || ivOpen.has(m.top); g.dataset.top = m.top;
-    g.addEventListener('toggle', () => { if (!filtered) { if (g.open) ivOpen.add(m.top); else ivOpen.delete(m.top); ivSyncBtn(); } });
-    const sm = H.el('summary'), hd = H.el('span', 'hd');
-    hd.append(H.el('b', null, `${m.no} · ${m.desc}`), H.el('small', null, (filtered && rs.length !== all.length ? L(`${rs.length} of ${all.length} shown · `, `hiển thị ${rs.length}/${all.length} · `) : '') + `${m.party} · ` + (m.status === '-' ? '' : D(m.status) + ' · ') + L(`${del.length} VAR / CoC`, `${del.length} VAR / CoC`)));
-    const bar = H.el('span', 'ops-pc-bar');
-    Object.keys(K).forEach((k) => { const v = all.filter((r) => (r !== m || ivDel(m)) && ivKey(r) === k && !(r.type === '-' && r.status === '-')).length; if (!v) return; const s = H.el('i'); s.style.flex = v; s.style.background = K[k][1]; s.title = `${K[k][0]}: ${v}`; bar.append(s); });
-    const chips = H.el('span', 'sm');
-    ['ready', 'wip', 'pkg', 'done'].forEach((k) => { const v = all.filter((r) => (r !== m || ivDel(m)) && ivKey(r) === k).length; if (!v) return; const c = H.el('span', null, `${v} ${K[k][0].toLowerCase()}`); c.style.setProperty('--c', K[k][1]); chips.append(c); });
-    const pst = all.filter(ivPast).length; if (pst) { const c = H.el('span', null, L(`${pst} past target`, `${pst} quá mục tiêu`)); c.style.setProperty('--c', 'var(--color-bad)'); chips.append(c); }
-    sm.append(H.el('span', 'cv'), hd, bar, chips);
-    const bd = H.el('div', 'bd'); bd.append(...rs.map(ivRow));
-    g.append(sm, bd);
-    return g;
+function drawPrTeams() {
+  const K = PR_K(), box = document.getElementById('pr-teams');
+  document.getElementById('pr-teams-n').textContent = L(`${PR_TEAMS.length} teams · ${PR.length} rows`, `${PR_TEAMS.length} team · ${PR.length} dòng`);
+  box.replaceChildren(...PR_TEAMS.map((t) => {
+    const rs = PR.filter((r) => r.team === t), b = H.el('button', 'tm'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(document.getElementById('pr-team').value === t));
+    const hd = H.el('span', 'hd'); hd.append(H.el('b', null, t), H.el('span', 'n', String(rs.length)));
+    const bar = H.el('span', 'bar');
+    Object.keys(K).forEach((k) => { const v = rs.filter((r) => r.k === k).length; if (!v) return; const i = H.el('i'); i.style.flex = v; i.style.background = K[k][1]; i.title = `${K[k][0]}: ${v}`; bar.append(i); });
+    const subs = [...new Set(rs.map((r) => r.sub).filter(Boolean))];
+    const st = H.el('span', 'st');
+    Object.keys(K).forEach((k) => { const v = rs.filter((r) => r.k === k).length; if (!v) return; const s = H.el('span'); s.style.setProperty('--c', K[k][1]); s.append(H.el('i'), `${v} ${K[k][0].toLowerCase()}`); st.append(s); });
+    b.append(hd, bar, st);
+    if (subs.length) b.append(H.el('small', 'sb', subs.map((s) => `${s.trim()} ${rs.filter((r) => r.sub === s).length}`).join(' · ')));
+    b.addEventListener('click', () => { const sel = document.getElementById('pr-team'); sel.value = sel.value === t ? '' : t; drawPrReg(); drawPrTeams();
+      document.getElementById('card-pr-reg').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+    return b;
   }));
-  ivSyncBtn();
 }
-function ivSyncBtn() {
-  const gs = [...document.querySelectorAll('#iv-list details.ops-pc-g')], b = document.getElementById('iv-expand');
-  const open = gs.length && gs.every((g) => g.open);
-  b.textContent = open ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả'); b.disabled = !gs.length;
+// Register table: the file's 16 columns in order, with Estimated Day added after Renewal Lead Time Date.
+const PR_KEYCOLS = [0, 1, 3, 7, 8, 9, 10, 15];
+function prCell(tr, v, ci, cls) {
+  const td = H.el('td', cls || '');
+  const t = ci >= 7 && ci <= 9 || ci === 14 ? prDate(v) : v == null ? '' : String(v);
+  if (t === '') td.append(H.el('span', 'em', '—')); else td.textContent = t;
+  if (ci >= 7 && ci <= 9 || ci === 14) td.classList.add('dt');
+  tr.append(td); return td;
 }
-['iv-q', 'iv-party', 'iv-type'].forEach((id) => document.getElementById(id).addEventListener('input', drawIvReg));
-document.getElementById('iv-expand').addEventListener('click', () => {
-  const gs = [...document.querySelectorAll('#iv-list details.ops-pc-g')], open = !gs.every((g) => g.open);
-  gs.forEach((g) => { g.open = open; if (open) ivOpen.add(g.dataset.top); else ivOpen.delete(g.dataset.top); }); ivSyncBtn();
-});
-function drawIvs() { drawIvKpis(); drawIvSum(); drawIvMatrix(); drawIvDates(); drawIvReg(); }
+function drawPrReg() {
+  const K = PR_K(), cols = PR_MASTER.cols, q = document.getElementById('pr-q').value.trim().toLowerCase(), tm = document.getElementById('pr-team').value;
+  const base = PR.filter((r) => (!tm || r.team === tm) && (!q || [r.team, r.sub, ...r.v.map((v, i) => (i >= 7 && i <= 9 ? `${v} ${prDate(v)}` : v))].join(' ').toLowerCase().includes(q)));
+  const cnt = (k) => base.filter((r) => r.k === k).length;
+  const dot = (c) => { const e = H.el('i', 'vdot'); e.style.background = c; return e; };
+  document.getElementById('pr-flt-box').replaceChildren(fltChips('pr-flt', prFlt, [['all', null, L('All rows', 'Tất cả'), base.length], ...Object.keys(K).map((k) => [k, dot(K[k][1]), K[k][0], cnt(k), K[k][1]])],
+    (o) => { prFlt = o; drawPrReg(); }, L('Filter by state', 'Lọc theo trạng thái')));
+  const shown = base.filter((r) => prFlt === 'all' || r.k === prFlt);
+  document.getElementById('pr-reg-n').textContent = shown.length === PR.length ? L(`${PR.length} rows · ${PR_TEAMS.length} teams`, `${PR.length} dòng · ${PR_TEAMS.length} team`) : L(`${shown.length} of ${PR.length} rows shown`, `Hiển thị ${shown.length}/${PR.length} dòng`);
+  const vis = (ci) => !prKey || PR_KEYCOLS.includes(ci);
+  const t = document.getElementById('pr-t'); t.classList.toggle('key', prKey);
+  const hr = H.el('tr');
+  cols.forEach((c, ci) => { if (!vis(ci)) return; hr.append(H.el('th', ci === 0 ? 'no' : ci === 1 ? 'nm' : '', c.trim()));
+    if (ci === 9) { const th = H.el('th', 'est', 'Estimated Day'); th.title = L('Days from today to the Expiry Date', 'Số ngày từ hôm nay đến Ngày hết hạn (Expiry Date)'); hr.append(th); } });
+  t.tHead.replaceChildren(hr);
+  const ncol = hr.children.length, body = [];
+  let lt = null, ls = null;
+  shown.forEach((r) => {
+    if (r.team !== lt) { lt = r.team; ls = null; const g = H.el('tr', 'tm'), td = H.el('td'); td.colSpan = ncol;
+      const all = PR.filter((x) => x.team === r.team); const n = shown.filter((x) => x.team === r.team).length, inn = H.el('span', 'in');
+      inn.append(H.el('b', null, r.team), H.el('span', 'c', n === all.length ? String(all.length) : `${n} / ${all.length}`)); td.append(inn); g.append(td); body.push(g); }
+    if (r.sub && r.sub !== ls) { ls = r.sub; const g = H.el('tr', 'sb'), td = H.el('td', null, r.sub.trim()); td.colSpan = ncol; g.append(td); body.push(g); }
+    const tr = H.el('tr', 'it'); tr.dataset.xr = r.xr; tr.style.setProperty('--c', K[r.k][1]); tr.title = K[r.k][0];
+    r.v.forEach((v, ci) => {
+      if (!vis(ci)) return;
+      prCell(tr, v, ci, ci === 0 ? 'no' : ci === 1 ? 'nm' : ci === 2 || ci === 13 ? 'lg' : '');
+      if (ci === 9) { const td = H.el('td', 'est'); td.append(prEst(r.ed, r.rd)); tr.append(td); }
+    });
+    body.push(tr);
+  });
+  if (!shown.length) { const tr = H.el('tr'), td = H.el('td', 'ops-none', L('No rows match this filter.', 'Không có dòng phù hợp bộ lọc.')); td.colSpan = ncol; tr.append(td); body.push(tr); }
+  t.tBodies[0].replaceChildren(...body);
+  const b = document.getElementById('pr-cols'); b.setAttribute('aria-pressed', String(prKey)); b.textContent = prKey ? L('Show all columns', 'Hiện tất cả các cột') : L('Key columns only', 'Chỉ các cột chính');
+}
+function prFocus(xr) {
+  prFlt = 'all'; document.getElementById('pr-q').value = ''; document.getElementById('pr-team').value = ''; drawPrReg(); drawPrTeams();
+  const el = document.querySelector(`#pr-t tr[data-xr="${xr}"]`); if (!el) return;
+  const st = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick-top')) || 0, tb = document.querySelector('.ops-tabs');
+  const box = el.closest('.ops-tablebox'); if (box) box.scrollTop = el.offsetTop - 60;
+  scrollTo({ top: scrollY + box.getBoundingClientRect().top - Math.max(st, tb ? tb.getBoundingClientRect().bottom : 0) - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  el.classList.remove('ops-flash'); void el.offsetWidth; el.classList.add('ops-flash');
+}
+function drawPrPv() {
+  // Sheet "Pre.Ves.Cert" as written; Estimated Day added after Expiry Date. G3:G8 is one merged cell in the file.
+  const cols = PR_PV.cols, t = document.getElementById('pr-pv');
+  document.getElementById('pr-pv-n').textContent = L(`${PR_PV.rows.length} vessels`, `${PR_PV.rows.length} bình`);
+  const hr = H.el('tr');
+  cols.forEach((c, ci) => { hr.append(H.el('th', ci === 0 ? 'no' : '', c.trim())); if (ci === 8) { const th = H.el('th', 'est', 'Estimated Day'); th.title = L('Days from today to the Expiry Date', 'Số ngày từ hôm nay đến Ngày hết hạn (Expiry Date)'); hr.append(th); } });
+  t.tHead.replaceChildren(hr);
+  const mg = (PR_PV.merged || []).map((m) => { const [a, b] = m.split(':'); return { col: a.charCodeAt(0) - 65, r0: +a.slice(1), r1: +b.slice(1) }; });
+  t.tBodies[0].replaceChildren(...PR_PV.rows.map(([xr, ...v]) => {
+    const tr = H.el('tr', 'it'), ed = prDays(v[8]), rd = prDays(v[12]);
+    tr.style.setProperty('--c', ed == null ? PR_K().nodate[1] : ed < 0 ? 'var(--color-bad)' : rd != null && rd <= 0 ? 'var(--color-warn)' : 'var(--color-ok)');
+    v.forEach((x, ci) => {
+      const m = mg.find((g) => g.col === ci && xr >= g.r0 && xr <= g.r1);
+      if (m && xr > m.r0) { if (ci === 8) { const td = H.el('td', 'est'); td.append(prEst(ed, rd)); tr.append(td); } return; }
+      const td = prCell(tr, x, ci === 7 || ci === 8 || ci === 9 || ci === 10 || ci === 12 ? 7 : ci === 0 ? 0 : 99, ci === 0 ? 'no' : ci === 3 ? 'eq' : '');
+      if (m) td.rowSpan = m.r1 - m.r0 + 1;
+      if (ci === 8) { const e = H.el('td', 'est'); e.append(prEst(ed, rd)); tr.append(e); }
+    });
+    return tr;
+  }));
+}
+(() => { const sel = document.getElementById('pr-team'); PR_TEAMS.forEach((t) => { const o = document.createElement('option'); o.value = t; o.textContent = t; sel.append(o); }); })();
+document.getElementById('pr-q').addEventListener('input', drawPrReg);
+document.getElementById('pr-team').addEventListener('input', () => { drawPrReg(); drawPrTeams(); });
+document.getElementById('pr-cols').addEventListener('click', () => { prKey = !prKey; drawPrReg(); });
+function drawPrs() { drawPrKpis(); drawPrTimeline(); drawPrTeams(); drawPrReg(); drawPrPv(); }
 
 // 8. Coordination. The report's status text is shown as written, split only at sentence ends; names written
 // in capitals (SWPOC, PVN, EVNGENCO2/NĐCT …) are highlighted, nothing is added or reworded.
@@ -6029,7 +5960,7 @@ function draw() {
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
   if (currentPage === 'training') { drawTrnKpis(); drawCbtaUpdate(); drawMandatory(); drawVendor(); drawCbta(); drawCbtaModules(); }
   if (currentPage === 'apps') drawWorkstreams();
-  if (currentPage === 'permits') drawIvs();
+  if (currentPage === 'permits') drawPrs();
   if (currentPage === 'procedures') drawProcedures();
   if (currentPage === 'logistics') { drawServices(); drawTender(); }
   if (currentPage === 'contracts') { drawContracts(); drawPr(); drawPackages(); }
@@ -6249,10 +6180,11 @@ function rag() {
       rule: L('Average completion of all Offshore and Onshore procedures: green ≥ 95%, amber ≥ 85%', 'Hoàn thành trung bình của toàn bộ quy trình Offshore và Onshore: xanh ≥ 95%, vàng ≥ 85%'), tab: 'procedures' },
     'Contracts & Procurement': { s: lvl(m.prLate, 0, 2, false), why: `<em>${m.prLate}</em> ` + L('PRs late', 'PR trễ hạn'),
       rule: L('Green no late PR, amber 1–2 late', 'Xanh khi không có PR trễ, vàng khi trễ 1–2'), tab: 'contracts' },
-    // Campaign 1 matrix (IVS_C1): share of VAR / CoC deliverables with a completed date (user decision 18 Dec 2026).
-    'Permits & Licences': (() => { const d = IV.filter(ivDel), c = d.filter((r) => r.cd).length, f = d.length ? c / d.length : null;
-      return { s: lvl(f, 0.95, 0.85), why: `<em>${pctTxt(f)}</em> · ${c} / ${d.length} ` + L(`VAR / CoC with a completed date · ${d.filter(ivPast).length} past target date`, `VAR / CoC có ngày hoàn thành · ${d.filter(ivPast).length} quá ngày mục tiêu`),
-        rule: L('Campaign 1: VAR / CoC with a completed date, green ≥ 95%, amber ≥ 85%', 'Campaign 1: VAR / CoC có ngày hoàn thành, xanh ≥ 95%, vàng ≥ 85%'), tab: 'permits' }; })(),
+    // Offshore Platform Permit Register (user decision 18 Dec 2026): red when any licence is past its Expiry Date, amber when a
+    // Renewal Lead Time Date is reached or a row is waiting ("Waiting for …" in Status or Remark), green otherwise.
+    'Permits & Licences': (() => { const ex = PR.filter((r) => r.k === 'expired').length, rn = PR.filter((r) => r.k === 'renewal').length, wt = PR.filter((r) => r.wait).length;
+      return { s: ex ? 'r' : rn || wt ? 'a' : 'g', why: `<em>${ex}</em> ` + L(`expired · ${rn} past the renewal lead time date · ${wt} waiting`, `hết hạn · ${rn} đã đến ngày chuẩn bị gia hạn · ${wt} đang chờ`),
+        rule: L('Permit register: red if any licence has expired, amber if a renewal lead time date is reached or a licence is waiting, green otherwise', 'Danh mục giấy phép: đỏ khi có giấy phép hết hạn, vàng khi đến ngày chuẩn bị gia hạn hoặc có giấy phép đang chờ, xanh khi còn lại'), tab: 'permits' }; })(),
     'Applications & Systems': { s: lvl(cmGap, 0, -5), why: L('CMMS worst gap ', 'CMMS chênh lệch lớn nhất ') + `<em>${ptsTxt(cmGap)}</em> ` + L('vs plan', 'so với KH'),
       rule: L('CMMS: green on plan, amber up to 5 pts behind', 'CMMS: xanh khi đúng kế hoạch, vàng khi chậm tối đa 5 điểm'), tab: 'apps' },
     'Commissioning & Start-up': { s: pc.length ? lvl(pcLate, 0, 2, false) : 'n', why: `<em>${pcLate}</em> ` + L('pre-com activities past planned finish', 'hoạt động pre-com quá ngày kết thúc kế hoạch'),
@@ -6348,7 +6280,7 @@ function drawOverview() {
   const md = rows('cur', 'mandatory'), mPlan = d3.sum(md, (r) => r.planned), mEarn = d3.sum(md, (r) => r.earned);
   const cb = rows('cur', 'cbta_summary').find((r) => r.platform === 'Overall');
   const cm = rows('cur', 'cmms');
-  const ivD = IV.filter(ivDel);
+  const prNx = PR.filter((r) => r.rd != null && r.rd > 0).sort((a, b) => a.rd - b.rd)[0];
   const ps = rows('cur', 'proc_summary'), pc = (c) => ps.find((r) => r.category === c);
   const tender = rows('cur', 'tender_schedule').filter((r) => !r.actual_date && r.planned_date && H.day(r.planned_date) >= R).sort((a, b) => (a.planned_date < b.planned_date ? -1 : 1))[0];
   const cps = rows('cur', 'contract_packages'), cpRos = cps.map((r) => r.ros_required).filter(Boolean).sort();
@@ -6363,9 +6295,9 @@ function drawOverview() {
       sub: L(`Mandatory ${mEarn}/${mPlan} courses · CBTA modules ${cb ? pct(cb.progress_pct) : '—'}`, `Bắt buộc ${mEarn}/${mPlan} khóa · Module CBTA ${cb ? pct(cb.progress_pct) : '—'}`) },
     { no: 3, tab: 'apps', t: L('Applications', 'Ứng dụng'), area: 'Applications & Systems', big: `${wsArea('Applications').length + (cm.length ? 1 : 0) + (rows('cur', 'edms_reports').length ? 1 : 0)}<small> ${L('systems', 'hệ thống')}</small>`,
       sub: cm.length ? 'CMMS ' + cm.slice().sort((a, b) => (a.package < b.package ? -1 : 1)).map((r) => `${r.package} ${H.f1(r.actual_pct)}% / ${H.f1(r.plan_pct)}%`).join(' · ') : '' },
-    { no: 4, tab: 'permits', t: L('Certificates & licenses', 'Chứng chỉ & giấy phép'), area: 'Permits & Licences', big: `${ivD.length}<small> VAR / CoC</small>`,
-      frac: ivD.length ? ivD.filter((r) => r.cd).length / ivD.length : null,
-      sub: L(`Campaign 1 · ${ivD.filter((r) => ivKey(r) === 'ready').length} ready to be drafted · ${ivD.filter((r) => r.cd).length} with a completed date`, `Campaign 1 · ${ivD.filter((r) => ivKey(r) === 'ready').length} sẵn sàng soạn · ${ivD.filter((r) => r.cd).length} có ngày hoàn thành`) },
+    { no: 4, tab: 'permits', t: L('Certificates & licenses', 'Chứng chỉ & giấy phép'), area: 'Permits & Licences', big: `${PR.length}<small> ${L('in the register', 'trong danh mục')}</small>`,
+      sub: L(`${PR.filter((r) => r.ed != null).length} with an expiry date · ${PR.filter((r) => r.k === 'notiss').length} not issued yet` + (prNx ? ` · next renewal lead time date ${H.fmtDay(H.day(prNx.ren))}` : ''),
+        `${PR.filter((r) => r.ed != null).length} có ngày hết hạn · ${PR.filter((r) => r.k === 'notiss').length} chưa cấp` + (prNx ? ` · ngày chuẩn bị gia hạn gần nhất ${H.fmtDay(H.day(prNx.ren))}` : '')) },
     { no: 5, tab: 'procedures', t: L('Procedures', 'Quy trình'), area: 'Procedures', big: pc('All') ? `${pct(pc('All').completion_pct)}<small> Offshore</small> · ${pct(PROC_ON.reduce((a, r) => a + r[6], 0) / PROC_ON.length / 100)}<small> Onshore</small>` : '—',
       frac: pc('All') ? pc('All').completion_pct : null, sub: pc('All') ? L(`Offshore ${pc('All').docs} documents, ${pc('All').open} not yet issued · Onshore ${PROC_ON.length} items, ${PROC_ON.filter((r) => r[6] < 100).length} open`, `Offshore ${pc('All').docs} tài liệu, ${pc('All').open} chưa ban hành · Onshore ${PROC_ON.length} mục, ${PROC_ON.filter((r) => r[6] < 100).length} chưa xong`) : '' },
     { no: 6, tab: 'logistics', t: L('Logistics & services', 'Hậu cần & dịch vụ'), big: `${wsArea('Logistics & services').length}<small> ${L('services', 'dịch vụ')}</small>`,
