@@ -1806,6 +1806,9 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   box-shadow: 0 6px 16px -8px rgba(15, 23, 42, .45); transition: left .38s cubic-bezier(.3, .8, .2, 1), top .38s cubic-bezier(.3, .8, .2, 1), width .38s cubic-bezier(.3, .8, .2, 1), height .38s cubic-bezier(.3, .8, .2, 1), background-color .38s ease; }
 .ops-tabs.has-ind .ops-tab { position: relative; z-index: 1; }
 .ops-tabs.has-ind .ops-tab[aria-selected="true"] { background: transparent; transition: color .25s ease; }
+/* Menu bar (user request 18 Dec 2026): the round menu lists every section, so the bar shows only the menu button and the
+   name of the section that is open; the other names are hidden here and reached from the menu. */
+.ops-tabs .ops-tab:not([aria-selected="true"]) { display: none; }
 .ops-page.ops-enter > * { animation: ops-page-in .5s cubic-bezier(.2, .75, .2, 1) both; animation-delay: calc(var(--k, 0) * 55ms); }
 .ops-page.ops-enter.from-r > * { --dx: 18px; } .ops-page.ops-enter.from-l > * { --dx: -18px; }
 @keyframes ops-page-in { from { opacity: 0; transform: translate(var(--dx, 0), 10px); filter: blur(2px); } }
