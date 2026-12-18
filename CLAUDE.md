@@ -149,7 +149,6 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 
 ## 5. Việc đang chờ người dùng trả lời (không tự quyết)
 
-- Đưa 4 việc EDMS đã qua hạn kế hoạch vào mục "Cần chú ý" trên Overview?
 - Số CBTA chính thức: cập nhật 98,5/84,5 hay tính theo module?
 - Manpower: Onshore 32 hay 33? Outsource 9 hay 16? Số "thực tế" của các tháng tương lai?
 - ORR: bảng tổng nào là chính thức (hai bảng đang lệch nhau)? Các dòng Offshore và Production OPS chưa có số? Phạm vi bộ lọc ORR Checklist; nội dung đầy đủ dòng 631?
