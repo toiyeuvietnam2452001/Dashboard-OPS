@@ -5458,7 +5458,8 @@ function prEst(d, rd) {
 }
 // Layout (user request 18 Dec 2026: same content, more professional, clearer, with motion): one block per team of the
 // sheet (collapsible), sub-groups as in the file, one line per row with the dated columns side by side; a click opens
-// the row's other columns. Every column and every row of the sheet is shown; empty cells read "—".
+// the row's other columns. Every column of the sheet is shown; empty cells read "—". Rows of the sheet that hold no
+// information (only a number in column No, or nothing) are left out (user request 18 Dec 2026).
 const PR_MAIN = [0, 1, 3, 4, 7, 8, 9], PR_MORE = [5, 6, 10, 11, 12, 13, 14, 15];
 const prShut = new Set(), prOpen = new Set();
 const prVal = (c) => (c == null || c === '' ? null : c && c.named ? L('Named individual (not published)', 'Cá nhân (không công bố tên)') : PR_ISO.test(c) ? H.fmtDay(H.day(c)) : String(c).trim());
@@ -5525,7 +5526,8 @@ function drawPrs() {
   const M = PR_MASTER, C = M.cols;
   document.getElementById('pr-title').textContent = M.title;
   // Split the file's rows into team blocks (sub-group rows stay inside their team, in file order).
-  const teams = []; M.rows.forEach((x) => { if (x[0] === 'team') teams.push({ t: x[2].trim(), xr: x[1], rows: [] }); else teams[teams.length - 1].rows.push(x); });
+  const blank = (x) => x[0] === 'row' && x.slice(3).every((c) => c == null);
+  const teams = []; M.rows.forEach((x) => { if (blank(x)) return; if (x[0] === 'team') teams.push({ t: x[2].trim(), xr: x[1], rows: [] }); else teams[teams.length - 1].rows.push(x); });
   const list = document.getElementById('pr-list');
   const head = H.el('div', 'ops-prr colh'); const hh = H.el('div', 'hd');
   hh.append(H.el('span', 'no', C[0]), H.el('span', 'nm', `${C[1]} · ${C[2]}`), ...[3, 4, 7, 8, 9].map((ci) => H.el('span', 'cl', C[ci])), H.el('span', 'cl est', 'Estimated Day'), H.el('span', 'cv'));
@@ -5534,7 +5536,7 @@ function drawPrs() {
     const g = H.el('details', 'ops-prg'); g.open = !prShut.has(tm.t); g.id = `pr-team-${ti}`; g.style.setProperty('--ti', ti);
     const sm = H.el('summary'), m = tm.t.match(/^(\d+)\.\s*(.*)$/);
     const items = tm.rows.filter((x) => x[0] === 'row');
-    sm.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', 'tt', m ? m[2] : tm.t), H.el('span', 'ct', L(`${items.length} rows`, `${items.length} dòng`)), H.el('span', 'cv'));
+    sm.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', 'tt', m ? m[2] : tm.t), H.el('span', 'ct', L(`${items.length} ${items.length === 1 ? 'row' : 'rows'}`, `${items.length} dòng`)), H.el('span', 'cv'));
     const body = H.el('div', 'bd-in'); let i = 0;
     tm.rows.forEach((x) => { if (x[0] === 'sub') body.append(H.el('div', 'ops-prs', x[2].trim())); else body.append(prItem(x, i++)); });
     g.addEventListener('toggle', () => { if (g.open) prShut.delete(tm.t); else prShut.add(tm.t); prSync(); });
