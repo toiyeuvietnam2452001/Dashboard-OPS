@@ -2260,8 +2260,7 @@
       </div>
       <div class="ops-mp-bar"><div class="ops-legend" id="mp-legend"></div><div class="ops-seg" role="group" aria-label="Period" id="mp-range"><button data-r="focus" aria-pressed="true">24 months</button><button data-r="all" aria-pressed="false">Full period</button></div></div>
       <div class="ops-chart dash-skeleton" id="chart-manpower" data-source="manpower manpower_groups"></div>
-      <p class="ops-note ops-mp-def"><b>Source:</b> Mob Plan and Actual OPS 11Nov2026, sheet Ramp Up Chart_02. Offshore is the Offshore row of the file; its formula is CPP + WHP + FSO + OOSS Contractors + Services Contract.</p>
-      <p class="ops-note ops-dept-diff" id="mp-check" hidden></p>
+      <p class="ops-note ops-dept-diff" id="mp-check" hidden style="display:none"></p>
     </div>
     <div class="ops-grid">
       <div class="ops-card ops-bcard ops-wide" id="card-staffing">
@@ -3311,8 +3310,8 @@ function drawManpower() {
   }
   const la = rows.filter((r) => r.v_actual != null).at(-1);
   document.getElementById('mp-n').textContent = la ? L(`Actual to ${H.fmtMonth(la.m)}`, `Thực tế đến ${H.fmtMonth(la.m)}`) : '—';
-  chk.hidden = !msgs.length;
-  chk.textContent = msgs.length ? (H.fmtMonth(H.month(m)) + ': ' + msgs.join('; ') + '.') : '';
+  // The source line and this mismatch note are no longer shown (user request 18/12/2026); the check is kept for reference.
+  chk.hidden = true; chk.textContent = '';
 }
 // Outsource is taken from the presentation slide (staffing table, group "Outsource (Offshore)") until the
 // mobilisation file says which rows it covers; it is shown on its own, not added into Offshore.
