@@ -2533,7 +2533,7 @@
     <div class="ops-card ops-bcard" id="card-manpower">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Manpower ramp-up: plan vs actual</span><span class="ops-banner-n" id="mp-n">—</span></h2>
       <div class="ops-cardhead">
-        <p class="ops-note">Headcount by month from the Ramp Up Chart of the mobilisation file. The dashed line is plan and the solid line is actual; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.</p>
+        <p class="ops-note">Headcount by month from the Ramp Up Chart of the mobilisation file. The plan line is always dashed. The actual line is solid up to the report month and dashed for later months; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.</p>
         <div class="ops-seg ops-seg-wrap" role="group" aria-label="Staff group" id="mp-seg">
           <button data-k="total" aria-pressed="true">Total</button><button data-k="onshore" aria-pressed="false">Onshore</button><button data-k="offshore" aria-pressed="false">Offshore</button><button data-k="g:CPP" aria-pressed="false">CPP</button><button data-k="g:WHP" aria-pressed="false">WHP</button><button data-k="g:OOSS Contractors" aria-pressed="false">OOSS Contractors</button><button data-k="g:Services Contract" aria-pressed="false">Services Contract</button>
         </div>
@@ -3452,7 +3452,12 @@ function mpChart(box, all) {
   const actRows = rows.slice(0, rows.indexOf(lastAct) + 1);
   g.append('path').datum(actRows).attr('fill', `url(#${uid}a)`).attr('d', d3.area(lx, y(0), (r) => y(r.v_actual)).defined(def));
   g.append('path').datum(planPts).attr('fill', 'none').attr('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2).attr('stroke-dasharray', '6 4').attr('stroke-linejoin', 'round').attr('d', d3.line(lx, (r) => y(r.v_plan)));
-  g.append('path').datum(actRows).attr('fill', 'none').attr('stroke', 'var(--acc)').attr('stroke-width', 2.75).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', d3.line(lx, (r) => y(r.v_actual)).defined(def));
+  // Actual line (user request 18 Dec 2026): solid from the past up to the report month, dashed for any month after
+  // it that has an actual figure; the plan line is always dashed.
+  const actPast = actRows.filter((r) => r.m <= rm), lastPast = actPast.filter(def).at(-1);
+  const actFut = actRows.filter((r) => r.m > rm);
+  g.append('path').datum(actPast).attr('fill', 'none').attr('stroke', 'var(--acc)').attr('stroke-width', 2.75).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', d3.line(lx, (r) => y(r.v_actual)).defined(def));
+  if (actFut.some(def)) g.append('path').datum(lastPast ? [lastPast, ...actFut] : actFut).attr('class', 'mp-act-fut').attr('fill', 'none').attr('stroke', 'var(--acc)').attr('stroke-width', 2.5).attr('stroke-dasharray', '6 4').attr('stroke-linejoin', 'round').attr('d', d3.line(lx, (r) => y(r.v_actual)).defined(def));
   }
   const xEnd = x(x1) || 1, dl = (px) => Math.round(150 + Math.max(0, (px - ml) / (xEnd - ml)) * 1300);
   if (step >= 9) g.selectAll('circle.ad').data(actPts.slice(0, -1)).join('circle').attr('class', 'ad mp-dot').style('--d', (r) => dl(lx(r))).attr('cx', lx).attr('cy', (r) => y(r.v_actual)).attr('r', 2.4).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--acc)').attr('stroke-width', 1.5);
@@ -3554,7 +3559,8 @@ function drawManpower() {
   box.classList.remove('dash-skeleton');
   if (!rows || !rows.length) { leg.replaceChildren(); box.querySelectorAll('svg').forEach((s) => s.remove()); return; }
   const sw = (cls, color, text) => { const sp = H.el('span'); const k = H.el('span', cls); if (color) k.style.color = color; sp.append(k, text); return sp; };
-  leg.replaceChildren(sw('ops-sw-ln dash', 'var(--cds-chart-muted)', L('Plan', 'Kế hoạch')), sw('ops-sw-ln', 'var(--acc)', L('Actual', 'Thực tế')), sw('ops-sw-gap', null, L('Shortfall against plan', 'Thiếu hụt so với kế hoạch')));
+  const mpHasFut = rows.some((r) => r.v_actual != null && r.m > d3.utcMonth.floor(H.REPORT_DATE));
+  leg.replaceChildren(sw('ops-sw-ln dash', 'var(--cds-chart-muted)', L('Plan', 'Kế hoạch')), sw('ops-sw-ln', 'var(--acc)', L('Actual', 'Thực tế')), ...(mpHasFut ? [sw('ops-sw-ln dash', 'var(--acc)', L('Actual (months after the report date)', 'Thực tế (các tháng sau ngày báo cáo)'))] : []), sw('ops-sw-gap', null, L('Shortfall against plan', 'Thiếu hụt so với kế hoạch')));
   mpChart(box, rows);
   // Where the file's rows do not add up for the latest month, say so (the figures are shown as written).
   const m = mpLatest(), chk = document.getElementById('mp-check'), mp = dash.data('manpower'), gr = dash.data('manpower_groups');

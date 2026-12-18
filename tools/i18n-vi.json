@@ -280,7 +280,7 @@
   "In progress": "Đang thực hiện",
   "In progress, scheduled end passed": "Đang thực hiện, đã qua hạn KH",
   "Completed date": "Ngày hoàn thành",
-  "Headcount by month from the Ramp Up Chart of the mobilisation file. The dashed line is plan and the solid line is actual; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.": "Số người theo tháng, lấy từ sheet Ramp Up Chart của file huy động nhân sự. Nét đứt là kế hoạch, nét liền là thực tế; vùng tô màu là phần thiếu hụt so với kế hoạch. Tháng chưa có số thực tế được để trống.",
+  "Headcount by month from the Ramp Up Chart of the mobilisation file. The plan line is always dashed. The actual line is solid up to the report month and dashed for later months; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.": "Số người theo tháng, lấy từ sheet Ramp Up Chart của file huy động nhân sự. Đường kế hoạch luôn là nét đứt. Đường thực tế là nét liền đến tháng báo cáo và nét đứt cho các tháng sau đó; vùng tô màu là phần thiếu hụt so với kế hoạch. Tháng chưa có số thực tế được để trống.",
   "24 months": "24 tháng",
   "Full period": "Toàn kỳ",
   "Period": "Khoảng thời gian",
