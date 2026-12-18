@@ -2026,6 +2026,20 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-ed-flt .ic.todo { border: 2px solid color-mix(in srgb, var(--acc) 45%, transparent); }
 .ops-ed-gt .emp { grid-column: 1 / -1; margin: 14px 0; padding: 14px; text-align: center; border-radius: 12px; border: 1px dashed var(--color-border-line); color: var(--color-fg-muted); }
 
+/* Context bar under the tab bar: which card (and sub-section) the reader is in */
+.ops-ctx { position: fixed; z-index: 4; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 16px; border-radius: 0 0 14px 14px; cursor: pointer; color: #fff;
+  background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 72%, var(--color-panel))); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--acc) 80%, transparent);
+  opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1); box-sizing: border-box; }
+.ops-ctx.on { opacity: 1; transform: none; }
+.ops-ctx[hidden] { display: none; }
+.ops-ctx .m { width: 5px; align-self: stretch; min-height: 16px; border-radius: 3px; background: #fff; opacity: .85; flex: none; }
+.ops-ctx b { font-size: 13px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; flex: none; }
+.ops-ctx .s { font-size: 13px; font-weight: 600; opacity: .95; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops-ctx .up { margin-left: auto; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: rgba(255,255,255,.22); }
+.ops-ctx:hover .up { background: rgba(255,255,255,.38); }
+@media (max-width: 600px) { .ops-ctx { padding: 6px 12px; gap: 8px; } .ops-ctx b { font-size: 11.5px; max-width: 45%; overflow: hidden; text-overflow: ellipsis; } .ops-ctx .s { font-size: 11.5px; } }
+@media print { .ops-ctx { display: none !important; } }
+
 /* Typography: one family and one size per text role on every tab (user request 18/12/2026).
    Section banner 18px · section head 18px · group label 13px uppercase · card title 15px · item title 14px · body 12.5px · table header 12.5px */
 .ops, .ops * { --font-anthropic-serif: var(--font-anthropic-sans); }
@@ -6475,6 +6489,45 @@ window.addEventListener('resize', () => { const w = document.getElementById('ove
 let shownDay = +vnToday();
 // Day rollover (Vietnam time): an open report is judged as of today, so reload to recompute every date-based figure
 // (report-date markers, overdue days, look-ahead); a closed report keeps its date and only the countdowns move.
+// Context bar (user request 18/12/2026): while scrolling inside a long card whose banner has left the screen, a slim bar
+// under the tab bar names the card (in its colour) and the sub-section being read; click it to go back to the card top.
+(() => {
+  const bar = document.createElement('div'); bar.className = 'ops-ctx'; bar.setAttribute('role', 'button'); bar.tabIndex = -1; bar.hidden = true;
+  bar.innerHTML = '<span class="m" aria-hidden="true"></span><b></b><span class="s"></span><span class="up" aria-hidden="true">↑</span>';
+  (document.querySelector('.ops') || document.body).append(bar);
+  let card = null, raf = 0;
+  const upd = () => {
+    raf = 0;
+    const tabs = document.querySelector('.ops-tabs'), tb = tabs ? tabs.getBoundingClientRect().bottom : 0;
+    const page = document.querySelector('.ops-page:not([hidden])');
+    let hit = null;
+    if (page) for (const c of page.querySelectorAll('.ops-card')) {
+      const bn = c.querySelector(':scope > h2.ops-banner'); if (!bn || !c.offsetParent) continue;
+      const r = c.getBoundingClientRect(), b = bn.getBoundingClientRect();
+      if (b.bottom < tb + 4 && r.bottom > tb + 90) { hit = [c, bn, r]; break; }
+    }
+    if (!hit) { if (!bar.hidden) { bar.classList.remove('on'); bar.hidden = true; card = null; } return; }
+    const [c, bn, r] = hit;
+    if (card !== c) {
+      card = c; bar.style.setProperty('--acc', getComputedStyle(c).getPropertyValue('--acc') || getComputedStyle(page).getPropertyValue('--acc'));
+      bar.querySelector('b').textContent = (bn.querySelector('.ops-banner-t') || bn).textContent.trim();
+    }
+    // the last sub-section heading that has scrolled past the bar
+    let sub = '';
+    for (const h of c.querySelectorAll('.ops-sx h3, h3.ops-ed-h, h2.ops-sec, .ops-ed-tp-hd h3, .ops-pc-head h2')) {
+      if (!h.offsetParent) continue;
+      if (h.getBoundingClientRect().top < tb + 60) sub = h.textContent.trim(); else break;
+    }
+    bar.querySelector('.s').textContent = sub ? '› ' + sub : '';
+    bar.style.top = tb + 'px'; bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px';
+    if (bar.hidden) { bar.hidden = false; requestAnimationFrame(() => bar.classList.add('on')); }
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  document.addEventListener('click', () => setTimeout(ask, 350));
+  bar.addEventListener('click', () => { if (!card) return; const tabs = document.querySelector('.ops-tabs'), h = tabs ? tabs.getBoundingClientRect().height : 0;
+    scrollTo({ top: scrollY + card.getBoundingClientRect().top - h - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+})();
 const dayCheck = () => {
   if (+vnToday() === shownDay) return;
   shownDay = +vnToday();
