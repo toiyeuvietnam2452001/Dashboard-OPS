@@ -2124,6 +2124,10 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 }
 .ops-bcard, .gl .ops-card.ops-bcard, .gl .ops-card.ops-proc-card { overflow: clip; }
 @media print { .ops-ed-gt > .axl, .ops-ed-gt > .ax, .ops-pm-vt > .ax, #tender .ops-tender thead th { position: static; box-shadow: none; } }
+/* First Gas countdown number (user request 18/12/2026): sans numerals, baseline-aligned unit in small caps style */
+.ops .ops-count-num { display: inline-flex; align-items: baseline; gap: 6px; font-size: 11.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .72); line-height: 1; margin: 2px 0; }
+.ops .ops-count-num b { font-family: var(--font-anthropic-sans); font-size: 30px; font-weight: 700; letter-spacing: -.03em; text-transform: none; font-variant-numeric: tabular-nums lining-nums; line-height: 1; color: #fff; text-shadow: 0 1px 12px rgba(56, 189, 248, .35); }
+@media print { .ops .ops-count-num b { text-shadow: none; color: var(--color-fg); } .ops .ops-count-num { color: var(--color-fg-muted); } }
 /* Context bar under the tab bar: which card (and sub-section) the reader is in */
 .ops-ctx { position: fixed; z-index: 4; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 16px; border-radius: 0 0 14px 14px; cursor: pointer; color: #fff;
   background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 72%, var(--color-panel))); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--acc) 80%, transparent);
