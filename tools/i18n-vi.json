@@ -18,7 +18,6 @@
   "Report sections": "Các phần báo cáo",
   "Overview": "Tổng quan",
   "Tender schedule": "Tiến độ đấu thầu",
-  "Offshore platform permit-license register list": "Danh mục giấy phép giàn khoan ngoài khơi (Offshore Platform Permit-License Register)",
   "License / permit": "Giấy phép / chứng chỉ",
   "Password": "Mật khẩu",
   "Sign in": "Đăng nhập",
@@ -172,7 +171,6 @@
   "Search module, document no., author…": "Tìm module, số tài liệu, người biên soạn…",
   "Search modules": "Tìm module",
   "Module status": "Trạng thái module",
-  "All teams": "Tất cả team",
   "Review & Approval": "Đang soát xét",
   "Developing": "Đang biên soạn",
   "Not started": "Chưa bắt đầu",
@@ -306,7 +304,6 @@
   "Preservation failures": "Preservation failures",
   "Overall progress by weekly report": "Tiến độ tổng theo báo cáo tuần",
   "Construction certificates": "Chứng nhận thi công",
-  "Pressure vessel operation licences": "Giấy phép vận hành bình áp lực (Pressure Vessel)",
   "List": "Danh sách",
   "Expand all": "Mở tất cả",
   "Overall % complete on the cover page of each weekly report, in report order.": "Tiến độ tổng (% hoàn thành) ghi ở trang bìa của từng báo cáo tuần, theo thứ tự báo cáo.",
@@ -353,13 +350,7 @@
   "Type": "Loại",
   "All sections": "Tất cả hạng mục",
   "Select a section to open it": "Chọn một hạng mục để mở",
-  "Close": "Đóng",
-  "Validity timeline": "Dòng thời gian hiệu lực",
-  "Each bar runs from the Issue Date to the Expiry Date written in the register; the diamond marks the Renewal Lead Time Date. Estimated Day is the number of days from today to the Expiry Date.": "Mỗi thanh chạy từ Ngày cấp (Issue Date) đến Ngày hết hạn (Expiry Date) ghi trong danh mục; hình thoi là Ngày chuẩn bị gia hạn (Renewal Lead Time Date). Estimated Day là số ngày từ hôm nay đến Ngày hết hạn.",
-  "Register by team": "Danh mục theo team",
-  "Search name, facility, authority, reference…": "Tìm tên, công trình, cơ quan cấp, số tham chiếu…",
-  "Search the permit register": "Tìm trong danh mục giấy phép",
-  "Key columns only": "Chỉ các cột chính"
+  "Close": "Đóng"
  },
  "data": {
   "Manpower": "Nhân sự",
