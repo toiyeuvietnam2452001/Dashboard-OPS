@@ -2460,6 +2460,12 @@ window.dash = (function () {
       }).catch(function () {});
     }, 60000);
   }
+  // A new version of the page (new code or figures embedded in it) reloads open copies within two minutes, so
+  // the Overview always reflects what every tab shows (user request 18 Dec 2026).
+  if (!asked && window.fetch) {
+    var tagOf = function () { return fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.ok ? (r.headers.get('etag') || r.headers.get('last-modified')) : null; }).catch(function () { return null; }); };
+    tagOf().then(function (t0) { if (t0) setInterval(function () { tagOf().then(function (t) { if (t && t !== t0) location.reload(); }); }, 120000); });
+  }
   var res = {}, fns = [];
   function input(i) { return i in DATA ? DATA[i] : res[i]; }
   var api = {
@@ -4522,7 +4528,7 @@ function appItems() {
 const apOpen = new Set();
 const apOpenFold = (id) => { const c = document.getElementById(id); if (!c.classList.contains('open')) c.querySelector('h2.ops-banner').click(); requestAnimationFrame(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
 const apSyncBtn = () => { const b = document.getElementById('app-expand'), ds = [...document.querySelectorAll('#list-apps details')]; if (b) b.textContent = ds.length && ds.every((d) => d.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả'); };
-const APP_PROGRESS = { 'EAM/SAP': [100, 'Phase 2'], 'OMS': [85, 'Phase 1'] };
+const APP_PROGRESS = window.APP_PROGRESS = { 'EAM/SAP': [100, 'Phase 2'], 'OMS': [85, 'Phase 1'] };
 
 document.getElementById('app-expand').addEventListener('click', () => {
   const ds = [...document.querySelectorAll('#list-apps details')], open = !ds.every((d) => d.open);
@@ -5265,6 +5271,7 @@ function drawServices() {
 // (actual date entered), planned date passed (no actual date, planned date before the report date), next
 // (first step still ahead), upcoming. Nothing is said about why a step is late.
 const DAY_MS = 864e5;
+window.tenderSteps = tenderSteps;
 function tenderSteps() {
   const d = dash.data('tender_schedule');
   if (d.status !== 'ok' || !d.data.length) return null;
@@ -5443,7 +5450,7 @@ const PR = (() => {
     const v = x.slice(2);
     if (v.slice(1).every((c) => c == null)) return;
     const [no, name, desc, fac, auth, ref, refd, iss, exp, ren, st, resp, sup, comp, rev, rem] = v;
-    out.push({ xr: x[1], team, sub, v, no, name, desc, fac, auth, ref, iss, exp, ren, st, resp, rem, comp });
+    out.push({ xr: x[1], team, sub, v, no, name, desc, fac, auth, ref, refd, iss, exp, ren, st, resp, rem, comp });
   });
   out.forEach((r) => {
     r.ed = prDays(r.exp); r.rd = prDays(r.ren);
@@ -6405,7 +6412,16 @@ function drawOverview() {
   const cm = rows('cur', 'cmms');
   const prNx = PR.filter((r) => r.rd != null && r.rd > 0).sort((a, b) => a.rd - b.rd)[0];
   const ps = rows('cur', 'proc_summary'), pc = (c) => ps.find((r) => r.category === c);
-  const tender = rows('cur', 'tender_schedule').filter((r) => !r.actual_date && r.planned_date && H.day(r.planned_date) >= R).sort((a, b) => (a.planned_date < b.planned_date ? -1 : 1))[0];
+  // Next tender step: the same rule as the Logistics tab (tenderSteps: due = revised date when reported, else planned).
+  const tender = (window.tenderSteps() || []).map((g) => g.steps.find((x) => x.state === 'next')).filter(Boolean).sort((a, b) => a.due - b.due)[0];
+  // Applications: latest EDMS weekly report and the phase progress shown on the Applications tab.
+  const edr = rows('cur', 'edms_reports').slice().sort((a, b) => ((a.period_to || '') < (b.period_to || '') ? -1 : 1)).at(-1);
+  const APP = window.APP_PROGRESS || {};
+  // Certificates & licenses: the Estimate Issued Date column (Issued when column H has a date or text).
+  const prIss = PR.filter((r) => r.iss != null && String(r.iss).trim() !== '').length, prEstN = PR.filter((r) => !(r.iss != null && String(r.iss).trim() !== '') && r.refd != null).length;
+  // Preservation failures: latest trip, as on the Preservation & commissioning tab.
+  const pfr = rows('cur', 'preservation_failures'), pfTrip = pfr.length ? d3.max(pfr, (r) => r.trip || '') : null, pfRows = pfr.filter((r) => (r.trip || '') === pfTrip);
+  const pfR = d3.sum(pfRows, (r) => r.raised || 0), pfC = d3.sum(pfRows, (r) => r.closed || 0);
   const cps = rows('cur', 'contract_packages'), cpRos = cps.map((r) => r.ros_required).filter(Boolean).sort();
   const pre = rows('cur', 'precom_plan');
   const preNow = pre.filter((r) => !r.actual_finish && H.day(r.plan_start) <= R && H.day(r.plan_finish) >= R).length;
@@ -6417,14 +6433,16 @@ function drawOverview() {
     { no: 2, tab: 'training', t: L('Training', 'Đào tạo'), area: 'Training & Competence', big: mPlan ? pct(mEarn / mPlan) : '—', frac: mPlan ? mEarn / mPlan : null,
       sub: L(`Mandatory ${mEarn}/${mPlan} courses · CBTA modules ${cb ? pct(cb.progress_pct) : '—'}`, `Bắt buộc ${mEarn}/${mPlan} khóa · Module CBTA ${cb ? pct(cb.progress_pct) : '—'}`) },
     { no: 3, tab: 'apps', t: L('Applications', 'Ứng dụng'), area: 'Applications & Systems', big: `${wsArea('Applications').length + (cm.length ? 1 : 0) + (rows('cur', 'edms_reports').length ? 1 : 0)}<small> ${L('systems', 'hệ thống')}</small>`,
-      sub: cm.length ? 'CMMS ' + cm.slice().sort((a, b) => (a.package < b.package ? -1 : 1)).map((r) => `${r.package} ${H.f1(r.actual_pct)}% / ${H.f1(r.plan_pct)}%`).join(' · ') : '' },
+      sub: [edr && edr.overall_pct != null ? `EDMS Portal ${H.f1(edr.overall_pct)}%` : null,
+        ...Object.entries(APP).map(([k, [p, ph]]) => `${k} ${p}% (${ph})`),
+        cm.length ? 'CMMS ' + cm.slice().sort((a, b) => (a.package < b.package ? -1 : 1)).map((r) => `${r.package} ${H.f1(r.actual_pct)}% / ${H.f1(r.plan_pct)}%`).join(' · ') : null].filter(Boolean).join(' · ') },
     { no: 4, tab: 'permits', t: L('Certificates & licenses', 'Chứng chỉ & giấy phép'), area: 'Permits & Licences', big: `${PR.length}<small> ${L('in the register', 'trong danh mục')}</small>`,
-      sub: L(`${PR.filter((r) => r.ed != null).length} with an expiry date` + (prNx ? ` · next renewal lead time date ${H.fmtDay(H.day(prNx.ren))}` : ''),
-        `${PR.filter((r) => r.ed != null).length} có ngày hết hạn` + (prNx ? ` · ngày chuẩn bị gia hạn gần nhất ${H.fmtDay(H.day(prNx.ren))}` : '')) },
+      sub: L(`${prIss} issued · ${prEstN} with an estimate issue date · ${PR.filter((r) => r.ed != null).length} with an expiry date` + (prNx ? ` · next renewal lead time date ${H.fmtDay(H.day(prNx.ren))}` : ''),
+        `${prIss} đã cấp · ${prEstN} có ngày dự kiến cấp · ${PR.filter((r) => r.ed != null).length} có ngày hết hạn` + (prNx ? ` · ngày chuẩn bị gia hạn gần nhất ${H.fmtDay(H.day(prNx.ren))}` : '')) },
     { no: 5, tab: 'procedures', t: L('Procedures', 'Quy trình'), area: 'Procedures', big: pc('All') ? `${pct(pc('All').completion_pct)}<small> Offshore</small> · ${pct(PROC_ON.reduce((a, r) => a + r[6], 0) / PROC_ON.length / 100)}<small> Onshore</small>` : '—',
-      frac: pc('All') ? pc('All').completion_pct : null, sub: pc('All') ? L(`Offshore ${pc('All').docs} documents, ${pc('All').open} not yet issued · Onshore ${PROC_ON.length} items, ${PROC_ON.filter((r) => r[6] < 100).length} open`, `Offshore ${pc('All').docs} tài liệu, ${pc('All').open} chưa ban hành · Onshore ${PROC_ON.length} mục, ${PROC_ON.filter((r) => r[6] < 100).length} chưa xong`) : '' },
+      frac: pc('All') ? pc('All').completion_pct : null, sub: pc('All') ? L(`Offshore ${pc('All').docs} documents, ${pc('All').open} not yet issued · Onshore ${PROC_ON.length} items, ${PROC_ON.filter((r) => r[6] < 100).length} not yet issued`, `Offshore ${pc('All').docs} tài liệu, ${pc('All').open} chưa ban hành · Onshore ${PROC_ON.length} mục, ${PROC_ON.filter((r) => r[6] < 100).length} chưa ban hành`) : '' },
     { no: 6, tab: 'logistics', t: L('Logistics & services', 'Hậu cần & dịch vụ'), big: `${wsArea('Logistics & services').length}<small> ${L('services', 'dịch vụ')}</small>`,
-      sub: tender ? L(`Next tender step ${H.fmtDay(H.day(tender.planned_date))} · step ${tender.no}`, `Bước đấu thầu tiếp theo ${H.fmtDay(H.day(tender.planned_date))} · bước ${tender.no}`) : '' },
+      sub: tender ? L(`Next tender step ${H.fmtDay(tender.due)} · step ${tender.no}`, `Bước đấu thầu tiếp theo ${H.fmtDay(tender.due)} · bước ${tender.no}`) : '' },
     { no: 7, tab: 'contracts', t: L('Contracts', 'Hợp đồng'), area: 'Contracts & Procurement', big: `${cps.length}<small> ${L('packages', 'gói')}</small>`,
       sub: L(`${cps.filter((r) => r.current_status === 'Contract Signed').length} signed · ${cps.filter((r) => r.current_status === 'Contract Signing').length} signing` + (cpRos[0] ? ` · earliest ROS ${H.fmtDay(H.day(cpRos[0]))}` : ''),
         `${cps.filter((r) => r.current_status === 'Contract Signed').length} đã ký · ${cps.filter((r) => r.current_status === 'Contract Signing').length} đang ký` + (cpRos[0] ? ` · ROS sớm nhất ${H.fmtDay(H.day(cpRos[0]))}` : '')) },
@@ -6433,7 +6451,8 @@ function drawOverview() {
     { no: 9, tab: 'orr', t: L('ORR checklist', 'ORR checklist'), area: 'ORR Checklist', big: oc ? p1(oc.actual_pct) : '—', frac: oc ? oc.actual_pct / 100 : null,
       sub: oc ? L(`Plan ${p1(oc.plan_pct)} · ${(gap >= 0 ? '+' : '−') + H.f1(Math.abs(gap))} pts`, `KH ${p1(oc.plan_pct)} · ${(gap >= 0 ? '+' : '−') + H.f1(Math.abs(gap))} điểm`) : '' },
     { no: 10, tab: 'startup', t: L('Preservation & commissioning', 'Bảo quản & chạy thử'), area: 'Commissioning & Start-up', big: `${pre.length}<small> ${L('pre-com activities', 'hạng mục pre-com')}</small>`,
-      sub: L(`${preNow} planned under way · ${preLate} past planned finish`, `${preNow} đang thực hiện theo KH · ${preLate} quá ngày kết thúc KH`) },
+      sub: L(`${preNow} planned under way · ${preLate} past planned finish` + (pfR ? ` · preservation failures closed ${pfC}/${pfR}` : ''),
+        `${preNow} đang thực hiện theo KH · ${preLate} quá ngày kết thúc KH` + (pfR ? ` · lỗi bảo quản đã đóng ${pfC}/${pfR}` : '')) },
   ];
   const STATE2 = { g: L('On track', 'Đúng tiến độ'), a: L('At risk', 'Có rủi ro'), r: L('Off track', 'Chậm tiến độ'), n: L('Not assessed', 'Chưa đánh giá') };
   document.getElementById('ov-sections').replaceChildren(...S.map((c, i) => {

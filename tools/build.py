@@ -128,6 +128,12 @@ window.dash = (function () {
       }).catch(function () {});
     }, 60000);
   }
+  // A new version of the page (new code or figures embedded in it) reloads open copies within two minutes, so
+  // the Overview always reflects what every tab shows (user request 18 Dec 2026).
+  if (!asked && window.fetch) {
+    var tagOf = function () { return fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.ok ? (r.headers.get('etag') || r.headers.get('last-modified')) : null; }).catch(function () { return null; }); };
+    tagOf().then(function (t0) { if (t0) setInterval(function () { tagOf().then(function (t) { if (t && t !== t0) location.reload(); }); }, 120000); });
+  }
   var res = {}, fns = [];
   function input(i) { return i in DATA ? DATA[i] : res[i]; }
   var api = {
