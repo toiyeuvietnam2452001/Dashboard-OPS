@@ -2248,8 +2248,24 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops .ops-pcl-r.iv .tg .ty { font-weight: 700; color: var(--color-fg); }
 .ops .ops-pcl-r.iv .pg .v { justify-content: flex-start; }
 .ops .ops-pcl-r.iv .pg .v .pl { white-space: normal; line-height: 1.35; border-radius: 10px; padding: 4px 10px; }
-.ops .ops-pcl-r.iv.sub { background: color-mix(in srgb, var(--acc) 5%, transparent); }
-.ops .ops-pcl-r.iv.sub h4 { color: var(--acc); }
+/* Register levels: milestone band, WBS heading, indented deliverables with a tree guide */
+.ops .ops-pcl-r.iv { position: relative; padding-left: calc(16px + var(--d, 0) * 26px); }
+.ops .ops-pcl-r.iv .lvl { font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); }
+.ops .ops-pcl-r.iv.l1 { background: color-mix(in srgb, var(--acc) 13%, var(--color-panel)); box-shadow: inset 6px 0 0 var(--acc); padding-top: 14px; padding-bottom: 14px; }
+.ops .ops-pcl-r.iv.l1 .lvl { color: var(--acc); }
+.ops .ops-pcl-r.iv.l1 h4 { font-size: 15px; font-weight: 750; color: var(--color-fg); }
+.ops .ops-pcl-r.iv.l1 .no { background: var(--acc); color: #fff; }
+.ops .ops-pcl-r.iv.l1 .tl { background: color-mix(in srgb, var(--color-panel) 70%, transparent); }
+.ops .ops-pcl-r.iv.sub { background: color-mix(in srgb, var(--color-fg) 5%, var(--color-panel)); box-shadow: inset 4px 0 0 color-mix(in srgb, var(--acc) 45%, var(--color-fg-muted)); padding-top: 10px; padding-bottom: 10px; }
+.ops .ops-pcl-r.iv.sub h4 { font-size: 14px; font-weight: 700; color: var(--acc); }
+.ops .ops-pcl-r.iv.sub .no { background: transparent; color: var(--acc); border: 1.5px solid color-mix(in srgb, var(--acc) 55%, transparent); }
+.ops .ops-pcl-r.iv.sub .tl, .ops .ops-pcl-r.iv.sub .pg { opacity: .55; }
+.ops .ops-pcl-r.iv:not(.l1):not(.sub) { background: var(--color-panel); }
+.ops .ops-pcl-r.iv:not(.l1):not(.sub):hover { background: color-mix(in srgb, var(--c) 6%, var(--color-panel)); }
+.ops .ops-pcl-r.iv:not(.l1)::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(16px + (var(--d, 0) - 1) * 26px + 12px); width: 2px; background: color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); }
+.ops .ops-pcl-r.iv[style*="--d: 0"]::before { display: none; }
+.ops .ops-pcl-r.iv:not(.l1):not(.sub) .no::before { content: ""; position: absolute; left: -14px; top: 50%; width: 12px; height: 2px; background: color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); }
+.ops .ops-pcl-r.iv .no { position: relative; }
 .ops-pc-g.iv .hd b { font-size: 14.5px; line-height: 1.35; }
 .ops .ops-pc-g.iv > summary { grid-template-columns: 24px minmax(14rem, 1.4fr) minmax(6rem, 1fr) auto; }
 @media (max-width: 900px) {
@@ -2262,6 +2278,9 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   .ops-iv-mx .cl { justify-content: flex-start; }
   .ops-iv-mx .cl.na { background: color-mix(in srgb, var(--color-fg) 2%, transparent); }
   .ops .ops-pcl-r.iv { grid-template-columns: minmax(0, 1fr); }
+  .ops .ops-pcl-r.iv { padding-left: calc(12px + var(--d, 0) * 14px); }
+  .ops .ops-pcl-r.iv:not(.l1)::before { left: calc(12px + (var(--d, 0) - 1) * 14px + 4px); }
+  .ops .ops-pcl-r.iv:not(.l1):not(.sub) .no::before { display: none; }
   .ops .ops-pcl-r.iv .no { justify-self: start; padding: 3px 10px; }
   .ops .ops-pcl-r.iv .tl, .ops .ops-pcl-r.iv .pg { grid-column: 1; }
   .ops .ops-pc-g.iv > summary { grid-template-columns: 22px minmax(0, 1fr); }
@@ -5450,9 +5469,12 @@ function drawIvDates() {
   box.replaceChildren(edAnim(w, 'iv-dt'));
 }
 function ivRow(r) {
-  const k = ivKey(r), K = IV_K(), row = H.el('div', 'ops-pcl-r iv' + (r.type === '-' && r.status === '-' ? ' sub' : ''));
-  row.dataset.no = r.no; row.style.setProperty('--c', K[k][1]);
+  // Three levels as in the file: milestone (M010), WBS heading (M010-01), deliverable (M010-01-01 or M012-01).
+  const k = ivKey(r), K = IV_K(), ms = r.lv === 1 && !ivDel(r), sub = r.type === '-' && r.status === '-';
+  const row = H.el('div', 'ops-pcl-r iv' + (ms ? ' l1' : sub ? ' sub' : ''));
+  row.dataset.no = r.no; row.style.setProperty('--c', K[k][1]); row.style.setProperty('--d', ms || r.lv === 1 ? 0 : r.lv - 1);
   const mn = H.el('div', 'mn'), tg = H.el('div', 'tg');
+  if (ms || sub) mn.append(H.el('span', 'lvl', ms ? L('Milestone', 'Milestone') : L('WBS item', 'Hạng mục WBS')));
   mn.append(H.el('h4', null, r.desc));
   const pa = H.el('span', 'hi', r.party); pa.title = L('Party', 'Bên'); tg.append(pa);
   if (r.type !== '-') { const t = H.el('span', 'ty', r.type); t.title = L('Type', 'Loại'); tg.append(t); }
