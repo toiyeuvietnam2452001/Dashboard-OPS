@@ -1850,6 +1850,120 @@
 @media (max-width: 560px) { .ops-page.gl { margin-inline: -8px; padding: 10px 8px 16px; border-radius: 22px; } }
 @media print { .ops-page.gl { background: none; margin: 0; padding: 0; } .gl * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } .gl .ops-card, .gl .ops-tile { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--color-panel); box-shadow: none; } }
 
+/* EDMS / AIMS redesign (18/12/2026): section headers, phase rows, collapsible Gantt, entrance animation */
+.ops-sx { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 26px 0 14px; padding-bottom: 12px; position: relative; }
+.ops-sx::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 25%, transparent) 40%, transparent); }
+.ops-ed-tp > .ops-sx, .ops-ed-look > .ops-sx { margin-top: 0; }
+.ops-sx .sx-ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc) 62%, #fff)); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--acc) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+.ops-sx .sx-ic svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ops-page.ops-page.ops-page .ops-sx h3 { margin: 0; font-size: 18px !important; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--color-fg); line-height: 1.25; }
+.ops-sx p { margin: 3px 0 0; color: var(--color-fg-muted); line-height: 1.45; }
+.ops-sx .sx-chip { font-size: 12px; font-weight: 650; color: var(--acc); padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 11%, transparent); border: 1px solid var(--acc-line); white-space: nowrap; }
+@media (max-width: 600px) { .ops-sx { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; } .ops-sx .sx-ic { width: 38px; height: 38px; border-radius: 11px; } .ops-sx .sx-chip { grid-column: 2; justify-self: start; white-space: normal; } }
+
+/* Progress by phase */
+#edms-phases.ops-ed-phases { display: block; }
+.ops-phx-w { display: grid; gap: 14px; }
+.ops-ed-earn { margin: 0; padding: 16px 18px 12px; border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 65%, transparent); }
+.ops-ed-earn .top b { font-size: 26px; }
+.ops-ed-earn .top .pc { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-ok) 12%, transparent); color: var(--color-ok); }
+.ops-ed-earn .bar { height: 34px; gap: 4px; }
+.ops-ed-earn .sg { border-radius: 8px; }
+.ops-phx-l { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 65%, transparent); overflow: hidden; }
+.ops-phx { --c: var(--acc); display: grid; grid-template-columns: 40px minmax(0, 1.6fr) 4.5rem minmax(9rem, 1.2fr) minmax(8rem, .9fr) 8.5rem; align-items: center; gap: 14px; padding: 12px 18px; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 70%, transparent); transition: background .2s; }
+.ops-phx.done { --c: var(--color-ok); } .ops-phx.todo { --c: color-mix(in srgb, var(--acc) 50%, var(--color-fg-muted)); }
+.ops-phx:not(.hd):hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+.ops-phx.hd { border-top: 0; padding-top: 10px; padding-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); background: color-mix(in srgb, var(--acc) 5%, transparent); }
+.ops-phx .rn { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--c); box-shadow: 0 4px 10px -4px var(--c); }
+.ops-phx.todo .rn { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, transparent); }
+.ops-phx .nm { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ops-phx .nm b { font-size: 13.5px; font-weight: 700; color: var(--color-fg); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops-phx .nm small, .ops-phx .tks small { font-size: 11.5px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ops-phx .wt b { display: inline-block; padding: 2px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--color-fg); border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 80%, transparent); font-variant-numeric: tabular-nums; }
+.ops-phx .pg { display: grid; grid-template-columns: minmax(0, 1fr) 4.2rem; align-items: center; gap: 10px; }
+.ops-phx .pg .tr { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--c) 14%, transparent); overflow: hidden; }
+.ops-phx .pg .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, transparent), var(--c)); }
+.ops-phx .pg b { text-align: right; font-size: 14px; font-weight: 750; color: var(--c); font-variant-numeric: tabular-nums; }
+.ops-phx .tks { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ops-phx .dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.ops-phx .dots i { width: 12px; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--acc) 14%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 40%, transparent); }
+.ops-phx .dots i.done { background: var(--color-ok); box-shadow: none; } .ops-phx .dots i.prog { background: var(--acc); box-shadow: none; } .ops-phx .dots i.late { background: var(--color-warn); box-shadow: none; }
+.ops-phx .ac { text-align: right; }
+.ops-phx .ac .ok { font-size: 12px; font-weight: 650; color: var(--color-ok); }
+.ops-phx .ac button.w { border: 0; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; color: var(--warn-fg, var(--color-warn)); padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-warn) 13%, transparent); transition: background .15s, transform .15s; }
+.ops-phx .ac button.w:hover, .ops-phx .ac button.w:focus-visible { background: color-mix(in srgb, var(--color-warn) 24%, transparent); transform: translateY(-1px); outline: none; }
+@media (max-width: 820px) {
+  .ops-phx { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 14px; }
+  .ops-phx.hd { display: none; }
+  .ops-phx .rn { grid-row: 1 / span 3; align-self: start; width: 30px; height: 30px; }
+  .ops-phx .nm b { white-space: normal; }
+  .ops-phx .pg, .ops-phx .tks { grid-column: 2 / -1; } .ops-phx .ac { grid-column: 2 / -1; text-align: left; } .ops-phx .ac:empty { display: none; }
+}
+
+/* Gantt: report-date pill, collapsible phases, tools, hover */
+.ops-ed-gt .ax { overflow: visible; }
+.ops-ed-gt .ax .rdp { position: absolute; top: -9px; transform: translateX(-50%); padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 750; color: #fff; background: var(--rag-r, var(--color-bad)); white-space: nowrap; z-index: 2; box-shadow: 0 3px 8px -3px var(--rag-r, var(--color-bad)); }
+.ops-ed-gt .ax .rdp::after { content: ""; position: absolute; left: 50%; bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--rag-r, var(--color-bad)); }
+.ops-ed-gt { padding-top: 10px; }
+.ops-ed-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 10px; }
+.ops-ed-gt .ph { cursor: pointer; padding: 9px 0; margin-top: 12px; border: 1px solid color-mix(in srgb, var(--acc) 22%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 13%, transparent), color-mix(in srgb, var(--acc) 4%, transparent)); transition: background .2s, box-shadow .2s; }
+.ops-ed-gt .ph.done { border-color: color-mix(in srgb, var(--color-ok) 25%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--color-ok) 12%, transparent), color-mix(in srgb, var(--color-ok) 3%, transparent)); }
+.ops-ed-gt .ph:hover { box-shadow: 0 4px 14px -8px color-mix(in srgb, var(--acc) 60%, transparent); }
+.ops-ed-gt .ph:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-ed-gt .ph .pl { gap: 9px; padding-left: 10px; }
+.ops-ed-gt .ph .cv { flex: none; width: 18px; height: 18px; border-radius: 6px; display: grid; place-items: center; background: color-mix(in srgb, var(--color-panel) 80%, transparent); }
+.ops-ed-gt .ph .cv::before { content: ""; width: 6px; height: 6px; border-right: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: translateY(-1px) rotate(45deg); transition: transform .25s; }
+.ops-ed-gt .ph.shut .cv::before { transform: translateX(-1px) rotate(-45deg); }
+.ops-ed-gt .ph .rn { font-size: 11.5px; padding: 2px 8px; border-radius: 7px; }
+.ops-ed-gt .ph .t { font-size: 13px; font-weight: 750; letter-spacing: .01em; }
+.ops-ed-gt .ph .ct { flex: none; font-size: 11.5px; font-weight: 600; color: var(--color-fg-muted); white-space: nowrap; }
+.ops-ed-gt .ph .ct em { font-style: normal; color: var(--warn-fg, var(--color-warn)); font-weight: 700; }
+.ops-ed-gt .ph .p { font-size: 13px; white-space: nowrap; }
+.ops-ed-gt .ph .pl { flex-wrap: wrap; row-gap: 3px; padding-right: 10px; }
+.ops-ed-gt .ph .t { flex: 1 1 10rem; min-width: 0; white-space: normal; overflow: visible; line-height: 1.3; }
+.ops-ai-gn .ph .p { margin-left: 0; font-size: 11.5px; color: var(--color-fg-muted); font-weight: 600; flex-basis: 100%; padding-left: 27px; }
+.ops-ed-gt .ph .ct { padding-left: 0; }
+.ops-ed-gt .pbar { height: 10px; margin-top: -5px; border-radius: 5px; }
+.ops-ed-gt .pbar.sum { background: color-mix(in srgb, var(--color-fg) 45%, transparent); }
+.ops-ed-gt .ln.grp .pbar { height: 6px; margin-top: -3px; }
+.ops-ed-gt [hidden] { display: none !important; }
+.ops-ed-gt .tk, .ops-ed-gt .info { transition: background .2s; border-radius: 8px 0 0 8px; }
+.ops-ed-gt .tk:hover, .ops-ed-gt .tk:hover + .ln, .ops-ed-gt .info:hover, .ops-ed-gt .info:hover + .ln { background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.ops-ed-gt .tk:hover + .ln, .ops-ed-gt .info:hover + .ln { border-radius: 0 8px 8px 0; }
+.ops-ed-gt .bar { transition: filter .2s, box-shadow .2s; }
+.ops-ed-gt .tk:hover + .ln .bar, .ops-ed-gt .info:hover + .ln .bar { box-shadow: 0 3px 10px -3px color-mix(in srgb, var(--acc) 70%, transparent); filter: saturate(1.15); }
+.ops-ed-gt .more.l { right: auto; left: 2px; }
+/* AIMS rows */
+.ops-ai-gn { margin-top: 12px; }
+.ops-ai-gn .tk.grp .a { font-weight: 750; }
+.ops-ai-gn .tk .ic.grp { border-radius: 5px; background: color-mix(in srgb, var(--color-fg) 40%, transparent); width: 14px; height: 6px; margin-top: 7px; }
+.ops-ai-gn .tk.in .bd { padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--acc) 20%, transparent); }
+.ops-ai-gn .tk .opt { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 10.5px; font-weight: 650; color: var(--color-fg-muted); border: 1px solid var(--color-border-line); vertical-align: 1px; }
+.ops-ai-gn .tk .aft { font-size: 11px; color: var(--color-fg-muted); }
+.ops-ai-gn .tk .ops-ed-st { font-size: 10.5px; }
+.ops-ai-sched { overflow: visible; }
+
+/* Entrance animation (.ops-ani → .go once in view; .now = no motion) */
+.ops-ani:not(.go) :is(.bar, .pbar, .sg > i, .ops-phx .tr > i, .slip, .lead) { transform: scaleX(0); }
+.ops-ani:not(.go) :is(.cd, .due) { transform: rotate(45deg) scale(0); }
+.ops-ani:not(.go) :is(.tk, .info, .ph, .sec, .ops-phx:not(.hd), .s) { opacity: 0; transform: translateY(8px); }
+.ops-ani:not(.go) .ln .rd, .ops-ani:not(.go) .ops-phx .dots i { transform: scale(0); }
+.ops-ani:not(.go) .rdp { opacity: 0; transform: translate(-50%, -6px); }
+.ops-ani :is(.bar, .pbar, .sg > i, .ops-phx .tr > i, .slip, .lead) { transform-origin: left center; }
+.ops-ani .ln .rd { transform-origin: top; }
+.ops-ani.go :is(.tk, .info, .ph, .sec, .ops-phx:not(.hd), .s) { transition: opacity .5s ease, transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i, 0) * 45ms); }
+.ops-ani.go :is(.bar, .pbar, .sg > i, .ops-phx .tr > i) { transition: transform .9s cubic-bezier(.22, 1, .36, 1), filter .2s, box-shadow .2s; transition-delay: calc(var(--i, 0) * 45ms + 180ms); }
+.ops-ani.go :is(.slip, .lead) { transition: transform .7s ease-out; transition-delay: calc(var(--i, 0) * 45ms + 700ms); }
+.ops-ani.go :is(.cd, .due) { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(var(--i, 0) * 45ms + 650ms); }
+.ops-ani.go .ln .rd { transition: transform .5s ease-out; transition-delay: calc(var(--i, 0) * 30ms); }
+.ops-ani.go .rdp { transition: opacity .4s ease .3s, transform .5s cubic-bezier(.34, 1.56, .64, 1) .3s; }
+.ops-ani.go .ops-phx .dots i { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(var(--i, 0) * 45ms + 400ms); }
+.ops-ani.go.now *, .ops-ani.go.now { transition: none !important; }
+.ops-ani.go .rdp { animation: rdpPulse 2.4s ease-in-out 1.2s 2; }
+@keyframes rdpPulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--rag-r, var(--color-bad)) 22%, transparent); } }
+@media print { .ops-ani * { transition: none !important; animation: none !important; } .ops-ani:not(.go) * { opacity: 1 !important; } }
+
 /* Typography: one family and one size per text role on every tab (user request 18/12/2026).
    Section banner 18px · section head 18px · group label 13px uppercase · card title 15px · item title 14px · body 12.5px · table header 12.5px */
 .ops, .ops * { --font-anthropic-serif: var(--font-anthropic-sans); }
@@ -2086,27 +2200,25 @@
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">EDMS Portal implementation</span><span class="ops-banner-n" id="edms-count">—</span></h2>
       <div class="ops-ed-meta" id="edms-meta" data-source="edms_reports"></div>
       <section class="ops-ed-tp" id="edms-tp">
-        <div class="ops-ed-tp-hd">
+        <div class="ops-sx ops-ed-tp-hd" data-ic="trend">
           <h3>Overall progress by weekly report</h3>
           <p>Overall % complete on the cover page of each weekly report, in report order.</p>
         </div>
         <div class="ops-ed-tp-st" id="edms-tp-st"></div>
         <div class="ops-ed-trend" id="edms-trend" data-source="edms_reports"></div>
       </section>
-      <h3 class="ops-ed-h">Progress by phase</h3>
-      <p class="ops-note">Weighted % complete as written in the contractor's report. Bar width = phase weight.</p>
+      <div class="ops-sx" data-ic="phase"><h3>Progress by phase</h3><p>Weighted % complete as written in the contractor's report. Bar width = phase weight.</p></div>
       <div class="ops-ed-phases" id="edms-phases" data-source="edms_schedule"></div>
       <div class="ops-ed-wait" id="edms-wait" data-source="edms_schedule" hidden></div>
       <div class="ops-ed-weeks" id="edms-weeks" data-source="edms_activities"></div>
-      <h3 class="ops-ed-h">Project schedule</h3>
+      <div class="ops-sx" data-ic="gantt"><h3>Project schedule</h3><p>Appendix 1 of the weekly report: planned dates, completion dates and delays, grouped by phase. Select a phase to collapse or expand it.</p></div>
       <div id="edms-sched" data-source="edms_schedule"></div>
     </div>
     <div class="ops-card ops-bcard ops-fold" id="card-aims">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">AIMS implementation schedule</span><span class="ops-banner-n" id="aims-count">—</span></h2>
       <div class="ops-ed-meta" id="aims-meta" data-source="aims_schedule"></div>
       <div class="ops-ai-ms" id="aims-ms" data-source="aims_schedule"></div>
-      <h3 class="ops-ed-h">Project schedule</h3>
-      <p class="ops-note">Tasks, durations, dates and responsibility as written in the project schedule file. Task status is read from the dates only: a task whose finish date has passed without 100% work complete is marked.</p>
+      <div class="ops-sx" data-ic="gantt"><h3>Project schedule</h3><p>Tasks, durations, dates and responsibility as written in the project schedule file. Task status is read from the dates only: a task whose finish date has passed without 100% work complete is marked.</p></div>
       <p class="ops-note ops-dept-diff" id="aims-pct" hidden></p>
       <div class="ops-tl-legend" aria-hidden="true">
         <span><i class="ed-sw sum"></i>Phase or group</span><span><i class="ed-sw late"></i>Finish date passed</span><span><i class="ed-sw prog"></i>Within scheduled dates</span><span><i class="ed-sw todo"></i>Not yet started</span><span><i class="ln"></i>Report date</span>
@@ -3959,8 +4071,43 @@ function drawEdms() {
   document.getElementById('edms-sched').replaceChildren(...edGantt(sched, phases));
 }
 
+// Section headers inside the EDMS and AIMS cards: icon tile, title, one-line explanation (user request 18/12/2026).
+const SX_IC = {
+  trend: '<path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/>',
+  phase: '<rect x="3" y="5" width="18" height="4" rx="2"/><rect x="3" y="11" width="12" height="4" rx="2"/><rect x="3" y="17" width="7" height="3" rx="1.5"/>',
+  gantt: '<path d="M4 4v16h16"/><rect x="7" y="6" width="7" height="3" rx="1.5"/><rect x="10" y="11" width="8" height="3" rx="1.5"/><rect x="8" y="16" width="5" height="3" rx="1.5"/>',
+  week: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14.5l2.5 2.5 5-5"/>',
+};
+const sxIcon = (k) => { const e = H.el('span', 'sx-ic'); e.setAttribute('aria-hidden', 'true'); e.innerHTML = `<svg viewBox="0 0 24 24">${SX_IC[k] || SX_IC.gantt}</svg>`; return e; };
+document.querySelectorAll('.ops-sx[data-ic]').forEach((h) => { const t = H.el('div', 'sx-t'); t.append(...h.childNodes); h.replaceChildren(sxIcon(h.dataset.ic), t); });
+function edSx(ic, title, sub, chip) {
+  const h = H.el('div', 'ops-sx'), t = H.el('div', 'sx-t'); t.append(H.el('h3', null, title)); if (sub) t.append(H.el('p', null, sub));
+  h.append(sxIcon(ic), t); if (chip) h.append(H.el('span', 'sx-chip', chip)); return h;
+}
+// Entrance animation for charts: bars grow, markers pop, rows fade in, once per block (a data refresh redraws without replaying).
+const ANI_SEEN = new Set();
+function edAnim(el, key) {
+  el.classList.add('ops-ani');
+  const still = !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (still || ANI_SEEN.has(key)) { el.classList.add('go', 'now'); return el; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ANI_SEEN.add(key); el.classList.add('go'); io.disconnect(); } }, { threshold: 0.08 });
+  io.observe(el); return el;
+}
+addEventListener('beforeprint', () => document.querySelectorAll('.ops-ani').forEach((e) => e.classList.add('go', 'now')));
+// Report-date marker for an axis: a small labelled pill.
+const edRdPill = (left) => { const e = H.el('span', 'rdp', H.fmtDayShort(H.REPORT_DATE)); e.style.left = left + '%'; e.title = L('Report date ', 'Ngày báo cáo ') + H.fmtDay(H.REPORT_DATE); return e; };
+
 // EDMS phases: one 100% bar split by phase weight and filled by each phase's % complete, then a ring per phase.
 const ROMAN = (no) => no || '';
+// Project schedule view state: collapsed phases and the "open tasks only" filter survive a redraw.
+const edShut = new Set(); let edOpenOnly = false;
+function edVis() {
+  const gt = document.querySelector('#edms-sched .ops-ed-gt'); if (!gt) return;
+  gt.querySelectorAll('[data-g]').forEach((e) => { e.hidden = edShut.has(e.dataset.g) || (edOpenOnly && e.dataset.k === 'done'); });
+  gt.querySelectorAll('.ph[data-ph]').forEach((h) => { const o = !edShut.has(h.dataset.ph); h.classList.toggle('shut', !o); h.setAttribute('aria-expanded', String(o)); });
+  const b = document.getElementById('edms-shut'); if (b) b.textContent = edShut.size ? L('Expand all phases', 'Mở tất cả giai đoạn') : L('Collapse all phases', 'Thu gọn tất cả giai đoạn');
+  document.querySelectorAll('#edms-flt button').forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.o === 'open') === edOpenOnly)));
+}
 const edState = (r, R) => {
   const e = r.end ? H.day(r.end) : null;
   if (r.status === 'Completed') return 'done';
@@ -3968,6 +4115,7 @@ const edState = (r, R) => {
   return r.status === 'In Progress' ? 'prog' : 'todo';
 };
 function edJumpLate(ph) {
+  if (edShut.has(String(ph))) { edShut.delete(String(ph)); edVis(); }
   const rows = [...document.querySelectorAll('#edms-sched .tk.late:not(.sub)')].filter((r) => r.dataset.ph === String(ph));
   if (!rows.length) return;
   const smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3977,42 +4125,50 @@ function edJumpLate(ph) {
 }
 function edPhaseViz(rep, phases) {
   if (!phases.length) return [];
-  const R = H.REPORT_DATE, tot = d3.sum(phases, (p) => p.weight_pct || 0) || 100;
+  const R = H.REPORT_DATE;
   const earn = H.el('div', 'ops-ed-earn'), top = H.el('div', 'top');
   const t1 = H.el('span'); t1.append(L('Overall progress ', 'Tiến độ tổng '), H.el('b', null, edPct(rep.overall_pct)));
-  top.append(t1, H.el('span', null, L(`${phases.filter((p) => (p.completed_pct ?? 0) >= 100).length} of ${phases.length} phases complete`, `${phases.filter((p) => (p.completed_pct ?? 0) >= 100).length}/${phases.length} giai đoạn hoàn thành`)));
+  const nDone = phases.filter((p) => (p.completed_pct ?? 0) >= 100).length;
+  top.append(t1, H.el('span', 'pc', L(`${nDone} of ${phases.length} phases complete`, `${nDone}/${phases.length} giai đoạn hoàn thành`)));
   const bar = H.el('div', 'bar');
-  phases.forEach((p) => {
+  phases.forEach((p, i) => {
     const v = p.completed_pct ?? 0, sg = H.el('div', 'sg ' + (v >= 100 ? 'done' : v > 0 ? 'prog' : 'todo'));
-    sg.style.flex = `${p.weight_pct || 0} 1 0`; const f = H.el('i'); f.style.width = Math.min(100, v) + '%';
+    sg.style.flex = `${p.weight_pct || 0} 1 0`; sg.style.setProperty('--i', i); const f = H.el('i'); f.style.width = Math.min(100, v) + '%';
     sg.title = `${p.no} ${p.task}\n${L('Weight', 'Trọng số')} ${p.weight_pct}% · ${edPct(v)}`;
     sg.append(f, H.el('span', null, ROMAN(p.no))); bar.append(sg);
   });
   const ax = H.el('div', 'ax'); ax.append(H.el('span', null, '0%'), H.el('span', null, L('100% of contract scope', '100% phạm vi hợp đồng')));
   earn.append(top, bar, ax);
-  const cards = phases.map((p) => {
-    const v = p.completed_pct ?? 0, c = H.el('div', 'ops-ed-pc ' + (v >= 100 ? 'done' : v > 0 ? 'prog' : 'todo'));
-    const Rr = 34, C = 2 * Math.PI * Rr, ring = H.el('div', 'ops-ring');
-    ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${Rr}"/><circle class="fg" cx="42" cy="42" r="${Rr}" stroke-dasharray="${C * Math.min(1, v / 100)} ${C}" transform="rotate(-90 42 42)"/></svg>`;
-    ring.append(H.el('span', 'v', d3.format('.0f')(v) + '%'));
-    const n = H.el('div', 'n'); n.append(H.el('span', 'rn', p.no), H.el('span', null, p.task)); n.title = p.task;
+  // One row per phase: name and dates, weight, % complete bar, one dot per task, overdue link.
+  const list = H.el('div', 'ops-phx-l');
+  const hd = H.el('div', 'ops-phx hd');
+  hd.append(H.el('span'), H.el('span', null, L('Phase', 'Giai đoạn')), H.el('span', null, L('Weight', 'Trọng số')), H.el('span', null, L('% complete', '% hoàn thành')), H.el('span', null, L('Tasks', 'Công việc')), H.el('span'));
+  list.append(hd);
+  const ST_T = { done: L('Completed', 'Hoàn thành'), prog: L('In progress', 'Đang thực hiện'), late: L('Scheduled end passed', 'Đã qua hạn kế hoạch'), todo: L('Not started', 'Chưa bắt đầu') };
+  phases.forEach((p, i) => {
+    const v = p.completed_pct ?? 0, k = v >= 100 ? 'done' : v > 0 ? 'prog' : 'todo';
+    const row = H.el('div', 'ops-phx ' + k); row.style.setProperty('--i', i + 1);
     const tk = p.tasks.filter((t) => t.level === 'Task'), dn = tk.filter((t) => t.status === 'Completed').length, lt = tk.filter((t) => edState(t, R) === 'late').length;
-    const k = H.el('div', 'k');
-    const w = H.el('span'); w.append(L('Weight ', 'Trọng số '), H.el('b', null, `${p.weight_pct}%`));
-    const d = H.el('span'); d.append('✓ ', H.el('b', null, `${dn}/${tk.length}`));
-    k.append(w, d);
-    if (lt) { // jumps to this phase's overdue tasks in the project schedule below and highlights them
-      const b = H.el('button', 'w', L(`${lt} overdue`, `${lt} quá hạn`)); b.type = 'button';
-      b.title = L('Show the overdue tasks of this phase in the project schedule', 'Xem các việc quá hạn của giai đoạn này trong lịch dự án');
-      b.addEventListener('click', () => edJumpLate(p.no)); k.append(b);
-    }
     const ts = tk.filter((t) => t.start && t.end && t.weight_pct != null), s0 = ts.length ? d3.min(ts, (t) => H.day(t.start)) : null, s1 = ts.length ? d3.max(ts, (t) => H.day(t.end)) : null;
-    const k2 = H.el('div', 'k', s0 ? `${H.fmtDayShort(s0)} – ${H.fmtDay(s1)}` : '');
-    c.append(ring, n, k, k2); return c;
+    const nm = H.el('div', 'nm'); nm.append(H.el('b', null, p.task)); nm.title = p.task;
+    if (s0) nm.append(H.el('small', null, `${H.fmtDayShort(s0)} – ${H.fmtDay(s1)}`));
+    const w = H.el('span', 'wt'); w.append(H.el('b', null, `${p.weight_pct}%`)); w.title = L('Share of the contract scope', 'Tỷ trọng trong phạm vi hợp đồng');
+    const pg = H.el('div', 'pg'), tr = H.el('span', 'tr'), f = H.el('i'); f.style.width = Math.min(100, v) + '%'; tr.append(f);
+    pg.append(tr, H.el('b', null, edPct(v)));
+    const tks = H.el('div', 'tks'), dots = H.el('span', 'dots');
+    tk.forEach((t) => { const st = edState(t, R), d = H.el('i', st); d.title = `${t.no} ${t.task} · ${ST_T[st]}`; dots.append(d); });
+    tks.append(dots, H.el('small', null, L(`${dn}/${tk.length} done`, `${dn}/${tk.length} xong`)));
+    const ac = H.el('div', 'ac');
+    if (lt) { // jumps to this phase's overdue tasks in the project schedule below and highlights them
+      const b = H.el('button', 'w', L(`${lt} overdue ↓`, `${lt} quá hạn ↓`)); b.type = 'button';
+      b.title = L('Show the overdue tasks of this phase in the project schedule', 'Xem các việc quá hạn của giai đoạn này trong lịch dự án');
+      b.addEventListener('click', () => edJumpLate(p.no)); ac.append(b);
+    } else if (k === 'done') ac.append(H.el('span', 'ok', '✓ ' + L('Complete', 'Hoàn thành')));
+    row.append(H.el('span', 'rn', ROMAN(p.no)), nm, w, pg, tks, ac);
+    list.append(row);
   });
-  // The earned-progress bar sits above the cards in the same container.
-  const wrap = H.el('div'); wrap.style.gridColumn = '1 / -1'; wrap.append(earn);
-  return [wrap, ...cards];
+  const wrap = H.el('div', 'ops-phx-w'); wrap.append(earn, list);
+  return [edAnim(wrap, 'edms-phases')];
 }
 
 // Overall % complete from each weekly report on the cover page, in report order (period end date).
@@ -4125,6 +4281,11 @@ function edGantt(sched, phases) {
   { const sp = H.el('span'), i = H.el('i'); i.setAttribute('style', 'height:0;border-top:2px dashed var(--color-warn);border-radius:0'); sp.append(i, L('Delay to report date', 'Chậm đến ngày báo cáo')); lg.append(sp); }
   { const sp = H.el('span'), i = H.el('i', 'rd'); sp.append(i, L('Report date', 'Ngày báo cáo')); lg.append(sp); }
   out.append(lg);
+  const tools = H.el('div', 'ops-ed-tools'), seg = H.el('div', 'ops-seg'); seg.id = 'edms-flt'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', L('Tasks shown', 'Công việc hiển thị'));
+  [['all', L('All tasks', 'Tất cả công việc')], ['open', L('Open tasks only', 'Chỉ việc chưa xong')]].forEach(([o, t]) => { const b = H.el('button', null, t); b.type = 'button'; b.dataset.o = o; b.addEventListener('click', () => { edOpenOnly = o === 'open'; edVis(); }); seg.append(b); });
+  const sh = H.el('button', 'ops-pm-x'); sh.type = 'button'; sh.id = 'edms-shut';
+  sh.addEventListener('click', () => { if (edShut.size) edShut.clear(); else sched.filter((r) => r.level === 'Phase').forEach((r) => edShut.add(String(r.no))); edVis(); });
+  tools.append(seg, sh); out.append(tools);
   // Axis: whole months covering the weighted tasks and the report date; a longer period runs off the right edge.
   const core = main.filter((x) => x.weight_pct != null && x.start && x.end);
   const t0 = d3.utcMonth.floor(d3.min(core, (x) => H.day(x.start)));
@@ -4134,7 +4295,7 @@ function edGantt(sched, phases) {
   const gt = H.el('div', 'ops-ed-gt');
   const ax = H.el('div', 'ax');
   months.forEach((m) => { const e = H.el('span', 'mo', H.fmtMonthShort(m)); e.style.left = x(new Date((+m + +d3.utcMonth.offset(m, 1)) / 2)) + '%'; ax.append(e); });
-  { const e = H.el('span', 'rd', '▼'); e.style.left = x(R) + '%'; e.title = L('Report date ', 'Ngày báo cáo ') + H.fmtDay(R); ax.append(e); }
+  ax.append(edRdPill(x(R)));
   gt.append(H.el('div', 'axl'), ax);
   const lane = (cls) => {
     const ln = H.el('div', 'ln ' + (cls || ''));
@@ -4144,16 +4305,22 @@ function edGantt(sched, phases) {
   const span = (el, a, b) => { el.style.left = x(a) + '%'; el.style.width = Math.max(0.6, x(b) - x(a)) + '%'; };
   let ph = null; const groups = [];
   sched.forEach((r) => { if (r.level === 'Phase') { ph = { ...r, rows: [] }; groups.push(ph); } else if (ph) ph.rows.push(r); });
+  let ri = 0;
   groups.forEach((g) => {
-    const v = g.completed_pct ?? 0, h = H.el('div', 'ph ' + (v >= 100 ? 'done' : ''));
-    const pl = H.el('div', 'pl'); pl.append(H.el('span', 'rn', g.no), H.el('span', 't', g.task), H.el('span', 'p', edPct(v))); pl.title = `${g.task} · ${L('weight', 'trọng số')} ${g.weight_pct}%`;
+    const v = g.completed_pct ?? 0, h = H.el('div', 'ph ' + (v >= 100 ? 'done' : '')), gk = String(g.no);
+    h.dataset.ph = gk; h.tabIndex = 0; h.setAttribute('role', 'button'); h.style.setProperty('--i', ri++);
+    const tog = () => { if (edShut.has(gk)) edShut.delete(gk); else edShut.add(gk); edVis(); };
+    h.addEventListener('click', tog); h.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tog(); } });
+    const gt2 = g.rows.filter((t) => t.level === 'Task'), gd = gt2.filter((t) => st(t) === 'done').length, gl2 = gt2.filter((t) => st(t) === 'late').length;
+    const ct = H.el('span', 'ct', L(`${gd}/${gt2.length} done`, `${gd}/${gt2.length} xong`)); if (gl2) ct.append(H.el('em', null, L(` · ${gl2} overdue`, ` · ${gl2} quá hạn`)));
+    const pl = H.el('div', 'pl'); pl.append(H.el('span', 'cv'), H.el('span', 'rn', g.no), H.el('span', 't', g.task), ct, H.el('span', 'p', edPct(v))); pl.title = `${g.task} · ${L('weight', 'trọng số')} ${g.weight_pct}%`;
     const ln = lane(); const ts = g.rows.filter((t) => t.level === 'Task' && t.start && t.end && t.weight_pct != null);
     if (ts.length) { const pb = H.el('span', 'pbar'), f = H.el('i'); f.style.width = Math.min(100, v) + '%'; pb.append(f); span(pb, d3.min(ts, (t) => H.day(t.start)), d3.utcDay.offset(d3.max(ts, (t) => H.day(t.end)), 1)); ln.append(pb); }
     h.append(pl, ln); gt.append(h);
     g.rows.forEach((r) => {
       const k = st(r), s = r.start ? H.day(r.start) : null, e = r.end ? H.day(r.end) : null, c = r.completed ? H.day(r.completed) : null, sub = r.level === 'Sub-task';
       const tk = H.el('div', 'tk ' + k + (sub ? ' sub' : ''));
-      tk.dataset.ph = g.no || '';
+      tk.dataset.ph = g.no || ''; tk.dataset.g = gk; tk.dataset.k = k; tk.style.setProperty('--i', Math.min(ri++, 40));
       const ic = H.el('span', 'ic ' + (k === 'todo' ? 'todo' : k)); ic.setAttribute('aria-hidden', 'true'); if (k === 'done') ic.innerHTML = ED_ICON.done;
       if ((k === 'prog' || k === 'late') && r.completed_pct != null) ic.style.setProperty('--f', r.completed_pct + '%');
       const bd = H.el('div', 'bd'), a = H.el('div', 'a', r.task); a.title = r.task;
@@ -4170,7 +4337,7 @@ function edGantt(sched, phases) {
         m.append(nb); bd.append(H.el('div', 'nt', r.note));
       }
       tk.append(H.el('span', 'no', r.no || ''), ic, bd);
-      const ln = lane(sub ? 'sub' : 't');
+      const ln = lane(sub ? 'sub' : 't'); ln.dataset.g = gk; ln.dataset.k = k; ln.style.setProperty('--i', tk.style.getPropertyValue('--i'));
       if (s && e) {
         const b = H.el('span', 'bar ' + k), e1 = d3.utcDay.offset(e, 1); span(b, s, e1);
         if (e1 > t1) { b.classList.add('clip'); ln.append(H.el('span', 'more', '→ ' + H.fmtDay(e))); }
@@ -4185,7 +4352,8 @@ function edGantt(sched, phases) {
     });
   });
   out.append(gt);
-  return [out];
+  requestAnimationFrame(edVis);
+  return [edAnim(out, 'edms-gantt')];
 }
 
 // Sections I and II of the EDMS weekly report as a look-ahead: counts, then one timeline row per activity.
@@ -4205,9 +4373,9 @@ function edLookahead(rep, acts) {
   const week = rows.filter((r) => r.section === 'This week'), plan = rows.filter((r) => r.section === 'Planned');
   const out = H.el('div', 'ops-ed-look');
   const groups = [...new Set(rows.map((r) => r.group).filter(Boolean))];
-  const hd = H.el('div', 'hd'); hd.append(H.el('span', 't', L('Weekly activities and look-ahead', 'Hoạt động trong tuần và kế hoạch tới')));
-  if (groups.length === 1) hd.append(H.el('span', 'g', groups[0]));
-  out.append(hd);
+  out.append(edSx('week', L('Weekly activities and look-ahead', 'Hoạt động trong tuần và kế hoạch tới'),
+    L(`Sections I and II of weekly report ${rep.doc_no || ''}: what was done in the report week and what is planned next.`, `Mục I và II của báo cáo tuần ${rep.doc_no || ''}: việc đã làm trong tuần báo cáo và việc dự kiến tiếp theo.`),
+    groups.length === 1 ? groups[0] : null));
 
   // Summary figures.
   const n = (k) => week.filter((r) => r.st === k).length;
@@ -4237,10 +4405,11 @@ function edLookahead(rep, acts) {
   const band = () => { const b = H.el('span', 'band'); b.style.left = x(pf) + '%'; b.style.width = (x(d3.utcDay.offset(pt, 1)) - x(pf)) + '%'; return b; };
   const ax = H.el('div', 'ax'); ax.append(band());
   weeks.forEach((w) => { const e = H.el('span', null, H.fmtDayShort(w)); e.style.left = x(w) + '%'; ax.append(e); });
-  if (R >= t0 && R <= t1) { const e = H.el('span', 'rd', '▼'); e.style.left = x(R) + '%'; e.title = L('Report date ', 'Ngày báo cáo ') + H.fmtDay(R); ax.append(e); }
+  if (R >= t0 && R <= t1) ax.append(edRdPill(x(R)));
   gt.append(H.el('div', 'axl'), ax);
+  let ri = 0;
   const lane = (r) => {
-    const ln = H.el('div', 'ln'); ln.append(band());
+    const ln = H.el('div', 'ln'); ln.style.setProperty('--i', ri); ln.append(band());
     weeks.slice(1).forEach((w) => { const e = H.el('span', 'wkl'); e.style.left = x(w) + '%'; ln.append(e); });
     if (R >= t0 && R <= t1) { const e = H.el('span', 'rd'); e.style.left = x(R) + '%'; ln.append(e); }
     if (r.s && r.e) {
@@ -4259,6 +4428,7 @@ function edLookahead(rep, acts) {
     (r.responsibility || '').split('/').map((t) => t.trim()).filter(Boolean).forEach((t) => m.append(H.el('span', 'pt', t)));
     if (r.when) { const d = H.el('span', 'dt'); d.innerHTML = CAL; d.append(r.when); m.append(d); }
     if (r.st !== 'plan') { const sm = ED_ST[r.status]; m.append(H.el('span', 'ops-ed-st ' + (sm ? sm[0] : ''), sm ? L(sm[1], sm[2]) : r.status)); }
+    info.style.setProperty('--i', ++ri);
     info.append(ic, H.el('div', 'a', r.activity), m);
     if (r.rest) info.append(H.el('div', 'nt', r.rest));
     if (groups.length > 1 && r.group) info.append(H.el('div', 'nt', r.group));
@@ -4268,12 +4438,13 @@ function edLookahead(rep, acts) {
   sec(week, L(`Activities this week · ${edPeriod(rep)}`, `Hoạt động trong tuần · ${edPeriod(rep)}`));
   sec(plan, L('Planned activities', 'Hoạt động kế hoạch'));
   out.append(gt);
-  return [out];
+  return [edAnim(out, 'edms-look')];
 }
 
 // AIMS: the project schedule file (MS Project export: Task_Table and Assignment_Table), one row per task, shown
 // as written. Only arithmetic is added: whether a task's finish date has passed on the report date.
-let aimsOpt = 'all';
+let aimsOpt = 'all', aimsZoom = 'near';
+const aimsShut = new Set();
 function aimsRows() {
   const d = dash.data('aims_schedule');
   return d.status === 'ok' && d.data.length ? d.data.slice().sort((a, b) => a.task_id - b.task_id) : null;
@@ -4324,49 +4495,78 @@ function drawAims() {
     ? L(`% Work Complete in the file is 0 for all ${zero} assigned tasks, including the ${late.length} tasks whose finish date has passed.`, `Cột % Work Complete trong file ghi 0 cho cả ${zero} công việc có phân công, kể cả ${late.length} công việc đã qua ngày kết thúc theo kế hoạch.`)
     : L(`% Work Complete is recorded for ${withPct.length} tasks; ${zero} show 0.`, `Có ${withPct.length} công việc ghi % Work Complete; ${zero} công việc ghi 0.`);
 
-  // Schedule table with a timeline over the whole file.
+  // Schedule as a Gantt list grouped by top-level phase (user request 18/12/2026). Zoom: the months around the
+  // report date (default) or the whole file. Phases collapse on click.
   const shown = aimsOpt === 'core' ? rows.filter((r) => !r._opt) : rows;
   const dated = rows.filter((r) => r.start && r.finish);
-  const t0 = d3.utcMonth.floor(d3.min(dated, (r) => H.day(r.start))), t1 = d3.utcMonth.offset(d3.utcMonth.floor(d3.max(dated, (r) => H.day(r.finish))), 1);
+  let t0, t1;
+  if (aimsZoom === 'near') { t0 = d3.utcMonth.offset(d3.utcMonth.floor(R), -1); t1 = d3.utcMonth.offset(t0, 7); }
+  else { t0 = d3.utcMonth.floor(d3.min(dated, (r) => H.day(r.start))); t1 = d3.utcMonth.offset(d3.utcMonth.floor(d3.max(dated, (r) => H.day(r.finish))), 1); }
   const x = (d) => Math.max(0, Math.min(100, ((d - t0) / (t1 - t0)) * 100));
   const months = d3.utcMonth.range(t0, t1), lab = months.length > 9 ? months.filter((m) => m.getUTCMonth() % 3 === 0) : months;
-  const lines = () => months.slice(1).map((m) => { const e = H.el('span', 'm'); e.style.left = x(m) + '%'; return e; });
-  const todayLine = () => { const e = H.el('span', 'today'); e.style.left = x(R) + '%'; return e; };
-  const table = H.el('table'), thead = H.el('thead'), hr = H.el('tr');
-  [[L('ID', 'ID'), 'num'], [L('Task', 'Công việc'), null], [L('Resource', 'Nguồn lực'), 'hide-sm'], [L('Scheduled', 'Kế hoạch'), null], [L('% work complete', '% hoàn thành'), 'num hide-xs'], [L('Status', 'Trạng thái'), null]]
-    .forEach(([h, c]) => hr.append(H.el('th', c, h)));
-  const axTh = H.el('th', 'tl'), axis = H.el('div', 'ops-tl-axis');
-  lab.forEach((m) => { const e = H.el('span', null, H.fmtMonthShort(m)); e.style.left = x(new Date(+m + (d3.utcMonth.offset(m, 1) - m) / 2)) + '%'; axis.append(e); });
-  axis.append(...lines(), todayLine()); axTh.append(axis); hr.append(axTh); thead.append(hr);
   const ST = { late: ['late', 'Finish date passed', 'Đã qua ngày kết thúc KH'], prog: ['prog', 'Within scheduled dates', 'Trong thời gian KH'], todo: ['todo', 'Not yet started', 'Chưa đến ngày bắt đầu'], done: ['done', 'Completed', 'Hoàn thành'], none: ['', 'No dates in the file', 'File chưa có ngày'] };
-  const tb = H.el('tbody');
+  const out = H.el('div', 'ops-ed-look ops-ed-gn ops-ai-gn');
+  const tools = H.el('div', 'ops-ed-tools'), zs = H.el('div', 'ops-seg'); zs.setAttribute('role', 'group'); zs.setAttribute('aria-label', L('Timeline range', 'Khoảng thời gian'));
+  [['near', L('Around the report date', 'Quanh ngày báo cáo')], ['all', L('Whole project', 'Toàn dự án')]].forEach(([o, t]) => {
+    const b = H.el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(aimsZoom === o)); b.addEventListener('click', () => { aimsZoom = o; drawAims(); }); zs.append(b); });
+  const sh = H.el('button', 'ops-pm-x', aimsShut.size ? L('Expand all phases', 'Mở tất cả giai đoạn') : L('Collapse all phases', 'Thu gọn tất cả giai đoạn')); sh.type = 'button';
+  sh.addEventListener('click', () => { if (aimsShut.size) aimsShut.clear(); else rows.filter((r) => r.outline === 1).forEach((r) => aimsShut.add(String(r.task_id))); drawAims(); });
+  tools.append(zs, sh); out.append(tools);
+  const gt = H.el('div', 'ops-ed-gt'), ax = H.el('div', 'ax');
+  lab.forEach((m) => { const e = H.el('span', 'mo', H.fmtMonthShort(m)); e.style.left = x(new Date(+m + (d3.utcMonth.offset(m, 1) - m) / 2)) + '%'; ax.append(e); });
+  if (R >= t0 && R <= t1) ax.append(edRdPill(x(R)));
+  gt.append(H.el('div', 'axl'), ax);
+  let ri = 0;
+  const lane = (cls) => {
+    const ln = H.el('div', 'ln ' + (cls || '')); ln.style.setProperty('--i', Math.min(ri, 40));
+    months.slice(1).forEach((m) => { const e = H.el('span', 'mol'); e.style.left = x(m) + '%'; ln.append(e); });
+    if (R >= t0 && R <= t1) { const rd = H.el('span', 'rd'); rd.style.left = x(R) + '%'; ln.append(rd); }
+    return ln;
+  };
+  const place = (ln, b, s, f, label) => {
+    const f1 = d3.utcDay.offset(f, 1);
+    if (f1 <= t0) { ln.append(H.el('span', 'more l', '← ' + label)); return; }
+    if (s >= t1) { ln.append(H.el('span', 'more', label + ' →')); return; }
+    b.style.left = x(s) + '%'; b.style.width = Math.max(0.7, x(f1) - x(s)) + '%';
+    if (f1 > t1) b.classList.add('clip');
+    ln.append(b);
+  };
+  { let ph = ''; rows.forEach((r) => { if (r.outline === 1) ph = String(r.task_id); r._ph = ph; }); }
+  let gk = '';
   shown.forEach((r) => {
     const k = st(r), s = r.start ? H.day(r.start) : null, f = r.finish ? H.day(r.finish) : null;
-    const tl = H.el('td', 'tl'), lane = H.el('div', 'ops-tl'); lane.append(...lines(), todayLine());
-    if (s && f) { const b = H.el('span', 'ed-bar ' + (k === 'none' ? 'todo' : k)); b.style.left = x(s) + '%'; b.style.width = Math.max(0.8, x(d3.utcDay.offset(f, 1)) - x(s)) + '%'; b.title = span(r); lane.append(b); }
-    tl.append(lane);
     if (r.outline === 1) {
-      const tr = H.el('tr', 'ed-ph'), td = H.el('td'); td.colSpan = 6;
-      td.append(H.el('span', 't', r.task), H.el('span', 'c', [s ? span(r) : null, r.duration].filter(Boolean).join(' · ')));
-      tr.append(td, tl); tb.append(tr); return;
+      gk = String(r.task_id);
+      const kids = leaves.filter((x2) => x2._ph === gk && shown.includes(x2));
+      const nl = kids.filter((x2) => st(x2) === 'late').length, shut = aimsShut.has(gk);
+      const h = H.el('div', 'ph' + (shut ? ' shut' : '')); h.tabIndex = 0; h.setAttribute('role', 'button'); h.setAttribute('aria-expanded', String(!shut)); h.style.setProperty('--i', Math.min(ri++, 40));
+      const key = gk, tog = () => { if (aimsShut.has(key)) aimsShut.delete(key); else aimsShut.add(key); drawAims(); };
+      h.addEventListener('click', tog); h.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tog(); } });
+      const ct = H.el('span', 'ct', L(`${kids.length} tasks`, `${kids.length} công việc`)); if (nl) ct.append(H.el('em', null, L(` · ${nl} finish date passed`, ` · ${nl} đã qua ngày KT`)));
+      const pl = H.el('div', 'pl'); pl.append(H.el('span', 'cv'), H.el('span', 't', r.task), ct, H.el('span', 'p', s ? span(r) : ''));
+      pl.title = [r.task, r.duration].filter(Boolean).join(' · ');
+      const ln = lane(); if (s && f) place(ln, H.el('span', 'pbar sum'), s, f, span(r));
+      h.append(pl, ln); gt.append(h); return;
     }
-    const tr = H.el('tr', 'ed-' + (k === 'sum' ? 'sum' : k) + (r._sum ? ' ai-l2' : '') + (r.outline >= 3 ? ' ai-in' : ''));
-    const name = H.el('td', 'act'), nm = H.el('span', 'nm', r.task);
-    if (aimsOptional(r)) nm.append(H.el('span', 'opt', L('Optional', 'Tùy chọn')));
-    name.append(nm);
-    if (r.predecessors) name.append(H.el('span', 'wt', L(`After task ${r.predecessors}`, `Sau công việc ${r.predecessors}`)));
-    const sch = H.el('td', 'dt', s ? span(r) : '—'); if (r.duration) sch.append(H.el('small', null, r.duration));
-    const stTd = H.el('td');
-    if (k !== 'sum') {
-      const m = ST[k]; stTd.append(H.el('span', 'ops-ed-st ' + m[0], L(m[1], m[2])));
-      if (k === 'late') stTd.append(H.el('small', 'lag', L(`${Math.round((R - f) / DAY)} d ago`, `đã qua ${Math.round((R - f) / DAY)} ngày`)));
-    }
-    tr.append(H.el('td', 'num', String(r.task_id)), name, H.el('td', 'hide-sm', r.resource || '—'), sch,
-      H.el('td', 'num hide-xs', r.work_complete_pct == null ? '—' : r.work_complete_pct + '%'), stTd, tl);
-    tb.append(tr);
+    if (aimsShut.has(gk)) return;
+    const sub = r._sum, tk = H.el('div', 'tk ' + (sub ? 'grp' : k) + (r.outline >= 3 ? ' in' : '')); tk.style.setProperty('--i', Math.min(ri++, 40));
+    const ic = H.el('span', 'ic ' + (sub ? 'grp' : k === 'none' ? 'todo' : k)); ic.setAttribute('aria-hidden', 'true'); if (k === 'done') ic.innerHTML = ED_ICON.done;
+    const bd = H.el('div', 'bd'), a = H.el('div', 'a', r.task); a.title = r.task;
+    if (aimsOptional(r)) a.append(H.el('span', 'opt', L('Optional', 'Tùy chọn')));
+    const m = H.el('div', 'm');
+    if (r.resource) r.resource.split(/\s+-\s+/).filter(Boolean).forEach((t) => m.append(H.el('span', 'pt', t)));
+    if (s) { const d = H.el('span', 'dt', span(r) + (r.duration ? ' · ' + r.duration : '')); m.append(d); }
+    if (!sub && k !== 'none') { const mm = ST[k]; m.append(H.el('span', 'ops-ed-st ' + mm[0], L(mm[1], mm[2]))); }
+    if (k === 'late') m.append(H.el('span', 'bdg late', L(`${Math.round((R - f) / DAY)} d ago`, `đã qua ${Math.round((R - f) / DAY)} ngày`)));
+    if (r.predecessors) m.append(H.el('span', 'aft', L(`After task ${r.predecessors}`, `Sau công việc ${r.predecessors}`)));
+    bd.append(a, m);
+    tk.append(H.el('span', 'no', String(r.task_id)), ic, bd);
+    const ln = lane(sub ? 'grp' : 't');
+    if (s && f) { const b = H.el('span', sub ? 'pbar sum' : 'bar ' + (k === 'none' ? 'todo' : k)); b.title = `${r.task_id} ${r.task}\n${span(r)}`; place(ln, b, s, f, span(r)); }
+    gt.append(tk, ln);
   });
-  const box = H.el('div', 'ops-tablebox'); table.append(thead, tb); box.append(table);
-  document.getElementById('aims-sched').replaceChildren(box);
+  out.append(gt);
+  document.getElementById('aims-sched').replaceChildren(edAnim(out, 'aims-' + aimsZoom));
 }
 document.querySelectorAll('#aims-opt button').forEach((b) => b.addEventListener('click', () => {
   aimsOpt = b.dataset.o;
