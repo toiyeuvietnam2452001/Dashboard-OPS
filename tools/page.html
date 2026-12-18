@@ -6023,9 +6023,10 @@ function rag() {
       rule: L('Average completion of all Offshore and Onshore procedures: green ≥ 95%, amber ≥ 85%', 'Hoàn thành trung bình của toàn bộ quy trình Offshore và Onshore: xanh ≥ 95%, vàng ≥ 85%'), tab: 'procedures' },
     'Contracts & Procurement': { s: lvl(m.prLate, 0, 2, false), why: `<em>${m.prLate}</em> ` + L('PRs late', 'PR trễ hạn'),
       rule: L('Green no late PR, amber 1–2 late', 'Xanh khi không có PR trễ, vàng khi trễ 1–2'), tab: 'contracts' },
-    // Campaign 1 matrix (IVS_C1); thresholds not yet set by the user, so no colour.
-    'Permits & Licences': { s: 'n', why: (() => { const d = IV.filter(ivDel); return `<em>${d.filter((r) => r.cd).length} / ${d.length}</em> ` + L(`VAR / CoC with a completed date · ${d.filter(ivPast).length} past target date`, `VAR / CoC có ngày hoàn thành · ${d.filter(ivPast).length} quá ngày mục tiêu`); })(),
-      rule: L('Campaign 1 milestone and deliverable matrix; thresholds to be confirmed', 'Ma trận milestone và deliverable Campaign 1; ngưỡng chờ xác nhận'), tab: 'permits' },
+    // Campaign 1 matrix (IVS_C1): share of VAR / CoC deliverables with a completed date (user decision 18 Dec 2026).
+    'Permits & Licences': (() => { const d = IV.filter(ivDel), c = d.filter((r) => r.cd).length, f = d.length ? c / d.length : null;
+      return { s: lvl(f, 0.95, 0.85), why: `<em>${pctTxt(f)}</em> · ${c} / ${d.length} ` + L(`VAR / CoC with a completed date · ${d.filter(ivPast).length} past target date`, `VAR / CoC có ngày hoàn thành · ${d.filter(ivPast).length} quá ngày mục tiêu`),
+        rule: L('Campaign 1: VAR / CoC with a completed date, green ≥ 95%, amber ≥ 85%', 'Campaign 1: VAR / CoC có ngày hoàn thành, xanh ≥ 95%, vàng ≥ 85%'), tab: 'permits' }; })(),
     'Applications & Systems': { s: lvl(cmGap, 0, -5), why: L('CMMS worst gap ', 'CMMS chênh lệch lớn nhất ') + `<em>${ptsTxt(cmGap)}</em> ` + L('vs plan', 'so với KH'),
       rule: L('CMMS: green on plan, amber up to 5 pts behind', 'CMMS: xanh khi đúng kế hoạch, vàng khi chậm tối đa 5 điểm'), tab: 'apps' },
     'Commissioning & Start-up': { s: pc.length ? lvl(pcLate, 0, 2, false) : 'n', why: `<em>${pcLate}</em> ` + L('pre-com activities past planned finish', 'hoạt động pre-com quá ngày kết thúc kế hoạch'),
@@ -6137,7 +6138,7 @@ function drawOverview() {
     { no: 3, tab: 'apps', t: L('Applications', 'Ứng dụng'), area: 'Applications & Systems', big: `${wsArea('Applications').length + (cm.length ? 1 : 0) + (rows('cur', 'edms_reports').length ? 1 : 0)}<small> ${L('systems', 'hệ thống')}</small>`,
       sub: cm.length ? 'CMMS ' + cm.slice().sort((a, b) => (a.package < b.package ? -1 : 1)).map((r) => `${r.package} ${H.f1(r.actual_pct)}% / ${H.f1(r.plan_pct)}%`).join(' · ') : '' },
     { no: 4, tab: 'permits', t: L('Certificates & licenses', 'Chứng chỉ & giấy phép'), area: 'Permits & Licences', big: `${ivD.length}<small> VAR / CoC</small>`,
-      frac: ivD.length ? ivD.filter((r) => ivKey(r) === 'ready').length / ivD.length : null,
+      frac: ivD.length ? ivD.filter((r) => r.cd).length / ivD.length : null,
       sub: L(`Campaign 1 · ${ivD.filter((r) => ivKey(r) === 'ready').length} ready to be drafted · ${ivD.filter((r) => r.cd).length} with a completed date`, `Campaign 1 · ${ivD.filter((r) => ivKey(r) === 'ready').length} sẵn sàng soạn · ${ivD.filter((r) => r.cd).length} có ngày hoàn thành`) },
     { no: 5, tab: 'procedures', t: L('Procedures', 'Quy trình'), area: 'Procedures', big: pc('All') ? `${pct(pc('All').completion_pct)}<small> Offshore</small> · ${pct(PROC_ON.reduce((a, r) => a + r[6], 0) / PROC_ON.length / 100)}<small> Onshore</small>` : '—',
       frac: pc('All') ? pc('All').completion_pct : null, sub: pc('All') ? L(`Offshore ${pc('All').docs} documents, ${pc('All').open} not yet issued · Onshore ${PROC_ON.length} items, ${PROC_ON.filter((r) => r[6] < 100).length} open`, `Offshore ${pc('All').docs} tài liệu, ${pc('All').open} chưa ban hành · Onshore ${PROC_ON.length} mục, ${PROC_ON.filter((r) => r[6] < 100).length} chưa xong`) : '' },
