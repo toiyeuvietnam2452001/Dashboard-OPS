@@ -2205,18 +2205,6 @@
     </div>
     <div class="ov-head ov-reveal" style="--i:2"><h2>Readiness by section</h2><span class="ops-legend-rag"><i class="g"></i>On track <i class="a"></i>At risk <i class="r"></i>Off track <i class="n"></i>Not assessed</span></div>
     <div class="ov-sections" id="ov-sections" data-source="readiness"></div>
-    <div class="ov-lower">
-      <div class="ov-glass ov-panel ov-reveal" id="card-attention" style="--i:13">
-        <div class="ops-cardhead"><div><h2>Attention required</h2>
-        <p class="ops-note">Items picked automatically from the data: late, overdue, expiring or below threshold.</p></div><span class="ops-count-pill" id="attention-count">—</span></div>
-        <ul class="ops-attn" id="attention"></ul>
-      </div>
-      <div class="ov-glass ov-panel ov-reveal" id="card-milestones" style="--i:14">
-        <h2>Key milestones</h2>
-        <p class="ops-note">Plan dates from the milestones table. Dates still to be confirmed show as TBC.</p>
-        <ol class="ops-ms" id="milestones" data-source="milestones"></ol>
-      </div>
-    </div>
     <div class="ov-glass ov-panel ov-reveal ov-gas" id="card-gasmap" style="--i:15" data-source="gas_fields">
       <div class="ops-cardhead"><div><h2>Natural gas fields of the world</h2>
         <p class="ops-note">Giant gas fields, new gas discoveries 2025–2026 and the main gas fields of Viet Nam. Each dot marks the field area; coordinates are approximate.</p></div>
@@ -6481,6 +6469,7 @@ function drawAttention() {
     L('Mandatory training ', 'Đào tạo bắt buộc ') + `<b>${esc(r.team)}</b> ` + L('at', 'đạt') + ` <b>${d3.format('.0%')(r.earned / r.planned)}</b>`, 'training'));
   items.sort((a, b) => (a.sev === b.sev ? 0 : a.sev === 'r' ? -1 : 1));
   const ul = document.getElementById('attention');
+  if (!ul) return; // panel removed from Overview (user request 18/12/2026)
   const red = items.filter((i) => i.sev === 'r').length;
   const pill = document.getElementById('attention-count'); pill.textContent = L(`${red} critical · ${items.length - red} watch`, `${red} nghiêm trọng · ${items.length - red} theo dõi`);
   if (!items.length) { const li = H.el('li', 'empty', L('Nothing needs attention right now.', 'Hiện không có mục nào cần lưu ý.')); ul.replaceChildren(li); return; }
@@ -6496,7 +6485,7 @@ const vnToday = () => H.day(new Date(Date.now() + 7 * 3600000).toISOString().sli
 
 function drawMilestones() {
   const list = rows('cur', 'milestones'), today = vnToday(), DAY = 86400000;
-  const ol = document.getElementById('milestones');
+  const ol = document.getElementById('milestones') || document.createElement('ol'); // panel removed from Overview (user request 18/12/2026); the countdown below still uses the list
   const firstOpen = list.find((r) => !r.actual_date && r.plan_date && H.day(r.plan_date) >= today);
   ol.replaceChildren(...list.map((r) => {
     const li = document.createElement('li');
@@ -6597,7 +6586,7 @@ let shownDay = +vnToday();
     const all = page ? blocks(page).filter(([, t, , bot]) => t.getBoundingClientRect().bottom < tb + 4 && bot > tb + 90) : [];
     for (const k of all) if (!hit || k[3] - k[2] < hit[3] - hit[2]) hit = k;
     if (!hit) { stick(tb); if (!bar.hidden) { bar.classList.remove('on'); bar.hidden = true; card = null; } return; }
-    // blocks side by side in one row (e.g. Attention required | Key milestones) share one bar spanning the row
+    // blocks side by side in one row (e.g. Register status by team | Issuing authority) share one bar spanning the row
     const row = all.filter((k) => k[0].parentElement === hit[0].parentElement && Math.abs(k[2] - hit[2]) < 6).sort((a, b) => a[4].left - b[4].left);
     const c = row[0][0], L0 = row[0][4].left, R0 = Math.max(...row.map((k) => k[4].left + k[4].width));
     const r = { left: L0, width: R0 - L0 };
