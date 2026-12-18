@@ -2138,10 +2138,30 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 }
 .ops-bcard, .gl .ops-card.ops-bcard, .gl .ops-card.ops-proc-card { overflow: clip; }
 @media print { .ops-ed-gt > .axl, .ops-ed-gt > .ax, .ops-pm-vt > .ax, #tender .ops-tender thead th { position: static; box-shadow: none; } }
-/* First Gas countdown number (user request 18/12/2026): sans numerals, baseline-aligned unit in small caps style */
-.ops .ops-count-num { display: inline-flex; align-items: baseline; gap: 6px; font-size: 11.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .72); line-height: 1; margin: 2px 0; }
-.ops .ops-count-num b { font-family: var(--font-anthropic-sans); font-size: 30px; font-weight: 700; letter-spacing: -.03em; text-transform: none; font-variant-numeric: tabular-nums lining-nums; line-height: 1; color: #fff; text-shadow: 0 1px 12px rgba(56, 189, 248, .35); }
-@media print { .ops .ops-count-num b { text-shadow: none; color: var(--color-fg); } .ops .ops-count-num { color: var(--color-fg-muted); } }
+/* First Gas countdown, 3D (user request 18/12/2026): bevelled card that tilts with the pointer, extruded numerals,
+   small-caps label and unit chip. Colours stay on the card's navy and LED ring. */
+.ops .ops-count { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .25s ease-out; padding: 9px 16px 10px; gap: 3px; }
+.ops .ops-count:hover { --lift: 1; }
+.ops .ops-count::before { background: linear-gradient(160deg, #34449E 0%, var(--count-bg) 48%, #141C4E 100%) padding-box,
+    conic-gradient(from var(--led-a), var(--count-ring) 0 16%, var(--led-2) 34%, var(--led) 45%, var(--led-head) 49.4%, var(--count-ring) 50%,
+      var(--count-ring) 66%, var(--led-2) 84%, var(--led) 95%, var(--led-head) 99.4%, var(--count-ring) 100%) border-box; }
+.ops .ops-fx::before { content: ""; position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(to bottom, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0)); border-radius: inherit; z-index: 1; }
+.ops .ops-fx::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .28), inset 0 -14px 18px -12px rgba(0, 0, 0, .45); z-index: 1; }
+.ops .ops-count-label { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: #9CF7C4; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); transform: translateZ(14px); }
+.ops .ops-count-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22E58B; box-shadow: 0 0 0 2px rgba(34, 229, 139, .22), 0 0 8px #22E58B; animation: ops-cd-dot 1.8s ease-in-out infinite; }
+.ops-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes ops-cd-dot { 50% { box-shadow: 0 0 0 4px rgba(34, 229, 139, 0), 0 0 12px #22E58B; } }
+.ops .ops-count-num { display: inline-flex; align-items: baseline; gap: 7px; margin: 1px 0 2px; line-height: 1; font-size: 0; color: transparent; transform: translateZ(26px); }
+.ops .ops-count-num b { font-family: var(--font-anthropic-sans); font-size: 36px; font-weight: 800; letter-spacing: -.035em; font-variant-numeric: tabular-nums lining-nums; line-height: .95; color: #fff;
+  text-shadow: 0 1px 0 #DCE5FF, 0 2px 0 #BDCBF6, 0 3px 0 #9DAFE9, 0 4px 0 #7F93D8, 0 5px 0 #6276C2, 0 6px 1px rgba(10, 16, 50, .55), 0 8px 10px rgba(5, 10, 40, .55), 0 0 22px rgba(56, 189, 248, .38); }
+.ops .ops-count-num::after { content: attr(data-unit); align-self: center; transform: translateY(-3px); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #0E1A4A; padding: 3px 7px 2px; border-radius: 6px;
+  background: linear-gradient(180deg, #FFFFFF, #C9D6FF); box-shadow: 0 2px 0 #7F93D8, 0 4px 8px -2px rgba(0, 0, 0, .5); }
+.ops .ops-count-date { font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: rgba(255, 255, 255, .78); font-variant-numeric: tabular-nums; transform: translateZ(10px); }
+.ops .ops-count:hover .ops-count-label { color: #fff; }
+.ops .ops-count:hover .ops-count-num b { text-shadow: 0 1px 0 #FFE1CC, 0 2px 0 #FDBA8C, 0 3px 0 #F59E62, 0 4px 0 #DD7A3A, 0 5px 0 #B85A22, 0 6px 1px rgba(60, 20, 0, .5), 0 8px 10px rgba(40, 10, 0, .5); }
+.ops .ops-count:hover .ops-count-num::after { color: #7A2E08; background: linear-gradient(180deg, #FFFFFF, #FFD9BF); box-shadow: 0 2px 0 #DD7A3A, 0 4px 8px -2px rgba(0, 0, 0, .45); }
+@media (prefers-reduced-motion: reduce) { .ops .ops-count { transform: none; } .ops .ops-count-label::before { animation: none; } }
+@media print { .ops .ops-count { transform: none; } .ops .ops-count-num b { text-shadow: none; color: var(--color-fg); } .ops .ops-count-num::after { box-shadow: none; background: none; color: var(--color-fg-muted); } .ops .ops-fx::before, .ops .ops-fx::after { display: none; } }
 /* Procedure rows (redesign 18/12/2026, user request: more air, modern, easy to read) */
 .ops .ops-pcl-r { grid-template-columns: 2.8rem minmax(0, 1fr) minmax(12.5rem, 14rem) 10rem; gap: 10px 28px; align-items: center; padding: 16px 22px 16px 16px; }
 .ops .ops-pcl-r .mn { gap: 8px; }
@@ -2447,7 +2467,7 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
           <span class="ops-fx-sheen"></span>
         </span>
         <span class="ops-count-label" id="countdown-label">First Gas</span>
-        <span class="ops-count-num"><b id="countdown-days">—</b> days</span>
+        <span class="ops-count-num" data-unit="days"><b id="countdown-days">—</b><span class="ops-sr"> days</span></span>
         <span class="ops-count-date" id="countdown-date">—</span>
       </div>
       <div class="ops-mast-tools">
@@ -6440,6 +6460,14 @@ function drawMilestones() {
     document.getElementById('countdown-label').textContent = D(target.milestone).replace(/\s*\([^)]*\)\s*$/, ''); // "First Gas (sales gas)" -> "First Gas"
     document.getElementById('countdown-days').textContent = d3.format(',')(Math.max(0, Math.round((H.day(target.plan_date) - today) / DAY)));
     document.getElementById('countdown-date').textContent = L('Plan ', 'Kế hoạch ') + H.fmtDay(H.day(target.plan_date));
+    const cn = box.querySelector('.ops-count-num'); cn.dataset.unit = L('days', 'ngày');
+    // 3D tilt following the pointer (not with reduced motion)
+    if (!box.dataset.tilt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      box.dataset.tilt = '1';
+      box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        box.style.setProperty('--ry', (x * 14).toFixed(1) + 'deg'); box.style.setProperty('--rx', (-y * 14).toFixed(1) + 'deg'); });
+      box.addEventListener('pointerleave', () => { box.style.setProperty('--ry', '0deg'); box.style.setProperty('--rx', '0deg'); });
+    }
   } else box.hidden = true;
 }
 
