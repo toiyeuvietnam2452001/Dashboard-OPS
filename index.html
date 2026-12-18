@@ -5426,8 +5426,9 @@ function drawTender() {
 
 // 4. Certificates & licenses: sheet "Master" of the Offshore Platform Permit Register (PR_MASTER): the sheet's content and
 // layout (user decision 18 Dec 2026: no other information), styled like the rest of the dashboard. The only addition is the
-// Estimated Day column after Renewal Lead Time Date: days from today to the Expiry Date, when that is a date (user
-// confirmed this definition 18 Dec 2026). PR (rows with content) is also used by the Overview tile and RAG.
+// column after Renewal Lead Time Date: days from today to the Expiry Date, when that is a date (user
+// confirmed this definition 18 Dec 2026). Its heading is "Estimate Issued Date" (user request 18 Dec 2026: rename only,
+// content unchanged; formerly "Estimated Day"). PR (rows with content) is also used by the Overview tile and RAG.
 const PR_ISO = /^\d{4}-\d\d-\d\d$/;
 const prDays = (v) => (PR_ISO.test(v || '') ? Math.round((H.day(v) - H.REPORT_DATE) / 864e5) : null);
 const PR = (() => {
@@ -5507,7 +5508,7 @@ function prItem(x, i) {
   hd.append(H.el('span', 'no', v[0] == null ? '' : String(v[0])));
   const nm = H.el('span', 'nm'); nm.append(H.el('b', null, v[1].trim())); if (v[2]) nm.append(H.el('small', null, String(v[2]).trim())); hd.append(nm);
   [3, 4, 7, 8, 9].forEach((ci) => { const s = H.el('span', 'cl' + (PR_ISO.test(v[ci] || '') ? ' dt' : '') + (prVal(v[ci]) ? '' : ' em'), prVal(v[ci]) || '—'); s.dataset.l = C[ci]; hd.append(s); });
-  const ed = H.el('span', 'cl est'); ed.dataset.l = 'Estimated Day'; const d = prDays(v[8]);
+  const ed = H.el('span', 'cl est'); ed.dataset.l = 'Estimate Issued Date'; const d = prDays(v[8]);
   if (d == null) { ed.classList.add('em'); ed.textContent = '—'; } else { const p = prEst(d, prDays(v[9])); prCount(p.querySelector('b'), Math.abs(d)); ed.append(p); }
   hd.append(ed, H.el('span', 'cv'));
   const more = H.el('div', 'more'), grid = H.el('dl');
@@ -5530,7 +5531,7 @@ function drawPrs() {
   const teams = []; M.rows.forEach((x) => { if (blank(x)) return; if (x[0] === 'team') teams.push({ t: x[2].trim(), xr: x[1], rows: [] }); else teams[teams.length - 1].rows.push(x); });
   const list = document.getElementById('pr-list');
   const head = H.el('div', 'ops-prr colh'); const hh = H.el('div', 'hd');
-  hh.append(H.el('span', 'no', C[0]), H.el('span', 'nm', `${C[1]} · ${C[2]}`), ...[3, 4, 7, 8, 9].map((ci) => H.el('span', 'cl', C[ci])), H.el('span', 'cl est', 'Estimated Day'), H.el('span', 'cv'));
+  hh.append(H.el('span', 'no', C[0]), H.el('span', 'nm', `${C[1]} · ${C[2]}`), ...[3, 4, 7, 8, 9].map((ci) => H.el('span', 'cl', C[ci])), H.el('span', 'cl est', 'Estimate Issued Date'), H.el('span', 'cv'));
   head.append(hh);
   const blocks = teams.map((tm, ti) => {
     const g = H.el('details', 'ops-prg'); g.open = !prShut.has(tm.t); g.id = `pr-team-${ti}`; g.style.setProperty('--ti', ti);
