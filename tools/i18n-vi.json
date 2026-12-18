@@ -348,7 +348,17 @@
   "Planned dates from the tender plan; actual date once a step is done. Steps whose planned date has passed without an actual date are marked. Select a package to collapse or expand it.": "Ngày kế hoạch theo văn bản kế hoạch đấu thầu; ngày thực tế điền khi bước đó hoàn thành. Bước đã qua ngày kế hoạch mà chưa có ngày thực tế được đánh dấu. Bấm vào gói để thu gọn hoặc mở.",
   "Modules by team": "Module theo team",
   "Every defined module with its document number, status and author. Select a team to collapse or expand it.": "Từng module đã xác định, kèm số tài liệu, trạng thái và người biên soạn. Bấm vào team để thu gọn hoặc mở.",
-  "Validity and renewal by permit": "Hiệu lực và gia hạn theo giấy phép"
+  "Validity and renewal by permit": "Hiệu lực và gia hạn theo giấy phép",
+  "Campaign 1 summary": "Tổng hợp Campaign 1",
+  "Milestone & Deliverable Matrix": "Ma trận Milestone & Deliverable",
+  "Deliverables by facility and verification stage": "Deliverable theo hạng mục và giai đoạn kiểm định",
+  "Target completion dates": "Ngày hoàn thành mục tiêu",
+  "Milestone and deliverable register": "Danh mục milestone và deliverable",
+  "Search milestone number, description…": "Tìm số milestone, mô tả…",
+  "Search milestones and deliverables": "Tìm milestone và deliverable",
+  "Party": "Bên",
+  "Type": "Loại",
+  "All parties": "Tất cả các bên"
  },
  "data": {
   "Manpower": "Nhân sự",
@@ -458,6 +468,11 @@
   "Preparation Ongoing": "Đang soạn thảo",
   "Under Review": "Đang xem xét",
   "Company": "Cấp công ty",
-  "Department": "Cấp phòng"
+  "Department": "Cấp phòng",
+  "Verification Activity Complete - Deliverable ready to be drafted": "Đã hoàn tất hoạt động kiểm định - Sẵn sàng soạn deliverable",
+  "Workscope in Progress": "Đang thực hiện phạm vi công việc",
+  "See EPCI#1 Packages Status": "Xem trạng thái các gói EPCI#1",
+  "See EPCI#2 Packages Status": "Xem trạng thái các gói EPCI#2",
+  "In Progress": "Đang thực hiện"
  }
 }
