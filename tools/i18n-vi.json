@@ -358,7 +358,10 @@
   "Search milestones and deliverables": "Tìm milestone và deliverable",
   "Party": "Bên",
   "Type": "Loại",
-  "All parties": "Tất cả các bên"
+  "All parties": "Tất cả các bên",
+  "All sections": "Tất cả hạng mục",
+  "Select a section to open it": "Chọn một hạng mục để mở",
+  "Close": "Đóng"
  },
  "data": {
   "Manpower": "Nhân sự",

@@ -236,8 +236,6 @@
 .ops-count-num b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 26px; color: #fff; }
 .ops-count-date { font-size: var(--cds-font-size-caption); color: rgba(255, 255, 255, .7); }
 .ops-count:hover .ops-count-label, .ops-count:hover .ops-count-num, .ops-count:hover .ops-count-date { color: #fff; }
-#takeaway { margin: 0; padding: var(--cds-pad-sm) var(--cds-pad-md); border-left: 3px solid var(--brand-2); background: var(--color-panel); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; max-width: none; }
-.ops-sum-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink); margin-right: 6px; }
 .ops-tabs { position: sticky; top: 0; z-index: 5; background: var(--color-bg); }
 .ops-tab[aria-selected="true"] { border-bottom-color: var(--brand-2); }
 .ops-sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm); }
@@ -2262,6 +2260,55 @@
   .ops .ops-pc-g.iv > summary { grid-template-columns: 22px minmax(0, 1fr); }
   .ops-iv-sum .hd, .ops-iv-sum .r { grid-template-columns: minmax(0, 1fr) 5.5rem 5.5rem; gap: 10px; }
 }
+/* Section menu (user request 18/12/2026): a hamburger at the start of the tab bar opens a framed circular menu.
+   Items spring out on a ring with a short stagger and fold back with a turn when it closes (idea from a CircleMenu
+   React component, rebuilt in plain CSS/JS for this page). */
+.ops-menu-btn { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; margin-right: 4px; border: 0; border-radius: 10px; background: var(--brand); color: #fff; cursor: pointer; box-shadow: 0 4px 12px -6px var(--brand); transition: filter .15s, transform .15s; }
+.ops-menu-btn:hover { filter: brightness(1.18); transform: translateY(-1px); }
+.ops-menu-btn:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
+.ops-menu-btn svg, .ops-menu-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.ops-menu-btn[aria-expanded="true"] svg path { stroke-dasharray: 16; }
+.ops-menu { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; }
+.ops-menu[hidden] { display: none !important; }
+.ops-menu-bd { position: absolute; inset: 0; background: color-mix(in srgb, #0B1230 42%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
+.ops-menu.open .ops-menu-bd { opacity: 1; }
+.ops-menu-fr { position: relative; width: min(600px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 18px 20px 22px; border-radius: 22px; background: var(--color-panel); border: 1px solid var(--color-border-line); box-shadow: 0 30px 80px -30px rgba(10, 20, 60, .55), 0 2px 6px rgba(10, 20, 60, .08);
+  opacity: 0; transform: translateY(10px) scale(.97); transition: opacity .22s ease, transform .3s cubic-bezier(.22, 1, .36, 1); }
+.ops-menu.open .ops-menu-fr { opacity: 1; transform: none; }
+.ops-menu-hd { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border-line); }
+.ops-menu-hd b { font-size: 13px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink); }
+.ops-menu-hd span { font-size: 12.5px; color: var(--color-fg-muted); }
+.ops-menu-ring { --sz: 460px; position: relative; width: var(--sz); height: var(--sz); max-width: 100%; margin: 8px auto 0; display: grid; place-items: center; }
+.ops-menu-ring::before { content: ""; position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--brand) 22%, var(--color-border-line)); opacity: 0; transform: scale(.4); transition: opacity .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1); }
+.ops-menu.open .ops-menu-ring::before { opacity: 1; transform: none; }
+.ops-menu-orb { position: absolute; inset: 0; display: grid; place-items: center; }
+.ops-menu.closing .ops-menu-orb { animation: ops-menu-turn var(--turn, .6s) linear; }
+@keyframes ops-menu-turn { to { transform: rotate(-360deg); filter: blur(1px); } }
+.ops-menu-x { position: relative; z-index: 2; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; cursor: pointer; box-shadow: 0 10px 24px -10px var(--brand), 0 0 0 6px color-mix(in srgb, var(--brand) 12%, transparent); transition: filter .15s, transform .2s; }
+.ops-menu-x:hover { filter: brightness(1.2); transform: rotate(90deg); }
+.ops-menu.closing .ops-menu-x { animation: ops-menu-shake .07s linear infinite; }
+@keyframes ops-menu-shake { 25% { translate: 2px 0; } 75% { translate: -2px 0; } }
+.ops-menu-it { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--acc);
+  transform: translate(0, 0) scale(.3); opacity: 0; transition: transform .5s cubic-bezier(.34, 1.45, .64, 1) var(--dl, 0s), opacity .25s ease var(--dl, 0s); }
+.ops-menu.open .ops-menu-it { transform: translate(var(--x), var(--y)); opacity: 1; }
+.ops-menu-it .ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--acc) 13%, var(--color-panel)); border: 1.5px solid color-mix(in srgb, var(--acc) 35%, transparent); box-shadow: 0 6px 14px -8px var(--acc); transition: transform .15s, background .15s, color .15s, box-shadow .15s; }
+.ops-menu-it .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ops-menu-it .t { position: absolute; top: calc(100% + 6px); left: 50%; width: 104px; transform: translateX(-50%); font-size: 11.5px; font-weight: 650; line-height: 1.25; color: var(--color-fg); text-align: center; text-wrap: balance; }
+.ops-menu-it:hover .ic, .ops-menu-it:focus-visible .ic { transform: scale(1.12); background: var(--acc); color: #fff; box-shadow: 0 10px 20px -8px var(--acc); }
+.ops-menu-it:focus-visible { outline: none; }
+.ops-menu-it:focus-visible .ic { outline: 2px solid var(--acc); outline-offset: 3px; }
+.ops-menu-it[aria-current="page"] .ic { background: var(--acc); color: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent), 0 10px 20px -8px var(--acc); }
+.ops-menu-it[aria-current="page"] .t { color: var(--acc); font-weight: 750; }
+@media (max-width: 560px) {
+  .ops-menu-btn { width: 34px; height: 34px; }
+  .ops-menu-fr { padding: 14px 12px 16px; }
+  .ops-menu-it, .ops-menu-it .ic { width: 44px; height: 44px; } .ops-menu-it { margin: -22px 0 0 -22px; }
+  .ops-menu-it .ic svg { width: 19px; height: 19px; }
+  .ops-menu-it .t { width: 78px; font-size: 10.5px; }
+  .ops-menu-x { width: 50px; height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { .ops-menu-it, .ops-menu-fr, .ops-menu-bd, .ops-menu-ring::before { transition: none; } .ops-menu.closing .ops-menu-orb, .ops-menu.closing .ops-menu-x { animation: none; } }
+@media print { .ops-menu-btn, .ops-menu { display: none !important; } }
 /* Context bar under the tab bar: which card (and sub-section) the reader is in */
 .ops-ctx { position: fixed; z-index: 4; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 16px; border-radius: 0 0 14px 14px; cursor: pointer; color: #fff;
   background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 72%, var(--color-panel))); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--acc) 80%, transparent);
@@ -2338,10 +2385,10 @@
       </div>
     </div>
   </header>
-  <p class="ops-sub" id="takeaway"><b class="ops-sum-label">Summary</b> Manpower in <span class="ops-mp-month">—</span>: <b data-source="kpi_manpower" data-field="total_actual" class="dash-skeleton">—</b> / <b data-source="kpi_manpower" data-field="total_plan" class="dash-skeleton">—</b> people against plan; OPS teams ORR checklist at <b data-source="kpi_orr" data-field="actual_pct" class="dash-skeleton">—</b> vs plan <span data-source="kpi_orr" data-field="plan_pct" class="dash-skeleton">—</span>; <b data-source="pr_summary" data-field="late" class="dash-skeleton">—</b> PRs late.</p>
   <p class="ops-archived" id="archived-note" hidden></p>
 
   <nav class="ops-tabs" role="tablist" aria-label="Report sections">
+    <button type="button" class="ops-menu-btn" id="menu-btn" role="presentation" aria-haspopup="dialog" aria-expanded="false" aria-controls="ops-menu" title="All sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ops-sr">All sections</span></button>
     <button class="ops-tab" role="tab" id="tab-overview" data-page="overview" aria-selected="true">Overview</button>
     <button class="ops-tab" role="tab" id="tab-manpower" data-page="manpower" aria-selected="false">Manpower</button>
     <button class="ops-tab" role="tab" id="tab-training" data-page="training" aria-selected="false">Training</button>
@@ -2355,6 +2402,17 @@
     <button class="ops-tab" role="tab" id="tab-startup" data-page="startup" aria-selected="false">Preservation &amp; commissioning</button>
     <button class="ops-tab" role="tab" id="tab-changes" data-page="changes" aria-selected="false" hidden>Changes</button>
   </nav>
+
+  <div class="ops-menu" id="ops-menu" role="dialog" aria-modal="true" aria-labelledby="ops-menu-t" hidden>
+    <div class="ops-menu-bd" data-close></div>
+    <div class="ops-menu-fr">
+      <div class="ops-menu-hd"><b id="ops-menu-t">Report sections</b><span>Select a section to open it</span></div>
+      <div class="ops-menu-ring" id="ops-menu-ring">
+        <div class="ops-menu-orb" id="ops-menu-orb"></div>
+        <button type="button" class="ops-menu-x" data-close title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="ops-sr">Close</span></button>
+      </div>
+    </div>
+  </div>
 
   <!-- OVERVIEW -->
   <section class="ops-page ov" id="overview" data-page="overview">
@@ -6011,6 +6069,63 @@ if (dash.archived) {
 const H = window.opsH, L = dash.L, D = dash.D;
 const rows = (src, id) => (src === 'cur' ? (dash.data(id).data || []) : ((dash.prev || {})[id] || []));
 const goTab = (page) => { const b = document.getElementById('tab-' + page); if (b) { b.click(); window.scrollTo({ top: 0 }); } };
+// Section menu: one item per visible tab, laid out on a ring (see the CSS note at .ops-menu-btn).
+(function sectionMenu() {
+  const btn = document.getElementById('menu-btn'), menu = document.getElementById('ops-menu'), ring = document.getElementById('ops-menu-ring'), orb = document.getElementById('ops-menu-orb');
+  if (!btn || !menu) return;
+  let timer = 0;
+  const build = () => {
+    const IC = Object.assign({ overview: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+      changes: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>' }, OV_ICONS);
+    const tabs = [...document.querySelectorAll('.ops-tabs .ops-tab')].filter((t) => !t.hidden);
+    const n = tabs.length, size = ring.clientWidth || 460, small = size < 420;
+    const r = Math.round(size / 2 - (small ? 50 : 64));
+    ring.style.setProperty('--r', r + 'px');
+    orb.replaceChildren(...tabs.map((t, i) => {
+      const th = (2 * Math.PI * i) / n - Math.PI / 2, it = document.createElement('button');
+      it.type = 'button'; it.className = 'ops-menu-it'; it.dataset.page = t.dataset.page;
+      it.style.setProperty('--x', (r * Math.cos(th)).toFixed(1) + 'px'); it.style.setProperty('--y', (r * Math.sin(th)).toFixed(1) + 'px');
+      it.style.setProperty('--i', i);
+      if (t.getAttribute('aria-selected') === 'true') it.setAttribute('aria-current', 'page');
+      it.innerHTML = `<span class="ic"><svg viewBox="0 0 24 24">${IC[t.dataset.page] || ''}</svg></span>`;
+      it.append(Object.assign(document.createElement('span'), { className: 't', textContent: t.textContent.trim() }));
+      it.addEventListener('click', () => { close(); goTab(t.dataset.page); });
+      return it;
+    }));
+    return n;
+  };
+  const open = () => {
+    clearTimeout(timer); menu.classList.remove('closing'); menu.hidden = false;
+    const n = build();
+    orb.querySelectorAll('.ops-menu-it').forEach((it, i) => it.style.setProperty('--dl', (i * 0.02).toFixed(2) + 's'));
+    btn.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('open')));
+    setTimeout(() => { const c = orb.querySelector('[aria-current]') || orb.querySelector('.ops-menu-it'); if (c) c.focus({ preventScroll: true }); }, 60 + n * 20);
+  };
+  const close = () => {
+    if (menu.hidden || !menu.classList.contains('open')) return;
+    const its = [...orb.querySelectorAll('.ops-menu-it')], n = its.length, st = 0.04;
+    its.forEach((it, i) => it.style.setProperty('--dl', (i * st).toFixed(2) + 's'));
+    menu.style.setProperty('--turn', (st * (n + 4)).toFixed(2) + 's');
+    menu.classList.add('closing'); menu.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = '';
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timer = setTimeout(() => { menu.hidden = true; menu.classList.remove('closing'); }, still ? 0 : st * 1000 * n + 420);
+    btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => (menu.hidden || !menu.classList.contains('open') ? open() : close()));
+  menu.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    const its = [...orb.querySelectorAll('.ops-menu-it')], i = its.indexOf(document.activeElement);
+    if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key) && its.length) {
+      e.preventDefault(); const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1; its[(i + d + its.length) % its.length].focus(); }
+    if (e.key === 'Tab') { const f = [...menu.querySelectorAll('button')]; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  addEventListener('resize', () => { if (!menu.hidden) build(); });
+})();
 const lastWith = (list, key) => list.filter((r) => r[key] != null).at(-1);
 const avg = (list) => (list.length ? list.reduce((s, v) => s + v, 0) / list.length : null);
 const endOfMonthText = (s) => { // "Dec-26" -> last day of that month
