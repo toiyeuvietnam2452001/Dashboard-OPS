@@ -2142,6 +2142,33 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops .ops-count-num { display: inline-flex; align-items: baseline; gap: 6px; font-size: 11.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .72); line-height: 1; margin: 2px 0; }
 .ops .ops-count-num b { font-family: var(--font-anthropic-sans); font-size: 30px; font-weight: 700; letter-spacing: -.03em; text-transform: none; font-variant-numeric: tabular-nums lining-nums; line-height: 1; color: #fff; text-shadow: 0 1px 12px rgba(56, 189, 248, .35); }
 @media print { .ops .ops-count-num b { text-shadow: none; color: var(--color-fg); } .ops .ops-count-num { color: var(--color-fg-muted); } }
+/* Procedure rows (redesign 18/12/2026, user request: more air, modern, easy to read) */
+.ops .ops-pcl-r { grid-template-columns: 2.8rem minmax(0, 1fr) minmax(12.5rem, 14rem) 10rem; gap: 10px 28px; align-items: center; padding: 16px 22px 16px 16px; }
+.ops .ops-pcl-r .mn { gap: 8px; }
+.ops .ops-pcl-r h4 { font-size: 14px; line-height: 1.45; }
+.ops .ops-pcl-r .tg { gap: 6px; }
+.ops .ops-pcl-r .tg span { padding: 2px 10px; }
+.ops .ops-pcl-r .tl { display: grid; gap: 5px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--color-fg) 4%, transparent); border: 1px solid color-mix(in srgb, var(--color-border-line) 70%, transparent); }
+.ops .ops-pcl-r .tl .ln { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ops .ops-pcl-r .tl .k { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); white-space: nowrap; }
+.ops .ops-pcl-r .tl b { font-size: 13px; font-weight: 650; white-space: nowrap; }
+.ops .ops-pcl-r .tl .ln.late b { color: var(--color-bad); }
+.ops .ops-pcl-r .pg { gap: 8px; }
+.ops .ops-pcl-r .pg .v { align-items: center; }
+.ops .ops-pcl-r .pg .v b { font-size: 20px; line-height: 1; }
+.ops .ops-pcl-r .pg .v .pl { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); white-space: nowrap; }
+.ops .ops-pcl-r .pg .tr { height: 7px; }
+.ops .ops-pcl-r .pg .ok { align-self: flex-end; padding: 5px 12px; }
+.ops .ops-pc-g > summary { grid-template-columns: 24px minmax(13rem, 19rem) minmax(0, 1fr) auto; gap: 22px; padding: 16px 22px; }
+.ops .ops-pc-g .hd { gap: 3px; } .ops .ops-pc-g .hd small { line-height: 1.4; }
+.ops .ops-pc-g .sm span { padding: 3px 10px; }
+@media (max-width: 900px) {
+  .ops .ops-pcl-r { grid-template-columns: 2.6rem minmax(0, 1fr); gap: 12px 14px; padding: 14px 16px 14px 12px; }
+  .ops .ops-pcl-r .tl, .ops .ops-pcl-r .pg { grid-column: 2; }
+  .ops .ops-pcl-r .tl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  .ops .ops-pcl-r .tl .ln { flex-direction: column; gap: 2px; align-items: flex-start; }
+  .ops .ops-pcl-r .pg .ok { align-self: flex-start; }
+}
 /* Context bar under the tab bar: which card (and sub-section) the reader is in */
 .ops-ctx { position: fixed; z-index: 4; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 16px; border-radius: 0 0 14px 14px; cursor: pointer; color: #fff;
   background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 72%, var(--color-panel))); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--acc) 80%, transparent);
@@ -3977,13 +4004,12 @@ function pcRow(r) {
   if (r.responsible) { const o = H.el('span', null, r.responsible); o.title = L('Responsible', 'Phụ trách'); tg.append(o); }
   if (tg.childNodes.length) mn.append(tg);
   if (r.remark) { const rm = H.el('div', 'rm'); rm.append(H.el('b', null, L('Remark', 'Ghi chú')), document.createTextNode(r.remark)); mn.append(rm); }
-  const tl = H.el('div', 'tl'), st = pcDate(r.start_date);
-  tl.append(H.el('span', 'k', L('Start → due', 'Bắt đầu → hạn')), H.el('b', null, (st || '—') + ' → ' + (r.expected || '—')));
+  const tl = pcTl(L('Start', 'Bắt đầu'), pcDate(r.start_date), L('Due', 'Hạn'), r.expected);
   const pg = H.el('div', 'pg');
   if (r.issued === 'Yes' && p >= 100) pg.append(H.el('span', 'ok', '✓ ' + L('Issued', 'Đã ban hành')));
   else {
     const v = H.el('div', 'v'), b = H.el('b', null, p + '%');
-    v.append(b, H.el('span', null, r.issued === 'Yes' ? L('Issued', 'Đã ban hành') : p ? L('In progress', 'Đang thực hiện') : L('Not started', 'Chưa bắt đầu')));
+    v.append(b, H.el('span', 'pl', r.issued === 'Yes' ? L('Issued', 'Đã ban hành') : p ? L('In progress', 'Đang thực hiện') : L('Not started', 'Chưa bắt đầu')));
     const t = H.el('div', 'tr'), i = H.el('i'); i.style.setProperty('--p', p + '%'); t.append(i); pg.append(v, t);
   }
   row.append(H.el('span', 'no', procNo(r)), mn, tl, pg);
@@ -4134,6 +4160,12 @@ function pcHero(off) {
     b.setAttribute('aria-label', `${name}: ${s.n} ${L('procedures', 'quy trình')}, ${s.n ? H.pct0(s.avg) : '—'}`);
   });
 }
+// Date block of a procedure row (redesigned 18/12/2026, user request: less crowded): one labelled line per date.
+function pcTl(k1, v1, k2, v2, late) {
+  const tl = H.el('div', 'tl');
+  [[k1, v1, ''], [k2, v2, late ? ' late' : '']].forEach(([k, v, c]) => { const ln = H.el('div', 'ln' + c); ln.append(H.el('span', 'k', k), H.el('b', null, v || '—')); tl.append(ln); });
+  return tl;
+}
 function pcOnRow(r) {
   const p = r.pct, row = H.el('div', 'ops-pcl-r'), late = pcLate(r);
   row.style.setProperty('--c', pcCol(p));
@@ -4143,12 +4175,11 @@ function pcOnRow(r) {
   else if (r.responsible) { const o = H.el('span', null, r.responsible); o.title = L('Responsible', 'Phụ trách'); tg.append(o); }
   if (late) tg.append(H.el('span', 'late', L('Past estimated finish', 'Quá ngày dự kiến hoàn thành')));
   mn.append(tg);
-  const tl = H.el('div', 'tl');
-  tl.append(H.el('span', 'k', L('Est. start → finish', 'Dự kiến bắt đầu → xong')), H.el('b', null, H.fmtDay(H.day(r.start)) + ' → ' + H.fmtDay(H.day(r.finish))));
+  const tl = pcTl(L('Est. start', 'Dự kiến bắt đầu'), H.fmtDay(H.day(r.start)), L('Est. finish', 'Dự kiến xong'), H.fmtDay(H.day(r.finish)), late);
   const pg = H.el('div', 'pg');
   if (p >= 100) pg.append(H.el('span', 'ok', '✓ ' + L('Complete', 'Hoàn thành')));
   else {
-    const v = H.el('div', 'v'); v.append(H.el('b', null, String(p).replace('.', L('.', ',')) + '%'), H.el('span', null, p ? L('In progress', 'Đang thực hiện') : L('Not started', 'Chưa bắt đầu')));
+    const v = H.el('div', 'v'); v.append(H.el('b', null, String(p).replace('.', L('.', ',')) + '%'), H.el('span', 'pl', p ? L('In progress', 'Đang thực hiện') : L('Not started', 'Chưa bắt đầu')));
     const t = H.el('div', 'tr'), i = H.el('i'); i.style.setProperty('--p', p + '%'); t.append(i); pg.append(v, t);
   }
   const no = H.el('span', 'no', String(r.item)); no.title = L('ORR Checklist item', 'Mục ORR Checklist');
