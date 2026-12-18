@@ -2006,6 +2006,25 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 @media (prefers-reduced-motion: reduce) { .ops-ed-gt .ax .rdp, .ops-ed-gt .ax .rdp i { animation: none; } }
 @media print { .ops-ani * { transition: none !important; animation: none !important; } .ops-ani:not(.go) * { opacity: 1 !important; } }
 
+/* EDMS schedule status filter chips */
+.ops-ed-flt { display: flex; flex-wrap: wrap; gap: 6px; }
+.ops-ed-flt button { --c: var(--acc); display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 75%, transparent); color: var(--color-fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, transform .15s, box-shadow .15s; }
+.ops-ed-flt button.f-all { padding-left: 12px; }
+.ops-ed-flt button.f-done { --c: var(--color-ok); } .ops-ed-flt button.f-latep, .ops-ed-flt button.f-late0 { --c: var(--color-warn); } .ops-ed-flt button.f-todo { --c: color-mix(in srgb, var(--acc) 55%, var(--color-fg-muted)); }
+.ops-ed-flt button b { min-width: 20px; padding: 0 6px; border-radius: 999px; font-size: 11px; text-align: center; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); font-variant-numeric: tabular-nums; }
+.ops-ed-flt button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-1px); }
+.ops-ed-flt button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--color-panel)); box-shadow: 0 0 0 1px var(--c) inset, 0 4px 12px -6px var(--c); }
+.ops-ed-flt button:disabled { opacity: .45; cursor: default; }
+.ops-ed-flt button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-ed-flt .ic { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; flex: none; box-sizing: border-box; }
+.ops-ed-flt .ic svg { width: 10px; height: 10px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ops-ed-flt .ic.done { background: var(--color-ok); }
+.ops-ed-flt .ic.prog { background: conic-gradient(var(--acc) 0 var(--f), color-mix(in srgb, var(--acc) 15%, transparent) var(--f) 100%); }
+.ops-ed-flt .ic.late { border: 2px solid var(--color-warn); }
+.ops-ed-flt .ic.late.p { background: conic-gradient(var(--color-warn) 0 var(--f), transparent var(--f) 100%); }
+.ops-ed-flt .ic.todo { border: 2px solid color-mix(in srgb, var(--acc) 45%, transparent); }
+.ops-ed-gt .emp { grid-column: 1 / -1; margin: 14px 0; padding: 14px; text-align: center; border-radius: 12px; border: 1px dashed var(--color-border-line); color: var(--color-fg-muted); }
+
 /* Typography: one family and one size per text role on every tab (user request 18/12/2026).
    Section banner 18px · section head 18px · group label 13px uppercase · card title 15px · item title 14px · body 12.5px · table header 12.5px */
 .ops, .ops * { --font-anthropic-serif: var(--font-anthropic-sans); }
@@ -4259,14 +4278,21 @@ const edRdPill = (left) => {
 
 // EDMS phases: one 100% bar split by phase weight and filled by each phase's % complete, then a ring per phase.
 const ROMAN = (no) => no || '';
-// Project schedule view state: collapsed phases and the "open tasks only" filter survive a redraw.
-const edShut = new Set(); let edOpenOnly = false;
+// Project schedule view state: collapsed phases and the status filter survive a redraw.
+// Filter keys (user request 18/12/2026): done, prog, late0 = end passed with 0% done, latep = end passed and partly done, todo.
+// Sub-tasks follow the filter key of their parent task, so the counts match the summary tiles.
+const edShut = new Set(); let edFlt = 'all';
+const edFKey = (r, k) => (k === 'late' ? ((r.completed_pct || 0) > 0 ? 'latep' : 'late0') : k);
 function edVis() {
   const gt = document.querySelector('#edms-sched .ops-ed-gt'); if (!gt) return;
-  gt.querySelectorAll('[data-g]').forEach((e) => { e.hidden = edShut.has(e.dataset.g) || (edOpenOnly && e.dataset.k === 'done'); });
-  gt.querySelectorAll('.ph[data-ph]').forEach((h) => { const o = !edShut.has(h.dataset.ph); h.classList.toggle('shut', !o); h.setAttribute('aria-expanded', String(o)); });
+  gt.querySelectorAll('[data-g]').forEach((e) => { e.hidden = edShut.has(e.dataset.g) || (edFlt !== 'all' && e.dataset.f !== edFlt); });
+  gt.querySelectorAll('.ph[data-ph]').forEach((h) => {
+    const o = !edShut.has(h.dataset.ph); h.classList.toggle('shut', !o); h.setAttribute('aria-expanded', String(o));
+    h.hidden = edFlt !== 'all' && !gt.querySelector(`.tk[data-g="${h.dataset.ph}"][data-f="${edFlt}"]`);
+  });
+  const emp = gt.querySelector('.emp'); if (emp) emp.hidden = edFlt === 'all' || !!gt.querySelector(`.tk[data-f="${edFlt}"]`);
   const b = document.getElementById('edms-shut'); if (b) b.textContent = edShut.size ? L('Expand all phases', 'Mở tất cả giai đoạn') : L('Collapse all phases', 'Thu gọn tất cả giai đoạn');
-  document.querySelectorAll('#edms-flt button').forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.o === 'open') === edOpenOnly)));
+  document.querySelectorAll('#edms-flt button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.o === edFlt)));
 }
 const edState = (r, R) => {
   const e = r.end ? H.day(r.end) : null;
@@ -4441,8 +4467,20 @@ function edGantt(sched, phases) {
   { const sp = H.el('span'), i = H.el('i'); i.setAttribute('style', 'height:0;border-top:2px dashed var(--color-warn);border-radius:0'); sp.append(i, L('Delay to report date', 'Chậm đến ngày báo cáo')); lg.append(sp); }
   { const sp = H.el('span'), i = H.el('i', 'rd'); sp.append(i, L('Report date', 'Ngày báo cáo')); lg.append(sp); }
   out.append(lg);
-  const tools = H.el('div', 'ops-ed-tools'), seg = H.el('div', 'ops-seg'); seg.id = 'edms-flt'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', L('Tasks shown', 'Công việc hiển thị'));
-  [['all', L('All tasks', 'Tất cả công việc')], ['open', L('Open tasks only', 'Chỉ việc chưa xong')]].forEach(([o, t]) => { const b = H.el('button', null, t); b.type = 'button'; b.dataset.o = o; b.addEventListener('click', () => { edOpenOnly = o === 'open'; edVis(); }); seg.append(b); });
+  // Status filter: one chip per status with its icon and count (the chips also explain the row icons).
+  const tools = H.el('div', 'ops-ed-tools'), seg = H.el('div', 'ops-ed-flt'); seg.id = 'edms-flt'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', L('Filter tasks by status', 'Lọc công việc theo trạng thái'));
+  const fc = (f) => main.filter((r) => edFKey(r, st(r)) === f).length;
+  [['all', 'all', L('All tasks', 'Tất cả'), main.length], ['done', 'done', L('Completed', 'Hoàn thành'), fc('done')], ['prog', 'prog', L('In progress', 'Đang thực hiện'), fc('prog')],
+    ['latep', 'late p', L('Overdue · partly done', 'Quá hạn · đã làm một phần'), fc('latep')], ['late0', 'late', L('Overdue · not started', 'Quá hạn · chưa làm'), fc('late0')], ['todo', 'todo', L('Not started', 'Chưa bắt đầu'), fc('todo')]]
+    .forEach(([o, ic, t, n]) => {
+      const b = H.el('button', 'f-' + o); b.type = 'button'; b.dataset.o = o; b.disabled = !n && o !== 'all';
+      if (o !== 'all') { const i = H.el('span', 'ic ' + ic); i.setAttribute('aria-hidden', 'true'); if (o === 'done') i.innerHTML = ED_ICON.done; if (o === 'latep' || o === 'prog') i.style.setProperty('--f', '50%'); b.append(i); }
+      b.append(H.el('span', 't', t), H.el('b', null, String(n)));
+      b.title = o === 'latep' ? L('Scheduled end has passed; the report shows the task partly done (fill = % done)', 'Đã qua hạn kết thúc theo kế hoạch; báo cáo ghi đã làm một phần (phần tô = % đã làm)')
+        : o === 'late0' ? L('Scheduled end has passed; the report shows 0% done', 'Đã qua hạn kết thúc theo kế hoạch; báo cáo ghi 0%') : '';
+      b.addEventListener('click', () => { edFlt = edFlt === o && o !== 'all' ? 'all' : o; if (edFlt !== 'all') edShut.clear(); edVis(); });
+      seg.append(b);
+    });
   const sh = H.el('button', 'ops-pm-x'); sh.type = 'button'; sh.id = 'edms-shut';
   sh.addEventListener('click', () => { if (edShut.size) edShut.clear(); else sched.filter((r) => r.level === 'Phase').forEach((r) => edShut.add(String(r.no))); edVis(); });
   tools.append(seg, sh); out.append(tools);
@@ -4465,7 +4503,7 @@ function edGantt(sched, phases) {
   const span = (el, a, b) => { el.style.left = x(a) + '%'; el.style.width = Math.max(0.6, x(b) - x(a)) + '%'; };
   let ph = null; const groups = [];
   sched.forEach((r) => { if (r.level === 'Phase') { ph = { ...r, rows: [] }; groups.push(ph); } else if (ph) ph.rows.push(r); });
-  let ri = 0;
+  let ri = 0, pf = '';
   groups.forEach((g) => {
     const v = g.completed_pct ?? 0, h = H.el('div', 'ph ' + (v >= 100 ? 'done' : '')), gk = String(g.no);
     h.dataset.ph = gk; h.tabIndex = 0; h.setAttribute('role', 'button'); h.style.setProperty('--i', ri++);
@@ -4480,7 +4518,7 @@ function edGantt(sched, phases) {
     g.rows.forEach((r) => {
       const k = st(r), s = r.start ? H.day(r.start) : null, e = r.end ? H.day(r.end) : null, c = r.completed ? H.day(r.completed) : null, sub = r.level === 'Sub-task';
       const tk = H.el('div', 'tk ' + k + (sub ? ' sub' : ''));
-      tk.dataset.ph = g.no || ''; tk.dataset.g = gk; tk.dataset.k = k; tk.style.setProperty('--i', Math.min(ri++, 40));
+      tk.dataset.ph = g.no || ''; tk.dataset.g = gk; tk.dataset.k = k; if (!sub) pf = edFKey(r, k); tk.dataset.f = pf; tk.style.setProperty('--i', Math.min(ri++, 40));
       const ic = H.el('span', 'ic ' + (k === 'todo' ? 'todo' : k)); ic.setAttribute('aria-hidden', 'true'); if (k === 'done') ic.innerHTML = ED_ICON.done;
       if ((k === 'prog' || k === 'late') && r.completed_pct != null) ic.style.setProperty('--f', r.completed_pct + '%');
       const bd = H.el('div', 'bd'), a = H.el('div', 'a', r.task); a.title = r.task;
@@ -4497,7 +4535,7 @@ function edGantt(sched, phases) {
         m.append(nb); bd.append(H.el('div', 'nt', r.note));
       }
       tk.append(H.el('span', 'no', r.no || ''), ic, bd);
-      const ln = lane(sub ? 'sub' : 't'); ln.dataset.g = gk; ln.dataset.k = k; ln.style.setProperty('--i', tk.style.getPropertyValue('--i'));
+      const ln = lane(sub ? 'sub' : 't'); ln.dataset.g = gk; ln.dataset.k = k; ln.dataset.f = pf; ln.style.setProperty('--i', tk.style.getPropertyValue('--i'));
       if (s && e) {
         const b = H.el('span', 'bar ' + k), e1 = d3.utcDay.offset(e, 1); span(b, s, e1);
         if (e1 > t1) { b.classList.add('clip'); ln.append(H.el('span', 'more', '→ ' + H.fmtDay(e))); }
@@ -4511,6 +4549,7 @@ function edGantt(sched, phases) {
       gt.append(tk, ln);
     });
   });
+  const emp = H.el('p', 'emp', L('No tasks with this status in the report.', 'Báo cáo không có công việc nào ở trạng thái này.')); emp.hidden = true; gt.append(emp);
   out.append(gt);
   requestAnimationFrame(edVis);
   return [edAnim(out, 'edms-gantt')];
