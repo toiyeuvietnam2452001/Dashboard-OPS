@@ -1471,6 +1471,16 @@
 .ops-pc-all .it b { font-size: 24px; font-weight: 700; color: var(--color-fg); font-variant-numeric: tabular-nums; line-height: 1.15; }
 .ops-pc-all .it span { font-size: 12px; color: var(--color-fg-muted); }
 .ops-pc-all .ops-pc-bar { margin: 0; height: 10px; }
+.ops-pc-all button.it { all: unset; box-sizing: border-box; display: flex; flex-direction: column; padding: 4px 10px; border-left: 3px solid var(--c, var(--acc)); border-radius: 0 10px 10px 0; cursor: pointer; transition: background .15s, transform .15s; }
+.ops-pc-all button.it:hover { background: color-mix(in srgb, var(--c, var(--acc)) 10%, transparent); transform: translateY(-1px); }
+.ops-pc-all button.it.on { background: color-mix(in srgb, var(--c, var(--acc)) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--acc)) 45%, transparent); }
+.ops-pc-all button.it:focus-visible, .ops-pc-all .lk:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-pc-all .it span { white-space: nowrap; }
+.ops-pc-all .lk { all: unset; cursor: pointer; color: var(--color-fg-muted); border-radius: 6px; padding: 1px 4px; margin: -1px -4px; }
+.ops-pc-all .lk:hover { color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
+.ops-pc-all .lk.clr { margin-left: auto; font-weight: 600; color: var(--acc); }
+@keyframes opsFlash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 55%, transparent); } }
+.ops-flash { animation: opsFlash 1.6s ease-out; }
 .ops-pc-all .sp { display: flex; gap: 18px; font-size: 12px; color: var(--color-fg-muted); } .ops-pc-all .sp b { color: var(--color-fg); }
 @media (max-width: 760px) { .ops-pc-all { grid-template-columns: 1fr; gap: 14px; padding: 16px; } .ops-pc-all .hd { border-right: 0; padding-right: 0; } .ops-pc-all .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ops-pc-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-md); }
@@ -2170,7 +2180,7 @@
         <div class="ops-pc-bar" id="pc-hse-bar" aria-hidden="true"></div>
         <div class="ops-tools">
           <input type="search" id="proc-hse-q" placeholder="Search name, code, owner, remark…" aria-label="Search procedures">
-          <select id="proc-hse-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not issued</option><option value="done">Issued</option></select>
+          <select id="proc-hse-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not issued</option><option value="prog">In progress</option><option value="none">Not started</option><option value="done">Issued</option></select>
         </div>
         <div class="ops-pcl" id="pc-list-hse"></div>
       </div>
@@ -2179,7 +2189,7 @@
         <div class="ops-pc-bar" id="pc-gen-bar" aria-hidden="true"></div>
         <div class="ops-tools">
           <input type="search" id="proc-gen-q" placeholder="Search name, code, owner, remark…" aria-label="Search procedures">
-          <select id="proc-gen-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not issued</option><option value="done">Issued</option></select>
+          <select id="proc-gen-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not issued</option><option value="prog">In progress</option><option value="none">Not started</option><option value="done">Issued</option></select>
         </div>
         <div class="ops-pcl" id="pc-list-gen"></div>
       </div>
@@ -2198,7 +2208,7 @@
         <div class="ops-tools">
           <input type="search" id="pc-on-q" placeholder="Search item, procedure, responsible…" aria-label="Search Onshore procedures">
           <select id="pc-on-team" aria-label="OPS team"><option value="">All OPS teams</option></select>
-          <select id="pc-on-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not complete</option><option value="late">Past estimated finish</option><option value="done">Complete (100%)</option></select>
+          <select id="pc-on-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not complete</option><option value="late">Past estimated finish</option><option value="prog">In progress</option><option value="none">Not started</option><option value="done">Complete (100%)</option></select>
           <button type="button" class="ops-pm-x" id="pc-on-expand">Expand all</button>
         </div>
         <div class="ops-pc-groups" id="pc-on-list"></div>
@@ -3548,7 +3558,7 @@ function drawProcedures() {
     leg.replaceChildren(...[[s.done, 100, L('Issued', 'Đã ban hành')], [s.prog, 50, L('In progress', 'Đang thực hiện')], [s.none, 0, L('Not started', 'Chưa bắt đầu')]].map(([v, p, t]) => {
       const e = H.el('span'); e.style.setProperty('--c', pcCol(p)); e.append(H.el('b', null, String(v)), document.createTextNode(' ' + t)); return e; }));
     const q = document.getElementById(`proc-${k}-q`).value.trim().toLowerCase(), op = document.getElementById(`proc-${k}-open`).value;
-    const shown = rs.filter((r) => (!op || (op === 'open') === (r.issued !== 'Yes'))
+    const shown = rs.filter((r) => (!op || pcOffSt(r, op))
       && (!q || [r.document, r.code, r.hierarchy, r.responsible, r.remark, procNo(r)].join(' ').toLowerCase().includes(q)))
       .sort((a, b) => (a.issued === 'Yes') - (b.issued === 'Yes') || (a.completion_pct || 0) - (b.completion_pct || 0) || procNo(a) - procNo(b));
     const box = document.getElementById(`pc-list-${k}`);
@@ -3574,16 +3584,48 @@ function drawProcedures() {
   kp.replaceChildren(...tiles);
 }
 
+// status filters shared by the Overall band and the list filters (same rules as pcStats)
+const pcOffSt = (r, op) => { const d = r.issued === 'Yes', p = r.completion_pct || 0;
+  return op === 'done' ? d : op === 'open' ? !d : op === 'prog' ? !d && p > 0 : op === 'none' ? !d && !p : true; };
+const pcOnSt = (r, op) => (op === 'done' ? r.pct >= 100 : op === 'open' ? r.pct < 100 : op === 'prog' ? r.pct > 0 && r.pct < 100 : op === 'none' ? !r.pct : op === 'late' ? pcLate(r) : true);
+const PC_SEL = ['proc-hse-open', 'proc-gen-open', 'pc-on-open'];
+const PC_Q = ['proc-hse-q', 'proc-gen-q', 'pc-on-q'];
+// scroll a block to just below the sticky tab bar
+const pcScroll = (e) => { const t = document.querySelector('.ops-tabs'), h = t ? t.getBoundingClientRect().height : 0;
+  scrollTo({ top: scrollY + e.getBoundingClientRect().top - h - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+// Overall band: jump to the lists behind each figure (user request 18/12/2026)
+function pcJump(st, site) {
+  PC_Q.forEach((id) => { document.getElementById(id).value = ''; });
+  PC_SEL.forEach((id) => { document.getElementById(id).value = st || ''; });
+  pcTeam = ''; document.getElementById('pc-on-team').value = '';
+  const pd = dash.data('procedures'), off = (pd.status === 'ok' ? procFix(pd.data) : []).filter((r) => r.site === 'Offshore');
+  const nOff = st ? off.filter((r) => pcOffSt(r, st)).length : off.length, nOn = st ? PC_ON.filter((r) => pcOnSt(r, st)).length : PC_ON.length;
+  if (!site) site = !st ? null : (pcSite === 'Onshore' ? (nOn ? 'Onshore' : 'Offshore') : (nOff ? 'Offshore' : 'Onshore'));
+  if (site) pcSwitch(site); else drawProcedures();
+  let tgt = 'pc-site';
+  if (site === 'Onshore') tgt = st ? 'card-proc-onl' : 'pc-sec-on';
+  else if (site === 'Offshore') tgt = !st ? 'pc-sec-off' : off.some((r) => r.category === 'HSE' && pcOffSt(r, st)) ? 'card-proc-hse' : 'card-proc-gen';
+  requestAnimationFrame(() => { const e = document.getElementById(tgt); pcScroll(e);
+    if (st) { e.classList.remove('ops-flash'); void e.offsetWidth; e.classList.add('ops-flash'); } });
+}
 function pcAll(off) {
   const rows = [...off.map((r) => ({ issued: r.issued, completion_pct: r.completion_pct || 0 })), ...PC_ON.map((r) => ({ issued: r.pct >= 100 ? 'Yes' : 'No', completion_pct: r.pct }))];
   const s = pcStats(rows), box = document.getElementById('pc-all');
   const hd = H.el('div', 'hd'); hd.append(H.el('span', 'k', L('Overall', 'Tổng hợp')), H.el('b', null, s.n ? H.pct0(s.avg) : '—'), H.el('small', null, L('average completion', 'hoàn thành trung bình')));
   const nums = H.el('div', 'nums');
-  [[s.n, L('procedures', 'quy trình'), null], [s.done, L('complete', 'hoàn thành'), 100], [s.prog, L('in progress', 'đang thực hiện'), 50], [s.none, L('not started', 'chưa bắt đầu'), 0]].forEach(([v, t, p]) => {
-    const e = H.el('div', 'it'); if (p != null) e.style.setProperty('--c', pcCol(p)); e.append(H.el('b', null, String(v)), H.el('span', null, t)); nums.append(e); });
+  const sel = PC_SEL.map((id) => document.getElementById(id).value), cur = sel.every((v) => v === sel[0]) ? sel[0] : null;
+  const busy = PC_SEL.some((id, i) => sel[i]) || PC_Q.some((id) => document.getElementById(id).value.trim()) || pcTeam;
+  [[s.n, L('procedures', 'quy trình'), null, ''], [s.done, L('complete', 'hoàn thành'), 100, 'done'], [s.prog, L('in progress', 'đang thực hiện'), 50, 'prog'], [s.none, L('not started', 'chưa bắt đầu'), 0, 'none']].forEach(([v, t, p, st]) => {
+    const e = H.el('button', 'it'); e.type = 'button'; if (p != null) e.style.setProperty('--c', pcCol(p));
+    const on = st && cur === st; e.setAttribute('aria-pressed', String(!!on)); if (on) e.classList.add('on');
+    e.title = st ? L(`Show the ${t} procedures in the Offshore and Onshore lists`, `Xem các quy trình ${t} trong danh mục Offshore và Onshore`) : L('Show all procedures', 'Xem tất cả quy trình');
+    e.append(H.el('b', null, String(v)), H.el('span', null, t + ' →'));
+    e.addEventListener('click', () => pcJump(on ? '' : st)); nums.append(e); });
   const bar = H.el('div', 'ops-pc-bar'); pcBar(bar, s);
   const sp = H.el('div', 'sp');
-  [['Offshore', off.length], ['Onshore', PC_ON.length]].forEach(([n, v]) => { const e = H.el('span'); e.append(H.el('b', null, String(v)), document.createTextNode(' ' + n)); sp.append(e); });
+  [['Offshore', off.length], ['Onshore', PC_ON.length]].forEach(([n, v]) => { const e = H.el('button', 'lk'); e.type = 'button'; e.title = L(`Open the ${n} procedure list`, `Mở danh mục quy trình ${n}`);
+    e.append(H.el('b', null, String(v)), document.createTextNode(' ' + n + ' →')); e.addEventListener('click', () => pcJump('', n)); sp.append(e); });
+  if (busy) { const c = H.el('button', 'lk clr'); c.type = 'button'; c.textContent = L('Clear filters ✕', 'Bỏ lọc ✕'); c.addEventListener('click', () => pcJump('', pcSite)); sp.append(c); }
   const body = H.el('div', 'bd'); body.append(nums, bar, sp);
   box.replaceChildren(hd, body);
 }
@@ -3600,7 +3642,7 @@ function pcTeamsDraw(off) {
     return b;
   };
   const so = pcStats(off.map((r) => ({ issued: r.issued, completion_pct: r.completion_pct || 0 })));
-  const go = (id) => requestAnimationFrame(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const go = (id) => requestAnimationFrame(() => pcScroll(document.getElementById(id)));
   const rows = [mk('Offshore', L(`${so.n} procedures`, `${so.n} quy trình`), so, false, () => { pcSwitch('Offshore'); go('pc-sec-off'); })];
   rows[0].classList.add('off');
   PC_TEAMS.forEach((t) => {
@@ -3672,7 +3714,7 @@ function drawOnshore() {
     const e = H.el('span'); e.style.setProperty('--c', pcCol(p)); e.append(H.el('b', null, String(v)), document.createTextNode(' ' + t)); return e; }));
   const q = document.getElementById('pc-on-q').value.trim().toLowerCase(), op = document.getElementById('pc-on-open').value;
   const shown = PC_ON.filter((r) => (!pcTeam || r.team === pcTeam)
-    && (!op || (op === 'done' ? r.pct >= 100 : op === 'open' ? r.pct < 100 : pcLate(r)))
+    && (!op || pcOnSt(r, op))
     && (!q || [r.item, r.activity, r.responsible, r.team].join(' ').toLowerCase().includes(q)));
   document.getElementById('pc-onl-n').textContent = shown.length === all.n ? L(`${all.n} procedures`, `${all.n} quy trình`) : L(`${shown.length} of ${all.n} shown`, `Hiển thị ${shown.length}/${all.n}`);
   const filtered = !!(pcTeam || q || op);
