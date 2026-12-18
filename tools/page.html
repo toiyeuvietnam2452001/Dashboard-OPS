@@ -1417,6 +1417,47 @@
 .ops-cpl-r .up .k { padding: 1px 0; color: var(--acc); }
 .ops-cpl-r .up > .ops-none { font-size: 12px; }
 .ops-cpl-empty { padding: 14px 4px; }
+/* Applications: collapsible system rows */
+.ops-ap-tools { justify-content: flex-end; margin-top: -4px; }
+.ops-aps { display: grid; gap: 8px; }
+.ops-ap { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); overflow: hidden; position: relative; transition: border-color .2s; }
+.ops-ap::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--acc); }
+.ops-ap.empty::before { background: var(--color-border-line); }
+.ops-ap[open] { border-color: var(--acc-line); }
+.ops-ap > summary { list-style: none; display: grid; grid-template-columns: 22px 38px minmax(0, 1fr) minmax(9rem, 15rem); gap: 14px; align-items: center; padding: 12px 18px 12px 16px; cursor: pointer; user-select: none; }
+.ops-ap > summary::-webkit-details-marker { display: none; }
+.ops-ap > summary:hover { background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.ops-ap > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 16px; }
+.ops-ap .cv { width: 22px; height: 22px; border-radius: 7px; background: color-mix(in srgb, var(--acc) 14%, transparent); position: relative; }
+.ops-ap .cv::after { content: ""; position: absolute; left: 7px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: rotate(-45deg); transition: transform .2s; }
+.ops-ap[open] .cv::after { transform: translate(1px, -1px) rotate(45deg); }
+.ops-ap .nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ops-ap .nm h3 { margin: 0; }
+.ops-ap .nm .ln { color: var(--color-fg-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ops-ap[open] .nm .ln { visibility: hidden; }
+.ops-ap .fig { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
+.ops-ap .fig .k { color: var(--color-fg-muted); font-weight: 600; }
+.ops-ap .fig .k.st { grid-column: 1 / -1; justify-self: end; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 10%, transparent); color: var(--acc); }
+.ops-ap.empty .fig .k.st { background: color-mix(in srgb, var(--color-fg) 6%, transparent); color: var(--color-fg-muted); }
+.ops-ap .fig b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.ops-ap .fig .tr { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 9%, transparent); overflow: hidden; }
+.ops-ap .fig .tr i { display: block; height: 100%; border-radius: inherit; background: var(--acc); }
+.ops-ap > .bd { display: flex; flex-direction: column; gap: 10px; padding: 4px 18px 16px 88px; }
+.ops-ap > .bd > p { margin: 0; line-height: 1.55; color: var(--color-fg); }
+.ops-ap > .bd .ops-cm { max-width: 34rem; }
+@media (max-width: 760px) {
+  .ops-ap > summary { grid-template-columns: 22px 34px minmax(0, 1fr); gap: 8px 12px; padding: 12px 14px; }
+  .ops-ap .fig { grid-column: 3; }
+  .ops-ap > .bd { padding: 2px 14px 14px 16px; }
+}
+/* Fold: big blocks collapse under their title bar */
+.ops-fold > h2.ops-banner { cursor: pointer; user-select: none; }
+.ops-fold > h2.ops-banner:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.ops-fold-cv { width: 22px; height: 22px; flex: none; border-radius: 7px; background: color-mix(in srgb, var(--color-panel) 26%, transparent); position: relative; order: 9; }
+.ops-fold-cv::after { content: ""; position: absolute; left: 7px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--color-panel); border-bottom: 2px solid var(--color-panel); transform: rotate(45deg); transition: transform .2s; }
+.ops-fold.open .ops-fold-cv::after { transform: translate(0, 3px) rotate(-135deg); }
+.ops-fold:not(.open) > :not(h2.ops-banner):not(.ops-ed-meta) { display: none !important; }
+@media print { .ops-fold > * { display: revert !important; } }
 /* Procedures: Offshore / Onshore lists */
 .ops-pc-all { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; padding: 18px 24px; border-radius: 20px; border: 1px solid var(--color-border-line);
   background: linear-gradient(120deg, color-mix(in srgb, var(--acc) 16%, transparent), color-mix(in srgb, var(--color-panel) 70%, transparent) 60%); }
@@ -1774,13 +1815,13 @@
 .gl :is(.ops-svc-card, .ops-ring-card, .ops-cbta-g, .ops-coord-sum, .ops-com-card, .ops-month, .ops-rag-tile, .ops-seq li, .ops-tender) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 9%, transparent), var(--gl-bg2) 60%); border-color: var(--gl-line); border-radius: 16px; box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .4); }
 /* every inner card is frosted glass too: neutral surfaces take the glass fill, coloured ones keep their tint */
-.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-stepbox, .ops-cpl-g, .ops-cpl-flat, .ops-pcl, .ops-pclab .it, .ops-pc-sw, .ops-pc-g, .ops-pc-all,
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-precom-sum .it, .ops-risk-sum .it, .ops-docctl, .ops-cp-stepbox, .ops-cpl-g, .ops-cpl-flat, .ops-pcl, .ops-pclab .it, .ops-pc-sw, .ops-pc-g, .ops-pc-all, .ops-ap,
   .ops-cc-panel, .ops-cc-rep, .ops-pv-up .u, .ops-pv-empty, .ops-vt-m li, .ops-tablebox) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 7%, transparent), var(--gl-bg2) 55%);
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .38); }
 .gl :is(.ops-ed-wait, .ops-ai-ms .it, .ops-risk-how, .ops-mp-def, .ops-coord-call, .ops-cc-cond, .ops-dept-diff) {
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi), 0 14px 30px -24px rgba(15, 23, 42, .32); }
-.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox, .ops-cpl-g, .ops-cpl-flat, .ops-cp-stepbox, .ops-pcl, .ops-pclab .it, .ops-pc-g, .ops-pc-all) { border-color: var(--gl-line); }
+.gl :is(.ops-ed-tp, .ops-ed-tp-st .it, .ops-pm-tm, .ops-ed-pc, .ops-ed-look, .ops-ed-ls .s, .ops-pf .trips .t, .ops-docctl, .ops-tablebox, .ops-cpl-g, .ops-cpl-flat, .ops-cp-stepbox, .ops-pcl, .ops-pclab .it, .ops-pc-g, .ops-pc-all, .ops-ap) { border-color: var(--gl-line); }
 .gl :is(.ops-precom-sum .it, .ops-risk-sum .it, .ops-vt-m li) { border-top-color: var(--gl-line); border-right-color: var(--gl-line); border-bottom-color: var(--gl-line); }
 .gl :is(.ops-cc-rep, .ops-pv-up .u, .ops-cc-panel, .ops-pv-empty) { border: 1px solid var(--gl-line); }
 .gl .ops-cc-cond { border: 1px solid color-mix(in srgb, var(--color-warn) 35%, transparent); }
@@ -1798,6 +1839,21 @@
 .ops-svc-head h3 { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 560px) { .ops-page.gl { margin-inline: -8px; padding: 10px 8px 16px; border-radius: 22px; } }
 @media print { .ops-page.gl { background: none; margin: 0; padding: 0; } .gl * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } .gl .ops-card, .gl .ops-tile { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--color-panel); box-shadow: none; } }
+
+/* Typography: one family and one size per text role on every tab (user request 18/12/2026).
+   Section banner 18px · section head 18px · group label 13px uppercase · card title 15px · item title 14px · body 12.5px · table header 12.5px */
+.ops, .ops * { --font-anthropic-serif: var(--font-anthropic-sans); }
+.ops :is(.ops-big, .ov-bignum, .ov-sec .big, .ops-count-num b, .ops-chg-stats b, .ops-pm-all .hd b, .ops-pm-donut .c b, .ov-gas-kpi .k b) { font-family: var(--font-anthropic-sans); font-weight: 650; letter-spacing: -.015em; }
+.ops :is(.ops-head h1, .ops-mast h1) { font-family: var(--font-anthropic-sans); font-weight: 650; letter-spacing: -.01em; }
+.ops :is(.mono, .ops-cc-ids span, .ops-pcl-r .tg .cd, .ops-pv-c.ph) { font-family: var(--font-anthropic-sans) !important; font-variant-numeric: tabular-nums; }
+.ops-ed-gt .nb { font-family: var(--font-anthropic-sans); font-style: normal; }
+.ops svg text { font-family: var(--font-anthropic-sans); }
+.ops-page :is(.ops-pc-head h2, .ov-panel h2, .ov-sec h2, .ov-head h2) { font-size: 18px !important; }
+.ops-page h3:not(.ops-ed-h):not(.ops-cnt-h) { font-size: 15px !important; }
+.ops-page.ops-page.ops-page :is(h2.ops-sec, h3.ops-ed-h, .ov-gas-list h3) { font-size: 13px !important; letter-spacing: .06em; }
+.ops-page h4, .ops-page details > summary h4 { font-size: 14px !important; }
+.ops-page :is(p, li, td) { font-size: 12.5px !important; }
+.ops-page th { font-size: 12.5px !important; }
 </style>
 
 <div class="ops">
@@ -2013,9 +2069,10 @@
     <div class="ops-card ops-bcard" id="card-apps">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Applications</span><span class="ops-banner-n" id="app-count">—</span></h2>
       <p class="ops-note">Status of each operations software system as written in the report. CMMS (OA) shows actual vs plan % for each EPCI package.</p>
-      <div class="ops-svc ops-app" id="list-apps" data-source="workstreams cmms edms_reports"></div>
+      <div class="ops-tools ops-ap-tools"><button type="button" class="ops-pm-x" id="app-expand">Expand all</button></div>
+      <div class="ops-aps" id="list-apps" data-source="workstreams cmms edms_reports"></div>
     </div>
-    <div class="ops-card ops-bcard" id="card-edms">
+    <div class="ops-card ops-bcard ops-fold" id="card-edms">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">EDMS Portal implementation</span><span class="ops-banner-n" id="edms-count">—</span></h2>
       <div class="ops-ed-meta" id="edms-meta" data-source="edms_reports"></div>
       <section class="ops-ed-tp" id="edms-tp">
@@ -2034,7 +2091,7 @@
       <h3 class="ops-ed-h">Project schedule</h3>
       <div id="edms-sched" data-source="edms_schedule"></div>
     </div>
-    <div class="ops-card ops-bcard" id="card-aims">
+    <div class="ops-card ops-bcard ops-fold" id="card-aims">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">AIMS implementation schedule</span><span class="ops-banner-n" id="aims-count">—</span></h2>
       <div class="ops-ed-meta" id="aims-meta" data-source="aims_schedule"></div>
       <div class="ops-ai-ms" id="aims-ms" data-source="aims_schedule"></div>
@@ -3701,25 +3758,40 @@ function appItems() {
   return items.sort((a, b) => { const x = itemNo(a), y = itemNo(b); return (x[0] || 99) - (y[0] || 99) || (x[1] || 0) - (y[1] || 0); });
 }
 // Phase progress reported by the user (17 Dec 2026), not stored in Notion: item -> [% complete, phase]
+const apOpen = new Set();
+const apOpenFold = (id) => { const c = document.getElementById(id); if (!c.classList.contains('open')) c.querySelector('h2.ops-banner').click(); requestAnimationFrame(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
+const apSyncBtn = () => { const b = document.getElementById('app-expand'), ds = [...document.querySelectorAll('#list-apps details')]; if (b) b.textContent = ds.length && ds.every((d) => d.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả'); };
 const APP_PROGRESS = { 'EAM/SAP': [100, 'Phase 2'], 'OMS': [85, 'Phase 1'] };
+
+document.getElementById('app-expand').addEventListener('click', () => {
+  const ds = [...document.querySelectorAll('#list-apps details')], open = !ds.every((d) => d.open);
+  ds.forEach((d) => { d.open = open; });
+});
+addEventListener('beforeprint', () => { document.querySelectorAll('#list-apps details').forEach((d) => { d.open = true; }); document.querySelectorAll('.ops-fold').forEach((c) => c.classList.add('open')); });
+// EDMS and AIMS blocks fold under their title bar; the meta line stays visible
+document.querySelectorAll('.ops-fold').forEach((c) => {
+  const h = c.querySelector('h2.ops-banner');
+  h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
+  const cv = H.el('span', 'ops-fold-cv'); cv.setAttribute('aria-hidden', 'true'); h.prepend(cv);
+  const t = () => { const o = c.classList.toggle('open'); h.setAttribute('aria-expanded', String(o)); if (o) requestAnimationFrame(() => drawWorkstreams()); };
+  h.addEventListener('click', t);
+  h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+});
 function drawWorkstreams() {
   const box = document.getElementById('list-apps'), count = document.getElementById('app-count'), kpis = document.getElementById('app-kpis');
   const items = appItems();
   if (!items) { box.replaceChildren(); kpis.replaceChildren(); count.textContent = '—'; return; }
   const pts = (r) => r.actual_pct - r.plan_pct, fpts = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + H.f1(Math.abs(v));
   box.replaceChildren(...items.map((r) => {
-    const has = r.status || r.cmms || r.edms, card = H.el('article', 'ops-svc-card' + (has ? '' : ' empty'));
-    const head = H.el('div', 'ops-svc-head'), hit = APP_ICONS.find(([re]) => re.test(r.item || ''));
-    const ic = H.el('span', 'ops-svc-ic'); ic.setAttribute('aria-hidden', 'true');
+    const has = r.status || r.cmms || r.edms, card = H.el('div', 'bd');
+    const ic = H.el('span', 'ops-svc-ic'), hit = APP_ICONS.find(([re]) => re.test(r.item || '')); ic.setAttribute('aria-hidden', 'true');
     ic.innerHTML = `<svg viewBox="0 0 24 24">${hit ? hit[1] : '<rect x="4" y="4" width="16" height="16" rx="3"/>'}</svg>`;
-    head.append(ic, H.el('h3', null, r.item));
-    card.append(head);
     if (r.edms) {
       const e = r.edms, cm = H.el('div', 'ops-cm'), row = H.el('div', 'ops-cm-r'), t = H.el('div', 't'), tr = H.el('div', 'ops-cm-track'), fill = H.el('i');
       t.append(H.el('span', 'k', L('Overall progress', 'Tiến độ tổng')), H.el('b', null, edPct(e.rep.overall_pct)));
       fill.style.width = Math.min(100, e.rep.overall_pct) + '%'; tr.append(fill);
       const go = H.el('a', 'ops-ed-go'); go.href = '#card-edms'; go.textContent = L('Schedule and weekly activities ↓', 'Lịch dự án và hoạt động trong tuần ↓');
-      go.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById('card-edms').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      go.addEventListener('click', (ev) => { ev.preventDefault(); apOpenFold('card-edms'); });
       row.append(t, tr, H.el('div', 'd ed', L(`Weekly report ${edPeriod(e.rep)}`, `Báo cáo tuần ${edPeriod(e.rep)}`) + (e.golive ? L(` · go-live planned ${H.fmtDay(e.golive)}`, ` · go-live theo KH ${H.fmtDay(e.golive)}`) : '')));
       cm.append(row, go); card.append(cm);
     } else if (r.cmms) {
@@ -3737,21 +3809,30 @@ function drawWorkstreams() {
       });
       card.append(cm);
     } else {
-      const ap = APP_PROGRESS[r.item];
-      if (ap) {
-        const cm = H.el('div', 'ops-cm'), row = H.el('div', 'ops-cm-r'), t = H.el('div', 't'), tr = H.el('div', 'ops-cm-track'), fill = H.el('i');
-        t.append(H.el('span', 'k', L(`${ap[1]} progress`, `Tiến độ ${ap[1].replace('Phase', 'giai đoạn')}`)), H.el('b', null, ap[0] + '%'));
-        fill.style.width = Math.min(100, ap[0]) + '%'; tr.append(fill); row.append(t, tr); cm.append(row); card.append(cm);
-      }
+      // phase progress (APP_PROGRESS) is shown in the row header
       card.append(H.el('p', null, r.status ? D(r.status) : L('No information yet', 'Chưa có thông tin')));
       if (/^aims$/i.test(r.item || '') && aimsRows()) {
         const go = H.el('a', 'ops-ed-go'); go.href = '#card-aims'; go.textContent = L('Project schedule ↓', 'Lịch dự án ↓');
-        go.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById('card-aims').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        go.addEventListener('click', (ev) => { ev.preventDefault(); apOpenFold('card-aims'); });
         card.append(go);
       }
     }
-    return card;
+    // collapsed row: icon, name, headline figure, one-line status
+    const det = H.el('details', 'ops-ap' + (has ? '' : ' empty')); det.open = apOpen.has(r.item);
+    det.addEventListener('toggle', () => { if (det.open) apOpen.add(r.item); else apOpen.delete(r.item); apSyncBtn(); });
+    const sm = H.el('summary'), nm = H.el('span', 'nm'), ap = APP_PROGRESS[r.item];
+    nm.append(H.el('h3', null, r.item), H.el('span', 'ln', r.edms ? L(`Weekly report ${edPeriod(r.edms.rep)}`, `Báo cáo tuần ${edPeriod(r.edms.rep)}`) : r.cmms ? r.cmms.map((c) => c.package).join(' · ') : r.status ? D(r.status) : L('No information yet', 'Chưa có thông tin')));
+    const fig = H.el('span', 'fig');
+    const fbar = (v, k) => { const t = H.el('span', 'tr'), i = H.el('i'); i.style.width = Math.min(100, v) + '%'; t.append(i); fig.append(H.el('span', 'k', k), H.el('b', null, typeof v === 'number' && k !== 'EDMS' ? v + '%' : ''), t); };
+    if (r.edms) { fig.append(H.el('span', 'k', L('Overall', 'Tổng')), H.el('b', null, edPct(r.edms.rep.overall_pct))); const t = H.el('span', 'tr'), i = H.el('i'); i.style.width = Math.min(100, r.edms.rep.overall_pct) + '%'; t.append(i); fig.append(t); }
+    else if (r.cmms) { const v = r.cmms.reduce((x, c) => x + c.actual_pct, 0) / r.cmms.length; fig.append(H.el('span', 'k', L('Average actual', 'Thực tế TB')), H.el('b', null, H.p100(v))); const t = H.el('span', 'tr'), i = H.el('i'); i.style.width = Math.min(100, v) + '%'; t.append(i); fig.append(t); }
+    else if (ap) fbar(ap[0], L(ap[1], ap[1].replace('Phase', 'Giai đoạn')));
+    else fig.append(H.el('span', 'k st', has ? L('Status update', 'Cập nhật trạng thái') : L('No information', 'Chưa có thông tin')));
+    sm.append(H.el('span', 'cv'), ic, nm, fig);
+    det.append(sm, card);
+    return det;
   }));
+  apSyncBtn();
   const n = items.filter((r) => r.status || r.cmms || r.edms).length;
   count.textContent = L(`${items.length} systems · ${n} with a status`, `${items.length} hệ thống · ${n} có cập nhật`);
   const out = [kpiTile(L('Systems tracked', 'Hệ thống theo dõi'), String(items.length), n === items.length
