@@ -2143,44 +2143,93 @@
   .ops .ops-pcl-r .tl .ln { flex-direction: column; gap: 2px; align-items: flex-start; }
   .ops .ops-pcl-r .pg .ok { align-self: flex-start; }
 }
-/* Certificates & licenses: content and layout of the "Master" sheet (Offshore Platform Permit Register: same columns,
-   team and sub-group rows, every row incl. rows with only a number), styled like the rest of the dashboard
-   (user request 18/12/2026). The only addition is Estimated Day. */
+/* Certificates & licenses: content of the "Master" sheet, laid out as team blocks with one line per row and a
+   click-to-open panel for the other columns (user request 18/12/2026: more professional, clearer, with motion). */
 .ops-pr-ed { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
   color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 12%, transparent); border: 1px solid color-mix(in srgb, var(--color-ok) 32%, transparent); }
-.ops-pr-ed b { font-size: 14px; font-weight: 750; }
+.ops-pr-ed b { font-size: 14px; font-weight: 750; min-width: 2ch; text-align: right; }
 .ops-pr-ed small { font-size: 11px; font-weight: 600; }
 .ops-pr-ed.warn { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 13%, transparent); border-color: color-mix(in srgb, var(--color-warn) 35%, transparent); }
 .ops-pr-ed.bad { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 12%, transparent); border-color: color-mix(in srgb, var(--color-bad) 35%, transparent); }
-.ops-pr-ed.na { color: var(--color-fg-muted); background: none; border-color: transparent; padding: 0; }
-.ops-pr-box { max-height: 44rem; border: 1px solid var(--color-border-line); }
-.ops .ops-pr-t { font-size: 12.5px; min-width: 100%; width: max-content; border-collapse: separate; border-spacing: 0; }
-.ops .ops-pr-t th { background: color-mix(in srgb, var(--acc) 14%, var(--color-panel)); color: var(--color-fg); font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.3;
-  padding: 10px 10px; vertical-align: bottom; border-bottom: 2px solid var(--acc); white-space: normal; min-width: 6.5rem; max-width: 10rem; z-index: 3; }
-.ops .ops-pr-t th.est { background: color-mix(in srgb, var(--acc) 26%, var(--color-panel)); color: var(--acc); }
-.ops .ops-pr-t td { padding: 8px 10px; vertical-align: top; line-height: 1.4; max-width: 16rem; background: var(--color-panel); }
-.ops .ops-pr-t td.lg { min-width: 14rem; max-width: 22rem; }
-.ops .ops-pr-t td.nm { min-width: 15rem; max-width: 20rem; font-weight: 600; color: var(--color-fg); }
-.ops .ops-pr-t td.dt { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ops .ops-pr-t td.est { white-space: nowrap; background: color-mix(in srgb, var(--acc) 4%, var(--color-panel)); }
-.ops .ops-pr-t td .em { color: var(--color-fg-muted); opacity: .5; }
-.ops .ops-pr-t th.no, .ops .ops-pr-t td.no { position: sticky; left: 0; min-width: 3rem; width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
-.ops .ops-pr-t th.no { z-index: 4; }
-.ops .ops-pr-t td.no { z-index: 1; box-shadow: inset 4px 0 0 var(--c); font-weight: 700; color: var(--color-fg-muted); }
-.ops .ops-pr-t th.nm, .ops .ops-pr-t td.nm { position: sticky; left: 3rem; }
-.ops .ops-pr-t th.nm { z-index: 4; }
-.ops .ops-pr-t td.nm { z-index: 1; box-shadow: 6px 0 8px -8px color-mix(in srgb, var(--color-fg) 40%, transparent); }
-.ops .ops-pr-t tr.it:hover td { background: color-mix(in srgb, var(--c) 6%, var(--color-panel)); }
-.ops .ops-pr-t tr.tm td { background: color-mix(in srgb, var(--acc) 12%, var(--color-panel)); padding: 10px 12px; border-bottom: 2px solid var(--acc-line, var(--acc)); }
-.ops .ops-pr-t tr.tm .in { position: sticky; left: 12px; display: inline-flex; align-items: center; }
-.ops .ops-pr-t tr.tm b { font-size: 13px; font-weight: 750; letter-spacing: .03em; color: var(--acc); }
-.ops .ops-pr-t tr.tm .c-unused { margin-left: 10px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--color-panel); color: var(--acc); border: 1px solid var(--acc-line, var(--acc)); }
-.ops .ops-pr-t tr.sb td { background: color-mix(in srgb, var(--color-fg) 4%, var(--color-panel)); padding: 7px 12px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--color-fg-muted); }
-.ops .ops-pr-t tr.sb .in { position: sticky; left: 12px; display: inline-block; padding-left: 3rem; }
-.ops .ops-pr-t tr.it { --c: var(--acc); }
-.ops .ops-pr-t td.no { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--acc) 45%, transparent); }
-.ops .ops-pr-t tr.it.emp td { padding-top: 5px; padding-bottom: 5px; }
-@media (max-width: 900px) { .ops .ops-pr-t th.nm, .ops .ops-pr-t td.nm { position: static; min-width: 12rem; } }
+.ops-prx-bar { display: flex; align-items: center; gap: 12px; margin: 2px 0 14px; }
+.ops-prx-nav { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 0; }
+.ops-prn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 650; letter-spacing: .02em;
+  color: var(--color-fg); background: color-mix(in srgb, var(--color-panel) 70%, transparent); border: 1px solid var(--color-border-line); transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.ops-prn:hover { transform: translateY(-1px); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 9%, var(--color-panel)); box-shadow: 0 6px 14px -10px var(--acc); }
+.ops-prn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ops-prn .bd, .ops-prg summary .bd { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11.5px; font-weight: 800; color: #fff;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc)); box-shadow: 0 2px 6px -2px var(--acc); flex: none; }
+.ops-prx { --cols: 3rem minmax(16rem, 2.4fr) minmax(7rem, .9fr) minmax(8rem, 1fr) minmax(7.5rem, .8fr) minmax(7.5rem, .8fr) minmax(8rem, .85fr) 8rem 20px; display: flex; flex-direction: column; gap: 12px; }
+.ops-prr.colh { position: sticky; top: calc(var(--stick-top, 0px) + 4px); z-index: 4; border-radius: 12px; background: color-mix(in srgb, var(--acc) 12%, var(--color-panel)); box-shadow: 0 6px 16px -14px var(--color-fg); backdrop-filter: blur(6px); }
+.ops-prr.colh .hd { cursor: default; padding-top: 10px; padding-bottom: 10px; }
+.ops-prr.colh span { font-size: 10.5px !important; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); white-space: normal; line-height: 1.25; }
+.ops-prr.colh .no { background: none; box-shadow: none; }
+.ops-prr.colh .cv { visibility: hidden; }
+.ops-prg { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 75%, transparent); overflow: clip; transition: box-shadow .25s, border-color .25s; }
+.ops-prg[open] { box-shadow: 0 10px 26px -22px var(--color-fg); }
+.ops-prg:hover { border-color: color-mix(in srgb, var(--acc) 40%, var(--color-border-line)); }
+.ops-prg > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 14%, var(--color-panel)), color-mix(in srgb, var(--acc) 3%, var(--color-panel)) 70%); }
+.ops-prg > summary::-webkit-details-marker { display: none; }
+.ops-prg > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.ops-prg summary .bd { width: 30px; height: 30px; font-size: 14px; }
+.ops-prg summary .tt { font-size: 14.5px; font-weight: 750; letter-spacing: .04em; color: var(--color-fg); }
+.ops-prg summary .ct { margin-left: auto; font-size: 11.5px; font-weight: 650; color: var(--acc); padding: 2px 10px; border-radius: 999px; background: var(--color-panel); border: 1px solid var(--acc-line, var(--color-border-line)); }
+.ops-prg summary .cv, .ops-prr .cv { width: 9px; height: 9px; border-right: 2px solid var(--color-fg-muted); border-bottom: 2px solid var(--color-fg-muted); transform: rotate(-45deg); transition: transform .3s cubic-bezier(.22, 1, .36, 1); justify-self: center; }
+.ops-prg[open] > summary .cv { transform: rotate(45deg); }
+.ops-prg .bd-in { padding: 4px 0 6px; }
+.ops-prs { margin: 8px 16px 2px; padding: 6px 0 6px 12px; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--acc); border-left: 3px solid var(--acc); background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 8%, transparent), transparent 60%); border-radius: 0 8px 8px 0; }
+.ops-prr { position: relative; }
+.ops-prr .hd { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: var(--cols); gap: 12px; align-items: center; padding: 9px 16px; cursor: pointer; }
+.ops-prg .ops-prr + .ops-prr::before, .ops-prs + .ops-prr::before { content: none; }
+.ops-prg .ops-prr:not(.emp) { border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); }
+.ops-prg .ops-prr:not(.emp)::after { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--acc); transform: scaleY(0); transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.ops-prg .ops-prr:not(.emp):hover::after, .ops-prr.open::after { transform: scaleY(1) !important; }
+.ops-prg .ops-prr:not(.emp):hover { background: color-mix(in srgb, var(--acc) 5%, transparent); }
+.ops-prr.open { background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.ops-prr .hd:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 8px; }
+.ops-prr .no { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 6px; border-radius: 8px; font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums;
+  color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); justify-self: start; }
+.ops-prr .nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ops-prr .nm b { font-size: 13.5px; font-weight: 650; line-height: 1.35; color: var(--color-fg); white-space: pre-line; }
+.ops-prr .nm small { font-size: 12px; line-height: 1.35; color: var(--color-fg-muted); }
+.ops-prr .cl { font-size: 12.5px; line-height: 1.35; color: var(--color-fg); min-width: 0; overflow-wrap: anywhere; }
+.ops-prr .cl.dt { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ops-prr .cl.em { color: var(--color-fg-muted); opacity: .45; }
+.ops-prr .cl.est { justify-self: start; }
+.ops-prr.open .cv { transform: rotate(45deg); }
+.ops-prr.emp { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; padding: 3px 16px; }
+.ops-prr.emp .no { height: 20px; font-size: 11px; opacity: .55; background: none; border: 1px dashed color-mix(in srgb, var(--acc) 35%, transparent); }
+.ops-prr.emp .ln { height: 1px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-border-line) 90%, transparent) 0 6px, transparent 6px 12px); }
+.ops-prr .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1); }
+.ops-prr.open .more { grid-template-rows: 1fr; }
+.ops-prr .more > .in { overflow: hidden; }
+.ops-prr .more dl { margin: 0 16px 12px calc(3rem + 28px); padding: 12px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 18px; border-radius: 12px;
+  background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.ops-prr.open .more dl { opacity: 1; transform: none; }
+.ops-prr .more dl .wide { grid-column: span 2; }
+.ops-prr .more dt { font-size: 10.5px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 3px; }
+.ops-prr .more dd { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--color-fg); white-space: pre-line; }
+.ops-prr .more dd.em { color: var(--color-fg-muted); opacity: .45; }
+/* Entrance: rows slide in one after another when a team block first comes into view */
+.ops-ani:not(.go) > .ops-prr, .ops-ani:not(.go) > .ops-prs { opacity: 0; transform: translateY(10px); }
+.ops-ani.go > .ops-prr, .ops-ani.go > .ops-prs { transition: opacity .45s ease, transform .55s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i, 0) * 35ms); }
+.ops-prg.ops-flash { animation: opsFlash 1.6s ease-out; }
+@media (max-width: 1100px) {
+  .ops-prr.colh { display: none; }
+  .ops-prr .hd { grid-template-columns: 2.4rem minmax(0, 1fr) 20px; row-gap: 8px; }
+  .ops-prr .hd .no { grid-row: 1; } .ops-prr .hd .nm { grid-row: 1; grid-column: 2; } .ops-prr .hd .cv { grid-row: 1; grid-column: 3; }
+  .ops-prr .hd .cl { grid-column: 2 / 4; display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 8px; align-items: center; }
+  .ops-prr .hd .cl::before { content: attr(data-l); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-fg-muted); white-space: normal; }
+  .ops-prr .hd .cl.em { opacity: 1; color: var(--color-fg-muted); }
+  .ops-prr .more dl { margin-left: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ops-prr.emp { grid-template-columns: 2.4rem 1fr; }
+}
+@media (max-width: 560px) {
+  .ops-prx-bar { flex-direction: column; align-items: stretch; }
+  .ops-prr .hd .cl { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .ops-prr .more dl { grid-template-columns: 1fr; } .ops-prr .more dl .wide { grid-column: auto; }
+}
+@media print { .ops-prr .more { grid-template-rows: 1fr; } .ops-prr .more dl { opacity: 1; transform: none; } .ops-prr.colh { position: static; } }
 /* First Gas card with an offshore jack-up rig illustration (user request 18/12/2026; drawn as SVG after the
    user's photo, so the public repo holds no third-party photo). Text on the left, rig and sea on the right. */
 .ops .ops-count { box-sizing: border-box; flex: 0 0 auto; width: 21.5rem; min-width: 0; padding-right: 152px; }
@@ -2585,7 +2634,11 @@
   <section class="ops-page gl" id="permits" data-page="permits" hidden>
     <div class="ops-card ops-bcard ops-proc-card" id="card-pr-reg">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t" id="pr-title"></span></h2>
-      <div class="ops-tablebox ops-pr-box"><table class="ops-pr-t" id="pr-t"><thead></thead><tbody></tbody></table></div>
+      <div class="ops-prx-bar">
+        <nav class="ops-prx-nav" id="pr-nav" aria-label="Teams"></nav>
+        <button type="button" class="ops-pm-x" id="pr-expand">Collapse all</button>
+      </div>
+      <div class="ops-prx" id="pr-list"></div>
     </div>
   </section>
 
@@ -5235,31 +5288,82 @@ function prEst(d, rd) {
   w.append(H.el('b', null, String(Math.abs(d))), H.el('small', null, d < 0 ? L('days overdue', 'ngày quá hạn') : L('days', 'ngày')));
   return w;
 }
-function drawPrs() {
-  // Same columns, rows and groups as the sheet; dashboard styling. Estimated Day sits after Renewal Lead Time Date.
-  const t = document.getElementById('pr-t'), M = PR_MASTER;
-  document.getElementById('pr-title').textContent = M.title;
-  const hr = H.el('tr');
-  M.cols.forEach((c, ci) => { hr.append(H.el('th', ci === 0 ? 'no' : ci === 1 ? 'nm' : '', c));
-    if (ci === 9) { const th = H.el('th', 'est', 'Estimated Day'); th.title = L('Days from today to the Expiry Date', 'Số ngày từ hôm nay đến Ngày hết hạn (Expiry Date)'); hr.append(th); } });
-  t.tHead.replaceChildren(hr);
-  const ncol = hr.children.length;
-  t.tBodies[0].replaceChildren(...M.rows.map((x) => {
-    if (x[0] !== 'row') {
-      const tr = H.el('tr', x[0] === 'team' ? 'tm' : 'sb'), td = H.el('td'); td.colSpan = ncol;
-      if (x[0] === 'team') { const inn = H.el('span', 'in'); inn.append(H.el('b', null, x[2].trim())); td.append(inn); } else { const inn = H.el('span', 'in', x[2].trim()); td.append(inn); }
-      tr.append(td); return tr;
-    }
-    const v = x.slice(2), tr = H.el('tr', 'it' + (v.slice(1).every((c) => c == null) ? ' emp' : '')); tr.dataset.xr = x[1];
-    v.forEach((c, ci) => {
-      const iso = PR_ISO.test(c || ''), td = H.el('td', ci === 0 ? 'no' : ci === 1 ? 'nm' : ci === 2 || ci === 13 ? 'lg' : iso ? 'dt' : '');
-      td.textContent = c == null ? '' : iso ? H.fmtDay(H.day(c)) : String(c);
-      tr.append(td);
-      if (ci === 9) { const e = H.el('td', 'est'), d = prDays(v[8]); if (d != null) e.append(prEst(d, prDays(v[9]))); tr.append(e); }
-    });
-    return tr;
-  }));
+// Layout (user request 18 Dec 2026: same content, more professional, clearer, with motion): one block per team of the
+// sheet (collapsible), sub-groups as in the file, one line per row with the dated columns side by side; a click opens
+// the row's other columns. Every column and every row of the sheet is shown; empty cells read "—".
+const PR_MAIN = [0, 1, 3, 4, 7, 8, 9], PR_MORE = [5, 6, 10, 11, 12, 13, 14, 15];
+const prShut = new Set(), prOpen = new Set();
+const prVal = (c) => (c == null || c === '' ? null : PR_ISO.test(c) ? H.fmtDay(H.day(c)) : String(c).trim());
+function prCount(el, to) {
+  // Estimated Day count-up when it comes into view (skipped with reduced motion).
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = String(to); return; }
+  el.textContent = '0';
+  const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect();
+    const t0 = performance.now(), d = 900, step = (t) => { const k = Math.min(1, (t - t0) / d); el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); }, { threshold: 0.4 });
+  io.observe(el);
 }
+function prItem(x, i) {
+  const v = x.slice(2), C = PR_MASTER.cols, emp = v.slice(1).every((c) => c == null);
+  const row = H.el('div', 'ops-prr' + (emp ? ' emp' : '')); row.style.setProperty('--i', Math.min(i, 14)); row.dataset.xr = x[1];
+  if (emp) { row.append(H.el('span', 'no', v[0] == null ? '' : String(v[0])), H.el('span', 'ln')); row.title = `${C[0]} ${v[0]}`; return row; }
+  const key = String(x[1]), open = prOpen.has(key);
+  const hd = H.el('button', 'hd'); hd.type = 'button'; hd.setAttribute('aria-expanded', String(open));
+  hd.append(H.el('span', 'no', v[0] == null ? '' : String(v[0])));
+  const nm = H.el('span', 'nm'); nm.append(H.el('b', null, v[1].trim())); if (v[2]) nm.append(H.el('small', null, String(v[2]).trim())); hd.append(nm);
+  [3, 4, 7, 8, 9].forEach((ci) => { const s = H.el('span', 'cl' + (PR_ISO.test(v[ci] || '') ? ' dt' : '') + (prVal(v[ci]) ? '' : ' em'), prVal(v[ci]) || '—'); s.dataset.l = C[ci]; hd.append(s); });
+  const ed = H.el('span', 'cl est'); ed.dataset.l = 'Estimated Day'; const d = prDays(v[8]);
+  if (d == null) { ed.classList.add('em'); ed.textContent = '—'; } else { const p = prEst(d, prDays(v[9])); prCount(p.querySelector('b'), Math.abs(d)); ed.append(p); }
+  hd.append(ed, H.el('span', 'cv'));
+  const more = H.el('div', 'more'), grid = H.el('dl');
+  PR_MORE.forEach((ci) => { const w = H.el('div', ci === 13 || ci === 2 ? 'wide' : ''), val = prVal(v[ci]); w.append(H.el('dt', null, C[ci]), H.el('dd', val ? '' : 'em', val || '—')); grid.append(w); });
+  const inner = H.el('div', 'in'); inner.append(grid); more.append(inner);
+  if (open) row.classList.add('open');
+  hd.addEventListener('click', () => { const o = !row.classList.contains('open'); row.classList.toggle('open', o); hd.setAttribute('aria-expanded', String(o)); if (o) prOpen.add(key); else prOpen.delete(key); });
+  row.append(hd, more);
+  return row;
+}
+function drawPrs() {
+  const M = PR_MASTER, C = M.cols;
+  document.getElementById('pr-title').textContent = M.title;
+  // Split the file's rows into team blocks (sub-group rows stay inside their team, in file order).
+  const teams = []; M.rows.forEach((x) => { if (x[0] === 'team') teams.push({ t: x[2].trim(), xr: x[1], rows: [] }); else teams[teams.length - 1].rows.push(x); });
+  const list = document.getElementById('pr-list');
+  const head = H.el('div', 'ops-prr colh'); const hh = H.el('div', 'hd');
+  hh.append(H.el('span', 'no', C[0]), H.el('span', 'nm', `${C[1]} · ${C[2]}`), ...[3, 4, 7, 8, 9].map((ci) => H.el('span', 'cl', C[ci])), H.el('span', 'cl est', 'Estimated Day'), H.el('span', 'cv'));
+  head.append(hh);
+  const blocks = teams.map((tm, ti) => {
+    const g = H.el('details', 'ops-prg'); g.open = !prShut.has(tm.t); g.id = `pr-team-${ti}`; g.style.setProperty('--ti', ti);
+    const sm = H.el('summary'), m = tm.t.match(/^(\d+)\.\s*(.*)$/);
+    const items = tm.rows.filter((x) => x[0] === 'row');
+    sm.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', 'tt', m ? m[2] : tm.t), H.el('span', 'ct', L(`${items.length} rows`, `${items.length} dòng`)), H.el('span', 'cv'));
+    const body = H.el('div', 'bd-in'); let i = 0;
+    tm.rows.forEach((x) => { if (x[0] === 'sub') body.append(H.el('div', 'ops-prs', x[2].trim())); else body.append(prItem(x, i++)); });
+    g.addEventListener('toggle', () => { if (g.open) prShut.delete(tm.t); else prShut.add(tm.t); prSync(); });
+    g.append(sm, body);
+    edAnim(body, 'pr-' + ti);
+    return g;
+  });
+  list.replaceChildren(head, ...blocks);
+  document.getElementById('pr-nav').replaceChildren(...teams.map((tm, ti) => {
+    const m = tm.t.match(/^(\d+)\.\s*(.*)$/), b = H.el('button', 'ops-prn'); b.type = 'button';
+    b.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', null, m ? m[2] : tm.t));
+    b.addEventListener('click', () => { const g = document.getElementById(`pr-team-${ti}`); g.open = true;
+      const st = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick-top')) || 0, tb = document.querySelector('.ops-tabs');
+      scrollTo({ top: scrollY + g.getBoundingClientRect().top - Math.max(st, tb ? tb.getBoundingClientRect().bottom : 0) - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      g.classList.remove('ops-flash'); void g.offsetWidth; g.classList.add('ops-flash'); });
+    return b;
+  }));
+  prSync();
+}
+function prSync() {
+  const gs = [...document.querySelectorAll('#pr-list details.ops-prg')], b = document.getElementById('pr-expand');
+  b.textContent = gs.every((g) => g.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
+}
+document.getElementById('pr-expand').addEventListener('click', () => {
+  const gs = [...document.querySelectorAll('#pr-list details.ops-prg')], open = !gs.every((g) => g.open);
+  gs.forEach((g) => { g.open = open; }); prSync();
+});
 
 // 8. Coordination. The report's status text is shown as written, split only at sentence ends; names written
 // in capitals (SWPOC, PVN, EVNGENCO2/NĐCT …) are highlighted, nothing is added or reworded.

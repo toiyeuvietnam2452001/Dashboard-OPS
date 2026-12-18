@@ -350,7 +350,9 @@
   "Type": "Loại",
   "All sections": "Tất cả hạng mục",
   "Select a section to open it": "Chọn một hạng mục để mở",
-  "Close": "Đóng"
+  "Close": "Đóng",
+  "Collapse all": "Thu gọn tất cả",
+  "Teams": "Các team"
  },
  "data": {
   "Manpower": "Nhân sự",
