@@ -2196,7 +2196,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-prn .bd, .ops-prg summary .bd { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11.5px; font-weight: 800; color: #fff;
   background: linear-gradient(140deg, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc)); box-shadow: 0 2px 6px -2px var(--acc); flex: none; }
 .ops-prx { --cols: 3rem minmax(16rem, 2.4fr) minmax(7rem, .9fr) minmax(8rem, 1fr) minmax(7.5rem, .8fr) minmax(7.5rem, .8fr) minmax(8rem, .85fr) 8rem 20px; display: flex; flex-direction: column; gap: 12px; }
-.ops-prr.colh { position: sticky; top: calc(var(--stick-top, 0px) + 4px); z-index: 4; border-radius: 12px; background: color-mix(in srgb, var(--acc) 12%, var(--color-panel)); box-shadow: 0 6px 16px -14px var(--color-fg); backdrop-filter: blur(6px); }
+.ops-prr.colh { position: sticky; top: calc(var(--stick-top, 0px) + 4px); z-index: 4; border-radius: 12px; background: color-mix(in srgb, var(--acc) 12%, var(--color-panel)); box-shadow: 0 6px 16px -14px var(--color-fg); }
 .ops-prr.colh .hd { cursor: default; padding-top: 10px; padding-bottom: 10px; }
 .ops-prr.colh span { font-size: 10.5px !important; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); white-space: normal; line-height: 1.25; }
 .ops-prr.colh .no { background: none; box-shadow: none; }
@@ -2211,8 +2211,9 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-prg summary .tt { font-size: 14.5px; font-weight: 750; letter-spacing: .04em; color: var(--color-fg); }
 .ops-prg summary .ct { margin-left: auto; font-size: 11.5px; font-weight: 650; color: var(--acc); padding: 2px 10px; border-radius: 999px; background: var(--color-panel); border: 1px solid var(--acc-line, var(--color-border-line)); }
 .ops-prg summary .cv, .ops-prr .cv { width: 9px; height: 9px; border-right: 2px solid var(--color-fg-muted); border-bottom: 2px solid var(--color-fg-muted); transform: rotate(-45deg); transition: transform .3s cubic-bezier(.22, 1, .36, 1); justify-self: center; }
-.ops-prg[open] > summary .cv { transform: rotate(45deg); }
-.ops-prg .bd-in { padding: 4px 0 6px; }
+.ops-prg[open]:not(.closing) > summary .cv { transform: rotate(45deg); }
+.ops-prg .bd-in { padding: 4px 0 6px; box-sizing: border-box; }
+.ops-prr .more { box-sizing: border-box; }
 .ops-prs { margin: 8px 16px 2px; padding: 6px 0 6px 12px; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--acc); border-left: 3px solid var(--acc); background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 8%, transparent), transparent 60%); border-radius: 0 8px 8px 0; }
 .ops-prr { position: relative; }
 .ops-prr .hd { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: var(--cols); gap: 12px; align-items: center; padding: 9px 16px; cursor: pointer; }
@@ -2236,11 +2237,10 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-prr.emp { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; padding: 3px 16px; }
 .ops-prr.emp .no { height: 20px; font-size: 11px; opacity: .55; background: none; border: 1px dashed color-mix(in srgb, var(--acc) 35%, transparent); }
 .ops-prr.emp .ln { height: 1px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-border-line) 90%, transparent) 0 6px, transparent 6px 12px); }
-.ops-prr .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1); }
-.ops-prr.open .more { grid-template-rows: 1fr; }
-.ops-prr .more > .in { overflow: hidden; }
-.ops-prr .more dl { margin: 0 16px 12px calc(3rem + 28px); padding: 12px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 18px; border-radius: 12px;
-  background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.ops-prr .more[hidden] { display: none; }
+.ops-prr .more > .in { padding-bottom: 12px; }
+.ops-prr .more dl { margin: 0 16px 0 calc(3rem + 28px); padding: 12px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 18px; border-radius: 12px;
+  background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); opacity: 0; transform: translateY(-8px) scale(.99); transform-origin: top center; transition: opacity .32s ease .06s, transform .42s cubic-bezier(.22, 1, .36, 1); }
 .ops-prr.open .more dl { opacity: 1; transform: none; }
 .ops-prr .more dl .wide { grid-column: span 2; }
 .ops-prr .more dt { font-size: 10.5px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 3px; }
@@ -2265,7 +2265,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   .ops-prr .hd .cl { grid-template-columns: 8.5rem minmax(0, 1fr); }
   .ops-prr .more dl { grid-template-columns: 1fr; } .ops-prr .more dl .wide { grid-column: auto; }
 }
-@media print { .ops-prr .more { grid-template-rows: 1fr; } .ops-prr .more dl { opacity: 1; transform: none; } .ops-prr.colh { position: static; } }
+@media print { .ops-prr .more[hidden] { display: block; } .ops-prr .more dl { opacity: 1; transform: none; } .ops-prr.colh { position: static; } }
 /* First Gas card with an offshore jack-up rig illustration (user request 18/12/2026; drawn as SVG after the
    user's photo, so the public repo holds no third-party photo). Text on the left, rig and sea on the right. */
 .ops .ops-count { box-sizing: border-box; flex: 0 0 auto; width: 21.5rem; min-width: 0; padding-right: 152px; }
@@ -3401,6 +3401,10 @@ function tabTransition(from, to, byUser) {
   sec.classList.remove('ops-enter', 'from-l', 'from-r'); void sec.offsetWidth;
   sec.classList.add('ops-enter', pages.indexOf(to) >= pages.indexOf(from) ? 'from-r' : 'from-l');
   [...sec.children].forEach((c, i) => c.style.setProperty('--k', Math.min(i, 8)));
+  // Drop the entrance class once it has played: its fill mode otherwise keeps a filter and a transform on every block,
+  // which makes the browser repaint whole cards on any later height change (user report 18/12/2026: opening rows in
+  // Certificates & licenses was not smooth).
+  clearTimeout(sec._entT); sec._entT = setTimeout(() => sec.classList.remove('ops-enter', 'from-l', 'from-r'), 500 + 8 * 55 + 120);
   if (byUser) {
     const y = sec.getBoundingClientRect().top + window.scrollY - tabBar.offsetHeight - 24;
     if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
@@ -5463,6 +5467,19 @@ function prCount(el, to) {
     requestAnimationFrame(step); }, { threshold: 0.4 });
   io.observe(el);
 }
+// Smooth open / close (user request 18 Dec 2026): animate the real height with the Web Animations API, for the row
+// panels and the team blocks alike; instant when the viewer prefers reduced motion.
+const prStill = () => !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prSlide(el, open, done) {
+  if (el._pa) { el._pa.cancel(); el._pa = null; }
+  if (prStill()) { done && done(); return; }
+  const from = open ? 0 : el.getBoundingClientRect().height;
+  el.style.overflow = 'hidden';
+  const to = open ? el.scrollHeight : 0, dist = Math.abs(to - from);
+  const a = el.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: Math.max(260, Math.min(560, 220 + dist * 0.35)), easing: open ? 'cubic-bezier(.22, 1, .36, 1)' : 'cubic-bezier(.4, 0, .2, 1)' });
+  el._pa = a;
+  a.onfinish = () => { el._pa = null; el.style.overflow = ''; done && done(); };
+}
 function prItem(x, i) {
   const v = x.slice(2), C = PR_MASTER.cols, emp = v.slice(1).every((c) => c == null);
   const row = H.el('div', 'ops-prr' + (emp ? ' emp' : '')); row.style.setProperty('--i', Math.min(i, 14)); row.dataset.xr = x[1];
@@ -5478,8 +5495,12 @@ function prItem(x, i) {
   const more = H.el('div', 'more'), grid = H.el('dl');
   PR_MORE.forEach((ci) => { const w = H.el('div', ci === 13 || ci === 2 ? 'wide' : ''), val = prVal(v[ci]); w.append(H.el('dt', null, C[ci]), H.el('dd', val ? '' : 'em', val || '—')); grid.append(w); });
   const inner = H.el('div', 'in'); inner.append(grid); more.append(inner);
-  if (open) row.classList.add('open');
-  hd.addEventListener('click', () => { const o = !row.classList.contains('open'); row.classList.toggle('open', o); hd.setAttribute('aria-expanded', String(o)); if (o) prOpen.add(key); else prOpen.delete(key); });
+  if (open) row.classList.add('open'); else more.hidden = true;
+  hd.addEventListener('click', () => {
+    const o = !row.classList.contains('open'); hd.setAttribute('aria-expanded', String(o));
+    if (o) { prOpen.add(key); more.hidden = false; requestAnimationFrame(() => row.classList.add('open')); prSlide(more, true); }
+    else { prOpen.delete(key); row.classList.remove('open'); prSlide(more, false, () => { if (!row.classList.contains('open')) more.hidden = true; }); }
+  });
   row.append(hd, more);
   return row;
 }
@@ -5500,6 +5521,7 @@ function drawPrs() {
     const body = H.el('div', 'bd-in'); let i = 0;
     tm.rows.forEach((x) => { if (x[0] === 'sub') body.append(H.el('div', 'ops-prs', x[2].trim())); else body.append(prItem(x, i++)); });
     g.addEventListener('toggle', () => { if (g.open) prShut.delete(tm.t); else prShut.add(tm.t); prSync(); });
+    sm.addEventListener('click', (e) => { e.preventDefault(); prTeam(g, !g.open || g.classList.contains('closing')); });
     g.append(sm, body);
     edAnim(body, 'pr-' + ti);
     return g;
@@ -5508,7 +5530,7 @@ function drawPrs() {
   document.getElementById('pr-nav').replaceChildren(...teams.map((tm, ti) => {
     const m = tm.t.match(/^(\d+)\.\s*(.*)$/), b = H.el('button', 'ops-prn'); b.type = 'button';
     b.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', null, m ? m[2] : tm.t));
-    b.addEventListener('click', () => { const g = document.getElementById(`pr-team-${ti}`); g.open = true;
+    b.addEventListener('click', () => { const g = document.getElementById(`pr-team-${ti}`); if (!g.open) prTeam(g, true);
       const st = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick-top')) || 0, tb = document.querySelector('.ops-tabs');
       scrollTo({ top: scrollY + g.getBoundingClientRect().top - Math.max(st, tb ? tb.getBoundingClientRect().bottom : 0) - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       g.classList.remove('ops-flash'); void g.offsetWidth; g.classList.add('ops-flash'); });
@@ -5516,13 +5538,18 @@ function drawPrs() {
   }));
   prSync();
 }
+function prTeam(g, open) {
+  const body = g.querySelector('.bd-in');
+  if (open) { g.classList.remove('closing'); if (!g.open) g.open = true; prSlide(body, true); }
+  else if (g.open) { g.classList.add('closing'); prSlide(body, false, () => { if (g.classList.contains('closing')) { g.classList.remove('closing'); g.open = false; } }); }
+}
 function prSync() {
   const gs = [...document.querySelectorAll('#pr-list details.ops-prg')], b = document.getElementById('pr-expand');
   b.textContent = gs.every((g) => g.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả');
 }
 document.getElementById('pr-expand').addEventListener('click', () => {
   const gs = [...document.querySelectorAll('#pr-list details.ops-prg')], open = !gs.every((g) => g.open);
-  gs.forEach((g) => { g.open = open; }); prSync();
+  gs.forEach((g) => prTeam(g, open)); prSync();
 });
 
 // 8. Coordination. The report's status text is shown as written, split only at sentence ends; names written
