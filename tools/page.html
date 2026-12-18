@@ -2379,7 +2379,7 @@
     </div>
     <div class="ops-card ops-bcard" id="card-pm-validity">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Validity and renewal timeline</span><span class="ops-banner-n" id="pm-val-n">—</span></h2>
-      <div class="ops-sx" data-ic="week"><h3>Validity and renewal by permit</h3><p>Each bar runs from the issue date to the expiry date; the diamond marks the renew-by date. Soonest expiry first.</p></div>
+      <div class="ops-sx" data-ic="week"><h3>Validity and renewal by permit</h3></div>
       <div id="pm-validity" data-source="permits"></div>
     </div>
     <div class="ops-card ops-bcard" id="card-cc">
@@ -2405,7 +2405,6 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="ops-note">By team, in the order of the register. Dates as recorded; text such as “Not expired” or “not issued yet” is shown as written.</p>
       <p class="ops-note ops-basis" id="permit-basis" hidden></p>
     </div>
   </section>
@@ -5885,7 +5884,6 @@ function drawConstruction() {
       if (m) t.append(H.el('b', null, m[1] + ': '), m[2]); else t.append(H.el('b', null, D(x.topic || '') + ' · '), tx);
       main.append(tg, t);
     });
-    if (conds[0] && conds[0].source) main.append(H.el('div', 'm', `${L('Source', 'Nguồn')}: ${conds[0].source}`));
     cd.append(main);
     if (pts.length) {
       const det = H.el('details'), sm = H.el('summary', null, L(`Points for information (${pts.length})`, `Điểm lưu ý (${pts.length})`)), list = H.el('div', 'ops-cc-pts');
@@ -5963,8 +5961,6 @@ function drawConstruction() {
     });
     wrap.append(grid); out.push(wrap);
   }
-  out.push(H.el('p', 'ops-note', L('Taken from the LR design appraisal documents and the VR survey reports as received. These documents are not the platform classification certificates listed in the register below.',
-    'Lấy từ các tài liệu thẩm định thiết kế của LR và báo cáo kiểm tra của VR đã nhận. Các tài liệu này không phải giấy chứng nhận phân cấp giàn trong danh mục bên dưới.')));
   box.replaceChildren(...out);
 }
 
@@ -6039,7 +6035,6 @@ function drawPressureVessels() {
   const refs = d3.groups(rows.filter((r) => r.ref_doc_no), (r) => r.ref_doc_no);
   refs.forEach(([t, rs]) => notes.push(L(`Ref. document number, No. ${rs[0].seq}–${rs[rs.length - 1].seq}: “${t}”.`, `Cột Ref. Document Number, STT ${rs[0].seq}–${rs[rs.length - 1].seq}: “${t}”.`)));
   const out = [tiles, sc, lg, upBox];
-  out.push(H.el('p', 'ops-note', [L('Sheet “Pre.Ves.Cert” of the Offshore Platform Permit Register; detail of the register item “Pressure Vessel Certification” (Asset integrity team).', 'Sheet “Pre.Ves.Cert” của Offshore Platform Permit Register; chi tiết cho hạng mục “Pressure Vessel Certification” (Asset integrity team).'), ...notes].join(' ')));
   box.replaceChildren(...out);
 }
 
