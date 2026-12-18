@@ -2006,16 +2006,16 @@
 @media (prefers-reduced-motion: reduce) { :is(.ops-tl-axis, .ops-pm-vt .ax) .rdp, :is(.ops-tl-axis, .ops-pm-vt .ax) .rdp i { animation: none; } }
 /* tender */
 #tender > .ops-ed-tools { margin: 0 0 12px; }
-.ops-tender { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); overflow: hidden; }
-.ops-tender + .ops-tender { margin-top: 14px; }
-.ops-tender .ops-tender-h { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto minmax(8rem, 11rem); align-items: center; gap: 14px; margin: 0; padding: 12px 16px; cursor: pointer; user-select: none;
+#tender .ops-tender { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); overflow: hidden; }
+#tender .ops-tender + .ops-tender { margin-top: 14px; }
+#tender .ops-tender .ops-tender-h { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto minmax(8rem, 11rem); align-items: center; gap: 14px; margin: 0; padding: 12px 16px; cursor: pointer; user-select: none;
   background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 14%, transparent), color-mix(in srgb, var(--acc) 3%, transparent)); border-bottom: 1px solid color-mix(in srgb, var(--acc) 22%, transparent); transition: box-shadow .2s; }
-.ops-tender.shut .ops-tender-h { border-bottom: 0; }
-.ops-tender .ops-tender-h:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent); }
-.ops-tender .ops-tender-h:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+#tender .ops-tender.shut .ops-tender-h { border-bottom: 0; }
+#tender .ops-tender .ops-tender-h:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent); }
+#tender .ops-tender .ops-tender-h:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
 .ops-tender-h .cv, .ops-md-g .cv { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: color-mix(in srgb, var(--color-panel) 85%, transparent); box-shadow: inset 0 0 0 1px var(--acc-line); }
 .ops-tender-h .cv::before, .ops-md-g .cv::before { content: ""; width: 6px; height: 6px; border-right: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: translateY(-1px) rotate(45deg); transition: transform .25s; }
-.ops-tender.shut .ops-tender-h .cv::before, .ops-md-g:not([open]) .cv::before { transform: rotate(-45deg); }
+#tender .ops-tender.shut .ops-tender-h .cv::before, .ops-md-g:not([open]) .cv::before { transform: rotate(-45deg); }
 .ops-tender-h .nm { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .ops-tender-h .tt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .ops-page.ops-page .ops-tender-h h3 { margin: 0; font-size: 15px; font-weight: 700; }
@@ -2025,13 +2025,13 @@
 .ops-tender-h .pg .tr { position: relative; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--color-ok) 15%, transparent); overflow: hidden; }
 .ops-tender-h .pg .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--color-ok); }
 .ops-tender-h .pg b { font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
-.ops-tender .ops-tender-b { border: 0; border-radius: 0; box-shadow: none; }
-.ops-tender .ops-tender-b[hidden] { display: none; }
+#tender .ops-tender .ops-tender-b { border: 0; border-radius: 0; box-shadow: none; }
+#tender .ops-tender .ops-tender-b[hidden] { display: none; }
 .ops-tl .lag { position: absolute; top: 8px; height: 0; border-top: 2px dashed var(--color-warn); opacity: .75; }
-.ops-tender .ops-tl-axis { height: 36px; }
-.ops-tender .ops-tl-axis > span.mo { top: auto; bottom: 0; }
-.ops-tender .ops-tl-axis .m, .ops-tender .ops-tl-axis .today { top: 20px; }
-.ops-tender tbody tr[hidden] { display: none; }
+#tender .ops-tender .ops-tl-axis { height: 36px; }
+#tender .ops-tender .ops-tl-axis > span.mo { top: auto; bottom: 0; }
+#tender .ops-tender .ops-tl-axis .m, #tender .ops-tender .ops-tl-axis .today { top: 20px; }
+#tender .ops-tender tbody tr[hidden] { display: none; }
 /* validity */
 .ops-pm-vt .ax { height: 38px; }
 .ops-pm-vt .vr[hidden], .ops-pm-vt .row-sep[hidden] { display: none; }
@@ -2071,10 +2071,23 @@
 @media (max-width: 900px) {
   .ops-md-g > summary { grid-template-columns: 22px minmax(0, 1fr) auto; } .ops-md-g .dots, .ops-md-g .stk { grid-column: 2 / -1; }
   .ops-md-r { grid-template-columns: 2.2rem minmax(0, 1fr) auto; } .ops-md-r .ar, .ops-md-r .au { display: none; }
-  .ops-tender .ops-tender-h { grid-template-columns: 22px minmax(0, 1fr); } .ops-tender-h .dots, .ops-tender-h .pg { grid-column: 2; }
+  #tender .ops-tender .ops-tender-h { grid-template-columns: 22px minmax(0, 1fr); } .ops-tender-h .dots, .ops-tender-h .pg { grid-column: 2; }
 }
-@media print { .ops-tender .ops-tender-b[hidden] { display: block !important; } }
+@media print { #tender .ops-tender .ops-tender-b[hidden] { display: block !important; } }
 
+/* Sticky time axes (user request 18/12/2026): the month row and the "Today" pill stay under the tab bar (and the
+   context bar) while scrolling down a long schedule. --stick-top is kept up to date by the context bar script. */
+.ops-ed-gt > .axl, .ops-ed-gt > .ax, .ops-pm-vt > .ax { position: sticky; top: calc(var(--stick-top, 0px) + 10px); z-index: 3; background: var(--color-panel); }
+.ops-ed-gt > .ax, .ops-pm-vt > .ax { box-shadow: -16px 0 0 var(--color-panel), 0 -12px 0 var(--color-panel), -16px -12px 0 var(--color-panel), 0 6px 10px -8px rgba(0,0,0,.25); }
+.ops-ed-gt > .axl { box-shadow: 0 -12px 0 var(--color-panel), 0 6px 10px -8px rgba(0,0,0,.25); }
+.ops-pm-vt > .ax { box-shadow: -14px 0 0 var(--color-panel), 14px 0 0 var(--color-panel), 0 -12px 0 var(--color-panel), 0 6px 10px -8px rgba(0,0,0,.25); }
+@media (min-width: 761px) {
+  #tender .ops-tender .ops-tender-b { overflow: visible; }
+  #tender .ops-tender thead th { position: sticky; top: calc(var(--stick-top, 0px) + 10px); z-index: 3; background: var(--color-panel); box-shadow: 0 -12px 0 var(--color-panel), 0 6px 10px -8px rgba(0,0,0,.25); }
+  #tender .ops-tender { overflow: clip; }
+}
+.ops-bcard, .gl .ops-card.ops-bcard, .gl .ops-card.ops-proc-card { overflow: clip; }
+@media print { .ops-ed-gt > .axl, .ops-ed-gt > .ax, .ops-pm-vt > .ax, #tender .ops-tender thead th { position: static; box-shadow: none; } }
 /* Context bar under the tab bar: which card (and sub-section) the reader is in */
 .ops-ctx { position: fixed; z-index: 4; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 16px; border-radius: 0 0 14px 14px; cursor: pointer; color: #fff;
   background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 72%, var(--color-panel))); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--acc) 80%, transparent);
@@ -6580,10 +6593,11 @@ let shownDay = +vnToday();
     const tabs = document.querySelector('.ops-tabs'), tb = tabs ? tabs.getBoundingClientRect().bottom : 0;
     const page = document.querySelector('.ops-page:not([hidden])');
     let hit = null;
+    const stick = (v) => { v = Math.round(Math.max(0, v)) + 'px'; if (document.documentElement.style.getPropertyValue('--stick-top') !== v) document.documentElement.style.setProperty('--stick-top', v); };
     // the innermost block whose title has gone under the tab bar while its body is still on screen
     const all = page ? blocks(page).filter(([, t, , bot]) => t.getBoundingClientRect().bottom < tb + 4 && bot > tb + 90) : [];
     for (const k of all) if (!hit || k[3] - k[2] < hit[3] - hit[2]) hit = k;
-    if (!hit) { if (!bar.hidden) { bar.classList.remove('on'); bar.hidden = true; card = null; } return; }
+    if (!hit) { stick(tb); if (!bar.hidden) { bar.classList.remove('on'); bar.hidden = true; card = null; } return; }
     // blocks side by side in one row (e.g. Attention required | Key milestones) share one bar spanning the row
     const row = all.filter((k) => k[0].parentElement === hit[0].parentElement && Math.abs(k[2] - hit[2]) < 6).sort((a, b) => a[4].left - b[4].left);
     const c = row[0][0], L0 = row[0][4].left, R0 = Math.max(...row.map((k) => k[4].left + k[4].width));
@@ -6604,6 +6618,7 @@ let shownDay = +vnToday();
     bar.querySelector('.s').textContent = sub ? '› ' + sub : '';
     bar.style.top = tb + 'px'; bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px';
     if (bar.hidden) { bar.hidden = false; requestAnimationFrame(() => bar.classList.add('on')); }
+    stick(tb + bar.offsetHeight);
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
