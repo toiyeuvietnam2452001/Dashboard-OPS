@@ -76,6 +76,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
   - Nguồn chính: Excel "Mob Plan and Actual OPS 11Nov2026", sheet Ramp Up Chart_02.
   - Ô Outsource (Offshore) **tạm lấy từ file Presentation** (9/38), dùng bảng `staffing`.
   - Biểu đồ ramp-up dùng hàm riêng `mpChart` (không dùng `lineChart`): vùng thiếu hụt tô màu, chú thích tháng thực tế gần nhất, nút 24 tháng / Toàn kỳ. Tháng chưa có thực tế để trống, không kéo số cũ sang.
+  - 18/12/2026 (người dùng yêu cầu hiện đủ từng tháng và thêm hiệu ứng chuyên nghiệp nhưng không lố): trục ngang ghi **mọi tháng** (tên tháng khi đủ chỗ, số tháng khi hẹp; điện thoại xếp so le 2 hàng; chỉ khi dưới ~7px/tháng, tức chế độ Toàn kỳ trên điện thoại, mới ghi cách quãng), có vạch chia mỗi tháng. Hiệu ứng: biểu đồ hiện dần từ trái sang phải (clipPath `.mp-clip`), điểm thực tế bật ra theo nhịp, chú thích Actual/chênh lệch/Plan hiện sau cùng, chấm tháng thực tế mới nhất phát sáng nhịp chậm; rê chuột có vạch dọc và tên tháng trên trục đổi màu đậm. Chỉ chạy lại khi đổi nhóm/khoảng xem (`mpChart.last`), không chạy khi đổi kích thước; tắt khi giảm chuyển động và khi in.
 - **Training**: ma trận HSE, Đào tạo bắt buộc (6 vòng tròn), lịch đào tạo vendor (dòng thời gian), CBTA theo CPP/WHP, danh mục module, bảng CBTA theo team, dòng cập nhật CBTA (workstreams, item CBTA).
 - **Applications** (`workstreams` area Applications, `cmms`, `edms_*`):
   - Thẻ cho PDMS, AIMS, OSCC, HRIS, EAM/SAP, CMMS (OA), OMS, EDMS Portal.
