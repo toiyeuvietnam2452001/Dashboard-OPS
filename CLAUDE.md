@@ -176,3 +176,5 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 Các file sau nằm trong scratchpad của phiên cũ và **có thể đã mất**; cần lại thì tạo lại:
 - Mẫu Excel quy trình: `General_Operation_Procedures_Template.xlsx` và `Procedures_Preservation_Operation_Template.xlsx`, có thêm lựa chọn ở cột "Level of Document".
 - Email gửi các leader nhờ tích cột "Operation Procedure" (danh sách thả xuống) trong file ORR Checklist của phòng. File Excel đó nằm trên máy người dùng, không có đường dẫn chung.
+
+- 18/12/2026 — Hiệu năng chuyển động (Certificates & licenses): mở/đóng dòng và khối team dùng `prMove` (chỉ clip-path + opacity cho panel, translateY cho phần bên dưới; không animate height). Thủ phạm gây giật toàn trang là hiệu ứng card First Gas: `--led-a` nay `inherits:false` và chỉ animate trên `::before/::after`; `.ops-fx` có `contain: layout paint`; IntersectionObserver gắn class `.off` để dừng mọi animation của `#countdown` khi khuất màn hình. Đo idle khi card khuất: Layout 3/1.2s (trước đó ~59).

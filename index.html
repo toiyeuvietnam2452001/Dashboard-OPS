@@ -239,14 +239,14 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 /* First Gas card: two LED comets run clockwise round the border, each with a white-hot head and a
    cyan-to-green tail. --led-a turns the conic gradients; ::before draws the card fill and the crisp ring,
    ::after the blurred glow outside the card, and the card's own shadow breathes with the light. */
-@property --led-a { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --led-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes ops-led { to { --led-a: 360deg; } }
 @keyframes ops-led-halo { 0%, 100% { box-shadow: 0 0 10px 0 rgba(34, 229, 139, .18), 0 0 22px 2px rgba(56, 189, 248, .10); }
   50% { box-shadow: 0 0 16px 1px rgba(34, 229, 139, .38), 0 0 34px 6px rgba(56, 189, 248, .20); } }
 .ops-count { --led: #22E58B; --led-2: #38BDF8; --led-head: #FFFFFF; --led-t: rgba(56, 189, 248, 0);
   position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; border-radius: var(--cds-radius); border: 1px solid transparent; min-width: 9rem;
-  animation: ops-led 3.2s linear infinite, ops-led-halo 3.2s ease-in-out infinite; }
-.ops-count::before, .ops-count::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; }
+  animation: ops-led-halo 3.2s ease-in-out infinite; }
+.ops-count::before, .ops-count::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; animation: ops-led 3.2s linear infinite; }
 .ops-count::before { z-index: -1; border: 2px solid transparent;
   background: linear-gradient(var(--count-bg), var(--count-bg)) padding-box,
     conic-gradient(from var(--led-a),
@@ -256,7 +256,12 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   background: conic-gradient(from var(--led-a),
     var(--led-t) 0 22%, var(--led-2) 38%, var(--led) 46%, var(--led-head) 49.4%, var(--led-t) 50.5%,
     var(--led-t) 72%, var(--led-2) 88%, var(--led) 96%, var(--led-head) 99.4%, var(--led-t) 100%); }
-@media (prefers-reduced-motion: reduce) { .ops-count { animation: none; --led-a: 45deg; } }
+@media (prefers-reduced-motion: reduce) { .ops-count, .ops-count::before, .ops-count::after { animation: none; --led-a: 45deg; } }
+/* Performance (18/12/2026, user report of jerky motion in Certificates & licenses): the light ring's angle is animated on
+   the two pseudo-elements only (not inherited by the card's content), the sea and rig layer is its own layout and paint
+   root, and every countdown animation pauses while the card is off screen (.off, set by an IntersectionObserver). */
+.ops-fx { contain: layout paint; }
+.ops-count.off, .ops-count.off::before, .ops-count.off::after, .ops-count.off *, .ops-count.off *::before, .ops-count.off *::after { animation-play-state: paused !important; }
 /* Hover: an orange disc grows from the centre over two faint white swooshes and a bottom sheen. */
 .ops-count { --count-bg: #1F2A6B; --count-ring: rgba(255, 255, 255, .16); --count-hover: #EA580C; }
 .ops-count > span:not(.ops-fx) { position: relative; z-index: 1; transition: color .3s ease-out; }
@@ -2201,7 +2206,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-prr.colh span { font-size: 10.5px !important; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); white-space: normal; line-height: 1.25; }
 .ops-prr.colh .no { background: none; box-shadow: none; }
 .ops-prr.colh .cv { visibility: hidden; }
-.ops-prg { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 75%, transparent); overflow: clip; transition: box-shadow .25s, border-color .25s; }
+.ops-prg { border-radius: 16px; border: 1px solid var(--color-border-line); background: var(--color-panel); overflow: clip; transition: box-shadow .25s, border-color .25s; }
 .ops-prg[open] { box-shadow: 0 10px 26px -22px var(--color-fg); }
 .ops-prg:hover { border-color: color-mix(in srgb, var(--acc) 40%, var(--color-border-line)); }
 .ops-prg > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 14%, var(--color-panel)), color-mix(in srgb, var(--acc) 3%, var(--color-panel)) 70%); }
@@ -2240,8 +2245,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-prr .more[hidden] { display: none; }
 .ops-prr .more > .in { padding-bottom: 12px; }
 .ops-prr .more dl { margin: 0 16px 0 calc(3rem + 28px); padding: 12px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 18px; border-radius: 12px;
-  background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); opacity: 0; transform: translateY(-8px) scale(.99); transform-origin: top center; transition: opacity .32s ease .06s, transform .42s cubic-bezier(.22, 1, .36, 1); }
-.ops-prr.open .more dl { opacity: 1; transform: none; }
+  background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--color-border-line)); }
 .ops-prr .more dl .wide { grid-column: span 2; }
 .ops-prr .more dt { font-size: 10.5px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 3px; }
 .ops-prr .more dd { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--color-fg); white-space: pre-line; }
@@ -2265,7 +2269,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   .ops-prr .hd .cl { grid-template-columns: 8.5rem minmax(0, 1fr); }
   .ops-prr .more dl { grid-template-columns: 1fr; } .ops-prr .more dl .wide { grid-column: auto; }
 }
-@media print { .ops-prr .more[hidden] { display: block; } .ops-prr .more dl { opacity: 1; transform: none; } .ops-prr.colh { position: static; } }
+@media print { .ops-prr .more[hidden] { display: block; } .ops-prr.colh { position: static; } }
 /* First Gas card with an offshore jack-up rig illustration (user request 18/12/2026; drawn as SVG after the
    user's photo, so the public repo holds no third-party photo). Text on the left, rig and sea on the right. */
 .ops .ops-count { box-sizing: border-box; flex: 0 0 auto; width: 21.5rem; min-width: 0; padding-right: 152px; }
@@ -5467,18 +5471,31 @@ function prCount(el, to) {
     requestAnimationFrame(step); }, { threshold: 0.4 });
   io.observe(el);
 }
-// Smooth open / close (user request 18 Dec 2026): animate the real height with the Web Animations API, for the row
-// panels and the team blocks alike; instant when the viewer prefers reduced motion.
+// Smooth open / close (user request 18 Dec 2026, second pass). The layout changes once; the motion is done with
+// transforms and a clip only, so the browser never re-lays out the page frame by frame: the panel is revealed by an
+// animated clip from the top while everything after it in the register slides from its old place to its new one.
+// Used for the row panels and the team blocks; instant when the viewer prefers reduced motion.
 const prStill = () => !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches;
-function prSlide(el, open, done) {
-  if (el._pa) { el._pa.cancel(); el._pa = null; }
-  if (prStill()) { done && done(); return; }
-  const from = open ? 0 : el.getBoundingClientRect().height;
-  el.style.overflow = 'hidden';
-  const to = open ? el.scrollHeight : 0, dist = Math.abs(to - from);
-  const a = el.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: Math.max(260, Math.min(560, 220 + dist * 0.35)), easing: open ? 'cubic-bezier(.22, 1, .36, 1)' : 'cubic-bezier(.4, 0, .2, 1)' });
-  el._pa = a;
-  a.onfinish = () => { el._pa = null; el.style.overflow = ''; done && done(); };
+const PR_EASE = 'cubic-bezier(.22, 1, .36, 1)';
+function prAfter(el) {
+  // Every block that follows el inside the register card (later rows of its team, later teams).
+  const out = [], stop = document.getElementById('pr-list');
+  for (let n = el; n && n !== stop; n = n.parentElement) for (let m = n.nextElementSibling; m; m = m.nextElementSibling) out.push(m);
+  return out;
+}
+function prMove(panel, anchor, open, apply, done) {
+  [panel, ...prAfter(anchor)].forEach((e) => e.getAnimations().forEach((a) => a.finish()));
+  if (prStill()) { apply(); done && done(); return; }
+  let h;
+  if (open) { apply(); h = panel.getBoundingClientRect().height; } else h = panel.getBoundingClientRect().height;
+  if (!h) { if (!open) apply(); done && done(); return; }
+  const dur = Math.round(Math.max(280, Math.min(520, 240 + h * 0.3))), vh = innerHeight;
+  const opt = { duration: dur, easing: open ? PR_EASE : 'cubic-bezier(.45, 0, .2, 1)', fill: 'both' };
+  const fol = prAfter(anchor).filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > -h && r.top < vh + h; });
+  const shut = 'inset(0 0 100% 0 round 12px)', full = 'inset(0 0 0 0 round 12px)';
+  const pa = panel.animate(open ? [{ clipPath: shut, opacity: 0.2 }, { clipPath: full, opacity: 1 }] : [{ clipPath: full, opacity: 1 }, { clipPath: shut, opacity: 0 }], opt);
+  const fa = fol.map((e) => e.animate(open ? [{ transform: `translateY(${-h}px)` }, { transform: 'none' }] : [{ transform: 'none' }, { transform: `translateY(${-h}px)` }], opt));
+  pa.onfinish = () => { if (!open) apply(); pa.cancel(); fa.forEach((a) => a.cancel()); done && done(); };
 }
 function prItem(x, i) {
   const v = x.slice(2), C = PR_MASTER.cols, emp = v.slice(1).every((c) => c == null);
@@ -5498,8 +5515,8 @@ function prItem(x, i) {
   if (open) row.classList.add('open'); else more.hidden = true;
   hd.addEventListener('click', () => {
     const o = !row.classList.contains('open'); hd.setAttribute('aria-expanded', String(o));
-    if (o) { prOpen.add(key); more.hidden = false; requestAnimationFrame(() => row.classList.add('open')); prSlide(more, true); }
-    else { prOpen.delete(key); row.classList.remove('open'); prSlide(more, false, () => { if (!row.classList.contains('open')) more.hidden = true; }); }
+    if (o) { prOpen.add(key); row.classList.add('open'); prMove(more, row, true, () => { more.hidden = false; }); }
+    else { prOpen.delete(key); row.classList.remove('open'); prMove(more, row, false, () => { more.hidden = true; }); }
   });
   row.append(hd, more);
   return row;
@@ -5521,7 +5538,7 @@ function drawPrs() {
     const body = H.el('div', 'bd-in'); let i = 0;
     tm.rows.forEach((x) => { if (x[0] === 'sub') body.append(H.el('div', 'ops-prs', x[2].trim())); else body.append(prItem(x, i++)); });
     g.addEventListener('toggle', () => { if (g.open) prShut.delete(tm.t); else prShut.add(tm.t); prSync(); });
-    sm.addEventListener('click', (e) => { e.preventDefault(); prTeam(g, !g.open || g.classList.contains('closing')); });
+    sm.addEventListener('click', (e) => { e.preventDefault(); prTeam(g, !g.open); });
     g.append(sm, body);
     edAnim(body, 'pr-' + ti);
     return g;
@@ -5540,8 +5557,8 @@ function drawPrs() {
 }
 function prTeam(g, open) {
   const body = g.querySelector('.bd-in');
-  if (open) { g.classList.remove('closing'); if (!g.open) g.open = true; prSlide(body, true); }
-  else if (g.open) { g.classList.add('closing'); prSlide(body, false, () => { if (g.classList.contains('closing')) { g.classList.remove('closing'); g.open = false; } }); }
+  if (open) { if (!g.open) prMove(body, g, true, () => { g.open = true; }); }
+  else if (g.open) { g.classList.add('closing'); prMove(body, g, false, () => { g.open = false; }, () => g.classList.remove('closing')); }
 }
 function prSync() {
   const gs = [...document.querySelectorAll('#pr-list details.ops-prg')], b = document.getElementById('pr-expand');
@@ -6515,6 +6532,7 @@ function drawMilestones() {
   }));
   const target = list.find((r) => r.is_target && r.plan_date && !r.actual_date);
   const box = document.getElementById('countdown');
+  if (box && !box._io && 'IntersectionObserver' in window) { box._io = new IntersectionObserver((es) => es.forEach((e) => box.classList.toggle('off', !e.isIntersecting))); box._io.observe(box); }
   if (target) {
     box.hidden = false;
     document.getElementById('countdown-label').textContent = D(target.milestone).replace(/\s*\([^)]*\)\s*$/, ''); // "First Gas (sales gas)" -> "First Gas"
