@@ -2285,6 +2285,17 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops .ops-fx-sheen { z-index: 1; opacity: .12; }
 @media (max-width: 560px) { .ops .ops-count { flex: 1 1 auto; width: auto; padding-right: 150px; } .ops .ops-fx .rig.rig-u { width: 150px; } }
 @media (prefers-reduced-motion: reduce) { .ops .ops-fx .rig .waves path, .ops .ops-fx .rig .beacon { animation: none; } .ops .ops-fx .rig .unit { transition: none; } }
+/* Header balance (user request 18/12/2026): one row (identity | First Gas card | tools) whenever it fits; the title
+   block shrinks and wraps instead of pushing the side block onto a second row. Narrower screens: two full-width rows,
+   the First Gas card on the left and the tools on the right. */
+.ops .ops-mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(16px, 2.5vw, 40px); row-gap: 18px; }
+.ops .ops-mast-side { flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: clamp(14px, 1.6vw, 28px); }
+.ops .ops-mast-tools { align-self: stretch; }
+@media (max-width: 1180px) {
+  .ops .ops-mast { grid-template-columns: minmax(0, 1fr); }
+  .ops .ops-mast-side { justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--color-border-line); }
+}
+@media (max-width: 560px) { .ops .ops-mast-side { flex-wrap: wrap; border-top: 0; padding-top: 0; } .ops .ops-mast-tools { width: 100%; align-items: stretch; } }
 @media print { .ops .ops-count { padding-right: 16px; min-width: 0; } .ops .ops-fx .rig { display: none; } }
 /* Section menu (user request 18/12/2026): a hamburger at the start of the tab bar opens a framed circular menu.
    Items spring out on a ring with a short stagger and fold back with a turn when it closes (idea from a CircleMenu
