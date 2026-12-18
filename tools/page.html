@@ -2143,26 +2143,44 @@
   .ops .ops-pcl-r .tl .ln { flex-direction: column; gap: 2px; align-items: flex-start; }
   .ops .ops-pcl-r .pg .ok { align-self: flex-start; }
 }
-/* Certificates & licenses: the "Master" sheet of the Offshore Platform Permit Register, drawn like the Excel sheet
-   (user decision 18/12/2026: same template, no other information). Colours are the sheet's theme fills: header accent 6
-   +60% (#B8DCAB), team rows text 2 +90% (#E7E9EC) with navy #002060 bold 14pt, sub-groups accent 6 +80% (#DCEDD5);
-   thin black borders, Aptos Narrow 11pt. The sheet stays light in dark mode, like the file. */
-.ops .ops-xl-card { padding: 12px; }
-.ops .ops-xl-box { max-height: calc(100vh - var(--stick-top, 0px) - 120px); min-height: 24rem; background: #fff; border: 1px solid #bfbfbf; border-radius: 6px; }
-.ops .ops-xl { table-layout: fixed; border-collapse: separate; border-spacing: 0; font-family: "Aptos Narrow", Aptos, "Segoe UI", Calibri, Arial, sans-serif; font-size: 14.5px; color: #000; background: #fff; }
-.ops .ops-xl th, .ops .ops-xl td { border: 0; border-right: 1px solid #000; border-bottom: 1px solid #000; padding: 2px 5px; vertical-align: middle; color: #000; background: #fff; line-height: 1.25; overflow-wrap: anywhere; white-space: pre-line; }
-.ops .ops-xl th { position: static; text-transform: none; letter-spacing: 0; }
-.ops .ops-xl tr.ti th { position: sticky; top: 0; z-index: 3; border: 0; border-bottom: 1px solid #000; background: #fff; color: #002060; font-size: 26px !important; font-weight: 700; text-align: center; height: 40px; padding: 0; }
-.ops .ops-xl tr.ti th span { position: sticky; left: 0; display: block; text-align: center; }
-.ops .ops-xl tr.team td span, .ops .ops-xl tr.sub td span { position: sticky; left: 6px; }
-.ops .ops-xl tr.hd th { position: sticky; top: 40px; z-index: 3; background: #B8DCAB; font-weight: 700; text-align: center; font-size: 14.5px !important; }
-.ops .ops-xl tr.hd th:first-child, .ops .ops-xl tr.it td:first-child, .ops .ops-xl tr.team td, .ops .ops-xl tr.sub td { border-left: 1px solid #000; }
-.ops .ops-xl tr.team td { background: #E7E9EC; color: #002060; font-size: 18.5px; font-weight: 700; }
-.ops .ops-xl tr.sub td { background: #DCEDD5; font-weight: 700; }
-.ops .ops-xl td.c { text-align: center; }
-.ops .ops-xl td.n { text-align: right; white-space: nowrap; }
-@media (max-width: 700px) { .ops .ops-xl tr.ti th { position: static; height: auto; padding: 6px 0; font-size: 18px !important; } .ops .ops-xl tr.hd th { top: 0; } }
-@media print { .ops .ops-xl-box { max-height: none; overflow: visible; } .ops .ops-xl tr.ti th, .ops .ops-xl tr.hd th { position: static; } }
+/* Certificates & licenses: content and layout of the "Master" sheet (Offshore Platform Permit Register: same columns,
+   team and sub-group rows, every row incl. rows with only a number), styled like the rest of the dashboard
+   (user request 18/12/2026). The only addition is Estimated Day. */
+.ops-pr-ed { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 12%, transparent); border: 1px solid color-mix(in srgb, var(--color-ok) 32%, transparent); }
+.ops-pr-ed b { font-size: 14px; font-weight: 750; }
+.ops-pr-ed small { font-size: 11px; font-weight: 600; }
+.ops-pr-ed.warn { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 13%, transparent); border-color: color-mix(in srgb, var(--color-warn) 35%, transparent); }
+.ops-pr-ed.bad { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 12%, transparent); border-color: color-mix(in srgb, var(--color-bad) 35%, transparent); }
+.ops-pr-ed.na { color: var(--color-fg-muted); background: none; border-color: transparent; padding: 0; }
+.ops-pr-box { max-height: 44rem; border: 1px solid var(--color-border-line); }
+.ops .ops-pr-t { font-size: 12.5px; min-width: 100%; width: max-content; border-collapse: separate; border-spacing: 0; }
+.ops .ops-pr-t th { background: color-mix(in srgb, var(--acc) 14%, var(--color-panel)); color: var(--color-fg); font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.3;
+  padding: 10px 10px; vertical-align: bottom; border-bottom: 2px solid var(--acc); white-space: normal; min-width: 6.5rem; max-width: 10rem; z-index: 3; }
+.ops .ops-pr-t th.est { background: color-mix(in srgb, var(--acc) 26%, var(--color-panel)); color: var(--acc); }
+.ops .ops-pr-t td { padding: 8px 10px; vertical-align: top; line-height: 1.4; max-width: 16rem; background: var(--color-panel); }
+.ops .ops-pr-t td.lg { min-width: 14rem; max-width: 22rem; }
+.ops .ops-pr-t td.nm { min-width: 15rem; max-width: 20rem; font-weight: 600; color: var(--color-fg); }
+.ops .ops-pr-t td.dt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ops .ops-pr-t td.est { white-space: nowrap; background: color-mix(in srgb, var(--acc) 4%, var(--color-panel)); }
+.ops .ops-pr-t td .em { color: var(--color-fg-muted); opacity: .5; }
+.ops .ops-pr-t th.no, .ops .ops-pr-t td.no { position: sticky; left: 0; min-width: 3rem; width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+.ops .ops-pr-t th.no { z-index: 4; }
+.ops .ops-pr-t td.no { z-index: 1; box-shadow: inset 4px 0 0 var(--c); font-weight: 700; color: var(--color-fg-muted); }
+.ops .ops-pr-t th.nm, .ops .ops-pr-t td.nm { position: sticky; left: 3rem; }
+.ops .ops-pr-t th.nm { z-index: 4; }
+.ops .ops-pr-t td.nm { z-index: 1; box-shadow: 6px 0 8px -8px color-mix(in srgb, var(--color-fg) 40%, transparent); }
+.ops .ops-pr-t tr.it:hover td { background: color-mix(in srgb, var(--c) 6%, var(--color-panel)); }
+.ops .ops-pr-t tr.tm td { background: color-mix(in srgb, var(--acc) 12%, var(--color-panel)); padding: 10px 12px; border-bottom: 2px solid var(--acc-line, var(--acc)); }
+.ops .ops-pr-t tr.tm .in { position: sticky; left: 12px; display: inline-flex; align-items: center; }
+.ops .ops-pr-t tr.tm b { font-size: 13px; font-weight: 750; letter-spacing: .03em; color: var(--acc); }
+.ops .ops-pr-t tr.tm .c-unused { margin-left: 10px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--color-panel); color: var(--acc); border: 1px solid var(--acc-line, var(--acc)); }
+.ops .ops-pr-t tr.sb td { background: color-mix(in srgb, var(--color-fg) 4%, var(--color-panel)); padding: 7px 12px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--color-fg-muted); }
+.ops .ops-pr-t tr.sb .in { position: sticky; left: 12px; display: inline-block; padding-left: 3rem; }
+.ops .ops-pr-t tr.it { --c: var(--acc); }
+.ops .ops-pr-t td.no { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--acc) 45%, transparent); }
+.ops .ops-pr-t tr.it.emp td { padding-top: 5px; padding-bottom: 5px; }
+@media (max-width: 900px) { .ops .ops-pr-t th.nm, .ops .ops-pr-t td.nm { position: static; min-width: 12rem; } }
 /* First Gas card with an offshore jack-up rig illustration (user request 18/12/2026; drawn as SVG after the
    user's photo, so the public repo holds no third-party photo). Text on the left, rig and sea on the right. */
 .ops .ops-count { box-sizing: border-box; flex: 0 0 auto; width: 21.5rem; min-width: 0; padding-right: 152px; }
@@ -2565,8 +2583,9 @@
 
   <!-- 4 CERTIFICATES AND LICENSES -->
   <section class="ops-page gl" id="permits" data-page="permits" hidden>
-    <div class="ops-card ops-xl-card" id="card-pr-reg">
-      <div class="ops-tablebox ops-xl-box"><table class="ops-xl" id="pr-t"><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+    <div class="ops-card ops-bcard ops-proc-card" id="card-pr-reg">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t" id="pr-title"></span></h2>
+      <div class="ops-tablebox ops-pr-box"><table class="ops-pr-t" id="pr-t"><thead></thead><tbody></tbody></table></div>
     </div>
   </section>
 
@@ -5184,8 +5203,8 @@ function drawTender() {
   tdVis();
 }
 
-// 4. Certificates & licenses: sheet "Master" of the Offshore Platform Permit Register (PR_MASTER), drawn like the sheet
-// itself (user decision 18 Dec 2026: same template as the Excel sheet, no other information). The only addition is the
+// 4. Certificates & licenses: sheet "Master" of the Offshore Platform Permit Register (PR_MASTER): the sheet's content and
+// layout (user decision 18 Dec 2026: no other information), styled like the rest of the dashboard. The only addition is the
 // Estimated Day column after Renewal Lead Time Date: days from today to the Expiry Date, when that is a date (user
 // confirmed this definition 18 Dec 2026). PR (rows with content) is also used by the Overview tile and RAG.
 const PR_ISO = /^\d{4}-\d\d-\d\d$/;
@@ -5209,30 +5228,34 @@ const PR = (() => {
   return out;
 })();
 window.PR = PR;
-// Number format of the sheet's date columns: [$-409]mmmm d, yyyy (e.g. July 22, 2025), kept in both languages.
-const prXlDate = d3.utcFormat('%B %-d, %Y');
+function prEst(d, rd) {
+  // Estimated Day cell: days to the Expiry Date, coloured by how close it is.
+  const w = H.el('span', 'ops-pr-ed' + (d == null ? ' na' : d < 0 ? ' bad' : rd != null && rd <= 0 ? ' warn' : ''));
+  if (d == null) { w.textContent = '—'; return w; }
+  w.append(H.el('b', null, String(Math.abs(d))), H.el('small', null, d < 0 ? L('days overdue', 'ngày quá hạn') : L('days', 'ngày')));
+  return w;
+}
 function drawPrs() {
-  const t = document.getElementById('pr-t'), M = PR_MASTER, ncol = M.cols.length + 1;
-  const px = (w) => Math.round(w * 7 + 5), pt = (h) => Math.round(h * 4 / 3);
-  const widths = [...M.widths.slice(0, 10), 11, ...M.widths.slice(10)];
-  t.querySelector('colgroup').replaceChildren(...widths.map((w) => { const c = document.createElement('col'); c.style.width = px(w) + 'px'; return c; }));
-  t.style.width = widths.reduce((a, w) => a + px(w), 0) + 'px';
-  const tr1 = H.el('tr', 'ti'), th1 = H.el('th'), tsp = H.el('span', null, M.title); th1.append(tsp); th1.colSpan = ncol; tr1.append(th1); if (M.heights[1]) tr1.style.height = pt(M.heights[1]) + 'px';
-  const tr2 = H.el('tr', 'hd');
-  M.cols.forEach((c, ci) => { tr2.append(H.el('th', null, c)); if (ci === 9) tr2.append(H.el('th', null, 'Estimated Day')); });
-  if (M.heights[2]) tr2.style.height = pt(M.heights[2] + (M.heights[3] || 0)) + 'px';
-  t.tHead.replaceChildren(tr1, tr2);
-  // Like the merged title cell A1:P1, but kept centred on the visible part of the sheet while scrolling sideways.
-  const box = t.closest('.ops-tablebox'), fit = () => { tsp.style.width = box.clientWidth + 'px'; };
-  fit(); if (!box.dataset.fit) { box.dataset.fit = '1'; new ResizeObserver(fit).observe(box); }
+  // Same columns, rows and groups as the sheet; dashboard styling. Estimated Day sits after Renewal Lead Time Date.
+  const t = document.getElementById('pr-t'), M = PR_MASTER;
+  document.getElementById('pr-title').textContent = M.title;
+  const hr = H.el('tr');
+  M.cols.forEach((c, ci) => { hr.append(H.el('th', ci === 0 ? 'no' : ci === 1 ? 'nm' : '', c));
+    if (ci === 9) { const th = H.el('th', 'est', 'Estimated Day'); th.title = L('Days from today to the Expiry Date', 'Số ngày từ hôm nay đến Ngày hết hạn (Expiry Date)'); hr.append(th); } });
+  t.tHead.replaceChildren(hr);
+  const ncol = hr.children.length;
   t.tBodies[0].replaceChildren(...M.rows.map((x) => {
-    const tr = H.el('tr', x[0] === 'row' ? 'it' : x[0]); tr.dataset.xr = x[1];
-    if (M.heights[x[1]]) tr.style.height = pt(M.heights[x[1]]) + 'px';
-    if (x[0] !== 'row') { const td = H.el('td'); td.append(H.el('span', null, x[2])); td.colSpan = ncol; tr.append(td); return tr; }
-    x.slice(2).forEach((v, ci) => {
-      const iso = PR_ISO.test(v || ''), td = H.el('td', ci === 0 ? 'c' : iso || typeof v === 'number' ? 'n' : '', v == null ? '' : iso ? prXlDate(H.day(v)) : String(v));
+    if (x[0] !== 'row') {
+      const tr = H.el('tr', x[0] === 'team' ? 'tm' : 'sb'), td = H.el('td'); td.colSpan = ncol;
+      if (x[0] === 'team') { const inn = H.el('span', 'in'); inn.append(H.el('b', null, x[2].trim())); td.append(inn); } else { const inn = H.el('span', 'in', x[2].trim()); td.append(inn); }
+      tr.append(td); return tr;
+    }
+    const v = x.slice(2), tr = H.el('tr', 'it' + (v.slice(1).every((c) => c == null) ? ' emp' : '')); tr.dataset.xr = x[1];
+    v.forEach((c, ci) => {
+      const iso = PR_ISO.test(c || ''), td = H.el('td', ci === 0 ? 'no' : ci === 1 ? 'nm' : ci === 2 || ci === 13 ? 'lg' : iso ? 'dt' : '');
+      td.textContent = c == null ? '' : iso ? H.fmtDay(H.day(c)) : String(c);
       tr.append(td);
-      if (ci === 9) { const d = prDays(x[2 + 8]); tr.append(H.el('td', 'n', d == null ? '' : String(d))); }
+      if (ci === 9) { const e = H.el('td', 'est'), d = prDays(v[8]); if (d != null) e.append(prEst(d, prDays(v[9]))); tr.append(e); }
     });
     return tr;
   }));
