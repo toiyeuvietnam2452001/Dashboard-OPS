@@ -117,6 +117,29 @@ window.dash = (function () {
   if (DATA._reports) index = { latest: DATA._current, reports: DATA._reports.slice().reverse() };
   else index = getJSON('history/index.json') || index;
   var meta = (DATA.meta || [])[0] || {};
+  // Manpower (user decision 18 Dec 2026): the whole Manpower section takes only the sheet "Staffing Actual_Plan"
+  // of the mobilisation file (tools/manpower_sheet.json, from tools/manpower_sheet.py), not Notion. Its summary
+  // rows are used as written. Actual figures for months after the report month go to *_actual_fc, drawn dashed.
+  var MP = %s;
+  if (!viewDate && MP && MP.groups) {
+    var rm = String(meta.as_of || meta.report_date || new Date().toISOString().slice(0, 10)).slice(0, 7), G = MP.groups, mo = MP.months;
+    var split = function (m, v) { return m <= rm ? [v, null] : [null, v]; };
+    DATA.manpower = mo.map(function (m, k) {
+      var r = { month: m };
+      [['total', 'Grand Total'], ['onshore', 'Onshore'], ['offshore', 'Offshore Staff'], ['outsource', 'Outsource Offshore']].forEach(function (p) {
+        var g = G[p[1]], sp = split(m, g.actual[k]); r[p[0] + '_plan'] = g.plan[k]; r[p[0] + '_actual'] = sp[0]; r[p[0] + '_actual_fc'] = sp[1];
+      });
+      return r;
+    });
+    DATA.manpower_groups = [];
+    Object.keys(G).forEach(function (n, i) {
+      if (n === 'Grand Total') return;
+      mo.forEach(function (m, k) { var sp = split(m, G[n].actual[k]); DATA.manpower_groups.push({ group: n, order: i + 1, month: m, key: n + ' ' + m, plan: G[n].plan[k], actual: sp[0], actual_fc: sp[1] }); });
+    });
+    var at = function (n, f) { var k = mo.indexOf(rm); return k < 0 ? null : G[n][f][k]; };
+    DATA.staffing = [['Onshore', 'Onshore'], ['Offshore', 'Offshore Staff'], ['Outsource (Offshore)', 'Outsource Offshore']].map(function (p) { return { group: p[0], filled: at(p[1], 'actual'), required: at(p[1], 'plan') }; });
+    DATA._mp_source = MP.source;
+  }
   // The report just before this one, for "change since last report" figures; fetched after the page draws.
   var prevDate = null;
   (index.reports || []).forEach(function (r) { if (meta.report_date && r.date < meta.report_date && (!prevDate || r.date > prevDate)) prevDate = r.date; });
@@ -164,7 +187,8 @@ window.dash = (function () {
   return api;
 })();
 var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __rt = setTimeout(dash._redraw, 150); });
-</script>""" % (json.dumps(data, ensure_ascii=False), json.dumps({'ui': VI['ui'], 'data': VI['data']}, ensure_ascii=False))
+</script>""" % (json.dumps(data, ensure_ascii=False), json.dumps({'ui': VI['ui'], 'data': VI['data']}, ensure_ascii=False),
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manpower_sheet.json')).read())
 
 foot = """<div class="ops-docctl" id="docctl" hidden></div>
 <p class="ops-foot" id="ops-foot"></p>
