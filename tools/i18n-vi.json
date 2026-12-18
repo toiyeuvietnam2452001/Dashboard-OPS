@@ -18,7 +18,6 @@
   "Report sections": "Các phần báo cáo",
   "Overview": "Tổng quan",
   "Tender schedule": "Tiến độ đấu thầu",
-  "Planned dates from the tender plan; actual date once a step is done. Steps whose planned date has passed without an actual date are marked.": "Ngày kế hoạch theo văn bản kế hoạch đấu thầu; ngày thực tế điền khi bước đó hoàn thành. Bước đã qua ngày kế hoạch mà chưa có ngày thực tế được đánh dấu.",
   "Offshore platform permit-license register list": "Danh mục giấy phép – chứng chỉ giàn khai thác",
   "By team, in the order of the register. Dates as recorded; text such as “Not expired” or “not issued yet” is shown as written.": "Theo từng team, đúng thứ tự trong file. Ngày ghi như trong file; các ghi chú như “Not expired”, “not issued yet” giữ nguyên.",
   "License / permit": "Giấy phép / chứng chỉ",
@@ -175,7 +174,6 @@
   "Changes since last report": "Thay đổi so với kỳ trước",
   "Every figure in this report compared with the previous weekly report, item by item. Figures are cumulative, so a change is what moved during the week.": "So sánh từng chỉ tiêu của báo cáo này với báo cáo tuần trước. Số liệu là lũy kế, nên phần thay đổi chính là những gì biến động trong tuần.",
   "CBTA module register": "Danh mục module CBTA",
-  "Every defined module with its document number, status and author.": "Từng module đã xác định, kèm số tài liệu, trạng thái và người biên soạn.",
   "Search module, document no., author…": "Tìm module, số tài liệu, người biên soạn…",
   "Search modules": "Tìm module",
   "Module status": "Trạng thái module",
@@ -353,7 +351,13 @@
   "Past estimated finish": "Quá ngày dự kiến hoàn thành",
   "Complete (100%)": "Hoàn thành (100%)",
   "Overall, Offshore and Onshore": "Tổng hợp, Offshore và Onshore",
-  "Appendix 1 of the weekly report: planned dates, completion dates and delays, grouped by phase. Select a phase to collapse or expand it.": "Phụ lục 1 của báo cáo tuần: ngày kế hoạch, ngày hoàn thành và mức chậm, nhóm theo giai đoạn. Bấm vào giai đoạn để thu gọn hoặc mở rộng."
+  "Appendix 1 of the weekly report: planned dates, completion dates and delays, grouped by phase. Select a phase to collapse or expand it.": "Phụ lục 1 của báo cáo tuần: ngày kế hoạch, ngày hoàn thành và mức chậm, nhóm theo giai đoạn. Bấm vào giai đoạn để thu gọn hoặc mở rộng.",
+  "Steps by package": "Các bước theo gói",
+  "Planned dates from the tender plan; actual date once a step is done. Steps whose planned date has passed without an actual date are marked. Select a package to collapse or expand it.": "Ngày kế hoạch theo văn bản kế hoạch đấu thầu; ngày thực tế điền khi bước đó hoàn thành. Bước đã qua ngày kế hoạch mà chưa có ngày thực tế được đánh dấu. Bấm vào gói để thu gọn hoặc mở.",
+  "Modules by team": "Module theo team",
+  "Every defined module with its document number, status and author. Select a team to collapse or expand it.": "Từng module đã xác định, kèm số tài liệu, trạng thái và người biên soạn. Bấm vào team để thu gọn hoặc mở.",
+  "Validity and renewal by permit": "Hiệu lực và gia hạn theo giấy phép",
+  "Each bar runs from the issue date to the expiry date; the diamond marks the renew-by date. Soonest expiry first.": "Mỗi thanh chạy từ ngày cấp đến ngày hết hạn; hình thoi là hạn gia hạn. Giấy phép hết hạn sớm nhất xếp trước."
  },
  "data": {
   "Manpower": "Nhân sự",

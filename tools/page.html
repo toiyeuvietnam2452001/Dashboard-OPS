@@ -1990,6 +1990,91 @@
 .ops-ed-flt .ic.todo { border: 2px solid color-mix(in srgb, var(--acc) 45%, transparent); }
 .ops-ed-gt .emp { grid-column: 1 / -1; margin: 14px 0; padding: 14px; text-align: center; border-radius: 12px; border: 1px dashed var(--color-border-line); color: var(--color-fg-muted); }
 
+/* Tender schedule, validity timeline and CBTA module register (18/12/2026): same language as the EDMS/AIMS sections */
+.ops-bcard > .ops-banner + .ops-sx, .ops-bcard > .ops-banner + .ops-note + .ops-sx { margin-top: 6px; }
+.ops-ani:not(.go) .a-row { opacity: 0; translate: 0 8px; }
+.ops-ani:not(.go) .a-bar { scale: 0 1; }
+.ops-ani:not(.go) .a-pop { scale: 0; }
+.ops-ani .a-bar { transform-origin: left center; }
+.ops-ani.go .a-row { transition: opacity .5s ease, translate .55s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(min(var(--i, 0), 24) * 40ms); }
+.ops-ani.go .a-bar { transition: scale .9s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(min(var(--i, 0), 24) * 40ms + 180ms); }
+.ops-ani.go .a-pop { transition: scale .45s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(min(var(--i, 0), 24) * 40ms + 550ms); }
+:is(.ops-tl-axis, .ops-pm-vt .ax) .rdp { position: absolute; top: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; padding: 0 7px; line-height: 17px; border-radius: 999px; font-size: 10.5px; font-weight: 750; letter-spacing: 0; text-transform: none; color: #fff; background: var(--rag-r, var(--color-bad)); white-space: nowrap; z-index: 3; animation: rdpGlow 1.6s ease-in-out infinite; }
+:is(.ops-tl-axis, .ops-pm-vt .ax) .rdp::after { content: ""; position: absolute; left: 50%; bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--rag-r, var(--color-bad)); }
+:is(.ops-tl-axis, .ops-pm-vt .ax) .rdp i { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.9); animation: rdpBlink 1.1s steps(1, end) infinite; }
+:is(.ops-tl-axis, .ops-pm-vt .ax) .rdp:not(.live) i { display: none; }
+@media (prefers-reduced-motion: reduce) { :is(.ops-tl-axis, .ops-pm-vt .ax) .rdp, :is(.ops-tl-axis, .ops-pm-vt .ax) .rdp i { animation: none; } }
+/* tender */
+#tender > .ops-ed-tools { margin: 0 0 12px; }
+.ops-tender { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); overflow: hidden; }
+.ops-tender + .ops-tender { margin-top: 14px; }
+.ops-tender .ops-tender-h { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto minmax(8rem, 11rem); align-items: center; gap: 14px; margin: 0; padding: 12px 16px; cursor: pointer; user-select: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 14%, transparent), color-mix(in srgb, var(--acc) 3%, transparent)); border-bottom: 1px solid color-mix(in srgb, var(--acc) 22%, transparent); transition: box-shadow .2s; }
+.ops-tender.shut .ops-tender-h { border-bottom: 0; }
+.ops-tender .ops-tender-h:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent); }
+.ops-tender .ops-tender-h:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.ops-tender-h .cv, .ops-md-g .cv { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: color-mix(in srgb, var(--color-panel) 85%, transparent); box-shadow: inset 0 0 0 1px var(--acc-line); }
+.ops-tender-h .cv::before, .ops-md-g .cv::before { content: ""; width: 6px; height: 6px; border-right: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: translateY(-1px) rotate(45deg); transition: transform .25s; }
+.ops-tender.shut .ops-tender-h .cv::before, .ops-md-g:not([open]) .cv::before { transform: rotate(-45deg); }
+.ops-tender-h .nm { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ops-tender-h .tt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.ops-page.ops-page .ops-tender-h h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.ops-tender-h small { font-size: 12px; color: var(--color-fg-muted); }
+.ops-tender-h .dots { display: flex; flex-wrap: wrap; gap: 8px; max-width: 15rem; padding: 0 4px; }
+.ops-tender-h .pg, .ops-md-g .pc { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.ops-tender-h .pg .tr { position: relative; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--color-ok) 15%, transparent); overflow: hidden; }
+.ops-tender-h .pg .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--color-ok); }
+.ops-tender-h .pg b { font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.ops-tender .ops-tender-b { border: 0; border-radius: 0; box-shadow: none; }
+.ops-tender .ops-tender-b[hidden] { display: none; }
+.ops-tl .lag { position: absolute; top: 8px; height: 0; border-top: 2px dashed var(--color-warn); opacity: .75; }
+.ops-tender .ops-tl-axis { height: 36px; }
+.ops-tender .ops-tl-axis > span.mo { top: auto; bottom: 0; }
+.ops-tender .ops-tl-axis .m, .ops-tender .ops-tl-axis .today { top: 20px; }
+.ops-tender tbody tr[hidden] { display: none; }
+/* validity */
+.ops-pm-vt .ax { height: 38px; }
+.ops-pm-vt .vr[hidden], .ops-pm-vt .row-sep[hidden] { display: none; }
+#pm-validity > .ops-ed-tools { margin: 0 0 8px; }
+.ops-ed-flt .vdot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+/* CBTA modules */
+#mod-flt-box .ops-ed-flt { margin: 0 0 12px; }
+.ops-ed-flt .sq, .ops-md-g .dots .sq { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.sq.done { background: var(--color-ok); } .sq.rev { background: var(--color-warn); } .sq.dev { background: var(--color-bad); }
+.sq.none { background: color-mix(in srgb, var(--acc) 14%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 45%, transparent); }
+.ops-md { display: grid; gap: 12px; }
+.ops-md-g { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 60%, transparent); overflow: hidden; }
+.ops-md-g > summary { list-style: none; display: grid; grid-template-columns: 22px minmax(10rem, 1fr) minmax(0, 1.3fr) minmax(7rem, 10rem) 7.5rem; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 14%, transparent), color-mix(in srgb, var(--acc) 3%, transparent)); transition: box-shadow .2s; }
+.ops-md-g > summary::-webkit-details-marker { display: none; }
+.ops-md-g[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--acc) 22%, transparent); }
+.ops-md-g > summary:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent); }
+.ops-md-g > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.ops-md-g .nm { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ops-md-g .nm b { font-size: 15px; font-weight: 700; }
+.ops-md-g .nm small, .ops-md-g .pc small { font-size: 12px; color: var(--color-fg-muted); }
+.ops-md-g .dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.ops-md-g .stk { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; background: color-mix(in srgb, var(--acc) 8%, transparent); }
+.ops-md-g .stk i.done { background: var(--color-ok); } .ops-md-g .stk i.rev { background: var(--color-warn); } .ops-md-g .stk i.dev { background: var(--color-bad); }
+.ops-md-g .stk i.none { background: color-mix(in srgb, var(--acc) 25%, transparent); }
+.ops-md-g .pc { grid-template-columns: auto; gap: 0; text-align: right; }
+.ops-md-g .pc b { font-size: 18px; font-weight: 750; color: var(--color-ok); font-variant-numeric: tabular-nums; }
+.ops-md-r { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 9rem 8.5rem 6.5rem; align-items: center; gap: 12px; padding: 9px 16px; border-top: 1px solid color-mix(in srgb, var(--color-border-line) 60%, transparent); transition: background .2s; }
+.ops-md-r:first-child { border-top: 0; }
+.ops-md-r:hover { background: color-mix(in srgb, var(--acc) 5%, transparent); }
+.ops-md-r .no { justify-self: start; min-width: 26px; padding: 2px 6px; border-radius: 7px; text-align: center; font-size: 12px; font-weight: 750; color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); font-variant-numeric: tabular-nums; }
+.ops-md-r .tt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ops-md-r .tt b { font-weight: 600; }
+.ops-md-r .doc, .ops-md-r .ar, .ops-md-r .au { font-size: 11.5px; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.ops-md-r .ops-pill { justify-self: start; }
+.ops-md-r.done { box-shadow: inset 3px 0 0 var(--color-ok); } .ops-md-r.rev { box-shadow: inset 3px 0 0 var(--color-warn); } .ops-md-r.dev { box-shadow: inset 3px 0 0 var(--color-bad); }
+@media (max-width: 900px) {
+  .ops-md-g > summary { grid-template-columns: 22px minmax(0, 1fr) auto; } .ops-md-g .dots, .ops-md-g .stk { grid-column: 2 / -1; }
+  .ops-md-r { grid-template-columns: 2.2rem minmax(0, 1fr) auto; } .ops-md-r .ar, .ops-md-r .au { display: none; }
+  .ops-tender .ops-tender-h { grid-template-columns: 22px minmax(0, 1fr); } .ops-tender-h .dots, .ops-tender-h .pg { grid-column: 2; }
+}
+@media print { .ops-tender .ops-tender-b[hidden] { display: block !important; } }
+
 /* Context bar under the tab bar: which card (and sub-section) the reader is in */
 .ops-ctx { position: fixed; z-index: 4; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 16px; border-radius: 0 0 14px 14px; cursor: pointer; color: #fff;
   background: linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 72%, var(--color-panel))); box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--acc) 80%, transparent);
@@ -2200,19 +2285,15 @@
     </div>
     <div class="ops-card ops-bcard" id="card-cbta-modules">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CBTA module register</span><span class="ops-banner-n" id="mod-count">—</span></h2>
-      <p class="ops-note">Every defined module with its document number, status and author.</p>
+      <div class="ops-sx" data-ic="phase"><h3>Modules by team</h3><p>Every defined module with its document number, status and author. Select a team to collapse or expand it.</p></div>
       <div class="ops-tools">
         <input type="search" id="mod-q" placeholder="Search module, document no., author…" aria-label="Search modules">
         <select id="mod-team" aria-label="Team"><option value="">All teams</option></select>
-        <select id="mod-status" aria-label="Module status"><option value="">All statuses</option><option value="Completed">Completed</option><option value="Review & Approval">Review &amp; Approval</option><option value="Developing">Developing</option><option value="-">Not started</option></select>
+        <button type="button" class="ops-pm-x" id="mod-expand">Expand all</button>
       </div>
+      <div id="mod-flt-box"></div>
       <div class="ops-check" id="mod-check" hidden></div>
-      <div class="ops-tablebox">
-        <table id="table-cbta-modules" data-source="cbta_modules" data-row-key="platform,team,no">
-          <thead><tr><th data-field="team">Team</th><th class="num" data-field="no">No.</th><th class="hide-sm" data-field="area">Area</th><th data-field="module">Module</th><th class="hide-sm" data-field="doc_no">Document no.</th><th data-field="status">Status</th><th class="hide-sm" data-field="developer">Author</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      <div class="ops-md" id="mod-list" data-source="cbta_modules"></div>
     </div>
     <h2 class="ops-sec"><span class="t">Training and assessment progress</span></h2>
     <div class="ops-card ops-bcard" id="card-cbta-table">
@@ -2285,6 +2366,7 @@
     </div>
     <div class="ops-card ops-bcard" id="card-pm-validity">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Validity and renewal timeline</span><span class="ops-banner-n" id="pm-val-n">—</span></h2>
+      <div class="ops-sx" data-ic="week"><h3>Validity and renewal by permit</h3><p>Each bar runs from the issue date to the expiry date; the diamond marks the renew-by date. Soonest expiry first.</p></div>
       <div id="pm-validity" data-source="permits"></div>
     </div>
     <div class="ops-card ops-bcard" id="card-cc">
@@ -2380,7 +2462,7 @@
     </div>
     <div class="ops-card ops-bcard" id="card-tender">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Tender schedule</span><span class="ops-banner-n" id="tender-count">—</span></h2>
-      <p class="ops-note">Planned dates from the tender plan; actual date once a step is done. Steps whose planned date has passed without an actual date are marked.</p>
+      <div class="ops-sx" data-ic="gantt"><h3>Steps by package</h3><p>Planned dates from the tender plan; actual date once a step is done. Steps whose planned date has passed without an actual date are marked. Select a package to collapse or expand it.</p></div>
       <div class="ops-tl-legend" aria-hidden="true">
         <span><i class="mk done"></i>Done</span><span><i class="mk late"></i>Planned date passed</span><span><i class="mk next"></i>Next step</span><span><i class="mk todo"></i>Upcoming</span><span><i class="ln"></i>Report date</span>
       </div>
@@ -3410,29 +3492,66 @@ function drawVendor() {
 }
 
 const MOD_STATUS = { Completed: ['ops-good', 'Completed', 'Hoàn thành'], 'Review & Approval': ['ops-warn', 'Review & Approval', 'Đang soát xét'], Developing: ['ops-bad', 'Developing', 'Đang biên soạn'] };
-['mod-q', 'mod-team', 'mod-status'].forEach((id) => document.getElementById(id).addEventListener('input', drawCbtaModules));
+// Module register (redesigned 18/12/2026 to match the EDMS/AIMS sections): status chips, one collapsible block per team
+// with a stacked status bar and one square per module, then the module rows. Status text is as entered in Notion.
+const MOD_K = [['done', 'Completed', 'var(--color-ok)'], ['rev', 'Review & Approval', 'var(--color-warn)'], ['dev', 'Developing', 'var(--color-bad)'], ['none', null, 'color-mix(in srgb, var(--acc) 45%, var(--color-fg-muted))']];
+const modKey = (r) => (MOD_K.find((k) => k[1] === (r.status || null)) || MOD_K[3])[0];
+const modLab = (k) => ({ done: L('Completed', 'Hoàn thành'), rev: L('Review & Approval', 'Đang soát xét'), dev: L('Developing', 'Đang biên soạn'), none: L('Not started', 'Chưa bắt đầu') })[k];
+const modOpen = new Set(); let modFlt = 'all';
+['mod-q', 'mod-team'].forEach((id) => document.getElementById(id).addEventListener('input', drawCbtaModules));
+document.getElementById('mod-list').addEventListener('toggle', (e) => {
+  const t = e.target.closest('details.ops-md-g'); if (!t || modFlt !== 'all' || document.getElementById('mod-q').value.trim()) return;
+  if (t.open) modOpen.add(t.dataset.team); else modOpen.delete(t.dataset.team);
+  modSyncBtn();
+}, true);
+const modSyncBtn = () => { const ds = [...document.querySelectorAll('#mod-list details.ops-md-g')]; document.getElementById('mod-expand').textContent = ds.length && ds.every((x) => x.open) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả'); };
+document.getElementById('mod-expand').addEventListener('click', () => {
+  const ds = [...document.querySelectorAll('#mod-list details.ops-md-g')], open = !ds.every((x) => x.open);
+  ds.forEach((x) => { x.open = open; if (open) modOpen.add(x.dataset.team); else modOpen.delete(x.dataset.team); }); modSyncBtn();
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('#mod-list details.ops-md-g').forEach((x) => (x.open = true)));
 function drawCbtaModules() {
-  const tb = document.querySelector('#table-cbta-modules tbody'), check = document.getElementById('mod-check');
+  const list = document.getElementById('mod-list'), check = document.getElementById('mod-check'), fb = document.getElementById('mod-flt-box');
   const d = dash.data('cbta_modules');
-  if (d.status !== 'ok') { tb.replaceChildren(); check.hidden = true; document.getElementById('mod-count').textContent = '—'; return; }
+  if (d.status !== 'ok') { list.replaceChildren(); fb.replaceChildren(); check.hidden = true; document.getElementById('mod-count').textContent = '—'; return; }
   const teamSel = document.getElementById('mod-team'), teams = [...new Set(d.data.map((r) => `${r.platform} ${r.team}`))];
   if (teamSel.options.length !== teams.length + 1) {
     const keep = teamSel.value;
     teamSel.replaceChildren(H.el('option', null, L('All teams', 'Tất cả team')), ...teams.map((t) => H.el('option', null, t)));
     teamSel.options[0].value = ''; teamSel.value = teams.includes(keep) ? keep : '';
   }
-  const q = document.getElementById('mod-q').value.trim().toLowerCase(), team = teamSel.value, st = document.getElementById('mod-status').value;
-  const rows = d.data.filter((r) => (!team || `${r.platform} ${r.team}` === team) && (!st || (st === '-' ? !r.status : r.status === st))
-    && (!q || [r.module, r.doc_no, r.developer, r.area].join(' ').toLowerCase().includes(q)));
+  const q = document.getElementById('mod-q').value.trim().toLowerCase(), team = teamSel.value;
+  const base = d.data.filter((r) => (!team || `${r.platform} ${r.team}` === team) && (!q || [r.module, r.doc_no, r.developer, r.area].join(' ').toLowerCase().includes(q)));
+  const rows = base.filter((r) => modFlt === 'all' || modKey(r) === modFlt);
   document.getElementById('mod-count').textContent = rows.length === d.data.length ? L(`${d.data.length} modules`, `${d.data.length} module`)
     : L(`${rows.length} of ${d.data.length} modules`, `${rows.length}/${d.data.length} module`);
-  tb.replaceChildren(...rows.map((r) => {
-    const tr = H.el('tr'), s = MOD_STATUS[r.status], td = H.el('td');
-    td.append(H.el('span', 'ops-pill ' + (s ? s[0] : ''), s ? L(s[1], s[2]) : L('Not started', 'Chưa bắt đầu')));
-    tr.append(H.el('td', null, `${r.platform} ${r.team}`), H.el('td', 'num', String(r.no)), H.el('td', 'hide-sm', r.area || ''), H.el('td', null, r.module),
-      H.el('td', 'hide-sm', r.doc_no || ''), td, H.el('td', 'hide-sm', r.developer || ''));
-    return tr;
-  }));
+  const cnt = (rs, k) => rs.filter((r) => modKey(r) === k).length, sq = (k) => { const i = H.el('i', 'sq ' + k); return i; };
+  fb.replaceChildren(fltChips('mod-flt', modFlt, [['all', null, L('All modules', 'Tất cả module'), base.length], ...MOD_K.map(([k, , c]) => [k, sq(k), modLab(k), cnt(base, k), c])],
+    (o) => { modFlt = o; drawCbtaModules(); }, L('Filter modules by status', 'Lọc module theo trạng thái')));
+  const auto = modFlt !== 'all' || !!q || !!team;
+  const groups = d3.groups(rows, (r) => `${r.platform} ${r.team}`);
+  list.replaceChildren(...(groups.length ? groups.map(([t, rs], gi) => {
+    const allT = d.data.filter((r) => `${r.platform} ${r.team}` === t), nDone = cnt(allT, 'done');
+    const g = H.el('details', 'ops-md-g'); g.dataset.team = t; g.open = auto || modOpen.has(t); g.style.setProperty('--i', gi);
+    const sm = H.el('summary'), cv = H.el('span', 'cv'); cv.setAttribute('aria-hidden', 'true');
+    const nm = H.el('span', 'nm'); nm.append(H.el('b', null, t), H.el('small', null, [L(`${allT.length} modules`, `${allT.length} module`), ...new Set(allT.map((r) => r.area).filter(Boolean))].join(' · ')));
+    const dots = H.el('span', 'dots'); allT.forEach((r, i) => { const e = H.el('i', 'sq a-pop ' + modKey(r)); e.style.setProperty('--i', i); e.title = `${r.no}. ${r.module} · ${modLab(modKey(r))}`; dots.append(e); });
+    const st = H.el('span', 'stk');
+    MOD_K.forEach(([k]) => { const n = cnt(allT, k); if (!n) return; const e = H.el('i', 'a-bar ' + k); e.style.flex = `${n} 1 0`; e.title = `${modLab(k)}: ${n}`; st.append(e); });
+    const pc = H.el('span', 'pc'); pc.append(H.el('b', null, d3.format('.0%')(nDone / allT.length)), H.el('small', null, L(`${nDone} of ${allT.length} completed`, `${nDone}/${allT.length} hoàn thành`)));
+    sm.append(cv, nm, dots, st, pc); g.append(sm);
+    const body = H.el('div', 'rows');
+    rs.forEach((r, i) => {
+      const k = modKey(r), row = H.el('div', 'ops-md-r a-row ' + k); row.style.setProperty('--i', i);
+      const tt = H.el('div', 'tt'); tt.append(H.el('b', null, r.module)); if (r.doc_no) tt.append(H.el('span', 'doc', r.doc_no));
+      const pill = H.el('span', 'ops-pill ' + ((MOD_STATUS[r.status] || [''])[0]), modLab(k));
+      row.append(H.el('span', 'no', String(r.no)), tt, H.el('span', 'ar', r.area || ''), pill, H.el('span', 'au', r.developer || ''));
+      body.append(row);
+    });
+    g.append(body);
+    return edAnim(g, 'mod-' + t);
+  }) : [H.el('p', 'ops-note', L('No module matches the current filter.', 'Không có module phù hợp với bộ lọc.'))]));
+  modSyncBtn();
   // The register and the team totals in the CBTA table are entered separately: show side by side where they disagree.
   const sum = dash.data('cbta').data || [], diffs = [];
   d3.groups(d.data, (r) => r.platform, (r) => r.team).forEach(([p, ts]) => ts.forEach(([t, mods]) => {
@@ -4746,6 +4865,35 @@ function drawLogKpis(groups) {
   }
   box.replaceChildren(...out);
 }
+// Tender schedule (redesigned 18/12/2026 to match the EDMS/AIMS schedules): status filter chips, one collapsible
+// block per package (header with progress and one marker per step), the step table with its own time axis, a live
+// report-date pill and an entrance animation. Dates and wording are as entered; nothing else is derived.
+const tdShut = new Set(); let tdFlt = 'all';
+// Generic chip row (same look as the EDMS/AIMS filters). items = [[key, icon element or null, label, count, colour]].
+function fltChips(id, cur, items, pick, aria) {
+  const seg = H.el('div', 'ops-ed-flt'); seg.id = id; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', aria);
+  items.forEach(([o, ic, t, c, col]) => {
+    const b = H.el('button', 'f-' + o); b.type = 'button'; b.dataset.o = o; b.disabled = !c && o !== 'all'; b.setAttribute('aria-pressed', String(o === cur));
+    if (col) b.style.setProperty('--c', col);
+    if (ic) { ic.setAttribute('aria-hidden', 'true'); b.append(ic); }
+    b.append(H.el('span', 't', t), H.el('b', null, String(c)));
+    b.addEventListener('click', () => pick(b.getAttribute('aria-pressed') === 'true' && o !== 'all' ? 'all' : o));
+    seg.append(b);
+  });
+  return seg;
+}
+function tdVis() {
+  const box = document.getElementById('tender');
+  box.querySelectorAll('.ops-tender').forEach((w) => {
+    const shut = tdShut.has(w.dataset.pkg), rows = [...w.querySelectorAll('tbody tr')];
+    rows.forEach((r) => { r.hidden = tdFlt !== 'all' && r.dataset.f !== tdFlt; });
+    w.hidden = tdFlt !== 'all' && !rows.some((r) => !r.hidden);
+    w.classList.toggle('shut', shut); w.querySelector('.ops-tender-h').setAttribute('aria-expanded', String(!shut));
+    w.querySelector('.ops-tender-b').hidden = shut;
+  });
+  box.querySelectorAll('#tender-flt button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.o === tdFlt)));
+  const sb = document.getElementById('tender-shut'); if (sb) sb.textContent = tdShut.size ? L('Expand all packages', 'Mở tất cả gói') : L('Collapse all packages', 'Thu gọn tất cả gói');
+}
 function drawTender() {
   const box = document.getElementById('tender');
   const groups = tenderSteps();
@@ -4756,43 +4904,67 @@ function drawTender() {
   count.textContent = L(`${total} steps · ${done} done`, `${total} bước · ${done} hoàn thành`);
   const today = H.REPORT_DATE, f = (d) => (d ? H.fmtDay(d) : '—');
   const STATE = { done: L('Done', 'Hoàn thành'), late: L('Planned date passed', 'Đã qua ngày KH'), next: L('Next step', 'Bước tiếp theo'), todo: L('Upcoming', 'Sắp tới') };
-  box.replaceChildren(...groups.map(({ pkg, steps, src }) => {
+  const all = groups.flatMap((g) => g.steps), n = { all: all.length };
+  all.forEach((x) => (n[x.state] = (n[x.state] || 0) + 1));
+  const mkI = (k) => H.el('i', 'mk ' + k);
+  const bar = H.el('div', 'ops-ed-tools');
+  bar.append(fltChips('tender-flt', tdFlt, [['all', null, L('All steps', 'Tất cả bước'), n.all], ['done', mkI('done'), STATE.done, n.done || 0, 'var(--color-ok)'],
+    ['late', mkI('late'), STATE.late, n.late || 0, 'var(--color-warn)'], ['next', mkI('next'), STATE.next, n.next || 0], ['todo', mkI('todo'), STATE.todo, n.todo || 0, 'color-mix(in srgb, var(--acc) 55%, var(--color-fg-muted))']],
+  (o) => { tdFlt = o; if (o !== 'all') tdShut.clear(); tdVis(); }, L('Filter steps by status', 'Lọc bước theo trạng thái')));
+  if (groups.length > 1) {
+    const sb = H.el('button', 'ops-pm-x'); sb.type = 'button'; sb.id = 'tender-shut';
+    sb.addEventListener('click', () => { if (tdShut.size) tdShut.clear(); else groups.forEach((g) => tdShut.add(g.pkg || '')); tdVis(); });
+    bar.append(sb);
+  }
+  box.replaceChildren(bar, ...groups.map(({ pkg, steps, src }) => {
     // One time axis per package, whole months, wide enough for every date and the report date.
     const dates = steps.flatMap((s) => [s.plan, s.rev, s.act]).filter(Boolean).concat([today]);
     const t0 = d3.utcMonth.floor(d3.min(dates)), t1 = d3.utcMonth.offset(d3.utcMonth.floor(d3.max(dates)), 1);
-    const x = (d) => `${((d - t0) / (t1 - t0)) * 100}%`;
+    const xp = (d) => ((d - t0) / (t1 - t0)) * 100, x = (d) => `${xp(d)}%`;
     const months = d3.utcMonth.range(t0, t1);
     const lines = () => months.slice(1).map((m) => { const e = H.el('span', 'm'); e.style.left = x(m); return e; });
     const todayLine = () => { const e = H.el('span', 'today'); e.style.left = x(today); return e; };
 
-    const wrap = H.el('div', 'ops-tender');
-    const head = H.el('div', 'ops-tender-h');
-    head.append(H.el('h3', null, pkg || L('Package', 'Gói')));
-    if (src) head.append(H.el('span', 'src', src));
-    const nDone = steps.filter((s) => s.act).length;
-    const prog = H.el('span', 'prog'), bar = H.el('span', 'bar'), fill = H.el('i');
-    fill.style.width = `${(nDone / steps.length) * 100}%`; bar.append(fill);
-    prog.append(bar, L(`${nDone} of ${steps.length} steps done`, `${nDone}/${steps.length} bước hoàn thành`));
-    head.append(prog);
+    const wrap = H.el('div', 'ops-tender'); wrap.dataset.pkg = pkg || '';
+    const nDone = steps.filter((s) => s.act).length, nLate = steps.filter((s) => s.state === 'late').length, nx = steps.find((s) => s.state === 'next');
+    const head = H.el('div', 'ops-tender-h'); head.tabIndex = 0; head.setAttribute('role', 'button');
+    head.title = L('Select to collapse or expand this package', 'Bấm để thu gọn hoặc mở gói này');
+    const nm = H.el('div', 'nm'), t = H.el('div', 'tt');
+    t.append(H.el('h3', null, pkg || L('Package', 'Gói'))); if (src) t.append(H.el('span', 'src', src));
+    const sub = [L(`${steps.length} steps`, `${steps.length} bước`)];
+    if (nx) sub.push(L(`Next: step ${nx.no} · ${f(nx.due)}`, `Tiếp theo: bước ${nx.no} · ${f(nx.due)}`));
+    if (nLate) sub.push(L(`${nLate} past the planned date`, `${nLate} bước đã qua ngày KH`));
+    nm.append(t, H.el('small', null, sub.join(' · ')));
+    const dots = H.el('span', 'dots'); steps.forEach((s, i) => { const d = H.el('i', 'mk a-pop ' + s.state); d.style.setProperty('--i', i); d.title = `${s.no}. ${s.activity || ''} · ${STATE[s.state]}`; dots.append(d); });
+    const pg = H.el('span', 'pg'), tr0 = H.el('span', 'tr'), fill = H.el('i', 'a-bar');
+    fill.style.width = `${(nDone / steps.length) * 100}%`; tr0.append(fill);
+    pg.append(tr0, H.el('b', null, `${nDone}/${steps.length}`));
+    const cv = H.el('span', 'cv'); cv.setAttribute('aria-hidden', 'true');
+    head.append(cv, nm, dots, pg);
+    const flip = () => { const k = pkg || ''; if (tdShut.has(k)) tdShut.delete(k); else tdShut.add(k); tdVis(); };
+    head.addEventListener('click', flip);
+    head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
 
-    const tableBox = H.el('div', 'ops-tablebox'); tableBox.style.maxHeight = 'none';
+    const tableBox = H.el('div', 'ops-tablebox ops-tender-b'); tableBox.style.maxHeight = 'none';
     const table = H.el('table'), thead = H.el('thead'), hr = H.el('tr');
     [[L('No.', 'STT'), 'num'], [L('Activity', 'Hoạt động'), null], [L('Working days', 'Ngày làm việc'), 'num hide-xs'],
       [L('Planned', 'Kế hoạch'), null], [L('Actual', 'Thực tế'), 'hide-xs'], [L('Status', 'Trạng thái'), null]].forEach(([h, c]) => hr.append(H.el('th', c, h)));
     const axisTh = H.el('th', 'tl'), axis = H.el('div', 'ops-tl-axis');
-    months.forEach((m) => { const e = H.el('span', null, H.fmtMonthShort(m)); e.style.left = x(new Date(+m + (d3.utcMonth.offset(m, 1) - m) / 2)); axis.append(e); });
-    axis.append(...lines(), todayLine());
+    months.forEach((m) => { const e = H.el('span', 'mo', H.fmtMonthShort(m)); e.style.left = x(new Date(+m + (d3.utcMonth.offset(m, 1) - m) / 2)); axis.append(e); });
+    axis.append(...lines(), todayLine(), edRdPill(xp(today)));
     axisTh.append(axis); hr.append(axisTh); thead.append(hr);
 
     const tb = H.el('tbody');
-    steps.forEach((s) => {
-      const tr = H.el('tr', s.state === 'next' ? 'is-next' : null);
+    steps.forEach((s, i) => {
+      const tr = H.el('tr', 'a-row' + (s.state === 'next' ? ' is-next' : '')); tr.dataset.f = s.state; tr.style.setProperty('--i', i);
       const st = H.el('span', 'st ' + s.state); st.append(H.el('i', 'mk ' + s.state), H.el('span', 'lbl', STATE[s.state])); st.title = STATE[s.state];
       if (s.state === 'next' && s.due) { const dd = Math.round((s.due - today) / DAY_MS); st.append(H.el('small', null, dd === 0 ? L('today', 'hôm nay') : L(`in ${dd} d`, `còn ${dd} ngày`))); }
       if (s.state === 'late') { const dd = Math.round((today - s.due) / DAY_MS); st.append(H.el('small', null, L(`${dd} d`, `${dd} ngày`))); }
       const tl = H.el('td', 'tl'), lane = H.el('div', 'ops-tl');
       lane.append(...lines(), todayLine());
-      const mark = (d, cls, tip) => { const e = H.el('i', 'mk ' + cls); e.style.left = x(d); e.title = tip; lane.append(e); };
+      const mark = (d, cls, tip) => { const e = H.el('i', 'mk a-pop ' + cls); e.style.left = x(d); e.title = tip; lane.append(e); return e; };
+      // late steps: a dashed lead from the planned date to the report date shows how far the step has slipped
+      if (s.state === 'late' && s.due) { const ld = H.el('span', 'lag a-bar'); ld.style.left = x(s.due); ld.style.width = `${xp(today) - xp(s.due)}%`; lane.append(ld); }
       if (s.plan && +(s.act || s.due) !== +s.plan) mark(s.plan, 'ghost', L('Planned ', 'Kế hoạch ') + f(s.plan));
       if (s.act) mark(s.act, 'done', L('Actual ', 'Thực tế ') + f(s.act));
       else if (s.due) mark(s.due, s.state, (s.rev ? L('Revised ', 'Điều chỉnh ') : L('Planned ', 'Kế hoạch ')) + f(s.due));
@@ -4804,14 +4976,27 @@ function drawTender() {
         planTd, H.el('td', 'dt hide-xs' + (s.act ? ' ops-good' : ''), f(s.act)), stTd, tl);
       tb.append(tr);
     });
-    table.append(thead, tb); tableBox.append(table); wrap.append(head, tableBox); return wrap;
+    table.append(thead, tb); tableBox.append(table); wrap.append(head, tableBox);
+    return edAnim(wrap, 'tender-' + (pkg || ''));
   }));
+  tdVis();
 }
 
 // 4. Permits. Nothing is derived beyond the dates in the register: each permit falls in one record group
 // (expiry date recorded / issue date only / "not issued yet" / no date), the timeline draws the recorded
 // issue, renewal and expiry dates, and the register shows the rows in register order as cards or as a table.
-let pmTeam = '', pmView = 'cards';
+let pmTeam = '', pmView = 'cards', pmVf = 'all';
+// Validity timeline filter: hide the rows (and their separators) that do not match; the first visible row has no separator.
+function pmVVis() {
+  const g = document.querySelector('#pm-validity .ops-pm-vt'); if (!g) return;
+  let first = true;
+  g.querySelectorAll('.vr').forEach((vr) => {
+    const hide = pmVf !== 'all' && vr.dataset.f !== pmVf, sep = vr.previousElementSibling;
+    vr.hidden = hide; if (sep && sep.classList.contains('row-sep')) sep.hidden = hide || first;
+    if (!hide) first = false;
+  });
+  document.querySelectorAll('#pm-vflt button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.o === pmVf)));
+}
 const pmOpen = new Set();
 const teamName = (t) => (t ? D(t).replace(/^\s*\d+\s*[.)]\s*/, '') : L('No team', 'Chưa có team'));
 const PM_REC = () => [
@@ -4953,36 +5138,49 @@ function drawPermits() {
     const ds = vt.flatMap((r) => [r.issue_date, r.expiry_date, r.renewal_date].filter(Boolean).map(H.day)).concat([R]);
     const t0 = d3.utcMonth.offset(d3.utcYear.floor(d3.min(ds)), 0), t1 = d3.utcYear.offset(d3.utcYear.floor(d3.max(ds)), 1);
     const x = (dd) => Math.max(0, Math.min(100, ((dd - t0) / (t1 - t0)) * 100));
+    // Status chips (18/12/2026, same style as the EDMS/AIMS filters): by the recorded renew-by and expiry dates only.
+    const vk = (r) => { const ex = H.day(r.expiry_date), rn = r.renewal_date ? H.day(r.renewal_date) : null;
+      return ex < R ? 'exp' : rn && rn <= R ? 'ren' : ((rn || ex) - R) / DAY <= 180 ? 'soon' : 'ok'; };
+    const VK = [['exp', L('Expired', 'Đã hết hạn'), 'var(--color-bad)'], ['ren', L('Renew-by date passed', 'Đã qua hạn gia hạn'), 'var(--color-warn)'],
+      ['soon', L('Renewal or expiry within 6 months', 'Gia hạn/hết hạn trong 6 tháng'), 'color-mix(in srgb, var(--color-warn) 60%, var(--acc))'], ['ok', L('Valid beyond 6 months', 'Còn hiệu lực trên 6 tháng'), 'var(--color-ok)']];
+    const vn = (k) => vt.filter((r) => vk(r) === k).length;
+    if (!VK.some(([k]) => k === pmVf) || (pmVf !== 'all' && !vn(pmVf))) pmVf = 'all';
+    const dot = (c) => { const i = H.el('i', 'vdot'); i.style.background = c; return i; };
+    const vtools = H.el('div', 'ops-ed-tools');
+    vtools.append(fltChips('pm-vflt', pmVf, [['all', null, L('All permits', 'Tất cả giấy phép'), vt.length], ...VK.map(([k, t, c]) => [k, dot(c), t, vn(k), c])],
+      (o) => { pmVf = o; pmVVis(); }, L('Filter permits by renewal status', 'Lọc giấy phép theo tình trạng gia hạn')));
+    vOut.push(vtools);
     const vlg = H.el('div', 'ops-pm-vlg');
     [['el', L('Validity elapsed', 'Thời gian hiệu lực đã qua')], ['rm', L('Validity remaining', 'Thời gian hiệu lực còn lại')], ['rw', L('From renew-by date to expiry', 'Từ hạn gia hạn đến ngày hết hạn')],
       ['dm', L('Renew-by date', 'Hạn gia hạn')], ['nw', L('As of ', 'Tính đến ') + H.fmtDay(R)]].forEach(([c, t]) => { const sp = H.el('span'); sp.append(H.el('i', c), t); vlg.append(sp); });
     const g = H.el('div', 'ops-pm-vt');
     const ax = H.el('div', 'ax'); d3.utcYear.range(t0, t1).forEach((y) => { const e = H.el('span', 'y', d3.utcFormat('%Y')(y)); e.style.left = x(d3.utcMonth.offset(y, 6)) + '%'; ax.append(e); });
+    ax.append(edRdPill(x(R)));
     g.append(H.el('div'), ax, H.el('div'));
     const years = d3.utcYear.range(d3.utcYear.offset(t0, 1), t1);
     vt.forEach((r, i) => {
       const iss = r.issue_date ? H.day(r.issue_date) : null, ex = H.day(r.expiry_date), rn = r.renewal_date ? H.day(r.renewal_date) : null;
-      const lb = H.el('div', 'lb'), t = H.el('span', 't', r.permit.replace(/\s+/g, ' ').trim()); t.title = r.permit;
+      const lb = H.el('div', 'lb a-row'), t = H.el('span', 't', r.permit.replace(/\s+/g, ' ').trim()); t.title = r.permit;
       lb.append(t, H.el('span', 'f', [r.facility, teamName(r.team)].filter(Boolean).join(' · ')));
       const ln = H.el('div', 'ln' + (ex < R ? ' exp' : ''));
       years.forEach((y) => { const e = H.el('span', 'yl'); e.style.left = x(y) + '%'; ln.append(e); });
       const s = iss || R;
-      const v = H.el('span', 'val'); v.style.left = x(s) + '%'; v.style.width = Math.max(0.8, x(ex) - x(s)) + '%';
+      const v = H.el('span', 'val a-bar'); v.style.left = x(s) + '%'; v.style.width = Math.max(0.8, x(ex) - x(s)) + '%';
       if (iss) { const f = H.el('i'); f.style.width = Math.max(0, Math.min(1, (R - iss) / (ex - iss))) * 100 + '%'; v.append(f); }
       v.title = `${r.permit.trim()}\n${L('Issued', 'Ngày cấp')}: ${iss ? H.fmtDay(iss) : r.issue_text || '—'}\n${L('Expires', 'Hết hạn')}: ${H.fmtDay(ex)}` + (rn ? `\n${L('Renew by', 'Hạn gia hạn')}: ${H.fmtDay(rn)}` : r.renewal_text ? `\n${L('Renewal', 'Gia hạn')}: ${r.renewal_text}` : '');
       ln.append(v);
-      if (rn && rn < ex) { const w = H.el('span', 'ren'); w.style.left = x(rn) + '%'; w.style.width = Math.max(0.5, x(ex) - x(rn)) + '%'; ln.append(w); }
-      if (rn) { const dm = H.el('span', 'dia'); dm.style.left = x(rn) + '%'; dm.title = L('Renew by ', 'Hạn gia hạn ') + H.fmtDay(rn); ln.append(dm); }
-      const en = H.el('span', 'end'); en.style.left = x(ex) + '%'; ln.append(en);
+      if (rn && rn < ex) { const w = H.el('span', 'ren a-bar'); w.style.left = x(rn) + '%'; w.style.width = Math.max(0.5, x(ex) - x(rn)) + '%'; ln.append(w); }
+      if (rn) { const dm = H.el('span', 'dia a-pop'); dm.style.left = x(rn) + '%'; dm.title = L('Renew by ', 'Hạn gia hạn ') + H.fmtDay(rn); ln.append(dm); }
+      const en = H.el('span', 'end a-pop'); en.style.left = x(ex) + '%'; ln.append(en);
       const nw = H.el('span', 'now'); nw.style.left = x(R) + '%'; ln.append(nw);
-      const daysTo = (ex - R) / DAY, cd = H.el('div', 'cd' + (ex < R ? ' bad' : daysTo <= 180 ? ' warn' : ''));
+      const daysTo = (ex - R) / DAY, cd = H.el('div', 'cd a-row' + (ex < R ? ' bad' : daysTo <= 180 ? ' warn' : ''));
       cd.append(H.el('b', null, H.fmtDay(ex)), H.el('span', null, pmIn(ex, R)));
       if (rn) cd.append(H.el('span', null, L('renew by ', 'gia hạn trước ') + H.fmtDay(rn)));
       else if (r.renewal_text) cd.append(H.el('span', null, r.renewal_text));
-      if (i) g.append(H.el('div', 'row-sep'));
-      const vr = H.el('div', 'vr'); vr.append(lb, ln, cd); g.append(vr);
+      g.append(H.el('div', 'row-sep'));
+      const vr = H.el('div', 'vr'); vr.dataset.f = vk(r); vr.style.setProperty('--i', i); vr.append(lb, ln, cd); g.append(vr);
     });
-    vOut.push(vlg, g);
+    vOut.push(vlg, edAnim(g, 'pm-validity'));
   }
   // Permits that cannot sit on the timeline, listed by name.
   const off = H.el('div', 'ops-pm-off');
@@ -4996,6 +5194,7 @@ function drawPermits() {
   if (nNone) { const gr = H.el('div', 'g'), h = H.el('b'); h.append(H.el('i', 'ops-pm-sw none'), L(`No dates recorded yet · ${nNone}`, `Chưa ghi ngày · ${nNone}`)); gr.append(h, H.el('span', 'ops-note', L('See the register below.', 'Xem danh mục bên dưới.'))); off.append(gr); }
   vOut.push(off);
   boxes[3].replaceChildren(...vOut);
+  pmVVis();
 
   // Register: team buttons, search, cards or table.
   const btn = (team, label, n) => {
