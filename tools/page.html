@@ -1972,6 +1972,7 @@
 
 /* EDMS schedule status filter chips */
 .ops-ed-flt { display: flex; flex-wrap: wrap; gap: 6px; }
+.ops-ai-gn > .ops-ed-flt { margin-bottom: 8px; }
 .ops-ed-flt button { --c: var(--acc); display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 75%, transparent); color: var(--color-fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, transform .15s, box-shadow .15s; }
 .ops-ed-flt button.f-all { padding-left: 12px; }
 .ops-ed-flt button.f-done { --c: var(--color-ok); } .ops-ed-flt button.f-latep, .ops-ed-flt button.f-late0 { --c: var(--color-warn); } .ops-ed-flt button.f-todo { --c: color-mix(in srgb, var(--acc) 55%, var(--color-fg-muted)); }
@@ -4134,6 +4135,22 @@ const ROMAN = (no) => no || '';
 // Sub-tasks follow the filter key of their parent task, so the counts match the summary tiles.
 const edShut = new Set(); let edFlt = 'all';
 const edFKey = (r, k) => (k === 'late' ? ((r.completed_pct || 0) > 0 ? 'latep' : 'late0') : k);
+// Status filter chips shared by the EDMS and AIMS schedules: icon (same as the rows), label, count. n = {all, done, …}.
+function edFltChips(id, cur, n, pick, extra) {
+  const seg = H.el('div', 'ops-ed-flt'); seg.id = id; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', L('Filter tasks by status', 'Lọc công việc theo trạng thái'));
+  [['all', 'all', L('All tasks', 'Tất cả')], ['done', 'done', L('Completed', 'Hoàn thành')], ['prog', 'prog', L('In progress', 'Đang thực hiện')],
+    ['latep', 'late p', L('Overdue · partly done', 'Quá hạn · đã làm một phần')], ['late0', 'late', L('Overdue · not started', 'Quá hạn · chưa làm')], ['todo', 'todo', L('Not started', 'Chưa bắt đầu')], ...(extra || [])]
+    .forEach(([o, ic, t]) => {
+      const c = n[o] || 0, b = H.el('button', 'f-' + o); b.type = 'button'; b.dataset.o = o; b.disabled = !c && o !== 'all'; b.setAttribute('aria-pressed', String(o === cur));
+      if (o !== 'all') { const i = H.el('span', 'ic ' + ic); i.setAttribute('aria-hidden', 'true'); if (o === 'done') i.innerHTML = ED_ICON.done; if (o === 'latep' || o === 'prog') i.style.setProperty('--f', '50%'); b.append(i); }
+      b.append(H.el('span', 't', t), H.el('b', null, String(c)));
+      b.title = o === 'latep' ? L('Scheduled end has passed; the task is recorded as partly done (fill = % done)', 'Đã qua hạn kết thúc theo kế hoạch; ghi nhận đã làm một phần (phần tô = % đã làm)')
+        : o === 'late0' ? L('Scheduled end has passed; the task is recorded as 0% done', 'Đã qua hạn kết thúc theo kế hoạch; ghi nhận 0%') : '';
+      b.addEventListener('click', () => pick(b.getAttribute('aria-pressed') === 'true' && o !== 'all' ? 'all' : o));
+      seg.append(b);
+    });
+  return seg;
+}
 function edVis() {
   const gt = document.querySelector('#edms-sched .ops-ed-gt'); if (!gt) return;
   gt.querySelectorAll('[data-g]').forEach((e) => { e.hidden = edShut.has(e.dataset.g) || (edFlt !== 'all' && e.dataset.f !== edFlt); });
@@ -4319,19 +4336,9 @@ function edGantt(sched, phases) {
   { const sp = H.el('span'), i = H.el('i', 'rd'); sp.append(i, L('Report date', 'Ngày báo cáo')); lg.append(sp); }
   out.append(lg);
   // Status filter: one chip per status with its icon and count (the chips also explain the row icons).
-  const tools = H.el('div', 'ops-ed-tools'), seg = H.el('div', 'ops-ed-flt'); seg.id = 'edms-flt'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', L('Filter tasks by status', 'Lọc công việc theo trạng thái'));
-  const fc = (f) => main.filter((r) => edFKey(r, st(r)) === f).length;
-  [['all', 'all', L('All tasks', 'Tất cả'), main.length], ['done', 'done', L('Completed', 'Hoàn thành'), fc('done')], ['prog', 'prog', L('In progress', 'Đang thực hiện'), fc('prog')],
-    ['latep', 'late p', L('Overdue · partly done', 'Quá hạn · đã làm một phần'), fc('latep')], ['late0', 'late', L('Overdue · not started', 'Quá hạn · chưa làm'), fc('late0')], ['todo', 'todo', L('Not started', 'Chưa bắt đầu'), fc('todo')]]
-    .forEach(([o, ic, t, n]) => {
-      const b = H.el('button', 'f-' + o); b.type = 'button'; b.dataset.o = o; b.disabled = !n && o !== 'all';
-      if (o !== 'all') { const i = H.el('span', 'ic ' + ic); i.setAttribute('aria-hidden', 'true'); if (o === 'done') i.innerHTML = ED_ICON.done; if (o === 'latep' || o === 'prog') i.style.setProperty('--f', '50%'); b.append(i); }
-      b.append(H.el('span', 't', t), H.el('b', null, String(n)));
-      b.title = o === 'latep' ? L('Scheduled end has passed; the report shows the task partly done (fill = % done)', 'Đã qua hạn kết thúc theo kế hoạch; báo cáo ghi đã làm một phần (phần tô = % đã làm)')
-        : o === 'late0' ? L('Scheduled end has passed; the report shows 0% done', 'Đã qua hạn kết thúc theo kế hoạch; báo cáo ghi 0%') : '';
-      b.addEventListener('click', () => { edFlt = edFlt === o && o !== 'all' ? 'all' : o; if (edFlt !== 'all') edShut.clear(); edVis(); });
-      seg.append(b);
-    });
+  const tools = H.el('div', 'ops-ed-tools'), fc = (f) => main.filter((r) => edFKey(r, st(r)) === f).length;
+  const seg = edFltChips('edms-flt', edFlt, { all: main.length, done: fc('done'), prog: fc('prog'), latep: fc('latep'), late0: fc('late0'), todo: fc('todo') },
+    (o) => { edFlt = o; if (edFlt !== 'all') edShut.clear(); edVis(); });
   const sh = H.el('button', 'ops-pm-x'); sh.type = 'button'; sh.id = 'edms-shut';
   sh.addEventListener('click', () => { if (edShut.size) edShut.clear(); else sched.filter((r) => r.level === 'Phase').forEach((r) => edShut.add(String(r.no))); edVis(); });
   tools.append(seg, sh); out.append(tools);
@@ -4493,7 +4500,7 @@ function edLookahead(rep, acts) {
 
 // AIMS: the project schedule file (MS Project export: Task_Table and Assignment_Table), one row per task, shown
 // as written. Only arithmetic is added: whether a task's finish date has passed on the report date.
-let aimsOpt = 'all', aimsZoom = 'near';
+let aimsOpt = 'all', aimsZoom = 'near', aimsFlt = 'all';
 const aimsShut = new Set();
 function aimsRows() {
   const d = dash.data('aims_schedule');
@@ -4561,7 +4568,15 @@ function drawAims() {
     const b = H.el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(aimsZoom === o)); b.addEventListener('click', () => { aimsZoom = o; drawAims(); }); zs.append(b); });
   const sh = H.el('button', 'ops-pm-x', aimsShut.size ? L('Expand all phases', 'Mở tất cả giai đoạn') : L('Collapse all phases', 'Thu gọn tất cả giai đoạn')); sh.type = 'button';
   sh.addEventListener('click', () => { if (aimsShut.size) aimsShut.clear(); else rows.filter((r) => r.outline === 1).forEach((r) => aimsShut.add(String(r.task_id))); drawAims(); });
-  tools.append(zs, sh); out.append(tools);
+  // Status filter on the tasks shown (after the optional-task choice); AIMS records % work complete per task.
+  const fk = (r) => { const k = st(r); return k === 'late' ? ((r.work_complete_pct || 0) > 0 ? 'latep' : 'late0') : k; };
+  const sl = leaves.filter((r) => shown.includes(r)), cnt = { all: sl.length };
+  sl.forEach((r) => { const f = fk(r); cnt[f] = (cnt[f] || 0) + 1; });
+  const fs = edFltChips('aims-flt', aimsFlt, cnt, (o) => { aimsFlt = o; if (o !== 'all') aimsShut.clear(); drawAims(); },
+    cnt.none ? [['none', 'todo', L('No dates in the file', 'File chưa có ngày')]] : null);
+  const match = (r) => aimsFlt === 'all' || fk(r) === aimsFlt;
+  const under = (r) => { const i0 = rows.indexOf(r), out2 = []; for (let i = i0 + 1; i < rows.length && rows[i].outline > r.outline; i++) if (!rows[i]._sum && shown.includes(rows[i])) out2.push(rows[i]); return out2; };
+  tools.append(zs, sh); out.append(fs, tools);
   const gt = H.el('div', 'ops-ed-gt'), ax = H.el('div', 'ax');
   lab.forEach((m) => { const e = H.el('span', 'mo', H.fmtMonthShort(m)); e.style.left = x(new Date(+m + (d3.utcMonth.offset(m, 1) - m) / 2)) + '%'; ax.append(e); });
   if (R >= t0 && R <= t1) ax.append(edRdPill(x(R)));
@@ -4588,6 +4603,7 @@ function drawAims() {
     if (r.outline === 1) {
       gk = String(r.task_id);
       const kids = leaves.filter((x2) => x2._ph === gk && shown.includes(x2));
+      if (aimsFlt !== 'all' && !kids.some(match)) { gk = '#skip'; return; }
       const nl = kids.filter((x2) => st(x2) === 'late').length, shut = aimsShut.has(gk);
       const h = H.el('div', 'ph' + (shut ? ' shut' : '')); h.tabIndex = 0; h.setAttribute('role', 'button'); h.setAttribute('aria-expanded', String(!shut)); h.style.setProperty('--i', Math.min(ri++, 40));
       const key = gk, tog = () => { if (aimsShut.has(key)) aimsShut.delete(key); else aimsShut.add(key); drawAims(); };
@@ -4598,7 +4614,8 @@ function drawAims() {
       const ln = lane(); if (s && f) place(ln, H.el('span', 'pbar sum'), s, f, span(r));
       h.append(pl, ln); gt.append(h); return;
     }
-    if (aimsShut.has(gk)) return;
+    if (gk === '#skip' || aimsShut.has(gk)) return;
+    if (r._sum ? aimsFlt !== 'all' && !under(r).some(match) : !match(r)) return;
     const sub = r._sum, tk = H.el('div', 'tk ' + (sub ? 'grp' : k) + (r.outline >= 3 ? ' in' : '')); tk.style.setProperty('--i', Math.min(ri++, 40));
     const ic = H.el('span', 'ic ' + (sub ? 'grp' : k === 'none' ? 'todo' : k)); ic.setAttribute('aria-hidden', 'true'); if (k === 'done') ic.innerHTML = ED_ICON.done;
     const bd = H.el('div', 'bd'), a = H.el('div', 'a', r.task); a.title = r.task;
@@ -4615,6 +4632,7 @@ function drawAims() {
     if (s && f) { const b = H.el('span', sub ? 'pbar sum' : 'bar ' + (k === 'none' ? 'todo' : k)); b.title = `${r.task_id} ${r.task}\n${span(r)}`; place(ln, b, s, f, span(r)); }
     gt.append(tk, ln);
   });
+  if (!gt.querySelector('.tk')) gt.append(H.el('p', 'emp', L('No tasks with this status in the file.', 'File không có công việc nào ở trạng thái này.')));
   out.append(gt);
   document.getElementById('aims-sched').replaceChildren(edAnim(out, 'aims-' + aimsZoom));
 }
