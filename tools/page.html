@@ -2488,7 +2488,7 @@
         <div class="ops-tools">
           <input type="search" id="pc-on-q" placeholder="Search item, procedure, responsible…" aria-label="Search Onshore procedures">
           <select id="pc-on-team" aria-label="OPS team"><option value="">All OPS teams</option></select>
-          <select id="pc-on-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not complete</option><option value="late">Past estimated finish</option><option value="prog">In progress</option><option value="none">Not started</option><option value="done">Complete (100%)</option></select>
+          <select id="pc-on-open" aria-label="Status"><option value="">All statuses</option><option value="open">Not issued</option><option value="late">Past estimated finish</option><option value="prog">In progress</option><option value="none">Not started</option><option value="done">Issued</option></select>
           <button type="button" class="ops-pm-x" id="pc-on-expand">Expand all</button>
         </div>
         <div class="ops-pc-groups" id="pc-on-list"></div>
@@ -3950,7 +3950,7 @@ function pcAll(off) {
   const nums = H.el('div', 'nums');
   const sel = PC_SEL.map((id) => document.getElementById(id).value), cur = sel.every((v) => v === sel[0]) ? sel[0] : null;
   const busy = PC_SEL.some((id, i) => sel[i]) || PC_Q.some((id) => document.getElementById(id).value.trim()) || pcTeam;
-  [[s.n, L('procedures', 'quy trình'), null, ''], [s.done, L('complete', 'hoàn thành'), 100, 'done'], [s.prog, L('in progress', 'đang thực hiện'), 50, 'prog'], [s.none, L('not started', 'chưa bắt đầu'), 0, 'none']].forEach(([v, t, p, st]) => {
+  [[s.n, L('procedures', 'quy trình'), null, ''], [s.done, L('issued', 'đã ban hành'), 100, 'done'], [s.prog, L('in progress', 'đang thực hiện'), 50, 'prog'], [s.none, L('not started', 'chưa bắt đầu'), 0, 'none']].forEach(([v, t, p, st]) => {
     const e = H.el('button', 'it'); e.type = 'button'; if (p != null) e.style.setProperty('--c', pcCol(p));
     const on = st && cur === st; e.setAttribute('aria-pressed', String(!!on)); if (on) e.classList.add('on');
     e.title = st ? L(`Show the ${t} procedures in the Offshore and Onshore lists`, `Xem các quy trình ${t} trong danh mục Offshore và Onshore`) : L('Show all procedures', 'Xem tất cả quy trình');
@@ -3972,7 +3972,7 @@ function pcTeamsDraw(off) {
     b.style.setProperty('--c', pcCol(s.avg >= 1 ? 100 : s.avg > 0 ? 50 : 0));
     const nm = H.el('span', 'nm'); nm.append(H.el('b', null, name), H.el('small', null, sub));
     const tr = H.el('span', 'tr'), i = H.el('i'); i.style.setProperty('--p', (s.avg || 0) * 100 + '%'); tr.append(i);
-    const dn = H.el('span', 'dn'); dn.append(H.el('b', null, `${s.done}/${s.n}`), document.createTextNode(L(' at 100%', ' đạt 100%')));
+    const dn = H.el('span', 'dn'); dn.append(H.el('b', null, `${s.done}/${s.n}`), document.createTextNode(L(' issued', ' đã ban hành')));
     b.append(nm, tr, H.el('span', 'pv', s.n ? H.pct0(s.avg) : '—'), dn); b.addEventListener('click', click);
     return b;
   };
@@ -3996,7 +3996,7 @@ function pcHero(off) {
   const on = PC_ON.map((r) => ({ issued: r.pct >= 100 ? 'Yes' : 'No', completion_pct: r.pct }));
   const NS = 'http://www.w3.org/2000/svg';
   [['off', off, 'Offshore', L('HSE · General operation · Lab sampling and testing', 'HSE · Vận hành chung · Lấy mẫu và thử nghiệm'), L('issued', 'đã ban hành')],
-   ['on', on, 'Onshore', L(`${PC_TEAMS.length} OPS teams · from the ORR Checklist`, `${PC_TEAMS.length} team OPS · theo ORR Checklist`), L('at 100%', 'đạt 100%')]].forEach(([k, rows, name, sub, doneTxt]) => {
+   ['on', on, 'Onshore', L(`${PC_TEAMS.length} OPS teams · from the ORR Checklist`, `${PC_TEAMS.length} team OPS · theo ORR Checklist`), L('issued', 'đã ban hành')]].forEach(([k, rows, name, sub, doneTxt]) => {
     const b = document.getElementById('pc-sw-' + k), s = pcStats(rows), sel = b.getAttribute('aria-selected') === 'true';
     const rg = H.el('span', 'rg'), svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 100 100');
     const C = 2 * Math.PI * 42;
@@ -4005,7 +4005,7 @@ function pcHero(off) {
     rg.append(svg, H.el('span', null, s.n ? H.pct0(s.avg) : '—'));
     const hd = H.el('span', 'hd'); hd.append(H.el('b', null, name), H.el('span', 'sel', sel ? L('Showing', 'Đang xem') : L('Show list', 'Xem danh mục')));
     const nums = H.el('span', 'nums');
-    [[s.n, L('procedures', 'quy trình')], [s.done, doneTxt], [s.n - s.done, L('open', 'chưa xong')]].forEach(([v, t]) => { const e = H.el('span'); e.append(H.el('b', null, String(v)), document.createTextNode(t)); nums.append(e); });
+    [[s.n, L('procedures', 'quy trình')], [s.done, doneTxt], [s.n - s.done, L('not issued', 'chưa ban hành')]].forEach(([v, t]) => { const e = H.el('span'); e.append(H.el('b', null, String(v)), document.createTextNode(t)); nums.append(e); });
     const bar = H.el('span', 'ops-pc-bar'); pcBar(bar, s);
     b.replaceChildren(rg, hd, H.el('span', 'sb', sub), nums, bar);
     b.setAttribute('aria-label', `${name}: ${s.n} ${L('procedures', 'quy trình')}, ${s.n ? H.pct0(s.avg) : '—'}`);
@@ -4028,7 +4028,7 @@ function pcOnRow(r) {
   mn.append(tg);
   const tl = pcTl(L('Est. start', 'Dự kiến bắt đầu'), H.fmtDay(H.day(r.start)), L('Est. finish', 'Dự kiến xong'), H.fmtDay(H.day(r.finish)), late);
   const pg = H.el('div', 'pg');
-  if (p >= 100) pg.append(H.el('span', 'ok', '✓ ' + L('Complete', 'Hoàn thành')));
+  if (p >= 100) pg.append(H.el('span', 'ok', '✓ ' + L('Issued', 'Đã ban hành')));
   else {
     const v = H.el('div', 'v'); v.append(H.el('b', null, String(p).replace('.', L('.', ',')) + '%'), H.el('span', 'pl', p ? L('In progress', 'Đang thực hiện') : L('Not started', 'Chưa bắt đầu')));
     const t = H.el('div', 'tr'), i = H.el('i'); i.style.setProperty('--p', p + '%'); t.append(i); pg.append(v, t);
@@ -4042,15 +4042,15 @@ function drawOnshore() {
   const all = st(PC_ON), late = PC_ON.filter(pcLate);
   const rd = H.fmtDay(H.REPORT_DATE);
   document.getElementById('pc-kpis-on').replaceChildren(
-    kpiTile(L(`Onshore procedures · ${all.n} items`, `Quy trình Onshore · ${all.n} mục`), H.pct0(all.avg), L(`average actual · ${all.done} at 100%, ${all.n - all.done} open`, `thực tế trung bình · ${all.done} đạt 100%, ${all.n - all.done} chưa xong`), { frac: all.avg }),
-    kpiTile(L('Complete (100%)', 'Hoàn thành (100%)'), `${all.done}/${all.n}`, L(`${H.pct0(all.done / all.n)} of the Onshore list`, `${H.pct0(all.done / all.n)} danh mục Onshore`), { frac: all.done / all.n }),
+    kpiTile(L(`Onshore procedures · ${all.n} items`, `Quy trình Onshore · ${all.n} mục`), H.pct0(all.avg), L(`average actual · ${all.done} issued, ${all.n - all.done} not issued`, `thực tế trung bình · ${all.done} đã ban hành, ${all.n - all.done} chưa ban hành`), { frac: all.avg }),
+    kpiTile(L('Issued', 'Đã ban hành'), `${all.done}/${all.n}`, L(`${H.pct0(all.done / all.n)} of the Onshore list`, `${H.pct0(all.done / all.n)} danh mục Onshore`), { frac: all.done / all.n }),
     kpiTile(L('In progress', 'Đang thực hiện'), String(all.prog), L(`started, below 100% · ${all.none} not started`, `đã bắt đầu, dưới 100% · ${all.none} chưa bắt đầu`)),
     kpiTile(L('Past estimated finish', 'Quá ngày dự kiến hoàn thành'), String(late.length), L(`open items whose estimated finish is before ${rd}`, `mục chưa xong có ngày dự kiến hoàn thành trước ${rd}`), { cls: late.length ? 'ops-bad' : '' }));
   pcBar(document.getElementById('pc-on-bar'), all);
   const bar = document.getElementById('pc-on-bar');
   let leg = bar.nextElementSibling;
   if (!leg || !leg.classList.contains('ops-pc-leg')) { leg = H.el('div', 'ops-pc-leg'); bar.after(leg); }
-  leg.replaceChildren(...[[all.done, 100, L('Complete (100%)', 'Hoàn thành (100%)')], [all.prog, 50, L('In progress', 'Đang thực hiện')], [all.none, 0, L('Not started', 'Chưa bắt đầu')]].map(([v, p, t]) => {
+  leg.replaceChildren(...[[all.done, 100, L('Issued', 'Đã ban hành')], [all.prog, 50, L('In progress', 'Đang thực hiện')], [all.none, 0, L('Not started', 'Chưa bắt đầu')]].map(([v, p, t]) => {
     const e = H.el('span'); e.style.setProperty('--c', pcCol(p)); e.append(H.el('b', null, String(v)), document.createTextNode(' ' + t)); return e; }));
   const q = document.getElementById('pc-on-q').value.trim().toLowerCase(), op = document.getElementById('pc-on-open').value;
   const shown = PC_ON.filter((r) => (!pcTeam || r.team === pcTeam)
@@ -4069,7 +4069,7 @@ function drawOnshore() {
     hd.append(H.el('b', null, t), H.el('small', null, (filtered && rs.length !== s.n ? L(`${rs.length} of ${s.n} shown · `, `hiển thị ${rs.length}/${s.n} · `) : '') + L(`${s.n} procedures · average ${H.pct0(s.avg)}`, `${s.n} quy trình · trung bình ${H.pct0(s.avg)}`)));
     const bar = H.el('span', 'ops-pc-bar'); pcBar(bar, s);
     const chips = H.el('span', 'sm');
-    [[s.done, 100, L('at 100%', 'đạt 100%')], [s.n - s.done, 50, L('open', 'chưa xong')], [lt, 0, L('past finish', 'quá hạn')]].filter(([v], i) => v || i < 2).forEach(([v, p, x]) => { const c = H.el('span', null, `${v} ${x}`); c.style.setProperty('--c', pcCol(p)); chips.append(c); });
+    [[s.done, 100, L('issued', 'đã ban hành')], [s.n - s.done, 50, L('not issued', 'chưa ban hành')], [lt, 0, L('past finish', 'quá hạn')]].filter(([v], i) => v || i < 2).forEach(([v, p, x]) => { const c = H.el('span', null, `${v} ${x}`); c.style.setProperty('--c', pcCol(p)); chips.append(c); });
     sm.append(H.el('span', 'cv'), hd, bar, chips);
     const bd = H.el('div', 'bd'); bd.append(...rs.map(pcOnRow));
     g.append(sm, bd);
