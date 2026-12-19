@@ -4956,7 +4956,8 @@ function edTrend(box) {
   stBox.replaceChildren(
     tile('bar', L('Overall progress', 'Tiến độ tổng'), edPct(last.overall_pct), L(`${dlt(last.overall_pct - prev.overall_pct)} from report ${no(prev)}`, `${dlt(last.overall_pct - prev.overall_pct)} so với báo cáo ${no(prev)}`)),
     tile('doc', L('Latest report', 'Báo cáo mới nhất'), no(last), edPeriod(last)),
-    tile('up', L(`Change since report ${no(first)}`, `Thay đổi từ báo cáo ${no(first)}`), dlt(last.overall_pct - first.overall_pct), L(`${edPct(first.overall_pct)} → ${edPct(last.overall_pct)}`, `${edPct(first.overall_pct)} → ${edPct(last.overall_pct)}`), last.overall_pct < first.overall_pct ? 'neg' : 'pos'),
+    // compares the latest report with the one just before it (user request 19 Dec 2026; formerly with the first report)
+    tile('up', L(`Change since report ${no(prev)}`, `Thay đổi so với báo cáo ${no(prev)}`), dlt(last.overall_pct - prev.overall_pct), L(`${edPct(prev.overall_pct)} → ${edPct(last.overall_pct)}`, `${edPct(prev.overall_pct)} → ${edPct(last.overall_pct)}`), last.overall_pct < prev.overall_pct ? 'neg' : 'pos'),
     tile('list', L('Weekly reports', 'Báo cáo tuần'), String(reps.length), `${no(first)} – ${no(last)}`));
 
   // Area chart: dashed horizontal grid, no axis lines, gradient fill, hover or focus shows the report card.
