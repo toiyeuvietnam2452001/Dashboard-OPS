@@ -5892,7 +5892,7 @@ function prSum(teams) {
   big.append(H.el('b', null, String(I)), H.el('span', null, ` / ${T}`));
   const stat = (k, v, c) => { const e = H.el('div', 'c ' + c); e.append(H.el('b', null, String(v)), H.el('span', null, k)); st.append(e); };
   stat(L('Issued', 'Đã cấp'), I, 'ok'); stat(L('Not yet issued', 'Chưa cấp'), T - I, 'no'); stat(L('Teams', 'Team'), teams.length, '');
-  const tx = H.el('div', 'tx'); tx.append(H.el('span', 'k', L('Certificates and licences issued', 'Chứng chỉ, giấy phép đã cấp')), big, H.el('span', 'n', L('Issued = the register gives an Issue Date', 'Đã cấp = danh mục có ghi Issue Date')));
+  const tx = H.el('div', 'tx'); tx.append(H.el('span', 'k', L('Certificates and licences issued', 'Chứng chỉ, giấy phép đã cấp')), big);
   const top = H.el('div', 'top'); top.append(ring, tx); left.append(top, st);
   const right = H.el('div', 'r'); right.append(H.el('div', 'h', L('Issued by team', 'Đã cấp theo team')));
   per.forEach(([tm, i, t], ti) => {

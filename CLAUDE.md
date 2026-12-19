@@ -216,3 +216,5 @@ Các file sau nằm trong scratchpad của phiên cũ và **có thể đã mất
 - 19/12/2026 — Procedures Offshore: the KPI tile "Lab sampling and testing · 22 tests" (1/22 issued) removed at the user's request; the Lab card in the Offshore section stays. Offshore tiles: Offshore procedures, HSE, General operation.
 
 - 19/12/2026 — Procedures Offshore: the "Lab sampling and testing procedures" card removed too (user: "Bỏ cả thẻ Lab"); Offshore switch card reads "HSE · General operation". `PROC_FILE.lab` kept in the code, not shown.
+
+- 19/12/2026 — Certificates overview: the line "Issued = the register gives an Issue Date" removed at the user's request (the rule itself is unchanged).
