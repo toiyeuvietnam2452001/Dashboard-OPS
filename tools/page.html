@@ -73,6 +73,7 @@
 #chart-manpower .mp-dp text { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; fill: var(--color-fg); }
 #chart-manpower .mp-dp.a text { fill: color-mix(in srgb, var(--acc) 75%, var(--color-fg)); } #chart-manpower .mp-dp.neg text { fill: var(--color-bad); }
 #chart-manpower .mp-dp.z circle { fill: var(--cds-chart-axis); }
+#chart-manpower .mp-dp.z rect { fill: none; stroke: var(--cds-chart-grid) !important; stroke-dasharray: none; } #chart-manpower .mp-dp.z text { fill: var(--color-fg-muted); font-weight: 600; }
 #chart-manpower .mp-anim .mp-dp { transform-box: fill-box; transform-origin: center; animation: mpPop .4s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--d, 0) * 1ms); }
 #chart-manpower .mp-pulse { fill: var(--acc); transform-box: fill-box; transform-origin: center; opacity: 0; animation: mpPulse 2.4s ease-out infinite 1.9s; pointer-events: none; }
 @keyframes mpReveal { from { transform: scaleX(0); } }
@@ -3475,10 +3476,11 @@ function mpChart(box, all) {
       rows.forEach((r) => {
         const v = r[f]; if (v == null) return;
         const cx = x(r.m), fut = k === 'a' && r.m > rmm, c = rg.append('g').attr('class', `mp-dp ${k}${v < 0 ? ' neg' : ''}${v === 0 ? ' z' : ''}${fut ? ' fut' : ''}`).style('--d', dl0(cx));
-        if (v === 0) { c.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 1.6); return; }
+        // No change: a neutral "0" pill when there is room (a dot alone read as missing data, user report 19 Dec 2026).
+        if (v === 0 && !showTxt) { c.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 1.6); return; }
         const w = showTxt ? pw : Math.max(4, Math.min(step - 2, 10));
-        c.append('rect').attr('x', cx - w / 2).attr('y', cy - ph / 2).attr('width', w).attr('height', ph).attr('rx', ph / 2).style('fill-opacity', (0.16 + 0.5 * Math.abs(v) / mx).toFixed(2));
-        if (showTxt) c.append('text').attr('x', cx).attr('y', cy).attr('dy', '0.34em').attr('text-anchor', 'middle').text((v > 0 ? '+' : '−') + H.num(Math.abs(v)));
+        c.append('rect').attr('x', cx - w / 2).attr('y', cy - ph / 2).attr('width', w).attr('height', ph).attr('rx', ph / 2).style('fill-opacity', v === 0 ? '0' : (0.16 + 0.5 * Math.abs(v) / mx).toFixed(2));
+        if (showTxt) c.append('text').attr('x', cx).attr('y', cy).attr('dy', '0.34em').attr('text-anchor', 'middle').text(v === 0 ? '0' : (v > 0 ? '+' : '−') + H.num(Math.abs(v)));
       });
     });
   }
