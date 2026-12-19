@@ -25,5 +25,22 @@ out = {'source': 'Mob_Plan_and_Actual_OPS_11Nov2026.xlsx · Staffing Actual_Plan
 for g, (pr, ar, (pl, al)) in ROWS.items():
     assert str(R[pr - 1][3]).strip() == pl and str(R[ar - 1][3]).strip() == al, (g, R[pr - 1][3], R[ar - 1][3])
     out['groups'][g] = {'plan': [num(R[pr - 1][7 + k]) for k in range(72)], 'actual': [num(R[ar - 1][7 + k]) for k in range(72)]}
+# Position rows (user request 19 Dec 2026: show where the gap is): each Plan row with the Actual row under it, values
+# as written (numbers, blanks, text such as "Vacant"). Section = the summary row the position belongs to:
+# Onshore rows 8-77; offshore staff rows 85-188 (column C "WHP" -> WHP, else CPP); outsource rows 196-317 (column C
+# "Services Contract" -> Services Contract, else OOSS Contractors).
+def sec(i):
+    c = str(R[i - 1][2] or '').strip()
+    if 8 <= i <= 77: return 'Onshore'
+    if 85 <= i <= 188: return 'WHP' if c == 'WHP' else 'CPP'
+    if 196 <= i <= 317: return 'Services Contract' if c == 'Services Contract' else 'OOSS Contractors'
+out['positions'] = []
+for i in range(8, 318):
+    if not sec(i) or R[i - 1][1] != 'Plan': continue
+    a = R[i]
+    assert a[1] == 'Actual' and a[3] == R[i - 1][3], ('position pair', i)
+    out['positions'].append({'sec': sec(i), 'grp': str(R[i - 1][2] or '').strip(), 'name': str(R[i - 1][3]).strip(), 'row': i,
+                             'plan': [num(v) if isinstance(v, (int, float)) else v for v in R[i - 1][7:79]],
+                             'actual': [num(v) if isinstance(v, (int, float)) else v for v in a[7:79]]})
 json.dump(out, open(sys.argv[2], 'w'), ensure_ascii=False, separators=(',', ':'))
 print('ok', {g: (v['plan'][35], v['actual'][35]) for g, v in out['groups'].items()})

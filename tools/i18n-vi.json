@@ -283,7 +283,6 @@
   "24 months": "24 tháng",
   "Full period": "Toàn kỳ",
   "Period": "Khoảng thời gian",
-  "Plan on top, actual below (green when on or above plan, red when below). Months without actual figures show the plan only. The highlighted column is the current month.": "Kế hoạch ở trên, thực tế ở dưới (xanh khi đạt hoặc vượt kế hoạch, đỏ khi thấp hơn). Tháng chưa có số thực tế chỉ hiện kế hoạch. Cột tô màu là tháng hiện tại.",
   "AIMS implementation schedule": "Lịch triển khai AIMS",
   "Tasks, durations, dates and responsibility as written in the project schedule file. Task status is read from the dates only: a task whose finish date has passed without 100% work complete is marked.": "Công việc, thời lượng, ngày và nguồn lực ghi nguyên văn theo file tiến độ dự án. Trạng thái chỉ xét theo ngày: công việc đã qua ngày kết thúc mà chưa đạt 100% khối lượng được đánh dấu.",
   "Phase or group": "Giai đoạn hoặc nhóm việc",
@@ -353,7 +352,8 @@
   "Collapse all": "Thu gọn tất cả",
   "Teams": "Các team",
   "Offshore Staff": "Nhân sự Offshore",
-  "Outsource Offshore": "Thuê ngoài Offshore"
+  "Outsource Offshore": "Thuê ngoài Offshore",
+  "Plan on top, actual below; the small figure is the gap to plan. Select a group, a month or a figure in the gap bar to see the positions behind the gap.": "Kế hoạch ở trên, thực tế ở dưới; số nhỏ là chênh lệch so với kế hoạch. Bấm vào nhóm, tháng hoặc số trên thanh chênh lệch để xem các vị trí tạo nên chênh lệch."
  },
  "data": {
   "Manpower": "Nhân sự",
