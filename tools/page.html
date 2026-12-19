@@ -2255,6 +2255,38 @@
 .ops-pr-ed.bad { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 12%, transparent); border-color: color-mix(in srgb, var(--color-bad) 35%, transparent); }
 .ops-prx-bar { display: flex; align-items: center; gap: 12px; margin: 2px 0 14px; }
 .ops-prx-nav { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 0; }
+/* Certificates overview (19 Dec 2026) */
+.ops-prsum { display: grid; grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.6fr); gap: 16px; margin: 4px 0 16px; }
+.ops-prsum > div { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--acc-line, var(--color-border-line)); background: linear-gradient(135deg, var(--acc-tint, var(--color-panel)), color-mix(in srgb, var(--color-panel) 80%, transparent) 70%); box-shadow: var(--shadow-card); }
+.ops-prsum .l { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.ops-prsum .top { display: flex; align-items: center; gap: 16px; flex: 1; }
+.ops-prsum .l .ops-ring { width: 104px; height: 104px; } .ops-prsum .l .ops-ring .v { font-size: 22px; }
+.ops-prsum .ops-ring { --rc: var(--acc); }
+.ops-prsum .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ops-prsum .tx .k { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-fg-muted); }
+.ops-prsum .big b { font-size: 40px; font-weight: 750; color: var(--acc); font-variant-numeric: tabular-nums; line-height: 1.1; } .ops-prsum .big span { font-size: 18px; font-weight: 600; color: var(--color-fg-muted); }
+.ops-prsum .tx .n { font-size: 11px; color: var(--color-fg-muted); }
+.ops-prsum .st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ops-prsum .st .c { display: flex; flex-direction: column; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--color-panel) 80%, transparent); border: 1px solid var(--color-border-line); }
+.ops-prsum .st .c b { font-size: 18px; font-weight: 750; font-variant-numeric: tabular-nums; } .ops-prsum .st .c span { font-size: 11px; color: var(--color-fg-muted); }
+.ops-prsum .st .c.ok b { color: var(--color-ok); }
+.ops-prsum .r { display: flex; flex-direction: column; gap: 4px; }
+.ops-prsum .r .h { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-fg-muted); margin-bottom: 4px; }
+.ops-prsum .tr { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 22px minmax(11rem, 17rem) minmax(0, 1fr) 5.5rem; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 650; }
+.ops-prsum .tr:hover, .ops-prsum .tr:focus-visible { background: color-mix(in srgb, var(--acc) 9%, transparent); }
+.ops-prsum .tr .bd { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 800; color: #fff; background: var(--acc); }
+.ops-prsum .tr .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: .02em; }
+.ops-prsum .tr .bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--acc) 14%, var(--color-panel)); overflow: hidden; }
+.ops-prsum .tr .bar i { display: block; height: 100%; border-radius: 4px; background: var(--acc); transition: width .9s cubic-bezier(.22, 1, .36, 1); }
+.ops-prsum .tr.all .bar i { background: var(--color-ok); }
+.ops-prsum .tr .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-fg); }
+.ops-prsum .tr.none { opacity: .6; } .ops-prsum .tr.none .v { font-weight: 500; color: var(--color-fg-muted); font-size: 11px; }
+.ops-prg summary .ct.is { display: inline-flex; align-items: center; gap: 7px; }
+.ops-prg summary .ct.is b { font-variant-numeric: tabular-nums; }
+.ops-prg summary .ct .mb { display: inline-block; width: 46px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--acc) 15%, var(--color-panel)); overflow: hidden; }
+.ops-prg summary .ct .mb i { display: block; height: 100%; background: var(--acc); border-radius: 3px; }
+.ops-prg summary .ct.all .mb i { background: var(--color-ok); }
+@media (max-width: 900px) { .ops-prsum { grid-template-columns: 1fr; } .ops-prsum .tr { grid-template-columns: 22px minmax(0, 1fr) 4.2rem; } .ops-prsum .tr .bar { grid-column: 2 / 4; grid-row: 2; } }
 .ops-prn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 650; letter-spacing: .02em;
   color: var(--color-fg); background: color-mix(in srgb, var(--color-panel) 70%, transparent); border: 1px solid var(--color-border-line); transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; }
 .ops-prn:hover { transform: translateY(-1px); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 9%, var(--color-panel)); box-shadow: 0 6px 14px -10px var(--acc); }
@@ -2748,6 +2780,7 @@
   <section class="ops-page gl" id="permits" data-page="permits" hidden>
     <div class="ops-card ops-bcard ops-proc-card" id="card-pr-reg">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t" id="pr-title"></span></h2>
+      <div class="ops-prsum" id="pr-sum"></div>
       <div class="ops-prx-bar">
         <nav class="ops-prx-nav" id="pr-nav" aria-label="Teams"></nav>
         <button type="button" class="ops-pm-x" id="pr-expand">Collapse all</button>
@@ -5659,7 +5692,13 @@ function drawPrs() {
     const g = H.el('details', 'ops-prg'); g.open = !prShut.has(tm.t); g.id = `pr-team-${ti}`; g.style.setProperty('--ti', ti);
     const sm = H.el('summary'), m = tm.t.match(/^(\d+)\.\s*(.*)$/);
     const items = tm.rows.filter((x) => x[0] === 'row');
-    sm.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', 'tt', m ? m[2] : tm.t), H.el('span', 'ct', L(`${items.length} ${items.length === 1 ? 'row' : 'rows'}`, `${items.length} dòng`)), H.el('span', 'cv'));
+    // issued count of the team (user request 19 Dec 2026): rows with an Issue Date (column H), the rule of the "Issued" label
+    const iss = items.filter((x) => !x.slice(3).every((c) => c == null) && prVal(x[2 + 7])).length, tot = items.length;
+    const ct = H.el('span', 'ct is' + (tot && iss === tot ? ' all' : ''));
+    if (tot) { const mb = H.el('i', 'mb'), f = H.el('i'); f.style.width = (iss / tot) * 100 + '%'; mb.append(f);
+      ct.append(H.el('b', null, `${iss}/${tot}`), mb, H.el('span', null, L('issued', 'đã cấp'))); } else ct.append(L('No items', 'Chưa có mục'));
+    ct.title = L(`${iss} of ${tot} ${tot === 1 ? 'row' : 'rows'} issued (Issue Date given)`, `${iss}/${tot} dòng đã cấp (có Issue Date)`);
+    sm.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', 'tt', m ? m[2] : tm.t), ct, H.el('span', 'cv'));
     const body = H.el('div', 'bd-in'); let i = 0;
     tm.rows.forEach((x) => { if (x[0] === 'sub') body.append(H.el('div', 'ops-prs', x[2].trim())); else body.append(prItem(x, i++)); });
     if (!items.length) body.append(H.el('p', 'ops-prx-none', L('No licence or permit is listed for this team in the register.', 'Danh mục chưa có giấy phép hay chứng chỉ nào cho team này.')));
@@ -5679,7 +5718,33 @@ function drawPrs() {
       g.classList.remove('ops-flash'); void g.offsetWidth; g.classList.add('ops-flash'); });
     return b;
   }));
+  prSum(teams);
   prSync();
+}
+// Overview above the register (user request 19 Dec 2026): certificates issued out of the total, overall and per team.
+// "Issued" = the row has an Issue Date (column H), the same rule as the "Issued" label; total = rows with information.
+function prSum(teams) {
+  const box = document.getElementById('pr-sum'); if (!box) return;
+  const cnt = (rows) => { const it = rows.filter((x) => x[0] === 'row' && !x.slice(3).every((c) => c == null)); return [it.filter((x) => prVal(x[2 + 7])).length, it.length]; };
+  const per = teams.map((tm) => [tm, ...cnt(tm.rows)]), I = d3.sum(per, (p) => p[1]), T = d3.sum(per, (p) => p[2]), f = T ? I / T : 0;
+  const R0 = 34, C0 = 2 * Math.PI * R0, ring = H.el('div', 'ops-ring');
+  ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${R0}"/><circle class="fg" cx="42" cy="42" r="${R0}" stroke-dasharray="${C0 * f} ${C0}" transform="rotate(-90 42 42)"/></svg>`;
+  ring.append(H.el('span', 'v', Math.round(f * 100) + '%'));
+  const left = H.el('div', 'l'), big = H.el('div', 'big'), st = H.el('div', 'st');
+  big.append(H.el('b', null, String(I)), H.el('span', null, ` / ${T}`));
+  const stat = (k, v, c) => { const e = H.el('div', 'c ' + c); e.append(H.el('b', null, String(v)), H.el('span', null, k)); st.append(e); };
+  stat(L('Issued', 'Đã cấp'), I, 'ok'); stat(L('Not yet issued', 'Chưa cấp'), T - I, 'no'); stat(L('Teams', 'Team'), teams.length, '');
+  const tx = H.el('div', 'tx'); tx.append(H.el('span', 'k', L('Certificates and licences issued', 'Chứng chỉ, giấy phép đã cấp')), big, H.el('span', 'n', L('Issued = the register gives an Issue Date', 'Đã cấp = danh mục có ghi Issue Date')));
+  const top = H.el('div', 'top'); top.append(ring, tx); left.append(top, st);
+  const right = H.el('div', 'r'); right.append(H.el('div', 'h', L('Issued by team', 'Đã cấp theo team')));
+  per.forEach(([tm, i, t], ti) => {
+    const m = tm.t.match(/^(\d+)\.\s*(.*)$/), b = H.el('button', 'tr' + (t ? '' : ' none') + (t && i === t ? ' all' : '')); b.type = 'button';
+    const bar = H.el('span', 'bar'), fi = H.el('i'); fi.style.width = (t ? (i / t) * 100 : 0) + '%'; bar.append(fi);
+    b.append(H.el('span', 'bd', m ? m[1] : '•'), H.el('span', 'nm', m ? m[2] : tm.t), bar, H.el('span', 'v', t ? `${i}/${t}` : L('No items', 'Chưa có mục')));
+    b.addEventListener('click', () => document.querySelectorAll('#pr-nav .ops-prn')[ti]?.click());
+    right.append(b);
+  });
+  box.replaceChildren(left, right);
 }
 function prTeam(g, open) {
   const body = g.querySelector('.bd-in');
@@ -6542,9 +6607,9 @@ function drawOverview() {
       sub: [edr && edr.overall_pct != null ? `EDMS Portal ${H.f1(edr.overall_pct)}%` : null,
         ...Object.entries(APP).map(([k, [p, ph]]) => `${k} ${p}% (${ph})`),
         cm.length ? 'CMMS ' + cm.slice().sort((a, b) => (a.package < b.package ? -1 : 1)).map((r) => `${r.package} ${H.f1(r.actual_pct)}% / ${H.f1(r.plan_pct)}%`).join(' · ') : null].filter(Boolean).join(' · ') },
-    { no: 4, tab: 'permits', t: L('Certificates & licenses', 'Chứng chỉ & giấy phép'), area: 'Permits & Licences', big: `${PR.length}<small> ${L('in the register', 'trong danh mục')}</small>`,
-      sub: L(`${prIss} issued · ${prEstN} with an estimate issue date · ${PR.filter((r) => r.ed != null).length} with an expiry date` + (prNx ? ` · next renewal lead time date ${H.fmtDay(H.day(prNx.ren))}` : ''),
-        `${prIss} đã cấp · ${prEstN} có ngày dự kiến cấp · ${PR.filter((r) => r.ed != null).length} có ngày hết hạn` + (prNx ? ` · ngày chuẩn bị gia hạn gần nhất ${H.fmtDay(H.day(prNx.ren))}` : '')) },
+    { no: 4, tab: 'permits', t: L('Certificates & licenses', 'Chứng chỉ & giấy phép'), area: 'Permits & Licences', big: `${prIss}<small> / ${PR.length} ${L('issued', 'đã cấp')}</small>`, frac: PR.length ? prIss / PR.length : null,
+      sub: L(`${prEstN} with an estimate issue date · ${PR.filter((r) => r.ed != null).length} with an expiry date` + (prNx ? ` · next renewal lead time date ${H.fmtDay(H.day(prNx.ren))}` : ''),
+        `${prEstN} có ngày dự kiến cấp · ${PR.filter((r) => r.ed != null).length} có ngày hết hạn` + (prNx ? ` · ngày chuẩn bị gia hạn gần nhất ${H.fmtDay(H.day(prNx.ren))}` : '')) },
     { no: 5, tab: 'procedures', t: L('Procedures', 'Quy trình'), area: 'Procedures', big: pc('All') ? `${pct(pc('All').completion_pct)}<small> Offshore</small> · ${pct(PROC_ON.reduce((a, r) => a + r[6], 0) / PROC_ON.length / 100)}<small> Onshore</small>` : '—',
       frac: pc('All') ? pc('All').completion_pct : null, sub: pc('All') ? L(`Offshore ${pc('All').docs} documents, ${pc('All').open} not yet issued · Onshore ${PROC_ON.length} items, ${PROC_ON.filter((r) => r[6] < 100).length} not yet issued`, `Offshore ${pc('All').docs} tài liệu, ${pc('All').open} chưa ban hành · Onshore ${PROC_ON.length} mục, ${PROC_ON.filter((r) => r[6] < 100).length} chưa ban hành`) : '' },
     { no: 6, tab: 'logistics', t: L('Logistics & services', 'Hậu cần & dịch vụ'), big: `${wsArea('Logistics & services').length}<small> ${L('services', 'dịch vụ')}</small>`,
