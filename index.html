@@ -2997,11 +2997,6 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
         </div>
         <div class="ops-pcl" id="pc-list-gen"></div>
       </div>
-      <div class="ops-card ops-proc-card" id="card-proc-lab">
-        <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Lab sampling and testing procedures</span><span class="ops-banner-n" id="pc-lab-n">—</span></h2>
-        <p class="ops-note">Listed in the notes of the Offshore procedure file. The file gives a status and progress for 4 of the 22 tests; the others are shown as not reported.</p>
-        <div class="ops-pclab" id="pc-lab"></div>
-      </div>
     </div>
     <div class="ops-pc-sec" id="pc-sec-on" role="tabpanel" aria-labelledby="pc-sw-on" hidden>
       <div class="ops-pc-head"><h2>Onshore procedures</h2></div>
@@ -4604,22 +4599,7 @@ function drawProcedures() {
     const box = document.getElementById(`pc-list-${k}`);
     box.replaceChildren(...(shown.length ? shown.map(pcRow) : [H.el('p', 'ops-none ops-pcl-empty', L('No procedures match this filter.', 'Không có quy trình phù hợp bộ lọc.'))]));
   });
-  {
-    const lab = PROC_FILE.lab, rep = lab.filter((x) => x[1]), iss = lab.filter((x) => x[1] === 'Issued').length;
-    // the Lab KPI tile was removed at the user's request (19 Dec 2026); the Lab card below stays
-    document.getElementById('pc-lab-n').textContent = L(`${iss} of ${lab.length} issued`, `${iss}/${lab.length} đã ban hành`);
-    document.getElementById('pc-lab').replaceChildren(...lab.map(([n, st, p]) => {
-      const it = H.el('div', 'it' + (st ? '' : ' nr'));
-      it.style.setProperty('--c', pcCol(st === 'Issued' ? 100 : p || 0));
-      const sl = H.el('div', 's');
-      if (st) {
-        sl.append(H.el('span', null, st === 'Issued' ? L('Issued', 'Đã ban hành') : D(st)), H.el('em', null, p == null ? '' : p + '%'));
-        const t = H.el('div', 'tr'), i = H.el('i'); i.style.setProperty('--p', (p || 0) + '%'); t.append(i);
-        it.append(H.el('b', null, n), sl, t);
-      } else { sl.append(H.el('em', null, L('Status not reported', 'Chưa có trạng thái'))); it.append(H.el('b', null, n), sl); }
-      return it;
-    }));
-  }
+  // Lab sampling and testing: KPI tile and card removed at the user's request (19 Dec 2026); PROC_FILE.lab is kept, not shown.
   kp.replaceChildren(...tiles);
 }
 
@@ -4699,7 +4679,7 @@ function pcBar(bar, s) {
 function pcHero(off) {
   const on = PC_ON.map((r) => ({ issued: r.pct >= 100 ? 'Yes' : 'No', completion_pct: r.pct }));
   const NS = 'http://www.w3.org/2000/svg';
-  [['off', off, 'Offshore', L('HSE · General operation · Lab sampling and testing', 'HSE · Vận hành chung · Lấy mẫu và thử nghiệm'), L('issued', 'đã ban hành')],
+  [['off', off, 'Offshore', L('HSE · General operation', 'HSE · Vận hành chung'), L('issued', 'đã ban hành')],
    ['on', on, 'Onshore', L(`${PC_TEAMS.length} OPS teams`, `${PC_TEAMS.length} team OPS`), L('issued', 'đã ban hành')]].forEach(([k, rows, name, sub, doneTxt]) => {
     const b = document.getElementById('pc-sw-' + k), s = pcStats(rows), sel = b.getAttribute('aria-selected') === 'true';
     const rg = H.el('span', 'rg'), svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 100 100');
