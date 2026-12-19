@@ -1348,9 +1348,30 @@
 .ops-mp-h:first-child { margin-top: 0; }
 #bars-staffing .ops-bar.sub .ops-bar-label { padding-left: 18px; }
 #manpower .ops-tile.mp-off { border-left-width: 6px; }
-#manpower .ops-tile .mp-from { order: 5; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--acc) 35%, var(--color-border-line)); }
+#mp-kpis { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
+#manpower .mp-k { gap: 10px; }
+#manpower .mp-k .ops-tile-label { order: 0; }
+#manpower .mp-k-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#manpower .mp-k-mo { flex: none; padding: 1px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); white-space: nowrap; }
+#manpower .mp-k-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#manpower .mp-k-l { display: flex; flex-direction: column; min-width: 0; }
+#manpower .mp-k-cap { font-size: 11px; color: var(--color-fg-muted); }
+#manpower .mp-k-ring { --rc: var(--acc); width: 66px; height: 66px; }
+#manpower .mp-k-ring .v { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+#manpower .mp-k-ring .v b { font-size: 15px; font-weight: 750; }
+#manpower .mp-k-ring .v i { font-style: normal; font-size: 9px; font-weight: 500; color: var(--color-fg-muted); }
+#manpower .mp-k-st { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; }
+#manpower .mp-k-st .c { display: flex; flex-direction: column; padding: 5px 7px; border-radius: 8px; background: color-mix(in srgb, var(--acc) 7%, var(--color-panel)); border: 1px solid color-mix(in srgb, var(--acc) 16%, transparent); min-width: 0; }
+#manpower .mp-k-st .c b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-fg); }
+#manpower .mp-k-st .c.neg b { color: var(--color-bad); } #manpower .mp-k-st .c.pos b { color: var(--color-ok); }
+#manpower .mp-k-st .c span { font-size: 10.5px; line-height: 1.25; color: var(--color-fg-muted); }
+#manpower .ops-tile .mp-from { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--acc) 35%, var(--color-border-line)); }
+#manpower .ops-tile .mp-from-t { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
 #manpower .ops-tile .mp-from .k { font-size: 11px; line-height: 1.3; color: var(--color-fg-muted); }
 #manpower .ops-tile .mp-from b { font-size: 17px; font-weight: 700; color: var(--acc); font-variant-numeric: tabular-nums; }
+#manpower .ops-tile .mp-from .ops-tile-meter { position: relative; overflow: visible; margin-top: 0; height: 7px; }
+#manpower .ops-tile .mp-from .ops-tile-meter s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--color-fg); opacity: .55; text-decoration: none; }
+#manpower .ops-tile .mp-from-c { font-size: 10.5px; color: var(--color-fg-muted); }
 .ops-mpt tr.lv1 > td.nm { font-weight: 700; } .ops-mpt tr.off > td { border-top: 2px solid var(--acc-line); }
 .ops-mpt tr.lv2 > td.nm { padding-left: 24px; font-weight: 500; color: var(--color-fg-muted); }
 #manpower .ops-tile.mp-os { border-left-style: dashed; }
@@ -3635,23 +3656,46 @@ function drawMpKpis() {
     if (!later.length || later[0].month !== FROM) return null;
     return { v: later[0][f], same: later.every((r) => r[f] === later[0][f]) };
   };
-  const addFrom = (t, fp) => {
-    if (!t || !fp) return t;
-    const e = H.el('span', 'mp-from'), m = H.fmtMonth(H.month(FROM));
-    e.append(H.el('span', 'k', fp.same ? L(`Plan from ${m} onwards`, `KH từ ${m} trở đi`) : L(`Plan in ${m}`, `KH tháng ${m}`)), H.el('b', null, H.num(fp.v)));
-    t.append(e); return t;
-  };
-  const mpTile = (label, key) => { const x = lastOf(mp.data, key + '_actual'); return x ? addFrom(tile(label, x[key + '_actual'], x[key + '_plan'], x.month), fromPlan(mp.data, key + '_plan')) : null; };
-  const tile = (label, a, p, mm = m) => {
-    const t = H.el('div', 'ops-tile'), big = H.el('span', 'ops-big');
-    big.append(String(a ?? '—'), H.el('small', null, ' / ' + (p ?? '—')));
-    const meter = H.el('div', 'ops-tile-meter'), i = H.el('i'); i.style.width = (p ? Math.min(100, (a / p) * 100) : 0) + '%'; meter.append(i);
-    t.append(H.el('span', 'ops-tile-label', label), big, H.el('span', 'ops-tile-note', p ? L(`${Math.round((a / p) * 100)}% of plan · ${H.fmtMonth(H.month(mm))}`, `${Math.round((a / p) * 100)}% kế hoạch · ${H.fmtMonth(H.month(mm))}`) : H.fmtMonth(H.month(mm))), meter);
+  // Tile layout (user request 19 Dec 2026): month chip, actual / plan, ring = % of that month's plan, three figures
+  // (gap to plan, share of the Grand Total actual, still to mobilise to the Sep 2027 plan) and a bar of the actual
+  // against the Sep 2027 plan with a tick at the current plan.
+  let GT = null;
+  const sgn = (v) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + H.num(Math.abs(v));
+  const tile = (label, a, p, mm = m, fp = null) => {
+    const t = H.el('div', 'ops-tile mp-k'), hd = H.el('div', 'mp-k-h');
+    hd.append(H.el('span', 'ops-tile-label', label), H.el('span', 'mp-k-mo', H.fmtMonth(H.month(mm))));
+    const row = H.el('div', 'mp-k-row'), big = H.el('span', 'ops-big');
+    big.append(String(a ?? '\u2014'), H.el('small', null, ' / ' + (p ?? '\u2014')));
+    const left = H.el('div', 'mp-k-l'); left.append(big, H.el('span', 'mp-k-cap', L('Actual / plan', 'Thực tế / kế hoạch')));
+    row.append(left);
+    if (p) {
+      const R = 34, C = 2 * Math.PI * R, f = Math.max(0, Math.min(1, a / p)), ring = H.el('div', 'ops-ring mp-k-ring');
+      ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${R}"/><circle class="fg" cx="42" cy="42" r="${R}" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 42 42)"/></svg>`;
+      const v = H.el('span', 'v'); v.append(H.el('b', null, Math.round((a / p) * 100) + '%'), H.el('i', null, L('of plan', 'kế hoạch')));
+      ring.append(v); row.append(ring);
+    }
+    const st = H.el('div', 'mp-k-st');
+    const cell = (k, v, cls = '') => { const c = H.el('div', 'c ' + cls); c.append(H.el('b', null, v), H.el('span', null, k)); st.append(c); };
+    if (p != null && a != null) cell(L('Gap to plan', 'Chênh lệch KH'), sgn(a - p), a - p < 0 ? 'neg' : 'pos');
+    if (GT && GT.a && a != null && label !== 'Grand Total') cell(L('Share of total', 'Tỷ trọng tổng'), Math.round((a / GT.a) * 100) + '%');
+    else if (GT && label === 'Grand Total') cell(L('Share of total', 'Tỷ trọng tổng'), '100%');
+    if (fp && a != null) cell(L('To mobilise', 'Cần huy động'), H.num(Math.max(0, fp.v - a)));
+    t.append(hd, row, st);
+    if (fp && fp.v) {
+      const fm = H.fmtMonth(H.month(FROM)), tb = H.el('div', 'mp-from'), top = H.el('div', 'mp-from-t');
+      top.append(H.el('span', 'k', fp.same ? L(`Plan from ${fm} onwards`, `KH từ ${fm} trở đi`) : L(`Plan in ${fm}`, `KH tháng ${fm}`)), H.el('b', null, H.num(fp.v)));
+      const meter = H.el('div', 'ops-tile-meter'), i = H.el('i'); i.style.width = Math.min(100, ((a || 0) / fp.v) * 100) + '%'; meter.append(i);
+      if (p) { const tk = H.el('s'); tk.style.left = Math.min(100, (p / fp.v) * 100) + '%'; tk.title = L(`Plan ${H.fmtMonth(H.month(mm))}: ${p}`, `KH ${H.fmtMonth(H.month(mm))}: ${p}`); meter.append(tk); }
+      const cap = H.el('span', 'mp-from-c', L(`Actual ${Math.round(((a || 0) / fp.v) * 100)}% of the ${fm} plan · tick = current plan`, `Thực tế đạt ${Math.round(((a || 0) / fp.v) * 100)}% KH ${fm} · vạch = KH hiện tại`));
+      tb.append(top, meter, cap); t.append(tb);
+    }
     return t;
   };
+  const mpTile = (label, key) => { const x = lastOf(mp.data, key + '_actual'); return x ? tile(label, x[key + '_actual'], x[key + '_plan'], x.month, fromPlan(mp.data, key + '_plan')) : null; };
+  { const x = lastOf(mp.data, 'total_actual'); if (x) GT = { a: x.total_actual }; }
   const out = [mpTile('Grand Total', 'total'), mpTile('Onshore', 'onshore')].filter(Boolean);
   if (gr.status === 'ok') {
-    const grp = (n) => { const ls = gr.data.filter((y) => y.group === n), x = lastOf(ls, 'actual'); return x && (x.plan || x.actual) ? addFrom(tile(D(n), x.actual, x.plan, x.month), fromPlan(ls, 'plan')) : null; };
+    const grp = (n) => { const ls = gr.data.filter((y) => y.group === n), x = lastOf(ls, 'actual'); return x && (x.plan || x.actual) ? tile(D(n), x.actual, x.plan, x.month, fromPlan(ls, 'plan')) : null; };
     [['Offshore Staff', MP_SETS.off], ['Outsource Offshore', MP_SETS.out]].forEach(([head, subs]) => {
       const t = grp(head); if (t) { t.classList.add('mp-off'); out.push(t); }
       subs.forEach((n) => { const x = grp(n); if (x) out.push(x); });
