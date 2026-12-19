@@ -4427,8 +4427,7 @@ function drawProcedures() {
   });
   {
     const lab = PROC_FILE.lab, rep = lab.filter((x) => x[1]), iss = lab.filter((x) => x[1] === 'Issued').length;
-    tiles.push(kpiTile(L(`Lab sampling and testing · ${lab.length} tests`, `Lấy mẫu và thử nghiệm · ${lab.length} phép thử`), `${iss}/${lab.length}`,
-      L(`issued · ${rep.length} of ${lab.length} have a reported status`, `đã ban hành · ${rep.length}/${lab.length} có báo cáo trạng thái`), { frac: iss / lab.length }));
+    // the Lab KPI tile was removed at the user's request (19 Dec 2026); the Lab card below stays
     document.getElementById('pc-lab-n').textContent = L(`${iss} of ${lab.length} issued`, `${iss}/${lab.length} đã ban hành`);
     document.getElementById('pc-lab').replaceChildren(...lab.map(([n, st, p]) => {
       const it = H.el('div', 'it' + (st ? '' : ' nr'));
