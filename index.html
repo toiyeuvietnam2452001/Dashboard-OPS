@@ -2814,7 +2814,7 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Headcount by group</span><span class="ops-banner-n" id="mp-grp-n">—</span></h2>
         <p class="ops-note">Actual / plan for the latest month with actual figures. A group reported for a later month shows that month next to its name. Bar is actual, black tick is plan.</p>
         <div class="ops-bars" id="bars-staffing" data-source="manpower_groups staffing"></div>
-        <p class="ops-note" id="vacant">Vacant positions: <span id="vacant-list" data-source="workstreams" data-where="item=Vacant%20positions" data-field="status">—</span></p>
+        <p class="ops-note" id="vacant">Vacant positions: <span id="vacant-list" data-source="manpower">—</span></p>
       </div>
       <div class="ops-card ops-bcard ops-wide" id="card-mp-table">
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Plan and actual by month</span><span class="ops-banner-n" id="mp-tab-n">—</span></h2>
@@ -3940,7 +3940,14 @@ function drawMpKpis() {
 function drawStaffing() {
   const box = document.getElementById('bars-staffing'), vac = document.getElementById('vacant-list');
   const ws = dash.data('workstreams');
-  vac.textContent = ws.status === 'ok' ? (ws.data.find((r) => r.item === 'Vacant positions')?.status ?? '—') : '—';
+  // Vacant positions (user decision 19 Dec 2026, "Theo sheet Excel"): the position rows of the sheet Staffing Actual_Plan
+  // whose actual is below plan in the report month, in sheet order. The Notion line is used only when the sheet rows are
+  // not available (an archived report).
+  const P = window.MP_POS, k = P ? P.months.indexOf(d3.utcFormat('%Y-%m')(H.REPORT_DATE)) : -1, n0 = (a) => (typeof a === 'number' ? a : 0);
+  if (P && k >= 0) {
+    const gaps = P.list.filter((r) => n0(r.plan[k]) > n0(r.actual[k])).map((r) => r.name + (n0(r.plan[k]) - n0(r.actual[k]) > 1 ? ` (${n0(r.plan[k]) - n0(r.actual[k])})` : ''));
+    vac.textContent = (gaps.length ? gaps.join(', ') : L('None', 'Không có')) + ` · ${H.fmtMonth(H.month(P.months[k]))}`;
+  } else vac.textContent = ws.status === 'ok' ? (ws.data.find((r) => r.item === 'Vacant positions')?.status ?? '—') : '—';
   const gr = dash.data('manpower_groups'), mp = dash.data('manpower'), m = mpLatest();
   document.getElementById('mp-grp-n').textContent = m ? H.fmtMonth(H.month(m)) : '—';
   if (gr.status !== 'ok' || !m) { box.replaceChildren(); return; }
