@@ -4522,7 +4522,7 @@ function pcHero(off) {
   const on = PC_ON.map((r) => ({ issued: r.pct >= 100 ? 'Yes' : 'No', completion_pct: r.pct }));
   const NS = 'http://www.w3.org/2000/svg';
   [['off', off, 'Offshore', L('HSE · General operation · Lab sampling and testing', 'HSE · Vận hành chung · Lấy mẫu và thử nghiệm'), L('issued', 'đã ban hành')],
-   ['on', on, 'Onshore', L(`${PC_TEAMS.length} OPS teams · from the ORR Checklist`, `${PC_TEAMS.length} team OPS · theo ORR Checklist`), L('issued', 'đã ban hành')]].forEach(([k, rows, name, sub, doneTxt]) => {
+   ['on', on, 'Onshore', L(`${PC_TEAMS.length} OPS teams`, `${PC_TEAMS.length} team OPS`), L('issued', 'đã ban hành')]].forEach(([k, rows, name, sub, doneTxt]) => {
     const b = document.getElementById('pc-sw-' + k), s = pcStats(rows), sel = b.getAttribute('aria-selected') === 'true';
     const rg = H.el('span', 'rg'), svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 100 100');
     const C = 2 * Math.PI * 42;
