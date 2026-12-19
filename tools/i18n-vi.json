@@ -354,7 +354,7 @@
   "Teams": "Các team",
   "Offshore Staff": "Nhân sự Offshore",
   "Outsource Offshore": "Thuê ngoài Offshore",
-  "Headcount by month from the Staffing Actual_Plan sheet of the mobilisation file. The plan line is always dashed. The actual line is solid up to the report month and dashed for later months; the shaded band is the shortfall against plan. Months without reported actual figures are left blank.": "Số người theo tháng, lấy từ sheet Staffing Actual_Plan của file huy động nhân sự. Đường kế hoạch luôn là nét đứt. Đường thực tế là nét liền đến tháng báo cáo và nét đứt cho các tháng sau đó; vùng tô màu là phần thiếu hụt so với kế hoạch. Tháng chưa có số thực tế được để trống."
+  "Headcount by month from the Staffing Actual_Plan sheet of the mobilisation file. The plan line is always dashed. The actual line is solid up to the report month and dashed for later months; the shaded band is the shortfall against plan. The two rows under the chart give the change from the previous month for plan and actual. Months without reported actual figures are left blank.": "Số người theo tháng, lấy từ sheet Staffing Actual_Plan của file huy động nhân sự. Đường kế hoạch luôn là nét đứt. Đường thực tế là nét liền đến tháng báo cáo và nét đứt cho các tháng sau đó; vùng tô màu là phần thiếu hụt so với kế hoạch. Hai dòng dưới biểu đồ cho biết số tăng/giảm so với tháng trước của kế hoạch và thực tế. Tháng chưa có số thực tế được để trống."
  },
  "data": {
   "Manpower": "Nhân sự",
