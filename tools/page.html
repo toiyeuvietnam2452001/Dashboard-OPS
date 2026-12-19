@@ -1425,6 +1425,8 @@
 .mp-dt-msg { margin: 4px 0; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--color-panel) 75%, transparent); font-size: 12.5px; color: var(--color-fg-muted); }
 .mp-dt-msg.ok { color: var(--color-ok); }
 .mp-dt-rec { margin: 8px 0 0; font-size: 11.5px; color: var(--color-fg-muted); }
+.mp-dt-why { margin: 8px 0 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--color-warn) 12%, var(--color-panel)); border: 1px solid color-mix(in srgb, var(--color-warn) 45%, transparent); border-left: 4px solid var(--color-warn); }
+.mp-dt-why b { display: block; font-size: 13px; margin-bottom: 3px; } .mp-dt-why p { margin: 0; font-size: 12.5px; line-height: 1.5; }
 .mp-dt-warn { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 12px; color: var(--color-fg); background: color-mix(in srgb, var(--color-warn, #d89614) 14%, transparent); border: 1px solid color-mix(in srgb, var(--color-warn, #d89614) 45%, transparent); }
 @media (max-width: 560px) { .mp-dt { padding: 12px; } .mp-dt-st { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mp-pos { grid-template-columns: minmax(0, 1fr) auto; } .mp-pos .pa { grid-column: 1; grid-row: 2; } .mp-pos .d { grid-row: 1 / 3; grid-column: 2; } }
 @media print { .mp-dt-x, .mp-dt-mo { display: none; } }
@@ -3767,7 +3769,14 @@ function drawStaffing() {
   const P = window.MP_POS, k = P ? P.months.indexOf(d3.utcFormat('%Y-%m')(H.REPORT_DATE)) : -1, n0 = (a) => (typeof a === 'number' ? a : 0);
   if (P && k >= 0) {
     const gaps = P.list.filter((r) => n0(r.plan[k]) > n0(r.actual[k])).map((r) => r.name + (n0(r.plan[k]) - n0(r.actual[k]) > 1 ? ` (${n0(r.plan[k]) - n0(r.actual[k])})` : ''));
-    vac.textContent = (gaps.length ? gaps.join(', ') : L('None', 'Không có')) + ` · ${H.fmtMonth(H.month(P.months[k]))}`;
+    // a group whose summary-row gap is larger than its position rows show (actual typed by hand in the sheet)
+    const grd = dash.data('manpower_groups'), mk = P.months[k];
+    if (grd.status === 'ok') ['Onshore', 'CPP', 'WHP', 'OOSS Contractors', 'Services Contract'].forEach((n) => {
+      const r = grd.data.find((y) => y.group === n && y.month === mk); if (!r || r.plan == null || r.actual == null) return;
+      const ps = P.list.filter((x) => x.sec === n), un = (r.plan - r.actual) - (d3.sum(ps, (x) => n0(x.plan[k])) - d3.sum(ps, (x) => n0(x.actual[k])));
+      if (un > 0) gaps.push(L(`${D(n)}: ${un} not identified by position in the sheet`, `${D(n)}: ${un} chưa xác định vị trí trong sheet`));
+    });
+    vac.textContent = (gaps.length ? gaps.join(', ') : L('None', 'Không có')) + ` · ${H.fmtMonth(H.month(mk))}`;
   } else vac.textContent = ws.status === 'ok' ? (ws.data.find((r) => r.item === 'Vacant positions')?.status ?? '—') : '—';
   const gr = dash.data('manpower_groups'), mp = dash.data('manpower'), m = mpLatest();
   document.getElementById('mp-grp-n').textContent = m ? H.fmtMonth(H.month(m)) : '—';
@@ -3872,13 +3881,28 @@ function drawMpTable() {
         return w;
       };
       if (short.length) body.append(sec(L('Positions below plan', 'Vị trí chưa đủ theo KH'), short, 'short'));
-      else body.append(H.el('p', 'mp-dt-msg ok', L('Every position row of this group is filled to plan in the sheet for this month.', 'Theo sheet, mọi vị trí của nhóm này đã đủ theo kế hoạch trong tháng.')));
+      else body.append(H.el('p', 'mp-dt-msg' + (v[1] >= v[0] ? ' ok' : ''), L('Every position row of this group is filled to plan in the sheet for this month.', 'Theo sheet, mọi vị trí của nhóm này đã đủ theo kế hoạch trong tháng.')));
       if (over.length) body.append(sec(L('Positions above plan', 'Vị trí vượt KH'), over, 'over'));
     }
     const fo = H.el('p', 'mp-dt-rec');
     fo.textContent = L(`Position rows in the sheet (${rows.length}): plan ${sP}, actual ${v[1] == null ? '—' : sA}.`, `Các dòng vị trí trong sheet (${rows.length}): KH ${sP}, TT ${v[1] == null ? '—' : sA}.`);
     body.append(fo);
-    if (sP !== v[0] || (v[1] != null && sA !== v[1])) {
+    // Actual totals typed into the summary row (not a formula) while the position rows show every position filled:
+    // the sheet does not say which positions make up the gap (user question 19 Dec 2026).
+    const ty = (n) => ((P.typed || {})[n] || {}).actual || [], typedHere = v[1] != null && sA !== v[1] && [g, ...secs].some((n) => ty(n).includes(k));
+    if (typedHere) {
+      // name the typed rows at the lowest level (OOSS Contractors rather than Outsource Offshore or Grand Total)
+      const leaf = secs.filter((n) => ty(n).includes(k)), use = leaf.length ? leaf : [g];
+      const part = use.map((n) => { const gv = (getOf(n) || (() => null))(x) || [null, null], pa = d3.sum(P.list.filter((r) => (MP_POS_SECS[n] || []).includes(r.sec)), (r) => n0(r.actual[k]));
+        return { n: D(n), a: gv[1], pa }; });
+      const un = v[0] - v[1] - (sP - sA), w = H.el('div', 'mp-dt-why');
+      const en = part.map((q) => `the actual total for ${q.n} in ${mo} (${q.a}) is typed into its summary row by hand, not summed from its position rows, which show ${q.pa} positions filled`).join('; ');
+      const vi = part.map((q) => `số thực tế tổng của ${q.n} tháng ${mo} (${q.a}) được gõ tay vào dòng tổng, không cộng từ các dòng vị trí, trong khi các dòng vị trí ghi đủ ${q.pa} người`).join('; ');
+      w.append(H.el('b', null, L(`Why ${un} of the vacant positions cannot be identified`, `Vì sao ${un} vị trí thiếu chưa xác định được`)),
+        H.el('p', null, L(`In the sheet, ${en}. The sheet therefore does not say which positions are vacant; they will be listed here once the position rows are updated in the file.`,
+          `Trong sheet, ${vi}. Vì vậy sheet không cho biết vị trí nào đang thiếu; khi file cập nhật các dòng vị trí, dashboard sẽ tự liệt kê.`)));
+      body.append(w);
+    } else if (sP !== v[0] || (v[1] != null && sA !== v[1])) {
       const w = H.el('p', 'mp-dt-warn');
       w.textContent = L(`The position rows do not add up to the group total in the sheet (positions: plan ${sP}${v[1] == null ? '' : ', actual ' + sA}; total row: plan ${v[0] ?? '—'}${v[1] == null ? '' : ', actual ' + v[1]}). Both are shown as written; the positions listed may not account for the whole gap.`,
         `Tổng các dòng vị trí không khớp dòng tổng của nhóm trong sheet (vị trí: KH ${sP}${v[1] == null ? '' : ', TT ' + sA}; dòng tổng: KH ${v[0] ?? '—'}${v[1] == null ? '' : ', TT ' + v[1]}). Hiển thị nguyên văn cả hai; các vị trí liệt kê có thể không giải thích hết phần chênh lệch.`);

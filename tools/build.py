@@ -139,7 +139,7 @@ window.dash = (function () {
     var at = function (n, f) { var k = mo.indexOf(rm); return k < 0 ? null : G[n][f][k]; };
     DATA.staffing = [['Onshore', 'Onshore'], ['Offshore', 'Offshore Staff'], ['Outsource (Offshore)', 'Outsource Offshore']].map(function (p) { return { group: p[0], filled: at(p[1], 'actual'), required: at(p[1], 'plan') }; });
     DATA._mp_source = MP.source;
-    window.MP_POS = MP.positions ? { months: mo, list: MP.positions } : null;
+    window.MP_POS = MP.positions ? { months: mo, list: MP.positions, typed: MP.typed || {} } : null;
   }
   // The report just before this one, for "change since last report" figures; fetched after the page draws.
   var prevDate = null;

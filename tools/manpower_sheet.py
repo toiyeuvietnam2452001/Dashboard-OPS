@@ -42,5 +42,11 @@ for i in range(8, 318):
     out['positions'].append({'sec': sec(i), 'grp': str(R[i - 1][2] or '').strip(), 'name': str(R[i - 1][3]).strip(), 'row': i,
                              'plan': [num(v) if isinstance(v, (int, float)) else v for v in R[i - 1][7:79]],
                              'actual': [num(v) if isinstance(v, (int, float)) else v for v in a[7:79]]})
+# Summary cells typed in by hand rather than a formula (user question 19 Dec 2026: why the OOSS gap shows no position):
+# month indexes per group, so the page can say that the total does not come from the position rows.
+wf = openpyxl.load_workbook(sys.argv[1], read_only=True)['Staffing Actual_Plan']
+F = list(wf.iter_rows(min_row=1, max_row=336, values_only=True))
+typed = lambda v: v is not None and not str(v).startswith('=')
+out['typed'] = {g: {'plan': [k for k in range(72) if typed(F[pr - 1][7 + k])], 'actual': [k for k in range(72) if typed(F[ar - 1][7 + k])]} for g, (pr, ar, _) in ROWS.items()}
 json.dump(out, open(sys.argv[2], 'w'), ensure_ascii=False, separators=(',', ':'))
 print('ok', {g: (v['plan'][35], v['actual'][35]) for g, v in out['groups'].items()})
