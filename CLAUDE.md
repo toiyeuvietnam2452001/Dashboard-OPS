@@ -198,3 +198,5 @@ Các file sau nằm trong scratchpad của phiên cũ và **có thể đã mất
 - 19/12/2026 — Removed the explanatory note under the Manpower chart banner ("Headcount by month from the Staffing Actual_Plan sheet…") at the user's request; its VI string removed from i18n-vi.json. The legend still explains line styles.
 
 - 19/12/2026 — Manpower chart ribbon: Δ Plan row removed at the user's request; one Δ Actual row only (S = 40 / 34 narrow), pill-shaped band, the report month shaded in the band (.mp-dr-now). Legend reads "Δ Actual: change from the previous month". The hover tooltip still gives both plan and actual changes.
+
+- 19/12/2026 — Decision: the Manpower chart tooltip keeps both the plan and the actual change from the previous month (user: "Giữ trong tooltip").
