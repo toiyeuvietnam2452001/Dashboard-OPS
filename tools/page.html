@@ -2815,17 +2815,6 @@
       <div class="cb-asum" id="cb-asum"></div>
       <div class="cb-aplats" id="cb-aplats"></div>
     </div>
-    <h2 class="ops-sec"><span class="t">Training matrix</span></h2>
-    <div class="ops-card ops-bcard" id="card-mandatory">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Mandatory training – PQPOC offshore staff</span><span class="ops-banner-n" id="mand-count">—</span></h2>
-      <p class="ops-note">Courses completed vs required by the HSE training matrix, by team. Teams below 30% are shown in red.</p>
-      <div class="ops-rings" id="bars-mandatory" data-source="mandatory mandatory_summary"></div>
-    </div>
-    <div class="ops-card ops-bcard" id="card-vendor">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Vendor training schedule</span><span class="ops-banner-n" id="vendor-count">—</span></h2>
-      <p class="ops-note">Courses by month, in the order of the schedule. The current month is highlighted; past months are dimmed.</p>
-      <div class="ops-vt" id="vendor-months" data-source="vendor_training"></div>
-    </div>
   </section>
 
   <!-- 3 APPLICATIONS -->
@@ -4058,7 +4047,6 @@ function kpiTile(label, big, note, opt = {}) {
   if (opt.frac != null && isFinite(opt.frac)) { const m = H.el('span', 'ops-tile-meter'), i = H.el('i'); i.style.width = Math.max(0, Math.min(1, opt.frac)) * 100 + '%'; m.append(i); t.append(m); }
   return t;
 }
-const vtKey = d3.utcFormat('%Y-%m');
 // CBTA (user request 20/12/2026): module development from the CPP and WHP module files, theory and OJT assessment
 // from the latest sheet of the weekly CBTA progress report (window.CBTA, from tools/cbta_sheet.py). Archived days,
 // which predate the files, fall back to the Notion tables "CBTA" and "Module CBTA".
@@ -4093,6 +4081,8 @@ function drawTrnKpis() {
     out.push(kpiTile(L('CBTA modules developed · CPP and WHP', 'Module CBTA đã biên soạn · CPP và WHP'), dv.modules ? H.pct(dv.completed / dv.modules) : '—',
       L(`${dv.completed} of ${dv.modules} modules · CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules}`, `${dv.completed}/${dv.modules} module · CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules}`),
       { frac: dv.modules ? dv.completed / dv.modules : null }));
+    CB_PL.forEach((p) => { const x = dv.pl[p]; out.push(kpiTile(L(`CBTA modules developed · ${p}`, `Module CBTA đã biên soạn · ${p}`), x.modules ? H.pct(x.completed / x.modules) : '—',
+      x.teams.map((t) => `${t.team} ${t.modules}`).join(' · ') + L(` · ${x.completed} of ${x.modules} developed`, ` · đã biên soạn ${x.completed}/${x.modules}`), { frac: x.modules ? x.completed / x.modules : null })); });
     const om = cbOpenMods(S), byT = d3.groups(om, (r) => `${r.platform} ${r.team}`);
     out.push(kpiTile(L('Modules not yet completed', 'Module chưa hoàn thành'), String(dv.open),
       dv.open ? byT.map(([t, rs]) => `${t}: ${rs.map((r) => r.defined || 'No. ' + r.no).join(', ')} · ${[...new Set(rs.map((r) => r.status || '—'))].join(', ')}`).join(' · ')
@@ -4107,42 +4097,8 @@ function drawTrnKpis() {
           `${H.num(ot.CPP.assessed + ot.WHP.assessed)}/${H.num(ot.all_points)} điểm đánh giá · CPP ${cbP2(ot.CPP.progress)} · WHP ${cbP2(ot.WHP.progress)}`), { frac: R.ojt.overall }));
     }
   }
-  const ms = dash.data('mandatory_summary'), tot = ms.status === 'ok' ? ms.data.find((r) => r.team === 'Total') : null;
-  out.push(kpiTile(L('Mandatory training · offshore staff', 'Đào tạo bắt buộc · nhân sự offshore'), tot ? H.pct(tot.pct) : '—',
-    tot ? L(`${H.num(tot.earned)} of ${H.num(tot.planned)} required courses completed, all teams`, `Đã hoàn thành ${H.num(tot.earned)}/${H.num(tot.planned)} khóa bắt buộc, tất cả các team`) : '', { frac: tot && tot.pct }));
-  const vt = dash.data('vendor_training');
-  if (vt.status === 'ok') {
-    const key = vtKey(H.REPORT_DATE), now = vt.data.filter((r) => r.period === key);
-    const nextKey = now.length ? null : vt.data.map((r) => r.period).filter((p) => p.length > 4 && p > key).sort()[0];
-    const pick = now.length ? now : vt.data.filter((r) => r.period === nextKey);
-    out.push(kpiTile(now.length ? L(`Vendor courses this month · ${H.fmtMonth(H.month(key))}`, `Khóa vendor tháng này · ${H.fmtMonth(H.month(key))}`)
-      : L('Next vendor courses' + (nextKey ? ` · ${H.fmtMonth(H.month(nextKey))}` : ''), 'Khóa vendor tiếp theo' + (nextKey ? ` · ${H.fmtMonth(H.month(nextKey))}` : '')),
-      String(pick.length), pick.map((r) => r.course).join(' · ') || L('No course scheduled', 'Chưa có khóa nào')));
-  }
   document.getElementById('trn-kpis').replaceChildren(...out);
 }
-function drawMandatory() {
-  const box = document.getElementById('bars-mandatory'), count = document.getElementById('mand-count');
-  const data = H.state('mandatory', box), sum = dash.data('mandatory_summary');
-  if (!data || sum.status !== 'ok') { count.textContent = '—'; return; }
-  const tot = sum.data.find((r) => r.team === 'Total');
-  count.textContent = L(`${H.num(tot.earned)} / ${H.num(tot.planned)} courses · ${H.pct(tot.pct)}`, `${H.num(tot.earned)} / ${H.num(tot.planned)} khóa · ${H.pct(tot.pct)}`);
-  const R = 34, C = 2 * Math.PI * R;
-  box.replaceChildren(...data.map((d) => {
-    const s = sum.data.find((r) => r.team === d.team), f = Math.max(0, Math.min(1, s.pct));
-    const card = H.el('div', 'ops-ring-card' + (s.pct < 0.3 ? ' low' : ''));
-    const ring = H.el('div', 'ops-ring');
-    ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${R}"/><circle class="fg" cx="42" cy="42" r="${R}" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 42 42)"/></svg>`;
-    ring.append(H.el('span', 'v', H.pct0(s.pct)));
-    const body = H.el('div', 'b'), l1 = H.el('div', 'l'), l2 = H.el('div', 'l');
-    l1.append(H.el('b', null, H.num(d.earned)), L(` / ${H.num(d.planned)} courses completed`, ` / ${H.num(d.planned)} khóa đã hoàn thành`));
-    l2.append(H.el('b', null, H.num(d.balance ?? d.planned - d.earned)), L(' remaining', ' còn lại'));
-    body.append(H.el('h3', null, d.team), l1, l2);
-    card.append(ring, body);
-    return card;
-  }));
-}
-
 // A ring in the shared .ops-ring style (counts up with the page); f = 0..1.
 function cbRing(f, txt, cls) {
   const R = 34, C = 2 * Math.PI * R, ring = H.el('div', 'ops-ring' + (cls ? ' ' + cls : ''));
@@ -4271,24 +4227,6 @@ function drawCbtaAsm() {
     g.append(hd, head, ...teams);
     if (T) { const tot = H.el('div', 'cb-ar tot'); const nm = H.el('span', 'tm', L(`${p} total`, `Tổng ${p}`)); tot.append(nm, cell(T), cell(O)); g.append(tot); }
     return edAnim(g, 'cbas-' + p);
-  }));
-}
-
-function drawVendor() {
-  const box = document.getElementById('vendor-months'), count = document.getElementById('vendor-count');
-  const data = H.state('vendor_training', box);
-  if (!data) { count.textContent = '—'; return; }
-  const groups = d3.groups(data, (d) => d.period), cur = d3.utcMonth.floor(H.REPORT_DATE);
-  count.textContent = L(`${data.length} courses · ${groups.length} periods`, `${data.length} khóa · ${groups.length} mốc thời gian`);
-  box.replaceChildren(...groups.map(([p, rows]) => {
-    const year = p.length === 4, m = year ? null : H.month(p);
-    const state = year ? 'later' : +m === +cur ? 'now' : m < cur ? 'past' : 'later';
-    const col = H.el('div', 'ops-vt-m ' + state), head = H.el('div', 'ops-vt-h');
-    head.append(H.el('i', 'dot'), H.el('span', 'm', year ? L('Year ', 'Năm ') + p : H.fmtMonth(m)), H.el('span', 'c', String(rows.length)));
-    if (state === 'now') head.append(H.el('span', 'tag', L('This month', 'Tháng này')));
-    const ul = H.el('ul'); rows.forEach((r) => ul.append(H.el('li', null, r.course)));
-    col.append(head, ul);
-    return col;
   }));
 }
 
@@ -6465,7 +6403,7 @@ function drawSteps() {
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
-  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaModules(); drawMandatory(); drawVendor(); }
+  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaModules(); }
   if (currentPage === 'apps') drawWorkstreams();
   if (currentPage === 'permits') drawPrs();
   if (currentPage === 'procedures') drawProcedures();
@@ -6654,12 +6592,11 @@ function metrics(src) {
   const orr = lastWith(rows(src, 'orr_curve'), 'actual_pct');
   // CBTA developed = modules completed ÷ modules, CPP and WHP together (user request 20/12/2026: count of modules).
   const cbr = rows(src, 'cbta'), cbM = d3.sum(cbr, (r) => r.modules || 0), cbC = d3.sum(cbr, (r) => r.completed || 0);
-  const md = rows(src, 'mandatory'); const planned = md.reduce((s, r) => s + (r.planned || 0), 0);
   const pr = src === 'cur' ? procFix(rows(src, 'procedures')) : rows(src, 'procedures');
   return {
     manpower: mp ? mp.total_actual : null, manpowerPlan: mp ? mp.total_plan : null,
     orr: orr ? orr.actual_pct : null, orrPlan: orr ? orr.plan_pct : null,
-    cbta: cbM ? cbC / cbM : null, mandatory: planned ? md.reduce((s, r) => s + (r.earned || 0), 0) / planned : null,
+    cbta: cbM ? cbC / cbM : null,
     // Offshore (Notion + file) and Onshore (PROC_ON) together, one value per procedure
     procedures: pr.length ? avg([...pr.map((r) => r.completion_pct || 0), ...PROC_ON.map((r) => r[6])]) / 100 : null,
     procOff: pr.length ? avg(pr.map((r) => r.completion_pct || 0)) / 100 : null, procOn: avg(PROC_ON.map((r) => r[6])) / 100,
@@ -6680,8 +6617,9 @@ function rag() {
   return {
     'Manpower': { s: lvl(mpPct, 0.9, 0.75), why: `<em>${m.manpower ?? '—'} / ${m.manpowerPlan ?? '—'}</em> ` + L(`people · ${pctTxt(mpPct)} of plan`, `người · ${pctTxt(mpPct)} kế hoạch`),
       rule: L('Green ≥ 90% of plan, amber ≥ 75%', 'Xanh ≥ 90% kế hoạch, vàng ≥ 75%'), tab: 'manpower' },
-    'Training & Competence': { s: lvl(m.mandatory, 0.8, 0.5), why: L(`Mandatory <em>${pctTxt(m.mandatory)}</em> · CBTA developed ${pctTxt(m.cbta)}`, `Bắt buộc <em>${pctTxt(m.mandatory)}</em> · CBTA đã biên soạn ${pctTxt(m.cbta)}`),
-      rule: L('Mandatory training: green ≥ 80%, amber ≥ 50%', 'Đào tạo bắt buộc: xanh ≥ 80%, vàng ≥ 50%'), tab: 'training' },
+    // Training shows only the CBTA files (user request 20/12/2026); no rating rule has been set for CBTA yet, so it is not rated.
+    'Training & Competence': { s: 'n', why: L(`CBTA developed <em>${pctTxt(m.cbta)}</em>`, `CBTA đã biên soạn <em>${pctTxt(m.cbta)}</em>`) + (window.CBTA ? L(` · Theory ${d3.format('.2%')(window.CBTA.report.theory.overall)} · OJT ${d3.format('.2%')(window.CBTA.report.ojt.overall)}`, ` · Lý thuyết ${d3.format('.2%')(window.CBTA.report.theory.overall)} · OJT ${d3.format('.2%')(window.CBTA.report.ojt.overall)}`) : ''),
+      rule: L('No rating rule has been set for CBTA yet', 'Chưa có quy tắc đánh giá cho CBTA'), tab: 'training' },
     'ORR Checklist': { s: lvl(orrGap, 0, -5), why: `<em>${p1(m.orr)}</em> ` + L('vs plan', 'so với KH') + ` ${p1(m.orrPlan)} (${ptsTxt(orrGap)})`,
       rule: L('Green on or ahead of plan, amber up to 5 pts behind', 'Xanh khi đạt hoặc vượt kế hoạch, vàng khi chậm tối đa 5 điểm'), tab: 'orr' },
     'Procedures': { s: lvl(m.procedures, 0.95, 0.85), why: `<em>${pctTxt(m.procedures)}</em> ` + L('average completion, Offshore and Onshore', 'hoàn thành trung bình, Offshore và Onshore') + ` (Offshore ${pctTxt(m.procOff)} · Onshore ${pctTxt(m.procOn)}) · ${procFix(rows('cur', 'procedures')).filter((r) => r.issued !== 'Yes').length + PROC_ON.filter((r) => r[6] < 100).length} ` + L('not yet complete', 'chưa hoàn thành'),
@@ -6785,10 +6723,9 @@ function drawOverview() {
   drawOvCharts();
   // Sections
   const ws = rows('cur', 'workstreams'), wsArea = (a) => ws.filter((r) => r.area === a);
-  const md = rows('cur', 'mandatory'), mPlan = d3.sum(md, (r) => r.planned), mEarn = d3.sum(md, (r) => r.earned);
   const cb = rows('cur', 'cbta_summary').find((r) => r.platform === 'Overall'), CBR = window.CBTA && window.CBTA.report;
   // CBTA: modules developed of all modules, and the theory / OJT assessment of the latest weekly report (same figures as the tab).
-  const cbTxt = (cb ? `${cb.completed}/${cb.modules} (${pct(cb.progress_pct)})` : '—') + (CBR && CBR.theory ? L(` · Theory ${d3.format('.2%')(CBR.theory.overall)} · OJT ${d3.format('.2%')(CBR.ojt.overall)}`, ` · Lý thuyết ${d3.format('.2%')(CBR.theory.overall)} · OJT ${d3.format('.2%')(CBR.ojt.overall)}`) : '');
+  const cbTxt = (cb ? L(`${cb.completed}/${cb.modules} modules`, `${cb.completed}/${cb.modules} module`) : '—') + (CBR && CBR.theory ? L(` · Theory ${d3.format('.2%')(CBR.theory.overall)} · OJT ${d3.format('.2%')(CBR.ojt.overall)}`, ` · Lý thuyết ${d3.format('.2%')(CBR.theory.overall)} · OJT ${d3.format('.2%')(CBR.ojt.overall)}`) : '');
   const cm = rows('cur', 'cmms');
   const prNx = PR.filter((r) => r.rd != null && r.rd > 0).sort((a, b) => a.rd - b.rd)[0];
   const ps = rows('cur', 'proc_summary'), pc = (c) => ps.find((r) => r.category === c);
@@ -6810,8 +6747,8 @@ function drawOverview() {
   const S = [
     { no: 1, tab: 'manpower', t: L('Manpower', 'Nhân sự'), area: 'Manpower', big: mc ? `${mc.total_actual}<small> / ${mc.total_plan}</small>` : '—', frac: mc ? mc.total_actual / mc.total_plan : null,
       sub: mc ? L(`${H.fmtMonth(H.month(mc.month))} · Onshore ${mc.onshore_actual}/${mc.onshore_plan} · Offshore Staff ${mc.offshore_actual}/${mc.offshore_plan} · Outsource Offshore ${mc.outsource_actual}/${mc.outsource_plan}`, `${H.fmtMonth(H.month(mc.month))} · Onshore ${mc.onshore_actual}/${mc.onshore_plan} · Nhân sự Offshore ${mc.offshore_actual}/${mc.offshore_plan} · Thuê ngoài Offshore ${mc.outsource_actual}/${mc.outsource_plan}`) : '' },
-    { no: 2, tab: 'training', t: L('Training', 'Đào tạo'), area: 'Training & Competence', big: mPlan ? pct(mEarn / mPlan) : '—', frac: mPlan ? mEarn / mPlan : null,
-      sub: L(`Mandatory ${mEarn}/${mPlan} courses · CBTA developed ${cbTxt}`, `Bắt buộc ${mEarn}/${mPlan} khóa · CBTA đã biên soạn ${cbTxt}`) },
+    { no: 2, tab: 'training', t: L('Training', 'Đào tạo'), area: 'Training & Competence', big: cb ? H.pct(cb.progress_pct) : '—', frac: cb ? cb.progress_pct : null,
+      sub: L(`CBTA developed ${cbTxt}`, `CBTA đã biên soạn ${cbTxt}`) },
     { no: 3, tab: 'apps', t: L('Applications', 'Ứng dụng'), area: 'Applications & Systems', big: `${wsArea('Applications').length + (cm.length ? 1 : 0) + (rows('cur', 'edms_reports').length ? 1 : 0)}<small> ${L('systems', 'hệ thống')}</small>`,
       sub: [edr && edr.overall_pct != null ? `EDMS Portal ${H.f1(edr.overall_pct)}%` : null,
         ...Object.entries(APP).map(([k, [p, ph]]) => `${k} ${p}% (${ph})`),
@@ -6906,8 +6843,6 @@ function drawAttention() {
   });
   rows('cur', 'orr_elements').filter((e) => (e.progress_pct ?? 0) < 50).forEach((e) => add((e.progress_pct ?? 0) < 25 ? 'r' : 'a',
     L('ORR element ', 'Hạng mục ORR ') + `<b>${esc(e.code)}</b> ${esc(e.element)} ` + L('at', 'đạt') + ` <b>${H.f1(e.progress_pct ?? 0).replace(/[.,]0$/, '')}%</b>`, 'orr'));
-  rows('cur', 'mandatory').filter((r) => r.planned && r.earned / r.planned < 0.3).forEach((r) => add('r',
-    L('Mandatory training ', 'Đào tạo bắt buộc ') + `<b>${esc(r.team)}</b> ` + L('at', 'đạt') + ` <b>${d3.format('.0%')(r.earned / r.planned)}</b>`, 'training'));
   items.sort((a, b) => (a.sev === b.sev ? 0 : a.sev === 'r' ? -1 : 1));
   const ul = document.getElementById('attention');
   if (!ul) return; // panel removed from Overview (user request 18/12/2026)
@@ -6968,7 +6903,6 @@ function drawDeltas() {
   show('kpi-manpower', c.manpower, p.manpower, n, '');
   show('kpi-orr', c.orr, p.orr, (d) => H.f1(Math.abs(d)), PTS);
   show('kpi-cbta', c.cbta, p.cbta, pts, PTS);
-  show('kpi-mandatory', c.mandatory, p.mandatory, pts, PTS);
   show('kpi-proc', c.procedures, p.procedures, pts, PTS);
   show('kpi-pr', c.prLate, p.prLate, (d) => String(Math.abs(d)), L(' late', ' PR trễ'));
 }
