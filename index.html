@@ -3689,7 +3689,7 @@ let mpRange = 'focus';
 function mpChart(box, all) {
   box.querySelectorAll('svg').forEach((s) => s.remove());
   const W = box.clientWidth; if (!W) return;
-  // Monthly change ribbon (user request 19 Dec 2026): one row under the plot, "Δ Actual" only (the Δ Plan row was
+  // Monthly change ribbon (user request 19 Dec 2026): one row under the plot, "Δ Actual" only (labelled "Δ Recruitment in month" since 20 Dec 2026) (the Δ Plan row was
   // removed at the user's request, 19 Dec 2026), with the change from the previous month under each month. S = its height.
   const narrow = W < 560, S = narrow ? 34 : 40, Hh = (narrow ? 290 : 340) + S;
   // The 24-month view runs from 12 months before to 12 months after the report month.
@@ -3705,8 +3705,9 @@ function mpChart(box, all) {
   const stag = (W - 80) / Math.max(1, rows.length - 1) < 16;
   const mt = 34, mb = (narrow ? 40 : 44) + (stag ? 11 : 0);
   const y = d3.scaleLinear([0, yMax * 1.08], [Hh - mb - S, mt]).nice(5);
-  const dLab = narrow ? [L('ΔA', 'ΔTT')] : [L('Δ Actual', 'Δ Thực tế')];
-  const ml = Math.max(d3.max(y.ticks(5), (t) => H.textW(svg, H.num(t))) + 12, d3.max(dLab, (t) => H.textW(svg, t)) + (narrow ? 16 : 36));
+  // Ribbon label (user request 20 Dec 2026: "Actual" → "Recruitment in month"), written on two lines.
+  const dLab = [[L('Δ Recruitment', 'Δ Tuyển dụng'), L('in month', 'trong tháng')]];
+  const ml = Math.max(d3.max(y.ticks(5), (t) => H.textW(svg, H.num(t))) + 12, d3.max(dLab[0], (t) => H.textW(svg, t)) + (narrow ? 12 : 36));
   const planPts = rows.filter((r) => r.v_plan != null), actAll = rows.filter((r) => r.v_actual != null);
   // The call-out and the shortfall stop at the report month; later actual figures are only drawn (dashed).
   const rmm = d3.utcMonth.floor(H.REPORT_DATE), actPts = actAll.filter((r) => r.m <= rmm);
@@ -3765,7 +3766,8 @@ function mpChart(box, all) {
     const showTxt = step >= 22, pw = Math.max(6, Math.min(step - 4, 42)), ph = Math.min(20, rh - 4);
     [['d_act', 'a']].forEach(([f, k], j) => {
       const cy = top + rh * j + rh / 2;
-      rg.append('text').attr('class', 'mp-dr-l ' + k).attr('x', ml - Math.min(20, pw / 2) - 8).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end').text(dLab[j]);
+      const lt = rg.append('text').attr('class', 'mp-dr-l ' + k).attr('x', ml - Math.min(20, pw / 2) - 8).attr('y', cy).attr('text-anchor', 'end');
+      dLab[j].forEach((t, i) => lt.append('tspan').attr('x', ml - Math.min(20, pw / 2) - 8).attr('dy', i ? '1.15em' : '-0.27em').text(t));
       rows.forEach((r) => {
         const v = r[f]; if (v == null) return;
         const cx = x(r.m), fut = k === 'a' && r.m > rmm, c = rg.append('g').attr('class', `mp-dp ${k}${v < 0 ? ' neg' : ''}${v === 0 ? ' z' : ''}${fut ? ' fut' : ''}`).style('--d', dl0(cx));
@@ -3867,7 +3869,7 @@ function mpChart(box, all) {
       } else lines.push([null, L('Actual', 'Thực tế'), L('not reported', 'chưa có số')]);
       const sg = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + H.num(Math.abs(v));
       if (r.d_plan != null) lines.push([null, L('Plan change vs previous month', 'KH tăng/giảm so với tháng trước'), sg(r.d_plan)]);
-      if (r.d_act != null) lines.push([null, L('Actual change vs previous month', 'Thực tế tăng/giảm so với tháng trước'), sg(r.d_act)]);
+      if (r.d_act != null) lines.push([null, L('Recruitment in month (Δ actual)', 'Tuyển dụng trong tháng (Δ thực tế)'), sg(r.d_act)]);
       tip.show(lx(r), Math.min(r.v_plan != null ? y(r.v_plan) : Hh, r.v_actual != null ? y(r.v_actual) : Hh), H.fmtMonth(r.m), lines);
     })
     .on('pointerleave', () => { hov.selectAll('*').remove(); g.selectAll('text.xt').classed('on', false); tip.hide(); });
@@ -3906,7 +3908,7 @@ function drawManpower() {
   if (!rows || !rows.length) { leg.replaceChildren(); box.querySelectorAll('svg').forEach((s) => s.remove()); return; }
   const sw = (cls, color, text) => { const sp = H.el('span'); const k = H.el('span', cls); if (color) k.style.color = color; sp.append(k, text); return sp; };
   const mpHasFut = rows.some((r) => r.v_actual != null && r.m > d3.utcMonth.floor(H.REPORT_DATE));
-  leg.replaceChildren(sw('ops-sw-ln dash', 'var(--cds-chart-muted)', L('Plan', 'Kế hoạch')), sw('ops-sw-ln', 'var(--acc)', L('Actual', 'Thực tế')), ...(mpHasFut ? [sw('ops-sw-ln dash', 'var(--acc)', L('Actual (months after the report date)', 'Thực tế (các tháng sau ngày báo cáo)'))] : []), sw('ops-sw-gap', null, L('Shortfall against plan', 'Thiếu hụt so với kế hoạch')), sw('ops-sw-dp', null, L('Δ Actual: change from the previous month', 'Δ Thực tế: tăng/giảm so với tháng trước')));
+  leg.replaceChildren(sw('ops-sw-ln dash', 'var(--cds-chart-muted)', L('Plan', 'Kế hoạch')), sw('ops-sw-ln', 'var(--acc)', L('Actual', 'Thực tế')), ...(mpHasFut ? [sw('ops-sw-ln dash', 'var(--acc)', L('Actual (months after the report date)', 'Thực tế (các tháng sau ngày báo cáo)'))] : []), sw('ops-sw-gap', null, L('Shortfall against plan', 'Thiếu hụt so với kế hoạch')), sw('ops-sw-dp', null, L('Δ Recruitment in month: change in actual headcount from the previous month', 'Δ Tuyển dụng trong tháng: số thực tế tăng/giảm so với tháng trước')));
   mpChart(box, rows);
   const chk = document.getElementById('mp-check');
   const la = rows.filter((r) => r.v_actual != null && r.m <= d3.utcMonth.floor(H.REPORT_DATE)).at(-1);
