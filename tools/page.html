@@ -495,6 +495,46 @@
 .ops-cbta .ops-stack > div.s2 { color: var(--color-fg); }
 .ops-cbtat td.pl { font-weight: 700; color: var(--acc); }
 .ops-cbtat th.pc { text-align: right; }
+/* Training KPI tiles open the list behind them (20/12/2026) */
+#trn-kpis .trn-click { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, outline-color .18s; outline: 2px solid transparent; outline-offset: 2px; }
+#trn-kpis .trn-click:hover { transform: translateY(-2px); }
+#trn-kpis .trn-click:focus-visible, #trn-kpis .trn-click.on { outline-color: var(--acc); }
+#trn-kpis .trn-more { order: 5; align-self: flex-end; margin-top: auto; padding-top: 6px; font-size: 11.5px; font-weight: 650; color: var(--acc); }
+#trn-kpis .trn-more::after { content: " ▾"; display: inline-block; transition: transform .2s; }
+#trn-kpis .trn-click.on .trn-more::after { transform: rotate(180deg); }
+.trn-dt { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; border-radius: 16px; border: 1px solid var(--acc-line); border-top: 3px solid var(--acc);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 7%, transparent), var(--gl-bg2, var(--color-panel)) 55%); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: var(--gl-hi, none), 0 18px 36px -26px rgba(15, 23, 42, .45); animation: trnIn .28s cubic-bezier(.22, 1, .36, 1); }
+@keyframes trnIn { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .trn-dt { animation: none; } #trn-kpis .trn-click:hover { transform: none; } }
+.trn-dt-h { display: flex; align-items: center; gap: 10px; }
+.trn-dt-h h3 { margin: 0; flex: 1; color: var(--acc); }
+.trn-x { border: 1px solid var(--acc-line); background: var(--color-panel); color: var(--color-fg); border-radius: 99px; width: 30px; height: 30px; cursor: pointer; font-size: 13px; }
+.trn-x:hover { background: var(--acc-soft); }
+.trn-tw { overflow-x: auto; }
+.trn-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.trn-t th, .trn-t td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); text-align: left; white-space: nowrap; }
+.trn-t th { font-weight: 650; color: var(--color-fg-muted); }
+.trn-t .n { text-align: right; } .trn-t td.w { color: var(--color-warn); font-weight: 700; }
+.trn-t tr.sub td { font-weight: 650; background: color-mix(in srgb, var(--acc) 5%, transparent); }
+.trn-t tr.tot td { font-weight: 750; color: var(--acc); border-top: 1.5px solid var(--acc-line); }
+.trn-h { margin: 6px 0 0; }
+.trn-g { border: 1px solid var(--color-border-line); border-radius: 12px; background: color-mix(in srgb, var(--color-panel) 55%, transparent); }
+.trn-g > summary { display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; cursor: pointer; list-style: none; }
+.trn-g > summary::-webkit-details-marker { display: none; }
+.trn-g > summary::before { content: "▸"; color: var(--acc); transition: transform .2s; }
+.trn-g[open] > summary::before { transform: rotate(90deg); }
+.trn-g > summary span { font-size: 12.5px; color: var(--color-fg-muted); }
+.trn-ml { display: flex; flex-direction: column; padding: 0 12px 8px; }
+.trn-ml .r { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--color-border-line); }
+.trn-ml .no { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; text-align: right; }
+.trn-ml .tt { display: flex; flex-direction: column; min-width: 0; } .trn-ml .tt b { font-size: 13px; font-weight: 600; }
+.trn-ml .doc { font-size: 11.5px; color: var(--color-fg-muted); }
+.trn-op { padding: 10px 12px; border-left: 3px solid var(--color-warn); border-radius: 10px; background: color-mix(in srgb, var(--color-warn) 6%, transparent); }
+.trn-op .tt { font-size: 14px; }
+.trn-op dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 0; font-size: 12.5px; }
+.trn-op dt { color: var(--color-fg-muted); } .trn-op dd { margin: 0; }
+@media (max-width: 620px) { .trn-op dl { grid-template-columns: 1fr; } .trn-op dd { margin-bottom: 4px; } }
 /* CBTA (20/12/2026): module development and theory / OJT assessment from the CPP and WHP files and the weekly report */
 #training { --cb-p0: var(--acc); --cb-p1: #0F766E; --cb-t0: #C2410C; --cb-t1: #B45309; --cb-t2: #475569; --cb-t3: #0E7490; }
 :root[data-theme="dark"] #training { --cb-p1: #5EC9B8; }
@@ -4081,23 +4121,134 @@ function drawTrnKpis() {
     out.push(kpiTile(L('CBTA modules developed · CPP and WHP', 'Module CBTA đã biên soạn · CPP và WHP'), dv.modules ? H.pct(dv.completed / dv.modules) : '—',
       L(`${dv.completed} of ${dv.modules} modules · CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules}`, `${dv.completed}/${dv.modules} module · CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules}`),
       { frac: dv.modules ? dv.completed / dv.modules : null }));
+    out[out.length - 1].dataset.k = 'all';
     CB_PL.forEach((p) => { const x = dv.pl[p]; out.push(kpiTile(L(`CBTA modules developed · ${p}`, `Module CBTA đã biên soạn · ${p}`), x.modules ? H.pct(x.completed / x.modules) : '—',
-      x.teams.map((t) => `${t.team} ${t.modules}`).join(' · ') + L(` · ${x.completed} of ${x.modules} developed`, ` · đã biên soạn ${x.completed}/${x.modules}`), { frac: x.modules ? x.completed / x.modules : null })); });
+      x.teams.map((t) => `${t.team} ${t.modules}`).join(' · ') + L(` · ${x.completed} of ${x.modules} developed`, ` · đã biên soạn ${x.completed}/${x.modules}`), { frac: x.modules ? x.completed / x.modules : null })); out[out.length - 1].dataset.k = p; });
     const om = cbOpenMods(S), byT = d3.groups(om, (r) => `${r.platform} ${r.team}`);
     out.push(kpiTile(L('Modules not yet completed', 'Module chưa hoàn thành'), String(dv.open),
       dv.open ? byT.map(([t, rs]) => `${t}: ${rs.map((r) => r.defined || 'No. ' + r.no).join(', ')} · ${[...new Set(rs.map((r) => r.status || '—'))].join(', ')}`).join(' · ')
         : L('Every module is completed', 'Tất cả module đã hoàn thành'), { cls: dv.open ? 'warn' : '' }));
+    out[out.length - 1].dataset.k = 'open';
     if (R.theory && R.theory.overall != null) {
       const tt = R.theory.totals, ot = R.ojt.totals, pts = tt.all_points;
       out.push(kpiTile(L(`Theory assessment · Week ${R.week}`, `Đánh giá lý thuyết · Tuần ${R.week}`), cbP2(R.theory.overall),
         L(`${H.num(tt.CPP.assessed + tt.WHP.assessed)} of ${H.num(pts)} assess points · CPP ${cbP2(tt.CPP.progress)} · WHP ${cbP2(tt.WHP.progress)}`,
           `${H.num(tt.CPP.assessed + tt.WHP.assessed)}/${H.num(pts)} điểm đánh giá · CPP ${cbP2(tt.CPP.progress)} · WHP ${cbP2(tt.WHP.progress)}`), { frac: R.theory.overall }));
+      out[out.length - 1].dataset.k = 'theory';
       out.push(kpiTile(L(`OJT assessment · Week ${R.week}`, `Đánh giá OJT · Tuần ${R.week}`), cbP2(R.ojt.overall),
         L(`${H.num(ot.CPP.assessed + ot.WHP.assessed)} of ${H.num(ot.all_points)} assess points · CPP ${cbP2(ot.CPP.progress)} · WHP ${cbP2(ot.WHP.progress)}`,
           `${H.num(ot.CPP.assessed + ot.WHP.assessed)}/${H.num(ot.all_points)} điểm đánh giá · CPP ${cbP2(ot.CPP.progress)} · WHP ${cbP2(ot.WHP.progress)}`), { frac: R.ojt.overall }));
+      out[out.length - 1].dataset.k = 'ojt';
     }
   }
   document.getElementById('trn-kpis').replaceChildren(...out);
+  trnWire(out);
+}
+// Click a Training KPI tile to open the list behind it (user request 20/12/2026). The panel opens across the grid,
+// directly under the row of the tile; click the tile again, the ✕ or press Esc to close it.
+let trnSel = null;
+function trnWire(tiles) {
+  tiles.forEach((t) => {
+    if (!t.dataset.k) return;
+    t.classList.add('trn-click'); t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-controls', 'trn-dt');
+    t.append(H.el('span', 'trn-more', L('View list', 'Xem danh sách')));
+    t.addEventListener('click', () => trnOpen(trnSel === t.dataset.k ? null : t.dataset.k, true));
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
+  });
+  trnOpen(trnSel, false);
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && trnSel) trnOpen(null, false); });
+addEventListener('resize', () => { if (trnSel && currentPage === 'training') trnOpen(trnSel, false); });
+function trnOpen(k, scroll) {
+  const box = document.getElementById('trn-kpis'), old = document.getElementById('trn-dt');
+  const tiles = [...box.querySelectorAll('.trn-click')], t = tiles.find((x) => x.dataset.k === k);
+  if (old) old.remove();
+  tiles.forEach((x) => { x.classList.toggle('on', x === t); x.setAttribute('aria-expanded', String(x === t)); });
+  trnSel = t ? k : null;
+  if (!t) return;
+  const S = cbSrc(); if (!S) return;
+  const p = H.el('div', 'trn-dt'); p.id = 'trn-dt';
+  const hd = H.el('div', 'trn-dt-h'), x = H.el('button', 'trn-x', '✕');
+  x.type = 'button'; x.setAttribute('aria-label', L('Close the list', 'Đóng danh sách')); x.addEventListener('click', () => { trnOpen(null, false); t.focus(); });
+  hd.append(H.el('h3', null, t.querySelector('.ops-tile-label').textContent), x);
+  p.append(hd, ...trnBody(k, S));
+  // after the last tile of the clicked tile's row
+  const row = tiles.filter((y) => Math.abs(y.offsetTop - t.offsetTop) < 4), last = row[row.length - 1];
+  last.after(p);
+  if (scroll) requestAnimationFrame(() => { const r = p.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight - 120) scrollBy({ top: r.top - Math.min(innerHeight * 0.35, 220), behavior: 'smooth' }); });
+}
+// Module rows of one platform and team, as in the module files.
+function trnModList(mods) {
+  const ul = H.el('div', 'trn-ml');
+  mods.forEach((r) => {
+    const k = modKey(r), row = H.el('div', 'r ' + k), tt = H.el('div', 'tt');
+    tt.append(H.el('b', null, r.module || '—'), H.el('span', 'doc', [r.doc_no, r.area].filter(Boolean).join(' · ')));
+    row.append(H.el('span', 'no', String(r.no)), tt, H.el('span', 'ops-pill ' + ({ done: 'ops-good', rev: 'ops-warn', dev: 'ops-bad' }[k] || ''), r.status || '—'));
+    ul.append(row);
+  });
+  return ul;
+}
+function trnBody(k, S) {
+  const dv = cbDev(S), R = S.report, out = [];
+  if (k === 'all' || k === 'CPP' || k === 'WHP') {
+    const pls = k === 'all' ? CB_PL : [k];
+    const tb = H.el('table', 'trn-t'), hr = H.el('tr');
+    [L('Platform', 'Giàn'), L('Team', 'Team'), L('Modules', 'Module'), k === 'all' ? L('Share of total', 'Tỷ lệ trong tổng') : L(`Share of ${k}`, `Tỷ lệ trong ${k}`), L('Developed', 'Đã biên soạn'), L('Not yet completed', 'Chưa hoàn thành'), L('% developed', '% đã biên soạn')]
+      .forEach((h, i) => hr.append(H.el('th', i > 1 ? 'n' : null, h)));
+    const thead = H.el('thead'); thead.append(hr); tb.append(thead);
+    const body = H.el('tbody'), base = k === 'all' ? dv.modules : dv.pl[k].modules;
+    const line = (pl, team, m, c, cls) => {
+      const tr = H.el('tr', cls || null);
+      [pl, team].forEach((v) => tr.append(H.el('td', null, v)));
+      [H.num(m), H.pct(m / base), H.num(c), H.num(m - c), H.pct(c / m)].forEach((v, i) => tr.append(H.el('td', 'n' + (i === 3 && m - c ? ' w' : ''), v)));
+      body.append(tr);
+    };
+    pls.forEach((p) => { dv.pl[p].teams.forEach((t) => line(p, t.team, t.modules, t.completed)); if (pls.length > 1) line(p, L('Total', 'Tổng'), dv.pl[p].modules, dv.pl[p].completed, 'sub'); });
+    line(k === 'all' ? 'CPP + WHP' : k, L('Total', 'Tổng'), k === 'all' ? dv.modules : dv.pl[k].modules, k === 'all' ? dv.completed : dv.pl[k].completed, 'tot');
+    tb.append(body);
+    const wrap = H.el('div', 'trn-tw'); wrap.append(tb); out.push(wrap);
+    out.push(H.el('h4', 'trn-h', L('Modules by team', 'Module theo team')));
+    pls.forEach((p) => (dv.pl[p].teams).forEach((t) => {
+      const mods = S.modules.filter((m) => m.platform === p && m.team === t.team), g = H.el('details', 'trn-g'), sm = H.el('summary');
+      sm.append(H.el('b', null, `${p} ${t.team}`), H.el('span', null, L(`${mods.length} modules · ${mods.filter((m) => modKey(m) === 'done').length} completed`, `${mods.length} module · ${mods.filter((m) => modKey(m) === 'done').length} hoàn thành`)));
+      g.append(sm, mods.length ? trnModList(mods) : H.el('p', 'ops-note', L('No module listed in the register for this team.', 'Danh mục chưa có module cho team này.')));
+      out.push(g);
+    }));
+  } else if (k === 'open') {
+    const om = cbOpenMods(S);
+    if (!om.length) out.push(H.el('p', 'ops-note', L('Every module in the registers is completed.', 'Tất cả module trong danh mục đã hoàn thành.')));
+    om.forEach((r) => {
+      const c = H.el('div', 'trn-op'), dl = H.el('dl');
+      const st = CB_STEPS.findIndex(([, ss]) => ss.includes(r.status));
+      [[L('Platform · team', 'Giàn · team'), `${r.platform} ${r.team}`], [L('Module', 'Module'), `${r.defined || r.no}`], [L('Document no.', 'Số tài liệu'), r.doc_no], [L('Area', 'Nhóm nội dung'), r.area],
+        [L('Status (as written)', 'Trạng thái (nguyên văn)'), r.status], [L('Step', 'Bước'), st >= 0 ? `${CB_STEPS[st][0]} (${st + 1} / ${CB_STEPS.length})` : null],
+        [L('Development period', 'Thời gian biên soạn'), r.develop], [L('Developed by', 'Người biên soạn'), r.developer]]
+        .forEach(([a, b]) => { if (b == null || b === '') return; dl.append(H.el('dt', null, a), H.el('dd', null, String(b))); });
+      c.append(H.el('b', 'tt', r.module), dl); out.push(c);
+    });
+    if (om.length !== dv.open) out.push(H.el('p', 'ops-note', L(`The progress report counts ${dv.open}; the module registers list ${om.length}.`, `Báo cáo tiến độ ghi ${dv.open}; danh mục module ghi ${om.length}.`)));
+  } else {
+    const A = R[k === 'theory' ? 'theory' : 'ojt'], full = !!(A && A.totals);
+    const tb = H.el('table', 'trn-t'), hr = H.el('tr');
+    [L('Platform', 'Giàn'), L('Team', 'Team'), L('Manpower', 'Nhân lực'), L('Modules', 'Module'), L('Assessed', 'Đã đánh giá'), L('Assess points', 'Điểm đánh giá'), L('Progress', 'Tiến độ'), L('Share of points', 'Tỷ trọng điểm'), L('Weighted', 'Theo tỷ trọng')]
+      .forEach((h, i) => hr.append(H.el('th', i > 2 ? 'n' : null, h)));
+    const thead = H.el('thead'); thead.append(hr); tb.append(thead);
+    const body = H.el('tbody'), f = (v, fn) => (v == null ? '—' : fn(v));
+    const line = (pl, x, cls) => {
+      const tr = H.el('tr', cls || null);
+      [pl, x.team, x.manpower || ''].forEach((v) => tr.append(H.el('td', null, v)));
+      [f(x.modules, H.num), f(x.assessed, H.num), f(x.points, H.num), f(x.progress, cbP2), f(x.ratio, cbP2), f(x.weighted, cbP2)].forEach((v) => tr.append(H.el('td', 'n', v)));
+      body.append(tr);
+    };
+    CB_PL.forEach((p) => { (A[p] || []).forEach((t) => line(p, t)); if (full) line(p, { team: L('Total', 'Tổng'), ...A.totals[p] }, 'sub'); });
+    if (full) line('CPP + WHP', { team: L('Overall', 'Tổng thể'), assessed: A.totals.CPP.assessed + A.totals.WHP.assessed, points: A.totals.all_points, ratio: 1, weighted: A.overall }, 'tot');
+    tb.append(body);
+    const wrap = H.el('div', 'trn-tw'); wrap.append(tb); out.push(wrap);
+    if (full) out.push(H.el('p', 'ops-note', L(`As in sheet "${R.sheet}": Progress = Assessed ÷ Assess Point; Share of points = the team's assess points ÷ ${H.num(A.totals.all_points)}; Weighted = Progress × Share of points, and the overall figure ${cbP2(A.overall)} is their sum.`,
+      `Theo sheet "${R.sheet}": Tiến độ = Đã đánh giá ÷ Điểm đánh giá; Tỷ trọng điểm = điểm đánh giá của team ÷ ${H.num(A.totals.all_points)}; Theo tỷ trọng = Tiến độ × Tỷ trọng điểm, số tổng thể ${cbP2(A.overall)} là tổng các giá trị này.`)));
+    else out.push(H.el('p', 'ops-note', L('Assessed counts and assess points are not available for this report date.', 'Ngày báo cáo này chưa có số đã đánh giá và điểm đánh giá.')));
+  }
+  return out;
 }
 // A ring in the shared .ops-ring style (counts up with the page); f = 0..1.
 function cbRing(f, txt, cls) {
