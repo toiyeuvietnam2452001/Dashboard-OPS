@@ -220,3 +220,5 @@ Các file sau nằm trong scratchpad của phiên cũ và **có thể đã mất
 - 19/12/2026 — Certificates overview: the line "Issued = the register gives an Issue Date" removed at the user's request (the rule itself is unchanged).
 
 - 19/12/2026 — EDMS Portal "Overall progress by weekly report": the third tile now compares the latest report with the one just before it ("Change since report 011": 76.00% → 81.40%, +5.4 pts), formerly with the first report (008). User request.
+
+- 20/12/2026 — Procedures: the Offshore/Onshore switch cards (`#pc-site`) moved up, directly under the Overall band and above "Progress by OPS team" (user request with screenshot). Order now: Overall → Offshore/Onshore cards → Progress by OPS team → Offshore/Onshore sections. Replaces the earlier note that the team card sits between the Overall band and the switch cards.
