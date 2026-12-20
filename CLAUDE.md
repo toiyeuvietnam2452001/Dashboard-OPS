@@ -155,7 +155,7 @@ Tab, mỗi tab có màu riêng qua `[data-page]`: Overview, Manpower, Training, 
 
 ## 5. Việc đang chờ người dùng trả lời (không tự quyết)
 
-- CBTA: số tổng Development 98,43% theo số module hay 98,79% theo báo cáo (đang hiện cả hai)? Quy tắc RAG cho Training (hiện "Not assessed")?
+- CBTA: quy tắc RAG cho Training (hiện "Not assessed")?
 - Manpower: Onshore 32 hay 33? Outsource 9 hay 16? Số "thực tế" của các tháng tương lai?
 - ORR: bảng tổng nào là chính thức (hai bảng đang lệch nhau)? Các dòng Offshore và Production OPS chưa có số? Phạm vi bộ lọc ORR Checklist; nội dung đầy đủ dòng 631?
 - Q'TY của gói ITB là 2 hay 3? Ý nghĩa các màu trong Excel? Tên "EnI" hay "Enl"?
@@ -240,4 +240,6 @@ Các file sau nằm trong scratchpad của phiên cũ và **có thể đã mất
 - 20/12/2026 — **Training: only the 3 CBTA files** (user: "Toàn bộ dữ liệu cũ thông tin trên hạng mục Training hãy bỏ đi"; the same 3 files sent again, byte-identical). Removed from the tab: Mandatory training card and tile, Vendor training schedule card and tile (functions `drawMandatory`, `drawVendor`, `vtKey` deleted; Notion tables `mandatory`, `vendor_training`, `hse_matrix` untouched, still listed in the Changes tab). KPI tiles now: developed CPP+WHP, developed CPP (team counts), developed WHP, not yet completed, theory, OJT. Overview Training tile: big = CBTA developed (188/191 = 98.4%), sub "CBTA developed 188/191 modules · Theory 8.26% · OJT 3.52%". RAG "Training & Competence" was mandatory ≥ 80% / ≥ 50%: now **Not assessed** (no rule for CBTA set; asked the user). Mandatory removed from `metrics()`, the delta strip and the attention list. Archived days still show their own Notion CBTA figures.
 
 - 20/12/2026 — **Training KPI tiles open their list** (user request with phone screenshot: "6 mục này khi click chuột vào phải hiện danh sách cụ thể"). Each of the 6 tiles (`data-k` all / CPP / WHP / open / theory / ojt) is a button with "View list ▾"; a click opens panel `#trn-dt` across the tile grid, directly under the clicked tile's row (`trnOpen`, `trnBody`); click again, ✕ or Esc closes; re-placed on resize. Content: developed tiles = table by platform/team (modules, share of total or of the platform, developed, not yet completed, % developed, subtotals) + one collapsible list per team with every module (No., module, document no., area, status as written); not yet completed = one card per module (platform/team, module, document no., area, status as written, step x/3, development period, author when the file has one); theory / OJT = the report table per team (manpower, modules, assessed, assess points, progress, share of points, weighted; platform totals and overall), with the formula note from the sheet.
+
+- 20/12/2026 — Training: the note under the CBTA development summary ("The weekly progress report (Week 51) gives Overall Development 98.79%, the average of CPP 97.58% and WHP 100.00%…") removed at the user's request ("xoá"). The page shows the module count only: 188 / 191 = 98.4%.
 

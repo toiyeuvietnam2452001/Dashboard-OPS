@@ -566,7 +566,6 @@
 .cb-seg.t0, .cb-tr .sw.t0 { background: var(--cb-t0); } .cb-seg.t1, .cb-tr .sw.t1 { background: var(--cb-t1); }
 .cb-seg.t2, .cb-tr .sw.t2 { background: var(--cb-t2); } .cb-seg.t3, .cb-tr .sw.t3 { background: var(--cb-t3); }
 .cb-seg b, .cb-seg small { overflow: hidden; text-overflow: ellipsis; }
-.cb-diff { margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--acc-line); background: color-mix(in srgb, var(--acc) 5%, transparent); }
 .cb-plats, .cb-aplats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
 .cb-pl { display: flex; flex-direction: column; gap: 6px; }
 .cb-pl-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px dashed var(--acc-line); }
@@ -4288,13 +4287,7 @@ function drawCbtaDev() {
   });
   const top = H.el('div', 'cb-top'); top.append(hero, ...cards);
   ov.replaceChildren(top);
-  // The report's own overall figure is the average of the two platform percentages, not a module count: shown beside it.
-  if (R.dev.overall != null && Math.abs(R.dev.overall - f) > 5e-5) {
-    const n = H.el('p', 'ops-note cb-diff');
-    n.append(H.el('b', null, L('Note: ', 'Ghi chú: ')), L(`The weekly progress report (Week ${R.week}) gives Overall Development ${cbP2(R.dev.overall)}, the average of CPP ${cbP2(R.dev.totals.CPP.progress)} and WHP ${cbP2(R.dev.totals.WHP.progress)}. The figure above counts modules: ${dv.completed} of ${dv.modules} = ${cbP2(f)}.`,
-      `Báo cáo tiến độ tuần (Tuần ${R.week}) ghi Overall Development ${cbP2(R.dev.overall)}, là trung bình của CPP ${cbP2(R.dev.totals.CPP.progress)} và WHP ${cbP2(R.dev.totals.WHP.progress)}. Số ở trên tính theo số module: ${dv.completed}/${dv.modules} = ${cbP2(f)}.`));
-    ov.append(n);
-  }
+  // The note giving the report's Overall Development (mean of the CPP and WHP %) was removed at the user's request (20/12/2026).
   // One panel per platform: teams with their module count, share of the platform and development progress.
   plats.replaceChildren(...CB_PL.map((p, pi) => {
     const x = dv.pl[p], g = H.el('div', 'cb-pl p' + pi), hd = H.el('div', 'cb-pl-h');
