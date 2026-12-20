@@ -155,6 +155,10 @@ window.dash = (function () {
     }); });
     DATA.cbta_modules = CB.modules;
   }
+  // Mandatory training (user request 20 Dec 2026): sheet "PROGRESS BY GROUPS" of 01_TRAINING PROGRESS AND RECORDS - ALL.xlsm,
+  // blocks ALL CREW and PQPOC, as written (tools/training_sheet.json, from tools/training_sheet.py). Current report only.
+  var TM = %s;
+  if (!viewDate && TM && TM.all_crew) window.TRN_MAND = TM;
   // The report just before this one, for "change since last report" figures; fetched after the page draws.
   var prevDate = null;
   (index.reports || []).forEach(function (r) { if (meta.report_date && r.date < meta.report_date && (!prevDate || r.date > prevDate)) prevDate = r.date; });
@@ -204,7 +208,8 @@ window.dash = (function () {
 var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __rt = setTimeout(dash._redraw, 150); });
 </script>""" % (json.dumps(data, ensure_ascii=False), json.dumps({'ui': VI['ui'], 'data': VI['data']}, ensure_ascii=False),
        open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manpower_sheet.json')).read(),
-       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbta_sheet.json')).read())
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbta_sheet.json')).read(),
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'training_sheet.json')).read())
 
 foot = """<div class="ops-docctl" id="docctl" hidden></div>
 <p class="ops-foot" id="ops-foot"></p>

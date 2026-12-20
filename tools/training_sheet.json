@@ -1,0 +1,145 @@
+{
+ "source": {
+  "file": "01_TRAINING PROGRESS AND RECORDS - ALL.xlsm",
+  "sheet": "PROGRESS BY GROUPS",
+  "saved": "2026-12-20"
+ },
+ "all_crew": {
+  "title": "ALL CREW",
+  "rows": [
+   {
+    "group": "MANAGEMENT",
+    "row": 7,
+    "planned": 256,
+    "earned": 105,
+    "balance": 151,
+    "pct": 0.41015625
+   },
+   {
+    "group": "CPP P&P",
+    "row": 8,
+    "planned": 620,
+    "earned": 205,
+    "balance": 415,
+    "pct": 0.33064516129032256
+   },
+   {
+    "group": "CPP M&R",
+    "row": 9,
+    "planned": 456,
+    "earned": 134,
+    "balance": 322,
+    "pct": 0.29385964912280704
+   },
+   {
+    "group": "CPP E&I",
+    "row": 10,
+    "planned": 424,
+    "earned": 146,
+    "balance": 278,
+    "pct": 0.3443396226415094
+   },
+   {
+    "group": "CATERING",
+    "row": 11,
+    "planned": 180,
+    "earned": 0,
+    "balance": 180,
+    "pct": 0
+   },
+   {
+    "group": "CPP DECK CREW",
+    "row": 12,
+    "planned": 218,
+    "earned": 25,
+    "balance": 193,
+    "pct": 0.11467889908256881
+   },
+   {
+    "group": "OTHER",
+    "row": 13,
+    "planned": 102,
+    "earned": 0,
+    "balance": 102,
+    "pct": 0
+   },
+   {
+    "group": "WHP TEAM",
+    "row": 14,
+    "planned": 570,
+    "earned": 156,
+    "balance": 414,
+    "pct": 0.2736842105263158
+   }
+  ],
+  "total": {
+   "group": "Total",
+   "row": 15,
+   "planned": 2826,
+   "earned": 771,
+   "balance": 2055,
+   "pct": 0.27282377919320594
+  }
+ },
+ "pqpoc": {
+  "title": "PQPOC",
+  "rows": [
+   {
+    "group": "MANAGEMENT",
+    "row": 20,
+    "planned": 256,
+    "earned": 105,
+    "balance": 151,
+    "pct": 0.41015625
+   },
+   {
+    "group": "CPP P&P",
+    "row": 21,
+    "planned": 284,
+    "earned": 205,
+    "balance": 79,
+    "pct": 0.721830985915493
+   },
+   {
+    "group": "CPP M&R",
+    "row": 22,
+    "planned": 196,
+    "earned": 134,
+    "balance": 62,
+    "pct": 0.6836734693877551
+   },
+   {
+    "group": "CPP E&I",
+    "row": 23,
+    "planned": 248,
+    "earned": 146,
+    "balance": 102,
+    "pct": 0.5887096774193549
+   },
+   {
+    "group": "CPP DECK CREW",
+    "row": 24,
+    "planned": 64,
+    "earned": 25,
+    "balance": 39,
+    "pct": 0.390625
+   },
+   {
+    "group": "WHP TEAM",
+    "row": 25,
+    "planned": 226,
+    "earned": 156,
+    "balance": 70,
+    "pct": 0.6902654867256637
+   }
+  ],
+  "total": {
+   "group": "Total",
+   "row": 26,
+   "planned": 1274,
+   "earned": 771,
+   "balance": 503,
+   "pct": 0.6051805337519623
+  }
+ }
+}
