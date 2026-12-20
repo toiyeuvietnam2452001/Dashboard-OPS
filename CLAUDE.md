@@ -243,3 +243,5 @@ Các file sau nằm trong scratchpad của phiên cũ và **có thể đã mất
 
 - 20/12/2026 — Training: the note under the CBTA development summary ("The weekly progress report (Week 51) gives Overall Development 98.79%, the average of CPP 97.58% and WHP 100.00%…") removed at the user's request ("xoá"). The page shows the module count only: 188 / 191 = 98.4%.
 
+- 20/12/2026 — Training tile "Modules not yet completed": the note now gives the group instead of module numbers (user request with screenshot): platform team · group (column A of the module sheet, merged cell) : count + status as written → "CPP P&P · ESD, F&G, Control, Communication: 3 Reviewing". The module names stay in the tile's list and in the "Modules not yet completed" block. In the list, the field "Area" is now labelled "Group" / "Nhóm". (The user's screenshot still showed the Mandatory and Vendor tiles: an old cached copy of the page.)
+

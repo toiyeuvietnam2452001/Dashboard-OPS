@@ -4123,9 +4123,10 @@ function drawTrnKpis() {
     out[out.length - 1].dataset.k = 'all';
     CB_PL.forEach((p) => { const x = dv.pl[p]; out.push(kpiTile(L(`CBTA modules developed · ${p}`, `Module CBTA đã biên soạn · ${p}`), x.modules ? H.pct(x.completed / x.modules) : '—',
       x.teams.map((t) => `${t.team} ${t.modules}`).join(' · ') + L(` · ${x.completed} of ${x.modules} developed`, ` · đã biên soạn ${x.completed}/${x.modules}`), { frac: x.modules ? x.completed / x.modules : null })); out[out.length - 1].dataset.k = p; });
-    const om = cbOpenMods(S), byT = d3.groups(om, (r) => `${r.platform} ${r.team}`);
+    // Grouped by platform, team and module group (column A of the module file) instead of module numbers (user request 20/12/2026).
+    const om = cbOpenMods(S), byT = d3.groups(om, (r) => `${r.platform} ${r.team}`, (r) => r.area || '—');
     out.push(kpiTile(L('Modules not yet completed', 'Module chưa hoàn thành'), String(dv.open),
-      dv.open ? byT.map(([t, rs]) => `${t}: ${rs.map((r) => r.defined || 'No. ' + r.no).join(', ')} · ${[...new Set(rs.map((r) => r.status || '—'))].join(', ')}`).join(' · ')
+      dv.open ? byT.map(([t, gs]) => gs.map(([a, rs]) => `${t} · ${a}: ${d3.groups(rs, (r) => r.status || '—').map(([st, x]) => `${x.length} ${st}`).join(', ')}`).join(' · ')).join(' · ')
         : L('Every module is completed', 'Tất cả module đã hoàn thành'), { cls: dv.open ? 'warn' : '' }));
     out[out.length - 1].dataset.k = 'open';
     if (R.theory && R.theory.overall != null) {
@@ -4219,7 +4220,7 @@ function trnBody(k, S) {
     om.forEach((r) => {
       const c = H.el('div', 'trn-op'), dl = H.el('dl');
       const st = CB_STEPS.findIndex(([, ss]) => ss.includes(r.status));
-      [[L('Platform · team', 'Giàn · team'), `${r.platform} ${r.team}`], [L('Module', 'Module'), `${r.defined || r.no}`], [L('Document no.', 'Số tài liệu'), r.doc_no], [L('Area', 'Nhóm nội dung'), r.area],
+      [[L('Platform · team', 'Giàn · team'), `${r.platform} ${r.team}`], [L('Module', 'Module'), `${r.defined || r.no}`], [L('Document no.', 'Số tài liệu'), r.doc_no], [L('Group', 'Nhóm'), r.area],
         [L('Status (as written)', 'Trạng thái (nguyên văn)'), r.status], [L('Step', 'Bước'), st >= 0 ? `${CB_STEPS[st][0]} (${st + 1} / ${CB_STEPS.length})` : null],
         [L('Development period', 'Thời gian biên soạn'), r.develop], [L('Developed by', 'Người biên soạn'), r.developer]]
         .forEach(([a, b]) => { if (b == null || b === '') return; dl.append(H.el('dt', null, a), H.el('dd', null, String(b))); });
