@@ -141,6 +141,20 @@ window.dash = (function () {
     DATA._mp_source = MP.source;
     window.MP_POS = MP.positions ? { months: mo, list: MP.positions, typed: MP.typed || {} } : null;
   }
+  // CBTA (user request 20 Dec 2026): the Training tab takes module development and the theory / OJT assessment
+  // from the CPP and WHP module files and the weekly CBTA progress report (tools/cbta_sheet.json, from
+  // tools/cbta_sheet.py), as written. Archived days keep their Notion figures (window.CBTA stays unset).
+  var CB = %s;
+  if (!viewDate && CB && CB.modules && CB.report) {
+    window.CBTA = CB;
+    // The tables the Overview and the Changes tab read take the same figures (Notion stays as it is).
+    var R = CB.report, asm = function (k, p, t) { var x = (R[k][p] || []).filter(function (r) { return r.team === t; })[0]; return x ? x.progress * 100 : null; };
+    DATA.cbta = [];
+    ['CPP', 'WHP'].forEach(function (p) { (R.dev[p] || []).forEach(function (d) {
+      DATA.cbta.push({ platform: p, team: d.team, modules: d.modules, developing: d.developing, review: d.review, completed: d.completed, theory_pct: asm('theory', p, d.team), ojt_modules: d.modules, ojt_pct: asm('ojt', p, d.team) });
+    }); });
+    DATA.cbta_modules = CB.modules;
+  }
   // The report just before this one, for "change since last report" figures; fetched after the page draws.
   var prevDate = null;
   (index.reports || []).forEach(function (r) { if (meta.report_date && r.date < meta.report_date && (!prevDate || r.date > prevDate)) prevDate = r.date; });
@@ -189,7 +203,8 @@ window.dash = (function () {
 })();
 var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __rt = setTimeout(dash._redraw, 150); });
 </script>""" % (json.dumps(data, ensure_ascii=False), json.dumps({'ui': VI['ui'], 'data': VI['data']}, ensure_ascii=False),
-       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manpower_sheet.json')).read())
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manpower_sheet.json')).read(),
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbta_sheet.json')).read())
 
 foot = """<div class="ops-docctl" id="docctl" hidden></div>
 <p class="ops-foot" id="ops-foot"></p>

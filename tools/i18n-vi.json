@@ -353,7 +353,13 @@
   "Outsource Offshore": "Thuê ngoài Offshore",
   "Plan on top, actual below; the small figure is the gap to plan. Select a group, a month or a figure in the gap bar to see the positions behind the gap.": "Kế hoạch ở trên, thực tế ở dưới; số nhỏ là chênh lệch so với kế hoạch. Bấm vào nhóm, tháng hoặc số trên thanh chênh lệch để xem các vị trí tạo nên chênh lệch.",
   "From the Packages for FG sheet of the procurement plan. Each column is one status, in order from SOW / PIA preparation to contract signing; the bar shows its number of packages. Click a column to show only its packages.": "Theo sheet Packages for FG của kế hoạch mua sắm. Mỗi cột là một trạng thái, theo thứ tự từ SOW / PIA preparation đến contract signing; thanh thể hiện số gói. Bấm vào một cột để chỉ hiện các gói của trạng thái đó.",
-  "Search package, PIC, status…": "Tìm gói thầu, PIC, trạng thái…"
+  "Search package, PIC, status…": "Tìm gói thầu, PIC, trạng thái…",
+  "CBTA module register: CPP and WHP": "Danh mục module CBTA: CPP và WHP",
+  "Modules by platform and team": "Module theo giàn và team",
+  "Every module in the CPP and WHP module registers, with its document number, area and status. Select a team to collapse or expand it.": "Từng module trong danh mục module CPP và WHP, kèm số tài liệu, nhóm nội dung và trạng thái. Bấm vào team để thu gọn hoặc mở.",
+  "Search module, document no., area, author…": "Tìm module, số tài liệu, nhóm nội dung, người biên soạn…",
+  "Theory and OJT assessment by team": "Đánh giá lý thuyết và OJT theo team",
+  "Progress = assessed ÷ assess points, as in the weekly CBTA progress report. The overall figures weight each team by its share of the 2,530 assess points.": "Tiến độ = số đã đánh giá ÷ số điểm đánh giá, theo báo cáo tiến độ CBTA hằng tuần. Số tổng tính theo tỷ trọng điểm đánh giá của từng team trong tổng 2.530 điểm."
  },
  "data": {
   "Manpower": "Nhân sự",

@@ -495,6 +495,100 @@
 .ops-cbta .ops-stack > div.s2 { color: var(--color-fg); }
 .ops-cbtat td.pl { font-weight: 700; color: var(--acc); }
 .ops-cbtat th.pc { text-align: right; }
+/* CBTA (20/12/2026): module development and theory / OJT assessment from the CPP and WHP files and the weekly report */
+#training { --cb-p0: var(--acc); --cb-p1: #0F766E; --cb-t0: #C2410C; --cb-t1: #B45309; --cb-t2: #475569; --cb-t3: #0E7490; }
+:root[data-theme="dark"] #training { --cb-p1: #5EC9B8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --cb-p1: #5EC9B8; } }
+#training .ops-big.warn { color: var(--color-warn); }
+.cb-k { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); }
+.cb-s { font-size: 12.5px; color: var(--color-fg-muted); }
+.cb-n { font-variant-numeric: tabular-nums; }
+.cb-n.big { font-size: 30px; font-weight: 700; letter-spacing: -.015em; line-height: 1.1; color: var(--color-fg); }
+.cb-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--cds-gap-md); }
+.cb-hero, .cb-pc, .cb-pl, .cb-op, .cb-as { border: 1px solid var(--gl-line, var(--color-border-line)); border-radius: 16px; padding: 16px 18px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 8%, transparent), var(--gl-bg2, var(--color-panel)) 58%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--gl-hi, none), 0 14px 30px -24px rgba(15, 23, 42, .38); }
+.cb-hero { display: flex; align-items: center; gap: 22px; }
+.cb-hero-t { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.cb-hero .ops-ring.xl { width: 118px; height: 118px; --rc: var(--acc); }
+.cb-hero .ops-ring.xl .v { font-size: 22px; }
+.cb-pc { display: flex; align-items: center; gap: 16px; }
+.cb-pc > div:last-child { display: flex; flex-direction: column; gap: 3px; }
+.cb-pc .cb-n { font-size: 22px; font-weight: 700; }
+.cb-pc .ops-ring .v { font-size: 15px; }
+.cb-pc.p0 .ops-ring { --rc: var(--cb-p0); } .cb-pc.p1 .ops-ring { --rc: var(--cb-p1); }
+.cb-pc.p1 .cb-k { color: var(--cb-p1); }
+.cb-comp { display: flex; gap: 3px; margin-top: 10px; height: 38px; border-radius: 10px; overflow: hidden; }
+.cb-comp.sm { height: 34px; margin: 2px 0 4px; }
+.cb-seg { display: flex; flex-direction: column; justify-content: center; padding: 0 10px; min-width: 0; color: #fff; line-height: 1.15; overflow: hidden; white-space: nowrap; }
+.cb-seg b { font-size: 12.5px; } .cb-seg small { font-size: 11px; opacity: .9; font-variant-numeric: tabular-nums; }
+.cb-seg.p0 { background: #C2410C; } .cb-seg.p1 { background: #0F766E; }
+.cb-seg.t0, .cb-tr .sw.t0 { background: var(--cb-t0); } .cb-seg.t1, .cb-tr .sw.t1 { background: var(--cb-t1); }
+.cb-seg.t2, .cb-tr .sw.t2 { background: var(--cb-t2); } .cb-seg.t3, .cb-tr .sw.t3 { background: var(--cb-t3); }
+.cb-seg b, .cb-seg small { overflow: hidden; text-overflow: ellipsis; }
+.cb-diff { margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--acc-line); background: color-mix(in srgb, var(--acc) 5%, transparent); }
+.cb-plats, .cb-aplats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
+.cb-pl { display: flex; flex-direction: column; gap: 6px; }
+.cb-pl-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px dashed var(--acc-line); }
+.cb-pl-h .p { font-weight: 800; font-size: 18px; letter-spacing: .05em; color: var(--cb-p0); }
+.cb-pl.p1 .cb-pl-h .p { color: var(--cb-p1); }
+.cb-pl-h .n { font-size: 12.5px; color: var(--color-fg-muted); } .cb-pl-h .n b { color: var(--color-fg); font-size: 14px; }
+.cb-tr, .cb-ar { display: grid; align-items: center; gap: 12px; padding: 8px 4px; border-top: 1px solid var(--color-border-line); }
+.cb-tr { grid-template-columns: minmax(6rem, 1.1fr) 4.2rem 5.6rem minmax(9rem, 2.2fr); }
+.cb-ar { grid-template-columns: minmax(8rem, 1.3fr) minmax(8rem, 1fr) minmax(8rem, 1fr); }
+.cb-tr.hd, .cb-ar.hd { border-top: 0; padding: 2px 4px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--color-fg-muted); }
+.cb-tr.hd span:nth-child(2), .cb-tr.hd span:nth-child(3), .cb-tr .mo, .cb-tr .sh { text-align: right; }
+.cb-tr .tm, .cb-ar .tm { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
+.cb-ar .tm { flex-direction: column; align-items: flex-start; gap: 1px; }
+.cb-ar .tm small { font-size: 11.5px; color: var(--color-fg-muted); }
+.cb-tr .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.cb-tr .mo { font-weight: 700; font-size: 15px; } .cb-tr .sh { color: var(--color-fg-muted); font-size: 13px; }
+.cb-tr .dv, .cb-ar .as { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
+.cb-tr .dv .ex { grid-column: 1 / -1; font-size: 11.5px; color: var(--color-warn); }
+.cb-tr .v, .cb-ar .v { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; min-width: 4.4rem; }
+.cb-tr .v b, .cb-ar .v b { font-size: 14px; } .cb-tr .v small, .cb-ar .v small { font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.cb-tr.tot, .cb-ar.tot { border-top: 1.5px solid var(--acc-line); font-weight: 700; }
+.cb-tr.tot .tm, .cb-ar.tot .tm { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--acc); }
+.cb-bar { position: relative; display: block; height: 9px; border-radius: 99px; background: color-mix(in srgb, var(--acc) 13%, transparent); overflow: hidden; }
+.cb-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 75%, #fff), var(--acc)); }
+.cb-bar.part i { background: linear-gradient(90deg, color-mix(in srgb, var(--color-warn) 70%, #fff), var(--color-warn)); }
+.cb-pl.p1 .cb-bar:not(.part) i { background: linear-gradient(90deg, color-mix(in srgb, var(--cb-p1) 70%, #fff), var(--cb-p1)); }
+.cb-open { margin-top: var(--cds-gap-md); }
+.cb-op { border-left: 4px solid var(--color-warn); display: flex; flex-direction: column; gap: 4px; }
+.cb-op-h { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; }
+.cb-op-h .cb-k { color: var(--color-warn); }
+.cb-op-h .cnt { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 99px; display: grid; place-items: center; font-weight: 750; color: #fff; background: var(--color-warn); }
+.cb-op-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; align-items: center; padding: 10px 2px; border-top: 1px solid var(--color-border-line); }
+.cb-op-r .tt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cb-op-r .pt { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--acc); }
+.cb-op-r .tt b { font-size: 14px; }
+.cb-op-r .doc { font-size: 12px; color: var(--color-fg-muted); }
+.cb-op-r .stw { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.cb-op-r .ops-pill.ops-warn { background: color-mix(in srgb, var(--color-warn) 13%, transparent); color: var(--color-warn); font-weight: 650; }
+.cb-steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.cb-steps li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-fg-muted); white-space: nowrap; }
+.cb-steps li + li::before { content: ""; width: 22px; height: 2px; margin: 0 6px; background: var(--color-border-line); border-radius: 2px; }
+.cb-steps li i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-border-line); background: var(--color-panel); flex: none; }
+.cb-steps li.done { color: var(--color-fg); } .cb-steps li.done i { background: var(--color-ok); border-color: var(--color-ok); }
+.cb-steps li.done + li::before { background: var(--color-ok); }
+.cb-steps li.now { color: var(--color-warn); font-weight: 700; }
+.cb-steps li.now i { border-color: var(--color-warn); background: var(--color-warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-warn) 22%, transparent); }
+.cb-asum { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--cds-gap-md); margin-top: 10px; }
+.cb-as { display: flex; flex-direction: column; gap: 6px; }
+.cb-as .cb-bar { height: 10px; }
+.cb-as.a-oj .cb-bar i { background: linear-gradient(90deg, color-mix(in srgb, var(--cb-p1) 70%, #fff), var(--cb-p1)); }
+.cb-ar .as + .as .cb-bar i { background: linear-gradient(90deg, color-mix(in srgb, var(--cb-p1) 70%, #fff), var(--cb-p1)); }
+@media (max-width: 1100px) { .cb-top { grid-template-columns: 1fr 1fr; } .cb-hero { grid-column: 1 / -1; } }
+@media (max-width: 620px) {
+  .cb-top { grid-template-columns: 1fr; }
+  .cb-hero { flex-direction: column; align-items: stretch; text-align: left; } .cb-hero .ops-ring.xl { align-self: center; }
+  .cb-tr { grid-template-columns: minmax(0, 1fr) 3.6rem 4.4rem; gap: 8px; } .cb-tr .dv { grid-column: 1 / -1; }
+  .cb-tr.hd, .cb-ar.hd { font-size: 10.5px; letter-spacing: .02em; }
+  .cb-tr.hd span:last-child { display: none; }
+  .cb-ar { grid-template-columns: 1fr 1fr; } .cb-ar .tm { grid-column: 1 / -1; } .cb-ar.hd span:first-child { display: none; }
+  .cb-op-r { grid-template-columns: 1fr; } .cb-op-r .stw { justify-content: flex-start; }
+  .cb-steps { flex-wrap: wrap; gap: 4px 12px; } .cb-steps li { font-size: 11px; gap: 4px; } .cb-steps li + li::before { display: none; }
+}
 .ops-pc { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .ops-pc .bar { flex: 1 1 auto; max-width: 5.5rem; min-width: 2.5rem; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--acc) 15%, var(--color-panel)); overflow: hidden; }
 .ops-pc .bar i { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
@@ -2695,6 +2789,32 @@
   <!-- 2 TRAINING -->
   <section class="ops-page gl" id="training" data-page="training" hidden>
     <div class="ops-tiles" id="trn-kpis"></div>
+    <h2 class="ops-sec"><span class="t">CBTA development</span></h2>
+    <div class="ops-card ops-bcard" id="card-cb-dev">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CBTA module development</span><span class="ops-banner-n" id="cb-count">—</span></h2>
+      <div class="cb-ov" id="cb-ov" data-source="cbta_modules"></div>
+      <div class="cb-plats" id="cb-plats"></div>
+      <div class="cb-open" id="cb-open"></div>
+    </div>
+    <div class="ops-card ops-bcard" id="card-cbta-modules">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CBTA module register: CPP and WHP</span><span class="ops-banner-n" id="mod-count">—</span></h2>
+      <div class="ops-sx" data-ic="phase"><h3>Modules by platform and team</h3><p>Every module in the CPP and WHP module registers, with its document number, area and status. Select a team to collapse or expand it.</p></div>
+      <div class="ops-tools">
+        <input type="search" id="mod-q" placeholder="Search module, document no., area, author…" aria-label="Search modules">
+        <select id="mod-team" aria-label="Team"><option value="">All teams</option></select>
+        <button type="button" class="ops-pm-x" id="mod-expand">Expand all</button>
+      </div>
+      <div id="mod-flt-box"></div>
+      <div class="ops-check" id="mod-check" hidden></div>
+      <div class="ops-md" id="mod-list" data-source="cbta_modules"></div>
+    </div>
+    <h2 class="ops-sec"><span class="t">Training and assessment progress</span></h2>
+    <div class="ops-card ops-bcard" id="card-cb-asm">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Theory and OJT assessment by team</span><span class="ops-banner-n" id="cb-asm-count">—</span></h2>
+      <p class="ops-note">Progress = assessed ÷ assess points, as in the weekly CBTA progress report. The overall figures weight each team by its share of the 2,530 assess points.</p>
+      <div class="cb-asum" id="cb-asum"></div>
+      <div class="cb-aplats" id="cb-aplats"></div>
+    </div>
     <h2 class="ops-sec"><span class="t">Training matrix</span></h2>
     <div class="ops-card ops-bcard" id="card-mandatory">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Mandatory training – PQPOC offshore staff</span><span class="ops-banner-n" id="mand-count">—</span></h2>
@@ -2705,41 +2825,6 @@
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Vendor training schedule</span><span class="ops-banner-n" id="vendor-count">—</span></h2>
       <p class="ops-note">Courses by month, in the order of the schedule. The current month is highlighted; past months are dimmed.</p>
       <div class="ops-vt" id="vendor-months" data-source="vendor_training"></div>
-    </div>
-    <h2 class="ops-sec"><span class="t">CBTA development</span></h2>
-    <div class="ops-card ops-bcard" id="card-cbta-dev">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CBTA module development</span><span class="ops-banner-n" id="cbta-count">—</span></h2>
-      <div class="ops-coord-call" id="cbta-update" data-source="workstreams" hidden><span class="ops-coord-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></span><span><b>Latest update:</b> <span id="cbta-update-t"></span></span></div>
-      <div class="ops-bhead">
-        <p class="ops-note">Modules by status for each team: completed, in review, in development.</p>
-        <div class="ops-legend" id="cbta-legend"></div>
-      </div>
-      <div class="ops-cbta" id="bars-cbta" data-source="cbta cbta_progress"></div>
-    </div>
-    <div class="ops-card ops-bcard" id="card-cbta-modules">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CBTA module register</span><span class="ops-banner-n" id="mod-count">—</span></h2>
-      <div class="ops-sx" data-ic="phase"><h3>Modules by team</h3><p>Every defined module with its document number, status and author. Select a team to collapse or expand it.</p></div>
-      <div class="ops-tools">
-        <input type="search" id="mod-q" placeholder="Search module, document no., author…" aria-label="Search modules">
-        <select id="mod-team" aria-label="Team"><option value="">All teams</option></select>
-        <button type="button" class="ops-pm-x" id="mod-expand">Expand all</button>
-      </div>
-      <div id="mod-flt-box"></div>
-      <div class="ops-check" id="mod-check" hidden></div>
-      <div class="ops-md" id="mod-list" data-source="cbta_modules"></div>
-    </div>
-    <h2 class="ops-sec"><span class="t">Training and assessment progress</span></h2>
-    <div class="ops-card ops-bcard" id="card-cbta-table">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CBTA by team: development and assessment</span><span class="ops-banner-n" id="cbta-t-count">—</span></h2>
-      <p class="ops-note">Module development and theory / OJT assessment progress for each team.</p>
-      <div class="ops-tablebox">
-        <table class="ops-cbtat" id="table-cbta" data-source="cbta" data-row-key="platform,team">
-          <thead><tr>
-            <th data-field="platform">Platform</th><th data-field="team">Team</th><th class="num" data-field="modules">Modules</th><th class="num" data-field="completed">Completed</th><th class="num hide-sm" data-field="developing">In development</th><th class="num hide-sm" data-field="review">In review</th><th class="pc" data-source="cbta_progress" data-field="progress_pct">% developed</th><th class="pc" data-field="theory_pct">% theory assessed</th><th class="num hide-sm" data-field="ojt_modules">OJT modules</th><th class="pc" data-field="ojt_pct">% OJT</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
     </div>
   </section>
 
@@ -3129,7 +3214,7 @@ dash.calc('cbta_progress', {
 });
 dash.calc('cbta_summary', {
   inputs: ['cbta'], title: 'CBTA by platform',
-  description: 'Per platform: completed / total modules and average theory and OJT assessment %; Overall is the mean of the two platforms, as in the report.',
+  description: 'Per platform: completed / total modules and average theory and OJT assessment %; Overall counts modules of both platforms (completed ÷ total); its theory and OJT % are the mean of the two platforms.',
   fn: (cbta) => {
     const rows = ['CPP', 'WHP'].map((p) => {
       const t = cbta.filter((d) => d.platform === p);
@@ -3138,7 +3223,7 @@ dash.calc('cbta_summary', {
         ojt_pct: t.reduce((s, d) => s + d.ojt_pct, 0) / t.length / 100 };
     });
     rows.push({ platform: 'Overall', modules: rows[0].modules + rows[1].modules, completed: rows[0].completed + rows[1].completed,
-      progress_pct: (rows[0].progress_pct + rows[1].progress_pct) / 2, theory_pct: (rows[0].theory_pct + rows[1].theory_pct) / 2,
+      progress_pct: (rows[0].completed + rows[1].completed) / (rows[0].modules + rows[1].modules), theory_pct: (rows[0].theory_pct + rows[1].theory_pct) / 2,
       ojt_pct: (rows[0].ojt_pct + rows[1].ojt_pct) / 2 });
     return rows;
   },
@@ -3277,8 +3362,8 @@ function showPage(p, push) {
 // it scrolls into view. Dates are left as they are. Anything still waiting is finished at once when the page
 // changes or is printed, so no figure can stay at 0.
 const cuReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-const CU_NUM = '.ops-tile .ops-big, .ops-ed-ph .v, .ops-ed-ls .v, .ops-ed-earn .top b, .ops-ed-gt .ph .p, .ops-ring .v, .ops-ring-card .l b, .ops-cbta-gh .n b, .ops-cm-r .t b, .ops-banner-n, .ops-pc .v';
-const CU_BAR = '.ops-tile-meter i, .ops-fill, .ops-ed-earn .sg i, .ops-ed-gt .pbar i, .ops-cm-track i, .ops-pc .bar i, .ops-cbta .ops-stack > div';
+const CU_NUM = '.cb-n, .ops-tile .ops-big, .ops-ed-ph .v, .ops-ed-ls .v, .ops-ed-earn .top b, .ops-ed-gt .ph .p, .ops-ring .v, .ops-ring-card .l b, .ops-cbta-gh .n b, .ops-cm-r .t b, .ops-banner-n, .ops-pc .v';
+const CU_BAR = '.cb-bar i, .ops-tile-meter i, .ops-fill, .ops-ed-earn .sg i, .ops-ed-gt .pbar i, .ops-cm-track i, .ops-pc .bar i, .ops-cbta .ops-stack > div';
 const CU_DATE = /\b(?:19|20)\d{2}\b|\d+\/\d+\/\d+|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{2}\b|\b\d{1,2}\/\d{2}\b/;
 let cuObs = null, cuPending = new Set();
 function cuFmt(text, f) {
@@ -3966,13 +4051,6 @@ function drawOrrCurve() {
 }
 
 // ---------- people ----------
-// Latest CBTA progress as written in the update (workstreams, area Training, item CBTA).
-function drawCbtaUpdate() {
-  const box = document.getElementById('cbta-update'), d = dash.data('workstreams');
-  const r = d.status === 'ok' ? d.data.find((x) => x.area === 'Training' && x.item === 'CBTA') : null;
-  box.hidden = !(r && r.status);
-  document.getElementById('cbta-update-t').textContent = r && r.status ? D(r.status) : '';
-}
 // A KPI tile in the shared style of the section pages; frac adds a meter under the note.
 function kpiTile(label, big, note, opt = {}) {
   const t = H.el('div', 'ops-tile');
@@ -3981,15 +4059,57 @@ function kpiTile(label, big, note, opt = {}) {
   return t;
 }
 const vtKey = d3.utcFormat('%Y-%m');
+// CBTA (user request 20/12/2026): module development from the CPP and WHP module files, theory and OJT assessment
+// from the latest sheet of the weekly CBTA progress report (window.CBTA, from tools/cbta_sheet.py). Archived days,
+// which predate the files, fall back to the Notion tables "CBTA" and "Module CBTA".
+const CB_PL = ['CPP', 'WHP'];
+const cbP2 = d3.format('.2%');
+function cbSrc() {
+  if (window.CBTA) return window.CBTA;
+  const c = dash.data('cbta'); if (c.status !== 'ok') return null;
+  const m = dash.data('cbta_modules'), dev = {}, theory = {}, ojt = {};
+  CB_PL.forEach((p) => {
+    const t = c.data.filter((r) => r.platform === p);
+    dev[p] = t.map((r) => ({ team: r.team, modules: r.modules, developing: r.developing || 0, review: r.review || 0, completed: r.completed, progress: r.modules ? r.completed / r.modules : null }));
+    theory[p] = t.map((r) => ({ team: r.team, modules: r.modules, progress: r.theory_pct == null ? null : r.theory_pct / 100 }));
+    ojt[p] = t.map((r) => ({ team: r.team, modules: r.ojt_modules, progress: r.ojt_pct == null ? null : r.ojt_pct / 100 }));
+  });
+  return { old: true, modules: m.status === 'ok' ? m.data : [], report: { dev, theory, ojt } };
+}
+// Module counts by platform, added up from the report's development table.
+function cbDev(S) {
+  const pl = {}; let modules = 0, completed = 0;
+  CB_PL.forEach((p) => {
+    const t = S.report.dev[p] || [], m = d3.sum(t, (r) => r.modules), c = d3.sum(t, (r) => r.completed);
+    pl[p] = { teams: t, modules: m, completed: c, open: m - c }; modules += m; completed += c;
+  });
+  return { pl, modules, completed, open: modules - completed };
+}
+const cbOpenMods = (S) => S.modules.filter((r) => r.status !== 'Completed');
 function drawTrnKpis() {
-  const out = [];
+  const out = [], S = cbSrc();
+  if (S) {
+    const dv = cbDev(S), c = dv.pl.CPP, w = dv.pl.WHP, R = S.report;
+    out.push(kpiTile(L('CBTA modules developed · CPP and WHP', 'Module CBTA đã biên soạn · CPP và WHP'), dv.modules ? H.pct(dv.completed / dv.modules) : '—',
+      L(`${dv.completed} of ${dv.modules} modules · CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules}`, `${dv.completed}/${dv.modules} module · CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules}`),
+      { frac: dv.modules ? dv.completed / dv.modules : null }));
+    const om = cbOpenMods(S), byT = d3.groups(om, (r) => `${r.platform} ${r.team}`);
+    out.push(kpiTile(L('Modules not yet completed', 'Module chưa hoàn thành'), String(dv.open),
+      dv.open ? byT.map(([t, rs]) => `${t}: ${rs.map((r) => r.defined || 'No. ' + r.no).join(', ')} · ${[...new Set(rs.map((r) => r.status || '—'))].join(', ')}`).join(' · ')
+        : L('Every module is completed', 'Tất cả module đã hoàn thành'), { cls: dv.open ? 'warn' : '' }));
+    if (R.theory && R.theory.overall != null) {
+      const tt = R.theory.totals, ot = R.ojt.totals, pts = tt.all_points;
+      out.push(kpiTile(L(`Theory assessment · Week ${R.week}`, `Đánh giá lý thuyết · Tuần ${R.week}`), cbP2(R.theory.overall),
+        L(`${H.num(tt.CPP.assessed + tt.WHP.assessed)} of ${H.num(pts)} assess points · CPP ${cbP2(tt.CPP.progress)} · WHP ${cbP2(tt.WHP.progress)}`,
+          `${H.num(tt.CPP.assessed + tt.WHP.assessed)}/${H.num(pts)} điểm đánh giá · CPP ${cbP2(tt.CPP.progress)} · WHP ${cbP2(tt.WHP.progress)}`), { frac: R.theory.overall }));
+      out.push(kpiTile(L(`OJT assessment · Week ${R.week}`, `Đánh giá OJT · Tuần ${R.week}`), cbP2(R.ojt.overall),
+        L(`${H.num(ot.CPP.assessed + ot.WHP.assessed)} of ${H.num(ot.all_points)} assess points · CPP ${cbP2(ot.CPP.progress)} · WHP ${cbP2(ot.WHP.progress)}`,
+          `${H.num(ot.CPP.assessed + ot.WHP.assessed)}/${H.num(ot.all_points)} điểm đánh giá · CPP ${cbP2(ot.CPP.progress)} · WHP ${cbP2(ot.WHP.progress)}`), { frac: R.ojt.overall }));
+    }
+  }
   const ms = dash.data('mandatory_summary'), tot = ms.status === 'ok' ? ms.data.find((r) => r.team === 'Total') : null;
   out.push(kpiTile(L('Mandatory training · offshore staff', 'Đào tạo bắt buộc · nhân sự offshore'), tot ? H.pct(tot.pct) : '—',
     tot ? L(`${H.num(tot.earned)} of ${H.num(tot.planned)} required courses completed, all teams`, `Đã hoàn thành ${H.num(tot.earned)}/${H.num(tot.planned)} khóa bắt buộc, tất cả các team`) : '', { frac: tot && tot.pct }));
-  const cs = dash.data('cbta_summary'), cg = (p) => (cs.status === 'ok' ? cs.data.find((r) => r.platform === p) : null);
-  const o = cg('Overall'), c = cg('CPP'), w = cg('WHP');
-  out.push(kpiTile(L('CBTA modules developed', 'Module CBTA đã biên soạn'), o ? H.pct(o.progress_pct) : '—',
-    c && w ? L(`CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules} modules completed`, `CPP ${c.completed}/${c.modules} · WHP ${w.completed}/${w.modules} module hoàn thành`) : '', { frac: o && o.progress_pct }));
   const vt = dash.data('vendor_training');
   if (vt.status === 'ok') {
     const key = vtKey(H.REPORT_DATE), now = vt.data.filter((r) => r.period === key);
@@ -4023,47 +4143,134 @@ function drawMandatory() {
   }));
 }
 
-function drawCbta() {
-  const box = document.getElementById('bars-cbta'), count = document.getElementById('cbta-count');
-  const data = H.state('cbta', box), prog = dash.data('cbta_progress'), cs = dash.data('cbta_summary');
-  const cols = [dash.colors[0], dash.colors[2], 'var(--cds-chart-muted)'];
-  document.getElementById('cbta-legend').replaceChildren(...[L('Completed', 'Hoàn thành'), L('In review', 'Đang soát xét'), L('In development', 'Đang biên soạn')].map((n, i) => { const sp = H.el('span'); const sw = H.el('span', 'ops-sw'); sw.style.background = cols[i]; sp.append(sw, n); return sp; }));
-  if (!data || prog.status !== 'ok') { count.textContent = '—'; return; }
-  const sumOf = (p) => (cs.status === 'ok' ? cs.data.find((r) => r.platform === p) : null), all = sumOf('Overall');
-  count.textContent = all ? L(`${all.completed} / ${all.modules} modules completed`, `${all.completed} / ${all.modules} module hoàn thành`) : '—';
-  box.replaceChildren(...d3.groups(data, (d) => d.platform).map(([plat, rows]) => {
-    const g = H.el('div', 'ops-cbta-g'), gh = H.el('div', 'ops-cbta-gh'), s = sumOf(plat), n = H.el('span', 'n');
-    if (s) n.append(H.el('b', null, H.pct(s.progress_pct)), L(` · ${s.completed}/${s.modules} modules completed`, ` · ${s.completed}/${s.modules} module hoàn thành`));
-    gh.append(H.el('span', 'p', plat), n);
-    g.append(gh, ...rows.map((d) => {
-      const row = H.el('div', 'ops-bar'), st = H.el('div', 'ops-stack');
-      [d.completed, d.review || 0, d.developing || 0].forEach((v, i) => {
-        const seg = H.el('div', 's' + i); seg.style.width = (v / d.modules) * 100 + '%'; seg.style.background = cols[i];
-        if (v && v / d.modules >= 0.07) seg.textContent = v;
-        seg.title = `${[L('Completed', 'Hoàn thành'), L('In review', 'Đang soát xét'), L('In development', 'Đang biên soạn')][i]}: ${v}`;
-        st.append(seg);
-      });
-      const p = prog.data.find((r) => r.platform === d.platform && r.team === d.team);
-      const v = H.el('div', 'ops-bar-val'); v.append(H.el('b', null, H.pct0(p.progress_pct)), ` · ${d.completed}/${d.modules}`);
-      row.append(H.el('div', 'ops-bar-label', d.team), st, v);
-      return row;
-    }));
-    return g;
+// A ring in the shared .ops-ring style (counts up with the page); f = 0..1.
+function cbRing(f, txt, cls) {
+  const R = 34, C = 2 * Math.PI * R, ring = H.el('div', 'ops-ring' + (cls ? ' ' + cls : ''));
+  ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${R}"/><circle class="fg" cx="42" cy="42" r="${R}" stroke-dasharray="${C * Math.max(0, Math.min(1, f || 0))} ${C}" transform="rotate(-90 42 42)"/></svg>`;
+  ring.append(H.el('span', 'v', txt)); return ring;
+}
+function cbBar(f, cls) { const b = H.el('span', 'cb-bar' + (cls ? ' ' + cls : '')), i = H.el('i'); i.style.width = Math.max(0, Math.min(1, f || 0)) * 100 + '%'; b.append(i); return b; }
+const CB_STEPS = [['Developing', ['Developing']], ['Review/Approve', ['Reviewing', 'Review & Approval', 'Review/Approve']], ['Completed', ['Completed']]];
+function drawCbtaDev() {
+  const ov = document.getElementById('cb-ov'), plats = document.getElementById('cb-plats'), open = document.getElementById('cb-open'), count = document.getElementById('cb-count');
+  const S = cbSrc();
+  if (!S) { [ov, plats, open].forEach((e) => e.replaceChildren()); count.textContent = '—'; H.state('cbta', ov); return; }
+  const dv = cbDev(S), R = S.report, f = dv.modules ? dv.completed / dv.modules : null;
+  count.textContent = L(`${dv.completed} / ${dv.modules} modules developed`, `${dv.completed} / ${dv.modules} module đã biên soạn`);
+  // Overall: CPP and WHP together.
+  const hero = H.el('div', 'cb-hero');
+  const ht = H.el('div', 'cb-hero-t');
+  ht.append(H.el('span', 'cb-k', L('CPP and WHP · all modules', 'CPP và WHP · toàn bộ module')),
+    H.el('span', 'cb-n big', `${dv.completed} / ${dv.modules}`),
+    H.el('span', 'cb-s', L(`modules developed · ${dv.open} not yet completed`, `module đã biên soạn · ${dv.open} chưa hoàn thành`)));
+  const comp = H.el('div', 'cb-comp');
+  CB_PL.forEach((p, i) => {
+    const x = dv.pl[p], seg = H.el('span', 'cb-seg p' + i); seg.style.flex = `${x.modules} 1 0`;
+    seg.title = `${p}: ${x.modules} ${L('modules', 'module')} (${H.pct(x.modules / dv.modules)})`;
+    seg.append(H.el('b', null, p), H.el('small', null, `${x.modules} · ${H.pct(x.modules / dv.modules)}`)); comp.append(seg);
+  });
+  ht.append(comp);
+  hero.append(cbRing(f, d3.format('.1~%')(f), 'xl'), ht);
+  const cards = CB_PL.map((p, i) => {
+    const x = dv.pl[p], c = H.el('div', 'cb-pc p' + i);
+    c.append(cbRing(x.modules ? x.completed / x.modules : 0, d3.format('.1~%')(x.completed / x.modules)));
+    const t = H.el('div');
+    t.append(H.el('span', 'cb-k', p), H.el('span', 'cb-n', `${x.completed} / ${x.modules}`),
+      H.el('span', 'cb-s', x.open ? L(`developed · ${x.open} not yet completed`, `đã biên soạn · ${x.open} chưa hoàn thành`) : L('developed · all completed', 'đã biên soạn · hoàn thành tất cả')));
+    c.append(t); return c;
+  });
+  const top = H.el('div', 'cb-top'); top.append(hero, ...cards);
+  ov.replaceChildren(top);
+  // The report's own overall figure is the average of the two platform percentages, not a module count: shown beside it.
+  if (R.dev.overall != null && Math.abs(R.dev.overall - f) > 5e-5) {
+    const n = H.el('p', 'ops-note cb-diff');
+    n.append(H.el('b', null, L('Note: ', 'Ghi chú: ')), L(`The weekly progress report (Week ${R.week}) gives Overall Development ${cbP2(R.dev.overall)}, the average of CPP ${cbP2(R.dev.totals.CPP.progress)} and WHP ${cbP2(R.dev.totals.WHP.progress)}. The figure above counts modules: ${dv.completed} of ${dv.modules} = ${cbP2(f)}.`,
+      `Báo cáo tiến độ tuần (Tuần ${R.week}) ghi Overall Development ${cbP2(R.dev.overall)}, là trung bình của CPP ${cbP2(R.dev.totals.CPP.progress)} và WHP ${cbP2(R.dev.totals.WHP.progress)}. Số ở trên tính theo số module: ${dv.completed}/${dv.modules} = ${cbP2(f)}.`));
+    ov.append(n);
+  }
+  // One panel per platform: teams with their module count, share of the platform and development progress.
+  plats.replaceChildren(...CB_PL.map((p, pi) => {
+    const x = dv.pl[p], g = H.el('div', 'cb-pl p' + pi), hd = H.el('div', 'cb-pl-h');
+    const hn = H.el('span', 'n'); hn.append(H.el('b', null, H.pct(x.completed / x.modules)), L(` · ${x.completed}/${x.modules} modules developed`, ` · ${x.completed}/${x.modules} module đã biên soạn`));
+    hd.append(H.el('span', 'p', p), hn);
+    const comp = H.el('div', 'cb-comp sm');
+    x.teams.forEach((t, i) => { const s = H.el('span', 'cb-seg t' + i); s.style.flex = `${t.modules} 1 0`; s.title = `${t.team}: ${t.modules} (${H.pct(t.modules / x.modules)})`; s.append(H.el('b', null, t.team), H.el('small', null, H.pct(t.modules / x.modules))); comp.append(s); });
+    const head = H.el('div', 'cb-tr hd');
+    [L('Team', 'Team'), L('Modules', 'Module'), L('Share of ' + p, 'Tỷ lệ trong ' + p), L('Developed', 'Đã biên soạn')].forEach((h) => head.append(H.el('span', null, h)));
+    const list = x.teams.map((t, i) => {
+      const r = H.el('div', 'cb-tr a-row'); r.style.setProperty('--i', i);
+      const nm = H.el('span', 'tm'); nm.append(H.el('i', 'sw t' + i), H.el('b', null, t.team));
+      const dvc = H.el('span', 'dv'), b = cbBar(t.completed / t.modules, t.completed < t.modules ? 'part' : '');
+      const v = H.el('span', 'v'); v.append(H.el('b', 'cb-n', H.pct(t.completed / t.modules)), H.el('small', null, `${t.completed}/${t.modules}`));
+      dvc.append(b, v);
+      const extra = [t.review ? L(`${t.review} in review / approval`, `${t.review} đang soát xét / phê duyệt`) : '', t.developing ? L(`${t.developing} in development`, `${t.developing} đang biên soạn`) : ''].filter(Boolean).join(' · ');
+      if (extra) dvc.append(H.el('small', 'ex', extra));
+      r.append(nm, H.el('span', 'mo cb-n', String(t.modules)), H.el('span', 'sh cb-n', H.pct(t.modules / x.modules)), dvc);
+      return r;
+    });
+    const tot = H.el('div', 'cb-tr tot');
+    const tv = H.el('span', 'dv'), tvv = H.el('span', 'v'); tvv.append(H.el('b', 'cb-n', H.pct(x.completed / x.modules)), H.el('small', null, `${x.completed}/${x.modules}`)); tv.append(cbBar(x.completed / x.modules), tvv);
+    tot.append(H.el('span', 'tm', L(`${p} total`, `Tổng ${p}`)), H.el('span', 'mo cb-n', String(x.modules)), H.el('span', 'sh', '100%'), tv);
+    g.append(hd, comp, head, ...list, tot);
+    return edAnim(g, 'cbpl-' + p);
   }));
-  document.getElementById('cbta-t-count').textContent = L(`${data.length} teams · CPP and WHP`, `${data.length} team · CPP và WHP`);
-  const tb = document.querySelector('#table-cbta tbody');
-  tb.replaceChildren(...data.map((d) => {
-    const tr = H.el('tr');
-    tr.dataset.key = [d.platform, d.team].map(encodeURIComponent).join(',');
-    const p = prog.data.find((r) => r.platform === d.platform && r.team === d.team);
-    const pc = (f, txt) => {
-      const td = H.el('td', 'pc'), w = H.el('span', 'ops-pc'), bar = H.el('span', 'bar'), i = H.el('i');
-      i.style.width = Math.max(0, Math.min(1, f || 0)) * 100 + '%'; bar.append(i); w.append(bar, H.el('span', 'v', txt)); td.append(w); return td;
-    };
-    [[d.platform, 'pl'], [d.team], [H.num(d.modules), 'num'], [H.num(d.completed), 'num'], [d.developing ?? '—', 'num hide-sm'], [d.review ?? '—', 'num hide-sm']]
-      .forEach(([t, c]) => tr.append(H.el('td', c, String(t))));
-    tr.append(pc(p.progress_pct, H.pct(p.progress_pct)), pc(d.theory_pct / 100, H.p100(d.theory_pct)), H.el('td', 'num hide-sm', H.num(d.ojt_modules)), pc(d.ojt_pct / 100, H.p100(d.ojt_pct)));
-    return tr;
+  // Modules not yet completed, from the module registers, with their step (Developing → Review/Approve → Completed).
+  const om = cbOpenMods(S), box = H.el('div', 'cb-op');
+  const oh = H.el('div', 'cb-op-h'); oh.append(H.el('span', 'cb-k', L('Modules not yet completed', 'Module chưa hoàn thành')), H.el('span', 'cnt', String(om.length)));
+  box.append(oh);
+  if (!om.length) box.append(H.el('p', 'ops-note', L('Every module in the registers is completed.', 'Tất cả module trong danh mục đã hoàn thành.')));
+  om.forEach((r, i) => {
+    const it = H.el('div', 'cb-op-r a-row'); it.style.setProperty('--i', i);
+    const a = H.el('div', 'tt');
+    a.append(H.el('span', 'pt', `${r.platform} ${r.team} · ${r.defined || L('No. ', 'STT ') + r.no}`), H.el('b', null, r.module), H.el('span', 'doc', [r.doc_no, r.area].filter(Boolean).join(' · ')));
+    if (r.develop && !/^\d{4}-\d{2}-\d{2}$/.test(r.develop)) a.append(H.el('span', 'doc', L('Development period: ', 'Thời gian biên soạn: ') + r.develop));
+    const k = CB_STEPS.findIndex(([, ss]) => ss.includes(r.status));
+    const st = H.el('ol', 'cb-steps');
+    CB_STEPS.forEach(([lab], j) => { const li = H.el('li', j < k ? 'done' : j === k ? 'now' : ''); li.append(H.el('i', 'a-pop'), H.el('span', null, lab)); st.append(li); });
+    const s = H.el('div', 'stw'); s.append(H.el('span', 'ops-pill ops-warn', r.status || L('No status', 'Chưa có trạng thái')), st);
+    it.append(a, s); box.append(it);
+  });
+  // The headline count comes from the report; say so when the registers list a different number.
+  if (om.length !== dv.open) box.append(H.el('p', 'ops-note', L(`The progress report counts ${dv.open} modules not yet completed; the module registers list ${om.length}.`, `Báo cáo tiến độ ghi ${dv.open} module chưa hoàn thành; danh mục module ghi ${om.length}.`)));
+  open.replaceChildren(edAnim(box, 'cbop'));
+}
+// Theory and OJT assessment by team, from the latest sheet of the weekly report.
+function drawCbtaAsm() {
+  const sum = document.getElementById('cb-asum'), plats = document.getElementById('cb-aplats'), count = document.getElementById('cb-asm-count');
+  const S = cbSrc(); if (!S) { sum.replaceChildren(); plats.replaceChildren(); count.textContent = '—'; H.state('cbta', plats); return; }
+  const R = S.report, full = R.theory && R.theory.totals;
+  count.textContent = R.week ? L(`Week ${R.week} · ${H.fmtDay(H.day(R.from))} – ${H.fmtDay(H.day(R.to))}`, `Tuần ${R.week} · ${H.fmtDay(H.day(R.from))} – ${H.fmtDay(H.day(R.to))}`) : L('Notion CBTA table', 'Bảng CBTA trên Notion');
+  if (full) {
+    const tt = R.theory.totals, ot = R.ojt.totals;
+    const it = (k, v, s, cls) => { const e = H.el('div', 'cb-as ' + cls); e.append(H.el('span', 'cb-k', k), H.el('span', 'cb-n big', cbP2(v)), cbBar(v), H.el('span', 'cb-s', s)); return e; };
+    sum.replaceChildren(
+      it(L('Theory assessment', 'Đánh giá lý thuyết'), R.theory.overall, L(`${H.num(tt.CPP.assessed + tt.WHP.assessed)} of ${H.num(tt.all_points)} assess points assessed`, `Đã đánh giá ${H.num(tt.CPP.assessed + tt.WHP.assessed)}/${H.num(tt.all_points)} điểm`), 'a-th'),
+      it(L('OJT assessment', 'Đánh giá OJT'), R.ojt.overall, L(`${H.num(ot.CPP.assessed + ot.WHP.assessed)} of ${H.num(ot.all_points)} assess points assessed`, `Đã đánh giá ${H.num(ot.CPP.assessed + ot.WHP.assessed)}/${H.num(ot.all_points)} điểm`), 'a-oj'),
+      it(L('Overall assessment', 'Đánh giá tổng thể'), R.overall_assessment, L('Theory and OJT together, as in the report', 'Lý thuyết và OJT, theo báo cáo'), 'a-ov'));
+  } else sum.replaceChildren(H.el('p', 'ops-note', L('Assessed counts and assess points are not available for this report date; the percentages are from the Notion CBTA table.', 'Ngày báo cáo này chưa có số đã đánh giá và điểm đánh giá; tỷ lệ lấy từ bảng CBTA trên Notion.')));
+  const cell = (x) => {
+    const e = H.el('span', 'as'), v = H.el('span', 'v');
+    v.append(H.el('b', 'cb-n', x && x.progress != null ? cbP2(x.progress) : '—'));
+    if (x && x.points != null) v.append(H.el('small', null, `${H.num(x.assessed)} / ${H.num(x.points)}`));
+    e.append(cbBar(x && x.progress), v); return e;
+  };
+  plats.replaceChildren(...CB_PL.map((p, pi) => {
+    const g = H.el('div', 'cb-pl p' + pi), hd = H.el('div', 'cb-pl-h'), hn = H.el('span', 'n');
+    const T = full ? R.theory.totals[p] : null, O = full ? R.ojt.totals[p] : null;
+    if (T) hn.append(L('Theory ', 'Lý thuyết '), H.el('b', null, cbP2(T.progress)), L(' · OJT ', ' · OJT '), H.el('b', null, cbP2(O.progress)));
+    hd.append(H.el('span', 'p', p), hn);
+    const head = H.el('div', 'cb-ar hd');
+    [L('Team', 'Team'), L('Theory assessment', 'Đánh giá lý thuyết'), L('OJT assessment', 'Đánh giá OJT')].forEach((h) => head.append(H.el('span', null, h)));
+    const teams = (R.theory[p] || []).map((t, i) => {
+      const o = (R.ojt[p] || []).find((x) => x.team === t.team), r = H.el('div', 'cb-ar a-row'); r.style.setProperty('--i', i);
+      const nm = H.el('span', 'tm'); nm.append(H.el('b', null, t.team));
+      const meta = [t.manpower ? L('Manpower ', 'Nhân lực ') + t.manpower : '', t.modules != null ? L(`${t.modules} modules`, `${t.modules} module`) : '', t.ratio != null ? L(`${H.pct(t.ratio)} of assess points`, `${H.pct(t.ratio)} số điểm đánh giá`) : ''].filter(Boolean);
+      if (meta.length) nm.append(H.el('small', null, meta.join(' · ')));
+      r.append(nm, cell(t), cell(o)); return r;
+    });
+    g.append(hd, head, ...teams);
+    if (T) { const tot = H.el('div', 'cb-ar tot'); const nm = H.el('span', 'tm', L(`${p} total`, `Tổng ${p}`)); tot.append(nm, cell(T), cell(O)); g.append(tot); }
+    return edAnim(g, 'cbas-' + p);
   }));
 }
 
@@ -4085,12 +4292,12 @@ function drawVendor() {
   }));
 }
 
-const MOD_STATUS = { Completed: ['ops-good', 'Completed', 'Hoàn thành'], 'Review & Approval': ['ops-warn', 'Review & Approval', 'Đang soát xét'], Developing: ['ops-bad', 'Developing', 'Đang biên soạn'] };
 // Module register (redesigned 18/12/2026 to match the EDMS/AIMS sections): status chips, one collapsible block per team
 // with a stacked status bar and one square per module, then the module rows. Status text is as entered in Notion.
-const MOD_K = [['done', 'Completed', 'var(--color-ok)'], ['rev', 'Review & Approval', 'var(--color-warn)'], ['dev', 'Developing', 'var(--color-bad)'], ['none', null, 'color-mix(in srgb, var(--acc) 45%, var(--color-fg-muted))']];
-const modKey = (r) => (MOD_K.find((k) => k[1] === (r.status || null)) || MOD_K[3])[0];
-const modLab = (k) => ({ done: L('Completed', 'Hoàn thành'), rev: L('Review & Approval', 'Đang soát xét'), dev: L('Developing', 'Đang biên soạn'), none: L('Not started', 'Chưa bắt đầu') })[k];
+// Status groups: the file writes "Reviewing" (CPP); the Notion table used "Review & Approval". The pill shows the status as written.
+const MOD_K = [['done', ['Completed'], 'var(--color-ok)'], ['rev', ['Reviewing', 'Review & Approval', 'Review/Approve'], 'var(--color-warn)'], ['dev', ['Developing'], 'var(--color-bad)'], ['none', null, 'color-mix(in srgb, var(--acc) 45%, var(--color-fg-muted))']];
+const modKey = (r) => (MOD_K.find((k) => k[1] && k[1].includes(r.status)) || MOD_K[3])[0];
+const modLab = (k) => ({ done: L('Completed', 'Hoàn thành'), rev: L('Review / approval', 'Soát xét / phê duyệt'), dev: L('Developing', 'Đang biên soạn'), none: L('Other or no status', 'Khác hoặc chưa có trạng thái') })[k];
 const modOpen = new Set(); let modFlt = 'all';
 ['mod-q', 'mod-team'].forEach((id) => document.getElementById(id).addEventListener('input', drawCbtaModules));
 document.getElementById('mod-list').addEventListener('toggle', (e) => {
@@ -4106,7 +4313,7 @@ document.getElementById('mod-expand').addEventListener('click', () => {
 window.addEventListener('beforeprint', () => document.querySelectorAll('#mod-list details.ops-md-g').forEach((x) => (x.open = true)));
 function drawCbtaModules() {
   const list = document.getElementById('mod-list'), check = document.getElementById('mod-check'), fb = document.getElementById('mod-flt-box');
-  const d = dash.data('cbta_modules');
+  const S0 = cbSrc(), d = S0 && S0.modules.length ? { status: 'ok', data: S0.modules } : dash.data('cbta_modules');
   if (d.status !== 'ok') { list.replaceChildren(); fb.replaceChildren(); check.hidden = true; document.getElementById('mod-count').textContent = '—'; return; }
   const teamSel = document.getElementById('mod-team'), teams = [...new Set(d.data.map((r) => `${r.platform} ${r.team}`))];
   if (teamSel.options.length !== teams.length + 1) {
@@ -4138,7 +4345,7 @@ function drawCbtaModules() {
     rs.forEach((r, i) => {
       const k = modKey(r), row = H.el('div', 'ops-md-r a-row ' + k); row.style.setProperty('--i', i);
       const tt = H.el('div', 'tt'); tt.append(H.el('b', null, r.module)); if (r.doc_no) tt.append(H.el('span', 'doc', r.doc_no));
-      const pill = H.el('span', 'ops-pill ' + ((MOD_STATUS[r.status] || [''])[0]), modLab(k));
+      const pill = H.el('span', 'ops-pill ' + ({ done: 'ops-good', rev: 'ops-warn', dev: 'ops-bad' }[k] || ''), r.status || '—');
       row.append(H.el('span', 'no', String(r.no)), tt, H.el('span', 'ar', r.area || ''), pill, H.el('span', 'au', r.developer || ''));
       body.append(row);
     });
@@ -4146,35 +4353,32 @@ function drawCbtaModules() {
     return edAnim(g, 'mod-' + t);
   }) : [H.el('p', 'ops-note', L('No module matches the current filter.', 'Không có module phù hợp với bộ lọc.'))]));
   modSyncBtn();
-  // The register and the team totals in the CBTA table are entered separately: show side by side where they disagree.
-  const sum = dash.data('cbta').data || [], diffs = [];
-  d3.groups(d.data, (r) => r.platform, (r) => r.team).forEach(([p, ts]) => ts.forEach(([t, mods]) => {
-    const s = sum.find((x) => x.platform === p && x.team === t); if (!s) return;
-    const pick = (k) => mods.filter((m) => (m.status || null) === k);
-    const got = [pick('Completed').length, pick('Review & Approval').length, pick('Developing').length, pick(null).length];
+  // The module registers and the report's development table are kept separately: show side by side where they disagree.
+  const S = cbSrc(), diffs = [];
+  if (S) CB_PL.forEach((p) => (S.report.dev[p] || []).forEach((s) => {
+    const mods = d.data.filter((m) => m.platform === p && m.team === s.team);
+    if (!mods.length) return;
+    const got = ['done', 'rev', 'dev', 'none'].map((k) => mods.filter((m) => modKey(m) === k).length);
     const want = [s.completed, s.review || 0, s.developing || 0, s.modules - s.completed - (s.review || 0) - (s.developing || 0)];
     if (mods.length === s.modules && got.every((v, i) => v === want[i])) return;
-    diffs.push({ team: `${p} ${t}`, got, want, list: [['Review & Approval', L('In review', 'Đang soát xét')], ['Developing', L('In development', 'Đang biên soạn')], [null, L('No status', 'Chưa có trạng thái')]]
-      .map(([k, lab]) => [lab, pick(k).map((m) => m.no)]).filter(([, ns]) => ns.length) });
+    diffs.push({ team: `${p} ${s.team}`, got, want });
   }));
   check.hidden = !diffs.length;
   if (!diffs.length) { check.replaceChildren(); return; }
   const head = H.el('tr');
-  [L('Team', 'Team'), L('Source', 'Nguồn'), L('Completed', 'Hoàn thành'), L('In review', 'Soát xét'), L('In development', 'Biên soạn'), L('No status', 'Chưa có TT')].forEach((h) => head.append(H.el('th', null, h)));
+  [L('Team', 'Team'), L('Source', 'Nguồn'), L('Completed', 'Hoàn thành'), L('Review / approval', 'Soát xét / phê duyệt'), L('Developing', 'Đang biên soạn'), L('Other', 'Khác')].forEach((h) => head.append(H.el('th', null, h)));
   const table = H.el('table'); table.append(head);
   diffs.forEach((x) => {
     const r1 = H.el('tr'), r2 = H.el('tr');
     const team = H.el('td', null, x.team); team.rowSpan = 2; team.style.fontWeight = 600;
-    r1.append(team, H.el('td', null, L('Module list (below)', 'Danh mục module (bên dưới)')));
-    r2.append(H.el('td', null, L('CBTA table (totals)', 'Bảng tổng CBTA')));
+    r1.append(team, H.el('td', null, L('Module register (below)', 'Danh mục module (bên dưới)')));
+    r2.append(H.el('td', null, S.old ? L('CBTA table (totals)', 'Bảng tổng CBTA') : L('Progress report, development table', 'Báo cáo tiến độ, bảng Development')));
     x.got.forEach((v, i) => r1.append(H.el('td', 'n' + (v !== x.want[i] ? ' x' : ''), String(v))));
     x.want.forEach((v, i) => r2.append(H.el('td', 'n' + (v !== x.got[i] ? ' x' : ''), String(v))));
     table.append(r1, r2);
   });
-  const mods = diffs.map((x) => H.el('div', 'mods', `${x.team} – ` + L('modules not marked Completed in the list: ', 'các module chưa ghi Hoàn thành trong danh mục: ') + x.list.map(([lab, ns]) => `${lab} ${ns.join(', ')}`).join(' · ')));
-  check.replaceChildren(H.el('b', null, L('The module list and the CBTA totals table do not match', 'Danh mục module và bảng tổng CBTA chưa khớp nhau')), table, ...mods,
-    H.el('div', 'mods', L('Confirm the status with the team, then correct either the "Module CBTA" table or the "CBTA" table in Notion. This note disappears once they match.',
-      'Xác nhận trạng thái với team, rồi sửa bảng "Module CBTA" hoặc bảng "CBTA" trên Notion. Thông báo này tự ẩn khi hai bảng khớp nhau.')));
+  check.replaceChildren(H.el('b', null, L('The module register and the development totals do not match', 'Danh mục module và bảng tổng biên soạn chưa khớp nhau')), table,
+    H.el('div', 'mods', L('Confirm the status with the team and correct the source file. This note disappears once they match.', 'Xác nhận trạng thái với team và sửa file nguồn. Thông báo này tự ẩn khi hai nguồn khớp nhau.')));
 }
 
 // ---------- ORR ----------
@@ -6261,7 +6465,7 @@ function drawSteps() {
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
-  if (currentPage === 'training') { drawTrnKpis(); drawCbtaUpdate(); drawMandatory(); drawVendor(); drawCbta(); drawCbtaModules(); }
+  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaModules(); drawMandatory(); drawVendor(); }
   if (currentPage === 'apps') drawWorkstreams();
   if (currentPage === 'permits') drawPrs();
   if (currentPage === 'procedures') drawProcedures();
@@ -6448,13 +6652,14 @@ const endOfMonthText = (s) => { // "Dec-26" -> last day of that month
 function metrics(src) {
   const mp = lastWith(rows(src, 'manpower'), 'total_actual');
   const orr = lastWith(rows(src, 'orr_curve'), 'actual_pct');
-  const cb = ['CPP', 'WHP'].map((p) => { const t = rows(src, 'cbta').filter((r) => r.platform === p); const m = t.reduce((s, r) => s + (r.modules || 0), 0); return m ? t.reduce((s, r) => s + (r.completed || 0), 0) / m : null; }).filter((v) => v != null);
+  // CBTA developed = modules completed ÷ modules, CPP and WHP together (user request 20/12/2026: count of modules).
+  const cbr = rows(src, 'cbta'), cbM = d3.sum(cbr, (r) => r.modules || 0), cbC = d3.sum(cbr, (r) => r.completed || 0);
   const md = rows(src, 'mandatory'); const planned = md.reduce((s, r) => s + (r.planned || 0), 0);
   const pr = src === 'cur' ? procFix(rows(src, 'procedures')) : rows(src, 'procedures');
   return {
     manpower: mp ? mp.total_actual : null, manpowerPlan: mp ? mp.total_plan : null,
     orr: orr ? orr.actual_pct : null, orrPlan: orr ? orr.plan_pct : null,
-    cbta: avg(cb), mandatory: planned ? md.reduce((s, r) => s + (r.earned || 0), 0) / planned : null,
+    cbta: cbM ? cbC / cbM : null, mandatory: planned ? md.reduce((s, r) => s + (r.earned || 0), 0) / planned : null,
     // Offshore (Notion + file) and Onshore (PROC_ON) together, one value per procedure
     procedures: pr.length ? avg([...pr.map((r) => r.completion_pct || 0), ...PROC_ON.map((r) => r[6])]) / 100 : null,
     procOff: pr.length ? avg(pr.map((r) => r.completion_pct || 0)) / 100 : null, procOn: avg(PROC_ON.map((r) => r[6])) / 100,
@@ -6581,7 +6786,9 @@ function drawOverview() {
   // Sections
   const ws = rows('cur', 'workstreams'), wsArea = (a) => ws.filter((r) => r.area === a);
   const md = rows('cur', 'mandatory'), mPlan = d3.sum(md, (r) => r.planned), mEarn = d3.sum(md, (r) => r.earned);
-  const cb = rows('cur', 'cbta_summary').find((r) => r.platform === 'Overall');
+  const cb = rows('cur', 'cbta_summary').find((r) => r.platform === 'Overall'), CBR = window.CBTA && window.CBTA.report;
+  // CBTA: modules developed of all modules, and the theory / OJT assessment of the latest weekly report (same figures as the tab).
+  const cbTxt = (cb ? `${cb.completed}/${cb.modules} (${pct(cb.progress_pct)})` : '—') + (CBR && CBR.theory ? L(` · Theory ${d3.format('.2%')(CBR.theory.overall)} · OJT ${d3.format('.2%')(CBR.ojt.overall)}`, ` · Lý thuyết ${d3.format('.2%')(CBR.theory.overall)} · OJT ${d3.format('.2%')(CBR.ojt.overall)}`) : '');
   const cm = rows('cur', 'cmms');
   const prNx = PR.filter((r) => r.rd != null && r.rd > 0).sort((a, b) => a.rd - b.rd)[0];
   const ps = rows('cur', 'proc_summary'), pc = (c) => ps.find((r) => r.category === c);
@@ -6604,7 +6811,7 @@ function drawOverview() {
     { no: 1, tab: 'manpower', t: L('Manpower', 'Nhân sự'), area: 'Manpower', big: mc ? `${mc.total_actual}<small> / ${mc.total_plan}</small>` : '—', frac: mc ? mc.total_actual / mc.total_plan : null,
       sub: mc ? L(`${H.fmtMonth(H.month(mc.month))} · Onshore ${mc.onshore_actual}/${mc.onshore_plan} · Offshore Staff ${mc.offshore_actual}/${mc.offshore_plan} · Outsource Offshore ${mc.outsource_actual}/${mc.outsource_plan}`, `${H.fmtMonth(H.month(mc.month))} · Onshore ${mc.onshore_actual}/${mc.onshore_plan} · Nhân sự Offshore ${mc.offshore_actual}/${mc.offshore_plan} · Thuê ngoài Offshore ${mc.outsource_actual}/${mc.outsource_plan}`) : '' },
     { no: 2, tab: 'training', t: L('Training', 'Đào tạo'), area: 'Training & Competence', big: mPlan ? pct(mEarn / mPlan) : '—', frac: mPlan ? mEarn / mPlan : null,
-      sub: L(`Mandatory ${mEarn}/${mPlan} courses · CBTA modules ${cb ? pct(cb.progress_pct) : '—'}`, `Bắt buộc ${mEarn}/${mPlan} khóa · Module CBTA ${cb ? pct(cb.progress_pct) : '—'}`) },
+      sub: L(`Mandatory ${mEarn}/${mPlan} courses · CBTA developed ${cbTxt}`, `Bắt buộc ${mEarn}/${mPlan} khóa · CBTA đã biên soạn ${cbTxt}`) },
     { no: 3, tab: 'apps', t: L('Applications', 'Ứng dụng'), area: 'Applications & Systems', big: `${wsArea('Applications').length + (cm.length ? 1 : 0) + (rows('cur', 'edms_reports').length ? 1 : 0)}<small> ${L('systems', 'hệ thống')}</small>`,
       sub: [edr && edr.overall_pct != null ? `EDMS Portal ${H.f1(edr.overall_pct)}%` : null,
         ...Object.entries(APP).map(([k, [p, ph]]) => `${k} ${p}% (${ph})`),
