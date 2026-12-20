@@ -237,7 +237,6 @@
   "How the risk is scored (Root cause sheet)": "Cách chấm điểm rủi ro (sheet Root cause)",
   "Contract packages by current status": "Gói thầu theo trạng thái hiện tại",
   "From the Overview sheet of the procurement file, one row per package in the file's order. Click a status to show only its packages.": "Lấy từ sheet Overview của file mua sắm, mỗi gói một dòng theo đúng thứ tự trong file. Bấm vào một trạng thái để chỉ xem các gói ở trạng thái đó.",
-  "Search package, PIC, remark…": "Tìm gói thầu, PIC, ghi chú…",
   "Search packages": "Tìm gói thầu",
   "ROS required by month": "ROS yêu cầu theo tháng",
   "Each block is one package, coloured by its current status. Hover a block for the package name.": "Mỗi ô là một gói thầu, tô màu theo trạng thái hiện tại. Rê chuột vào ô để xem tên gói.",
@@ -322,7 +321,6 @@
   "Daily profile, 10 Jul 2027 – 31 Jan 2028, in MMscfd.": "Biểu đồ theo ngày, 10/07/2027 – 31/01/2028, đơn vị MMscfd.",
   "Show or hide a series": "Hiện hoặc ẩn một chuỗi số liệu",
   "View the original chart ↗": "Xem biểu đồ gốc ↗",
-  "From the Overview sheet of the procurement file. Each column is one status, in order from SOW / PIA preparation to contract signed; the bar shows its number of packages. Click a column to show only its packages.": "Theo sheet Overview của file mua sắm. Mỗi cột là một trạng thái, theo thứ tự từ SOW / PIA preparation đến contract signed; thanh thể hiện số gói. Bấm vào một cột để chỉ hiện các gói của trạng thái đó.",
   "Show all steps ✕": "Hiện tất cả các bước ✕",
   "PRs in progress. Each block is one PR, coloured by schedule status.": "PR đang thực hiện. Mỗi ô là một PR, tô màu theo tình trạng tiến độ.",
   "Search name, code, owner, remark…": "Tìm tên, mã, phụ trách, ghi chú…",
@@ -353,7 +351,9 @@
   "Teams": "Các team",
   "Offshore Staff": "Nhân sự Offshore",
   "Outsource Offshore": "Thuê ngoài Offshore",
-  "Plan on top, actual below; the small figure is the gap to plan. Select a group, a month or a figure in the gap bar to see the positions behind the gap.": "Kế hoạch ở trên, thực tế ở dưới; số nhỏ là chênh lệch so với kế hoạch. Bấm vào nhóm, tháng hoặc số trên thanh chênh lệch để xem các vị trí tạo nên chênh lệch."
+  "Plan on top, actual below; the small figure is the gap to plan. Select a group, a month or a figure in the gap bar to see the positions behind the gap.": "Kế hoạch ở trên, thực tế ở dưới; số nhỏ là chênh lệch so với kế hoạch. Bấm vào nhóm, tháng hoặc số trên thanh chênh lệch để xem các vị trí tạo nên chênh lệch.",
+  "From the Packages for FG sheet of the procurement plan. Each column is one status, in order from SOW / PIA preparation to contract signing; the bar shows its number of packages. Click a column to show only its packages.": "Theo sheet Packages for FG của kế hoạch mua sắm. Mỗi cột là một trạng thái, theo thứ tự từ SOW / PIA preparation đến contract signing; thanh thể hiện số gói. Bấm vào một cột để chỉ hiện các gói của trạng thái đó.",
+  "Search package, PIC, status…": "Tìm gói thầu, PIC, trạng thái…"
  },
  "data": {
   "Manpower": "Nhân sự",

@@ -9,6 +9,10 @@
 
 const { TABLES, queryAll, toRow, vnToday } = require('../lib/notion');
 
+// The PIC column of the procurement file writes TEAM_Name (e.g. MECH_xxx, "SCM - xxx"). The repository and the
+// dashboard are public, so only the team code before "_" or " - " is published; the names stay in Notion.
+const picTeams = (v) => (v == null ? v : String(v).split('\n').map((x) => x.trim().replace(/^_+/, '').split(/_| - /)[0].trim()).filter(Boolean).join('\n') || null);
+
 async function load(token) {
   const out = {};
   let lastEdited = '';
@@ -17,6 +21,7 @@ async function load(token) {
     await Promise.all(TABLES.slice(i, i + 3).map(async (id) => {
       const pages = await queryAll(token, id);
       out[id] = pages.map(toRow).filter((r) => Object.values(r).some((v) => v !== null && v !== ''));
+      if (id === 'contract_packages') out[id].forEach((r) => { r.pic = picTeams(r.pic); });
       for (const p of pages) if (p.last_edited_time > lastEdited) lastEdited = p.last_edited_time;
     }));
   }

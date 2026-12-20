@@ -1511,7 +1511,7 @@
 .ops-cpl-g[open] .nms { visibility: hidden; }
 .ops-cpl-g .bd { border-top: 1px solid var(--color-border-line); }
 .ops-cpl-flat { border-radius: 16px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 62%, transparent); overflow: hidden; }
-.ops-cpl-r { display: grid; grid-template-columns: minmax(0, 1.15fr) 9.5rem minmax(0, 1.35fr); gap: 20px; padding: 14px 18px 14px 20px; border-top: 1px solid var(--color-border-line); }
+.ops-cpl-r { display: grid; grid-template-columns: minmax(0, 1.15fr) 10.5rem minmax(0, 1.35fr); gap: 20px; padding: 14px 18px 14px 20px; border-top: 1px solid var(--color-border-line); }
 .ops-cpl-g .bd .ops-cpl-r:first-child, .ops-cpl-flat .ops-cpl-r:first-child { border-top: 0; }
 .ops-cpl-flat .ops-cpl-r { box-shadow: inset 4px 0 0 var(--c); }
 .ops-cpl-r:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
@@ -1523,6 +1523,14 @@
 .ops-cpl-r .ros .k, .ops-cpl-r .up .k { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
 .ops-cpl-r .ros b { font-size: 14px; font-weight: 650; color: var(--color-fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ops-cpl-r .ros .in { font-size: 11.5px; color: var(--color-fg-muted); }
+.ops-cpl-r .ros .fc { margin-top: 6px; font-size: 11.5px; color: var(--color-fg-muted); } .ops-cpl-r .ros .fc b { font-size: 12.5px; font-weight: 600; }
+.ops-cpl-r .ros .lag { display: inline-flex; align-items: baseline; gap: 6px; align-self: flex-start; margin-top: 4px; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--color-ok) 12%, transparent); }
+.ops-cpl-r .ros .lag .k { font-size: 9.5px; } .ops-cpl-r .ros .lag b { font-size: 12px; color: var(--color-ok); }
+.ops-cpl-r .ros .lag.neg { background: color-mix(in srgb, var(--color-bad) 12%, transparent); } .ops-cpl-r .ros .lag.neg b { color: var(--color-bad); }
+.ops-cpl-r .ros .lag.zero { background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); } .ops-cpl-r .ros .lag.zero b { color: var(--color-fg); }
+.ops-cpl-r .up .dts { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.ops-cpl-r .up .dt { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; border: 1px solid var(--color-border-line); border-radius: 8px; background: var(--gl-bg2, transparent); }
+.ops-cpl-r .up .dt .k { color: var(--color-fg-muted); font-size: 9.5px; } .ops-cpl-r .up .dt b { font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ops-cpl-r .up { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.5; color: var(--color-fg); min-width: 0; overflow-wrap: anywhere; }
 .ops-cpl-r .up .u { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 8px; align-items: baseline; }
 .ops-cpl-r .up .k { padding: 1px 0; color: var(--acc); }
@@ -2862,11 +2870,11 @@
     <div class="ops-tiles" id="cp-kpis"></div>
     <div class="ops-card ops-bcard" id="card-cp">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Contract packages by current status</span><span class="ops-banner-n" id="cp-n">—</span></h2>
-      <p class="ops-note">From the Overview sheet of the procurement file. Each column is one status, in order from SOW / PIA preparation to contract signed; the bar shows its number of packages. Click a column to show only its packages.</p>
+      <p class="ops-note">From the Packages for FG sheet of the procurement plan. Each column is one status, in order from SOW / PIA preparation to contract signing; the bar shows its number of packages. Click a column to show only its packages.</p>
       <div class="ops-cp-stepbox"><div class="ops-cp-sbh"><span class="t" id="cp-sbh"></span><button type="button" id="cp-all" hidden>Show all steps ✕</button></div><div class="ops-cp-steps" id="cp-flow" role="group" aria-label="Current status"></div></div>
       <p class="ops-note ops-dept-diff" id="cp-qty" hidden></p>
       <div class="ops-tools ops-cp-tools">
-        <input type="search" id="cp-q" placeholder="Search package, PIC, remark…" aria-label="Search packages">
+        <input type="search" id="cp-q" placeholder="Search package, PIC, status…" aria-label="Search packages">
         <select id="cp-pic" aria-label="PIC"><option value="">All PICs</option></select>
         <div class="ops-seg" id="cp-sort" role="group" aria-label="Order"><button type="button" aria-pressed="true" data-s="file">File order</button><button type="button" aria-pressed="false" data-s="ros">By ROS date</button></div>
         <button type="button" class="ops-pm-x" id="cp-expand">Expand all</button>
@@ -5937,9 +5945,10 @@ function drawCoordination() {
   gpDraw();
 }
 
-// 7. Contract packages (Overview sheet). The statuses are taken in the file's order, which runs from
-// "Contract Signed" down to "SOW / PIA Preparation"; the flow shows them the other way round, earliest first.
-const CP_STAGES = ['Contract Signed', 'Contract Signing', 'Technical evaluation', 'ITB/Bid Submission', 'CSP Approval', 'CSP preparation', 'PR processing', 'Bidder screening', 'SOW / PIA Preparation'];
+// 7. Contract packages (sheet "Packages for FG" of the Procurement Plan, from 19/12/2026). The statuses are taken in the
+// file's order, which runs from "Contract Signing" down to "SOW / PIA Preparation"; the flow shows them the other way round,
+// earliest first. Every status of the file is shown, including one with no package ("LOA": Nil).
+const CP_STAGES = ['Contract Signing', 'LOA', 'Commercial evaluation', 'Technical evaluation', 'Bid submission', 'ITB Issuance', 'CSP Approval', 'CSP preparation', 'PR processing', 'Bidder screening', 'SOW / PIA Preparation'];
 const CP_RAMP = d3.interpolateRgbBasis(['#94A3B8', '#E0A526', '#E07A3A', '#14A3A0', '#2F6FD6', '#1E9E5A']);
 const cpColor = (st) => { const i = CP_STAGES.length - 1 - Math.max(0, CP_STAGES.indexOf(st)); return CP_RAMP(i / (CP_STAGES.length - 1)); };
 let cpStage = '', cpSort = 'file', cpPic = '';
@@ -5973,38 +5982,40 @@ function drawContracts() {
   const rows = cpRows(), tb = document.getElementById('cp-list');
   const kp = document.getElementById('cp-kpis'), flow = document.getElementById('cp-flow');
   if (!rows || !rows.length) { [tb, kp, flow, document.getElementById('cp-ros')].forEach((e) => e.replaceChildren()); document.getElementById('cp-n').textContent = '—'; return; }
-  const stages = CP_STAGES.filter((s) => rows.some((r) => r.current_status === s)).concat([...new Set(rows.map((r) => r.current_status))].filter((s) => s && !CP_STAGES.includes(s)));
+  const extra = [...new Set(rows.map((r) => r.current_status))].filter((s) => s && !CP_STAGES.includes(s));
+  const stages = CP_STAGES.concat(extra);
   const count = (s) => rows.filter((r) => r.current_status === s).length;
-  const stepOf = (st) => CP_STAGES.length - CP_STAGES.indexOf(st); // 1 = SOW / PIA Preparation … 9 = Contract Signed
-  document.getElementById('cp-n').textContent = L(`${rows.length} packages · ${stages.length} statuses`, `${rows.length} gói · ${stages.length} trạng thái`);
+  const used = stages.filter((s) => count(s));
+  const stepOf = (st) => CP_STAGES.includes(st) ? CP_STAGES.length - CP_STAGES.indexOf(st) : null; // 1 = SOW / PIA Preparation … 11 = Contract Signing
+  document.getElementById('cp-n').textContent = L(`${rows.length} packages · ${used.length} statuses`, `${rows.length} gói · ${used.length} trạng thái`);
 
   // Tiles
   const tile = (label, big, note) => { const t = H.el('div', 'ops-tile'); t.append(H.el('span', 'ops-tile-label', label), H.el('span', 'ops-big', big), H.el('span', 'ops-tile-note', note)); return t; };
   const ros = rows.filter((r) => r.ros_required).map((r) => r.ros_required).sort();
   const nAt = (d) => rows.filter((r) => r.ros_required === d).length;
   kp.replaceChildren(
-    tile(L('Packages in the overview', 'Gói thầu trong bảng tổng hợp'), String(rows.length), L(`${stages.length} current statuses`, `${stages.length} trạng thái hiện tại`)),
-    tile(L('Contract signed / signing', 'Đã ký / đang ký hợp đồng'), `${count('Contract Signed')} / ${count('Contract Signing')}`, rows.filter((r) => /^Contract Sign/.test(r.current_status || '')).map((r) => r.package).join(' · ') || '—'),
+    tile(L('Packages for First Gas', 'Gói thầu cho First Gas'), String(rows.length), L(`${used.length} current statuses`, `${used.length} trạng thái hiện tại`)),
+    tile(L('Contract signing / LOA', 'Ký hợp đồng / LOA'), `${count('Contract Signing')} / ${count('LOA')}`, rows.filter((r) => r.current_status === 'Contract Signing' || r.current_status === 'LOA').map((r) => r.package).join(' · ') || '—'),
     ros.length ? tile(L('Earliest ROS required', 'ROS sớm nhất'), H.fmtDay(H.day(ros[0])), L(`${nAt(ros[0])} packages`, `${nAt(ros[0])} gói`)) : tile(L('Earliest ROS required', 'ROS sớm nhất'), '—', ''),
     ros.length ? tile(L('Latest ROS required', 'ROS muộn nhất'), H.fmtDay(H.day(ros.at(-1))), L(`${nAt(ros.at(-1))} packages`, `${nAt(ros.at(-1))} gói`)) : tile(L('Latest ROS required', 'ROS muộn nhất'), '—', ''));
 
   // Stepper, earliest status first: count, bar (height = share of the largest step), track, step number, status. A click filters the table.
-  const order = stages.slice().reverse(), mx = d3.max(order, count) || 1;
+  const order = CP_STAGES.slice().reverse().concat(extra), mx = d3.max(order, count) || 1;
   flow.style.setProperty('--n', order.length);
   flow.replaceChildren(...order.map((st, i) => {
     const b = H.el('button', 'step' + (cpStage === st ? ' on' : '') + (cpStage && cpStage !== st ? ' dim' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(cpStage === st));
     b.style.setProperty('--c', cpColor(st));
     const bar = H.el('span', 'bar'), fill = H.el('i'); fill.style.setProperty('--p', (count(st) / mx * 100) + '%'); bar.append(fill);
-    b.append(H.el('span', 'cnt', String(count(st))), bar, H.el('span', 'trk'), H.el('span', 'no', L(`Step ${i + 1}`, `Bước ${i + 1}`)), H.el('span', 'lab', D(st)));
+    b.append(H.el('span', 'cnt', String(count(st))), bar, H.el('span', 'trk'), H.el('span', 'no', stepOf(st) ? L(`Step ${stepOf(st)}`, `Bước ${stepOf(st)}`) : '—'), H.el('span', 'lab', D(st)));
     b.title = L(`${D(st)}: ${count(st)} of ${rows.length} packages · click to filter`, `${D(st)}: ${count(st)}/${rows.length} gói · bấm để lọc`);
-    b.setAttribute('aria-label', L(`Step ${i + 1}, ${D(st)}: ${count(st)} packages`, `Bước ${i + 1}, ${D(st)}: ${count(st)} gói`));
+    b.setAttribute('aria-label', L(`${stepOf(st) ? `Step ${stepOf(st)}, ` : ''}${D(st)}: ${count(st)} packages`, `${stepOf(st) ? `Bước ${stepOf(st)}, ` : ''}${D(st)}: ${count(st)} gói`));
     b.addEventListener('click', () => { cpStage = cpStage === st ? '' : st; drawContracts(); });
     return b;
   }));
   const sbh = document.getElementById('cp-sbh'), all = document.getElementById('cp-all');
   sbh.replaceChildren(...(cpStage
     ? [L('Showing ', 'Đang hiển thị '), H.el('b', null, D(cpStage)), L(` · ${count(cpStage)} of ${rows.length} packages`, ` · ${count(cpStage)}/${rows.length} gói`)]
-    : [H.el('b', null, L(`${rows.length} packages`, `${rows.length} gói`)), L(` from ${D(order[0])} to ${D(order.at(-1))}`, ` từ ${D(order[0])} đến ${D(order.at(-1))}`)]));
+    : [H.el('b', null, L(`${rows.length} packages`, `${rows.length} gói`)), L(` from ${D(CP_STAGES.at(-1))} to ${D(CP_STAGES[0])}`, ` từ ${D(CP_STAGES.at(-1))} đến ${D(CP_STAGES[0])}`)]));
   all.hidden = !cpStage; all.textContent = L('Show all steps ✕', 'Hiện tất cả các bước ✕');
   if (!all.dataset.on) { all.dataset.on = '1'; all.addEventListener('click', () => { cpStage = ''; drawContracts(); }); }
   const qtyOff = stages.filter((st) => { const q = rows.find((r) => r.current_status === st && r.stage_qty != null); return q && q.stage_qty !== count(st); });
@@ -6032,14 +6043,23 @@ function drawContracts() {
     const a = H.el('article', 'ops-cpl-r'); a.style.setProperty('--c', cpColor(r.current_status));
     const mn = H.el('div', 'mn'); mn.append(H.el('h4', null, r.package || ''));
     if (r.package_note) mn.append(H.el('p', 'nt', r.package_note));
-    if (withStatus) { const pill = H.el('span', 'ops-cp-pill'); pill.style.setProperty('--c', cpColor(r.current_status)); pill.append(H.el('i'), D(r.current_status || '—'), H.el('span', 'sn', L(` · Step ${stepOf(r.current_status)} of ${CP_STAGES.length}`, ` · Bước ${stepOf(r.current_status)}/${CP_STAGES.length}`))); mn.append(pill); }
+    if (withStatus) { const pill = H.el('span', 'ops-cp-pill'); pill.style.setProperty('--c', cpColor(r.current_status)); pill.append(H.el('i'), D(r.current_status || '—')); if (stepOf(r.current_status)) pill.append(H.el('span', 'sn', L(` · Step ${stepOf(r.current_status)} of ${CP_STAGES.length}`, ` · Bước ${stepOf(r.current_status)}/${CP_STAGES.length}`))); mn.append(pill); }
     mn.append(picChips(r));
     const rs = H.el('div', 'ros');
     rs.append(H.el('span', 'k', L('ROS required', 'ROS yêu cầu')));
     if (r.ros_required) { const d = H.day(r.ros_required); rs.append(H.el('b', null, H.fmtDay(d)), H.el('span', 'in', rosIn(d))); } else rs.append(H.el('b', 'ops-none', '—'));
+    // ROS Forecast and ROS lag as given in the file (ROS lag = ROS required − ROS Forecast, in days)
+    if (r.ros_forecast || r.ros_lag != null) {
+      const fc = H.el('span', 'fc'); fc.append(L('Forecast ', 'Dự báo '), H.el('b', null, r.ros_forecast ? H.fmtDay(H.day(r.ros_forecast)) : '—')); rs.append(fc);
+      if (r.ros_lag != null) { const lg = H.el('span', 'lag' + (r.ros_lag < 0 ? ' neg' : r.ros_lag === 0 ? ' zero' : ''));
+        lg.append(H.el('span', 'k', L('ROS lag', 'ROS lag')), H.el('b', null, L(`${r.ros_lag > 0 ? '+' : r.ros_lag < 0 ? '−' : ''}${Math.abs(r.ros_lag)} ${Math.abs(r.ros_lag) === 1 ? 'day' : 'days'}`, `${r.ros_lag > 0 ? '+' : r.ros_lag < 0 ? '−' : ''}${Math.abs(r.ros_lag)} ngày`)));
+        lg.title = L('ROS lag in the file = ROS required − ROS Forecast', 'ROS lag trong file = ROS yêu cầu − ROS dự báo'); rs.append(lg); }
+    }
     const up = H.el('div', 'up');
+    const dts = [[L('LOA required', 'LOA yêu cầu'), r.loa_required], [L('LOA in CSP', 'LOA trong CSP'), r.loa_in_csp], [L('Step due date', 'Hạn bước hiện tại'), r.step_due_date]].filter(([, v]) => v);
+    if (dts.length) { const dl = H.el('div', 'dts'); dts.forEach(([k, v]) => { const c = H.el('span', 'dt'); c.append(H.el('span', 'k', k), H.el('b', null, H.fmtDay(H.day(v)))); dl.append(c); }); up.append(dl); }
     const items = [['Remarks', r.remarks], ['Status', r.status]].filter(([, t]) => t);
-    if (!items.length) up.append(H.el('span', 'ops-none', L('No remark in the file', 'File chưa có ghi chú')));
+    if (!items.length) up.append(H.el('span', 'ops-none', L('No status in the file', 'File chưa ghi trạng thái')));
     items.forEach(([k, t]) => { const line = H.el('div', 'u'); line.append(H.el('span', 'k', k), H.el('span', 'v')); line.lastChild.append(...multi(t)); up.append(line); });
     a.append(mn, rs, up); return a;
   };
@@ -6051,7 +6071,7 @@ function drawContracts() {
       const rs = show.filter((r) => r.current_status === st), g = H.el('details', 'ops-cpl-g'); g.dataset.st = st; g.style.setProperty('--c', cpColor(st));
       g.open = filtered || cpOpen.has(st);
       const sm = H.el('summary'), hd = H.el('span', 'hd');
-      hd.append(H.el('span', 'stp', L(`Step ${stepOf(st)}`, `Bước ${stepOf(st)}`)), H.el('b', null, D(st)));
+      hd.append(H.el('span', 'stp', stepOf(st) ? L(`Step ${stepOf(st)}`, `Bước ${stepOf(st)}`) : '—'), H.el('b', null, D(st)));
       const n = H.el('span', 'n'); n.append(H.el('b', null, String(rs.length)), L(rs.length === 1 ? ' package' : ' packages', ' gói'));
       const ds = rs.filter((r) => r.ros_required).map((r) => r.ros_required).sort();
       const rr = H.el('span', 'rr');
@@ -6595,8 +6615,8 @@ function drawOverview() {
     { no: 6, tab: 'logistics', t: L('Logistics & services', 'Hậu cần & dịch vụ'), big: `${wsArea('Logistics & services').length}<small> ${L('services', 'dịch vụ')}</small>`,
       sub: tender ? L(`Next tender step ${H.fmtDay(tender.due)} · step ${tender.no}`, `Bước đấu thầu tiếp theo ${H.fmtDay(tender.due)} · bước ${tender.no}`) : '' },
     { no: 7, tab: 'contracts', t: L('Contracts', 'Hợp đồng'), area: 'Contracts & Procurement', big: `${cps.length}<small> ${L('packages', 'gói')}</small>`,
-      sub: L(`${cps.filter((r) => r.current_status === 'Contract Signed').length} signed · ${cps.filter((r) => r.current_status === 'Contract Signing').length} signing` + (cpRos[0] ? ` · earliest ROS ${H.fmtDay(H.day(cpRos[0]))}` : ''),
-        `${cps.filter((r) => r.current_status === 'Contract Signed').length} đã ký · ${cps.filter((r) => r.current_status === 'Contract Signing').length} đang ký` + (cpRos[0] ? ` · ROS sớm nhất ${H.fmtDay(H.day(cpRos[0]))}` : '')) },
+      sub: L(`${cps.filter((r) => r.current_status === 'Contract Signing').length} contract signing · ${cps.filter((r) => r.current_status === 'LOA').length} LOA` + (cpRos[0] ? ` · earliest ROS ${H.fmtDay(H.day(cpRos[0]))}` : ''),
+        `${cps.filter((r) => r.current_status === 'Contract Signing').length} đang ký hợp đồng · ${cps.filter((r) => r.current_status === 'LOA').length} LOA` + (cpRos[0] ? ` · ROS sớm nhất ${H.fmtDay(H.day(cpRos[0]))}` : '')) },
     { no: 8, tab: 'coordination', t: L('Coordination', 'Điều phối'), big: null,
       lines: wsArea('Coordination').slice().sort((a, b) => (a.no < b.no ? -1 : 1)).map((r) => [D(r.item || '') + ':', D(r.status || '')]) },
     { no: 9, tab: 'orr', t: L('ORR checklist', 'ORR checklist'), area: 'ORR Checklist', big: oc ? p1(oc.actual_pct) : '—', frac: oc ? oc.actual_pct / 100 : null,
