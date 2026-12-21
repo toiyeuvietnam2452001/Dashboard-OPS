@@ -513,6 +513,8 @@
 .tm-cap.sel .g, .ca-read.sel .g { background: var(--acc); color: #fff; box-shadow: 0 6px 16px -8px var(--acc); }
 .tm-cap .h, .ca-read .h { font-size: 12px; color: var(--color-fg-muted); }
 .tm-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+/* Failure reports read-out: New, Closed, Remaining (the duplicate "Open at month end" tile removed 21/12/2026). */
+.tm-sum.pvx-s3, #startup .tm-sum.pvx-s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tm-sum .it { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; padding: 12px 14px 11px; border-radius: 14px; overflow: hidden;
   border: 1px solid var(--gl-line, var(--color-border-line)); background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 6%, transparent), var(--gl-bg2, var(--color-panel)) 60%);
   transition: border-color .3s, box-shadow .3s, transform .3s; }
@@ -7805,8 +7807,8 @@ function drawPvFr(P) {
   hd.append(ht);
   const ctx = { rows, key: 'pv-frc', box: ch, tot: { new: rec.length, closed: rec.filter((r) => r.status === 'Closed').length } };
   ctx.tot.open = ctx.tot.new - ctx.tot.closed; ctx.tot.rem = ctx.tot.open;
-  const cap = H.el('div', 'tm-cap'), sum = H.el('div', 'tm-sum'), tiles = {};
-  [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')], ['rem', 'c', L('Remaining', 'Còn lại')], ['open', 'p', L('Open at month end', 'Chưa đóng cuối tháng')]].forEach(([kk, c, a]) => {
+  const cap = H.el('div', 'tm-cap'), sum = H.el('div', 'tm-sum pvx-s3'), tiles = {};
+  [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')], ['rem', 'c', L('Remaining', 'Còn lại')]].forEach(([kk, c, a]) => {
     const e = H.el('div', 'it ' + c), b = H.el('b'); e.append(H.el('i'), H.el('span', 'k', a), b); tiles[kk] = b; sum.append(e);
   });
   let pin = null;
