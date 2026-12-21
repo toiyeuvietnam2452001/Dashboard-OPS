@@ -345,6 +345,7 @@
 [data-page="coordination"] { --acc-l: #1D4ED8; --acc-d: #7FA8FF; }
 [data-page="orr"]          { --acc-l: #5B3FB0; --acc-d: #AD97F4; }
 [data-page="startup"]      { --acc-l: #0B8445; --acc-d: #4CD691; }
+[data-page="precom"]       { --acc-l: #A21CAF; --acc-d: #E879F9; }
 [data-page="changes"]      { --acc-l: #475569; --acc-d: #A3B1C6; }
 [data-page] { --acc: var(--acc-l); --mix: 9%; --acc-tint: color-mix(in srgb, var(--acc) var(--mix), var(--color-panel)); --acc-soft: color-mix(in srgb, var(--acc) calc(var(--mix) / 2.2), var(--color-panel)); --acc-line: color-mix(in srgb, var(--acc) 34%, var(--color-panel)); }
 :root[data-theme="dark"] [data-page] { --acc: var(--acc-d); --mix: 13%; }
@@ -497,9 +498,9 @@
 .ops-cbtat th.pc { text-align: right; }
 /* Training charts (redesigned 21/12/2026): mandatory training and assessment. Shared look: glass plot panel, gradient
    columns with rounded tops, figures with a halo in the panel colour, read-out outside the plot, rows on narrow screens. */
-#training { --tm-p: #64748B; --tm-e: #0F766E; --tm-b: #EA8A5B; --tm-c: #1D4ED8; --tc-halo: var(--color-panel); }
-:root[data-theme="dark"] #training { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; } }
+#training, #precom { --tm-p: #64748B; --tm-e: #0F766E; --tm-b: #EA8A5B; --tm-c: #1D4ED8; --tc-halo: var(--color-panel); }
+:root[data-theme="dark"] #training, :root[data-theme="dark"] #precom { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training, :root:not([data-theme="light"]) #precom { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; } }
 .tcg.p .s0 { stop-color: color-mix(in srgb, var(--tm-p) 74%, #fff); } .tcg.p .s1 { stop-color: var(--tm-p); }
 .tcg.e .s0 { stop-color: color-mix(in srgb, var(--tm-e) 72%, #fff); } .tcg.e .s1 { stop-color: var(--tm-e); }
 .tcg.b .s0 { stop-color: color-mix(in srgb, var(--tm-b) 72%, #fff); } .tcg.b .s1 { stop-color: var(--tm-b); }
@@ -874,10 +875,10 @@
 .trn-op dt { color: var(--color-fg-muted); } .trn-op dd { margin: 0; }
 @media (max-width: 620px) { .trn-op dl { grid-template-columns: 1fr; } .trn-op dd { margin-bottom: 4px; } }
 /* CBTA (20/12/2026): module development and theory / OJT assessment from the CPP and WHP files and the weekly report */
-#training { --cb-p0: var(--acc); --cb-p1: #0F766E; --cb-t0: #C2410C; --cb-t1: #B45309; --cb-t2: #475569; --cb-t3: #0E7490; }
-:root[data-theme="dark"] #training { --cb-p1: #5EC9B8; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --cb-p1: #5EC9B8; } }
-#training .ops-big.warn { color: var(--color-warn); }
+#training, #precom { --cb-p0: var(--acc); --cb-p1: #0F766E; --cb-t0: #C2410C; --cb-t1: #B45309; --cb-t2: #475569; --cb-t3: #0E7490; }
+:root[data-theme="dark"] #training, :root[data-theme="dark"] #precom { --cb-p1: #5EC9B8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training, :root:not([data-theme="light"]) #precom { --cb-p1: #5EC9B8; } }
+#training .ops-big.warn, #precom .ops-big.warn { color: var(--color-warn); }
 /* Schedule and progress (user request 21/12/2026): KPI tiles, S-curve and progress by system from the Master Plan. */
 #pcs { container-type: inline-size; display: grid; gap: 16px; }
 .pcs-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -952,9 +953,9 @@
   .pcs-yr .pf { min-width: 5.5rem; }
 }
 /* Pre-commissioning and commissioning (user request 21/12/2026): STATUS + Master Plan of the CPP/LQ schedule file. */
-#training { --pc-on: #B45309; --pc-rm: #7C3AED; --pc-d: #1D4ED8; }
-:root[data-theme="dark"] #training { --pc-on: #F5B454; --pc-rm: #B79CFF; --pc-d: #7FA8FF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --pc-on: #F5B454; --pc-rm: #B79CFF; --pc-d: #7FA8FF; } }
+#training, #precom { --pc-on: #B45309; --pc-rm: #7C3AED; --pc-d: #1D4ED8; }
+:root[data-theme="dark"] #training, :root[data-theme="dark"] #precom { --pc-on: #F5B454; --pc-rm: #B79CFF; --pc-d: #7FA8FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training, :root:not([data-theme="light"]) #precom { --pc-on: #F5B454; --pc-rm: #B79CFF; --pc-d: #7FA8FF; } }
 #pcm { container-type: inline-size; }
 .pcm-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
 .pcm-u { display: grid; align-content: start; gap: 9px; text-align: left; font: inherit; color: var(--color-fg); padding: 14px 16px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--gl-bg2, color-mix(in srgb, var(--color-panel) 70%, transparent)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; transition: box-shadow .2s, transform .2s, border-color .2s; }
@@ -3288,6 +3289,7 @@
     <button class="ops-tab" role="tab" id="tab-coordination" data-page="coordination" aria-selected="false">Coordination</button>
     <button class="ops-tab" role="tab" id="tab-orr" data-page="orr" aria-selected="false">ORR checklist</button>
     <button class="ops-tab" role="tab" id="tab-startup" data-page="startup" aria-selected="false">Preservation</button>
+    <button class="ops-tab" role="tab" id="tab-precom" data-page="precom" aria-selected="false">Pre-com</button>
     <button class="ops-tab" role="tab" id="tab-changes" data-page="changes" aria-selected="false" hidden>Changes</button>
   </nav>
 
@@ -3423,10 +3425,6 @@
     </div>
     <h2 class="ops-sec" id="pcm-h"><span class="t">Pre-commissioning and commissioning</span></h2>
     <div id="pcm-sec">
-      <div class="ops-card ops-bcard" id="card-pcs">
-        <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Schedule and progress</span><span class="ops-banner-n" id="pcs-n">—</span></h2>
-        <div id="pcs"></div>
-      </div>
       <div class="ops-card ops-bcard" id="card-pcm">
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CPP and LQ pre-commissioning and commissioning schedule</span><span class="ops-banner-n" id="pcm-n">—</span></h2>
         <div class="ops-sx" data-ic="gantt"><h3>Systems by unit</h3><p>Every system in the STATUS sheet with its planned dates, actual progress and actual status as written. Select a system to see its Master Plan activities.</p></div>
@@ -3727,6 +3725,14 @@
     </div>
   </section>
 
+  <!-- PRE-COM (user request 21/12/2026: Schedule & Progress from the 21/12/2026 copy of "CPP_LQ pre-com and commissioning schedule (Execution) N02.xlsx") -->
+  <section class="ops-page gl" id="precom" data-page="precom" hidden>
+    <div class="ops-card ops-bcard" id="card-pcs">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Schedule and progress</span><span class="ops-banner-n" id="pcs-n">—</span></h2>
+      <div id="pcs"></div>
+    </div>
+  </section>
+
   <!-- PRESERVATION (Offshore Presevation Database.xlsx, 21/12/2026) -->
   <section class="ops-page gl" id="startup" data-page="startup" hidden>
     <div class="ops-tiles" id="pv-kpis"></div>
@@ -3943,7 +3949,7 @@ H.bar = (label, frac, color, val, tickFrac) => {
 const H = window.opsH, L = dash.L, D = dash.D;
 let mpKey = 'total';
 let currentPage = 'overview';
-const pages = ['overview', 'manpower', 'training', 'apps', 'permits', 'procedures', 'logistics', 'contracts', 'coordination', 'orr', 'startup', 'changes'];
+const pages = ['overview', 'manpower', 'training', 'apps', 'permits', 'procedures', 'logistics', 'contracts', 'coordination', 'orr', 'startup', 'precom', 'changes'];
 const OLD_PAGES = { people: 'training' }; // links saved before the tabs followed the report's sections
 
 function showPage(p, push) {
@@ -4867,7 +4873,7 @@ TC.count = (sel, fmt, from, delay, dur) => sel.transition().delay(delay).duratio
 addEventListener('beforeprint', () => {
   if (!TC.pend.size) return;
   TC.pend.forEach((p, k) => TC.seen.add(k)); TC.pend.clear(); if (TC.io) TC.io.disconnect(); TC.io = null;
-  drawTrainingMand(); drawCbtaAsmChart(); drawPrecom(); drawPcs(); if (window.PRES && currentPage === 'startup') drawPreservation();
+  drawTrainingMand(); drawCbtaAsmChart(); drawPrecom(); if (currentPage === 'precom') drawPcs(); if (window.PRES && currentPage === 'startup') drawPreservation();
 });
 
 // Mandatory training progress by group (user request 20/12/2026): sheet "PROGRESS BY GROUPS" of
@@ -4942,8 +4948,7 @@ const pcmSpan = (a, b) => (a && b ? H.fmtDay(pcmD(a)) + ' – ' + H.fmtDay(pcmD(
 function pcmStatus(st) {
   if (st == null) return H.el('span', 'st none', '—');
   if (st.d) { const e = H.el('span', 'st date', H.fmtDay(pcmD(st.d))); e.title = L('Actual status as written in the file (a date)', 'Actual status ghi trong file (là một ngày)'); return e; }
-  const k = String(st).toLowerCase();
-  return H.el('span', 'st ' + (k === 'done' || k === 'completed' ? 'done' : k === 'ongoing' ? 'on' : 'oth'), String(st));
+  return H.el('span', 'st ' + (st === 'Done' ? 'done' : st === 'Ongoing' ? 'on' : 'oth'), String(st));
 }
 function pcmProg(v) {
   const e = H.el('span', 'pg'); if (v == null) { e.classList.add('none'); e.append(H.el('b', null, '—')); e.title = L('No actual progress in the file', 'File chưa ghi tiến độ thực tế'); return e; }
@@ -4973,7 +4978,7 @@ function pcmDetail(r, M, q) {
     if (a.as || a.af) t2.append(H.el('span', 'kv act', L('Actual ', 'Thực tế ') + pcmSpan(a.as, a.af)));
     const t3 = H.el('span', 'l2');
     if (a.status != null) t3.append(pcmStatus(a.status));
-    if (a.prog != null) { const e = H.el('span', 'ei'); e.append(H.el('span', 'k', L('Progress', 'Progress')), typeof a.prog === 'number' ? pcmProg(a.prog) : H.el('b', 'err', String(a.prog.d ? H.fmtDay(pcmD(a.prog.d)) : a.prog))); if (typeof a.prog !== 'number') e.title = L('As written in the file', 'Nguyên văn trong file'); t3.append(e); }
+    if (a.ei != null) { const e = H.el('span', 'ei'); e.append(H.el('span', 'k', L('E&I status', 'E&I status')), typeof a.ei === 'number' ? pcmProg(a.ei) : H.el('b', 'err', String(a.ei))); if (typeof a.ei !== 'number') e.title = L('As written in the file', 'Nguyên văn trong file'); t3.append(e); }
     lf.append(t1, nm, t2); if (t3.childNodes.length) lf.append(t3);
     const tr = pcmTrack(M, (tr, X) => {
       pcmBar(tr, X, a.ps, a.pf, 'pb', L('Plan ', 'Kế hoạch ') + pcmSpan(a.ps, a.pf));
@@ -4981,10 +4986,10 @@ function pcmDetail(r, M, q) {
       else if (a.as) { const k = H.el('i', 'am'); k.style.left = X(pcmD(a.as)) + '%'; k.title = L('Actual start ', 'Bắt đầu thực tế ') + H.fmtDay(pcmD(a.as)); tr.append(k); }
     });
     row.append(lf, tr);
-    if (a.rm || a.mr || a.pp) {
+    if (a.eit || a.mr || a.pp) {
       const dt = document.createElement('details'); dt.className = 'nt';
-      dt.append(H.el('summary', null, L('Remarks', 'Ghi chú')));
-      [[a.pp, 'P&P Team'], [a.rm, 'Remark'], [a.mr, 'M&R Team']].forEach(([v, k]) => { if (v) { const b = H.el('div', 'nb'); b.append(H.el('span', 'k', k), H.el('span', 'v', String(v))); dt.append(b); } });
+      dt.append(H.el('summary', null, L('Team remarks', 'Ghi chú của team')));
+      [[a.pp, 'P&P Team'], [a.eit, 'E&I Team'], [a.mr, 'M&R Team']].forEach(([v, k]) => { if (v) { const b = H.el('div', 'nb'); b.append(H.el('span', 'k', k), H.el('span', 'v', String(v))); dt.append(b); } });
       row.append(dt);
     }
     row.style.setProperty('--i', Math.min(i, 24)); box.append(row);
@@ -4993,11 +4998,11 @@ function pcmDetail(r, M, q) {
 }
 function pcmTyCls(t) { return t === 'Pre-commissioning' ? 'pre' : t === 'Commissioning' ? 'com' : t === 'Milestone' ? 'ms' : 'nt0'; }
 // Schedule and progress (user request 21/12/2026, the user's "Dashboard 01" spec) from the Master Plan activities of the
-// pre-com file (window.PRECOM). Decisions of 21/12/2026: Done = Status "Completed", Ongoing = Status "ongoing" (as
+// pre-com file (window.PRECOM2, Pre-com tab). Decisions of 21/12/2026: Done = Status "Completed", Ongoing = Status "ongoing" (as
 // written, case ignored); overdue = Planned Finish on or before the report date and Progress (column L) below 100%,
 // split into Confirmed (Progress above 0%) and Unconfirmed (Progress 0% or no figure); Upcoming = Planned Start within
 // the next 14 / 28 days; S-curve: Baseline = cumulative share of activities by Planned Finish, Actual = one point per
-// file received (PRECOM.hist), Latest forecast not in the file. Every figure counts activities (no weighting).
+// file received (PRECOM2.hist), Latest forecast not in the file. Every figure counts activities (no weighting).
 const PCS = { unit: 'all', type: 'all', sys: '', scale: 'week', k: null };
 const pcsP = d3.format('.2%'), pcsP0 = d3.format('.0%');
 const pcsDone = (a) => String(a.status || '').toLowerCase() === 'completed';
@@ -5017,7 +5022,7 @@ function pcsSets(F) {
   };
 }
 function drawPcs() {
-  const host = document.getElementById('pcs'), P = window.PRECOM; if (!host || !P) return;
+  const host = document.getElementById('pcs'), P = window.PRECOM2; if (!host || !P) return;
   const A = P.activities, R = H.REPORT_DATE;
   const sysList = [...new Set(A.filter((a) => PCS.unit === 'all' || a.unit === PCS.unit).map((a) => a.unit + '|' + a.sys))];
   if (PCS.sys && !sysList.includes(PCS.sys)) PCS.sys = '';
@@ -5219,10 +5224,10 @@ function drawPrecom() {
     const fs = H.el('span', 'fs'); fs.append(fig(S.length, L('systems', 'hệ thống')), fig(on, L('status “Ongoing”', 'trạng thái “Ongoing”')), fig(pr, L('with actual progress', 'có tiến độ thực tế')));
     if (dt) fs.append(fig(dt, L('status written as a date', 'trạng thái ghi là ngày')));
     const win = H.el('span', 'win', L('Planned ', 'Kế hoạch ') + pcmSpan(d3.min(S, (s) => s.ps), d3.max(S, (s) => s.pf)));
-    const st = d3.rollup(A, (v) => v.length, (a) => String(a.status || '').toLowerCase()), ty = d3.rollup(A, (v) => v.length, (a) => a.type || '');
+    const st = d3.rollup(A, (v) => v.length, (a) => a.status || ''), ty = d3.rollup(A, (v) => v.length, (a) => a.type || '');
     const ah = H.el('span', 'ah', L(`Master Plan · ${A.length} activities`, `Master Plan · ${A.length} hoạt động`));
     const bar = H.el('span', 'sb'), leg = H.el('span', 'lg');
-    [['completed', 'done', 'Completed'], ['done', 'done', 'Done'], ['ongoing', 'on', 'Ongoing'], ['', 'none', L('No status in the file', 'File chưa ghi trạng thái')]].forEach(([k, cl, t]) => {
+    [['Done', 'done', L('Done', 'Done')], ['Ongoing', 'on', L('Ongoing', 'Ongoing')], ['', 'none', L('No status in the file', 'File chưa ghi trạng thái')]].forEach(([k, cl, t]) => {
       const n = st.get(k) || 0; if (!n) return; const i = H.el('i', cl); i.style.flexGrow = n; i.title = t + ': ' + n; bar.append(i);
       const l = H.el('span', cl); l.append(H.el('i'), t + ' ' + n); leg.append(l);
     });
@@ -8279,7 +8284,8 @@ function pvRows(wrap, ctx) {
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
-  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaAsmChart(); drawCbtaModules(); drawTrainingMand(); drawPrecom(); drawPcs(); }
+  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaAsmChart(); drawCbtaModules(); drawTrainingMand(); drawPrecom(); }
+  if (currentPage === 'precom') drawPcs();
   if (currentPage === 'apps') drawWorkstreams();
   if (currentPage === 'permits') drawPrs();
   if (currentPage === 'procedures') drawProcedures();
@@ -8546,6 +8552,7 @@ const OV_ICONS = {
   coordination: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
   orr: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
   startup: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  precom: '<path d="M3 20h18"/><path d="M5 20V9h4v11M10 20V4h4v16M15 20v-7h4v7"/>',
 };
 const ovSvg = (k) => `<svg viewBox="0 0 24 24">${OV_ICONS[k] || ''}</svg>`;
 function ovSpark(box, rows, { plan, actual, x, yMax, h = 92, fmt }) {

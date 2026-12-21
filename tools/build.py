@@ -167,6 +167,10 @@ window.dash = (function () {
   // commissioning schedule (Execution) N02.xlsx", as written (tools/precom_sheet.json, from tools/precom_sheet.py). Current report only.
   var PC = %s;
   if (!viewDate && PC && PC.systems && PC.activities) window.PRECOM = PC;
+  // Pre-com tab, Schedule and progress (user request 21/12/2026): the 21/12/2026 copy of the same schedule file
+  // (tools/precom_sched.json, from tools/precom_sched.py), kept apart from the Training data above. Current report only.
+  var PS = %s;
+  if (!viewDate && PS && PS.activities) window.PRECOM2 = PS;
   // The report just before this one, for "change since last report" figures; fetched after the page draws.
   var prevDate = null;
   (index.reports || []).forEach(function (r) { if (meta.report_date && r.date < meta.report_date && (!prevDate || r.date > prevDate)) prevDate = r.date; });
@@ -219,7 +223,8 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
        open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbta_sheet.json')).read(),
        open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'training_sheet.json')).read(),
        open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preservation_sheet.json')).read(),
-       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'precom_sheet.json')).read())
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'precom_sheet.json')).read(),
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'precom_sched.json')).read())
 
 foot = """<div class="ops-docctl" id="docctl" hidden></div>
 <p class="ops-foot" id="ops-foot"></p>

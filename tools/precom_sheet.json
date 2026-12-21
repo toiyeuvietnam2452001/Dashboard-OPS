@@ -1,7 +1,7 @@
 {
 "source": {
 "file": "CPP_LQ pre-com and commissioning schedule (Execution) N02.xlsx",
-"saved": "2026-12-21 06:56"
+"saved": "2026-12-16 09:19"
 },
 "months": [
 "2026-09",
@@ -318,7 +318,7 @@
 "unit": "CPP",
 "row": 33,
 "sys": "52 Nitrogen",
-"prog": null,
+"prog": 0.25,
 "status": "Ongoing",
 "ps": "2026-10-28",
 "pf": "2027-01-12",
@@ -338,7 +338,7 @@
 "unit": "CPP",
 "row": 35,
 "sys": "54 Diesel Fuel",
-"prog": 0.3,
+"prog": 0.487,
 "status": "Ongoing",
 "ps": "2026-11-07",
 "pf": "2027-01-13",
@@ -388,11 +388,11 @@
 "unit": "CPP",
 "row": 40,
 "sys": "60 Gas Turbine Generators",
-"prog": 0.35,
+"prog": 0.58,
 "status": "Ongoing",
 "ps": "2026-11-02",
 "pf": "2027-01-08",
-"remark": "GTG-6001:Test crank. (Ongoing)\nGTG-6002:Firing GTG. (Ongoing)\nGTG-6003:Hot loop check. (60% - Ongoing)"
+"remark": "GTG-6001:Firing . (Ongoing)\nGTG-6002:Firing . (Ongoing) load test on 15-Dec\nGTG-6003: Install Coupling Cover. ( Ongoing)"
 },
 {
 "unit": "CPP",
@@ -418,21 +418,21 @@
 "unit": "CPP",
 "row": 43,
 "sys": "65 LV Power Distribution & MCC",
-"prog": 1,
-"status": "Done",
+"prog": 0.97,
+"status": "Ongoing",
 "ps": "2026-09-29",
 "pf": "2026-11-04",
-"remark": null
+"remark": "10-Dec: pending 1 drawer due to lack of material"
 },
 {
 "unit": "CPP",
 "row": 44,
 "sys": "65 PMS",
-"prog": 0.7,
+"prog": 0.9,
 "status": "Ongoing",
 "ps": "2026-09-29",
 "pf": "2026-11-04",
-"remark": null
+"remark": "On going testing for load shedding.FSR plan to remob on 13-Dec"
 },
 {
 "unit": "CPP",
@@ -448,7 +448,7 @@
 "unit": "CPP",
 "row": 46,
 "sys": "70 PCS / ICSS",
-"prog": 0.8,
+"prog": 0.83,
 "status": "Ongoing",
 "ps": "2026-09-22",
 "pf": "2027-03-15",
@@ -468,7 +468,7 @@
 "unit": "CPP",
 "row": 48,
 "sys": "72 Fire & Gas",
-"prog": 0.38,
+"prog": 0.45,
 "status": "Ongoing",
 "ps": "2026-09-24",
 "pf": "2026-12-05",
@@ -492,7 +492,7 @@
 "status": "Ongoing",
 "ps": "2026-11-20",
 "pf": "2027-03-05",
-"remark": "Late"
+"remark": null
 },
 {
 "unit": "CPP",
@@ -548,11 +548,11 @@
 "unit": "CPP",
 "row": 56,
 "sys": "85 Fire Extinguishers / FM200",
-"prog": null,
-"status": null,
+"prog": 0.4,
+"status": "Ongoing",
 "ps": "2026-10-26",
 "pf": "2026-11-11",
-"remark": "Late"
+"remark": null
 },
 {
 "unit": "CPP",
@@ -582,13 +582,13 @@
 "status": null,
 "ps": "2026-10-12",
 "pf": "2027-03-12",
-"remark": "Late"
+"remark": null
 },
 {
 "unit": "CPP",
 "row": 60,
 "sys": "91 West Pedestal Crane",
-"prog": 0.73,
+"prog": 0.76,
 "status": "Ongoing",
 "ps": "2026-12-01",
 "pf": "2027-01-08",
@@ -997,10 +997,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-04-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 8,
@@ -1015,10 +1014,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-10-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 9,
@@ -1033,10 +1031,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.16129032258064516,
-"rm": null,
-"mr": null,
-"sub": "CPPT-11-01"
+"ei": 0.16129032258064516,
+"eit": null,
+"mr": "Up to 24Nov26: on going hot oil flushing (estimate 80%)\nHot loop check, cool loop check\n26-Nov-26\n- SQCCL: 77 / 1,172 (7%), +14 today.\n- Loop SQCL: 49 / 1,077 (5%).\n- ITR-B: 16 / 436 (4%).\n- DAC issued for CPPT-11-04 and CPPT-21-04 (GT Lube Oil, E&I partial); CPPT-21-04 Electrical DAC signed.\n- HOF: SLO Train 1 ready for flushing;"
 },
 {
 "row": 10,
@@ -1051,10 +1048,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-11-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 11,
@@ -1069,10 +1065,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-11-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 12,
@@ -1087,10 +1082,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.3684210526315789,
-"rm": null,
-"mr": null,
-"sub": "CPPT-11-04"
+"ei": 0.3684210526315789,
+"eit": null,
+"mr": null
 },
 {
 "row": 13,
@@ -1105,10 +1099,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.43902439024390244,
-"rm": null,
-"mr": null,
-"sub": "CPPT-11-05"
+"ei": 0.43902439024390244,
+"eit": null,
+"mr": null
 },
 {
 "row": 14,
@@ -1123,10 +1116,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 15,
@@ -1141,10 +1133,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-12-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 16,
@@ -1159,10 +1150,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8852459016393442,
-"rm": null,
-"mr": null,
-"sub": "CPPT-12-02"
+"ei": 0.8852459016393442,
+"eit": null,
+"mr": null
 },
 {
 "row": 17,
@@ -1177,10 +1167,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 18,
@@ -1195,10 +1184,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-13-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 19,
@@ -1213,10 +1201,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.15384615384615385,
-"rm": null,
-"mr": null,
-"sub": "CPPT-13-02"
+"ei": 0.15384615384615385,
+"eit": null,
+"mr": null
 },
 {
 "row": 20,
@@ -1231,10 +1218,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-13-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 21,
@@ -1249,10 +1235,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-13-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 22,
@@ -1267,10 +1252,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.125,
-"rm": null,
-"mr": null,
-"sub": "CPPT-13-05"
+"ei": 0.125,
+"eit": null,
+"mr": null
 },
 {
 "row": 23,
@@ -1285,10 +1269,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8461538461538461,
-"rm": null,
-"mr": null,
-"sub": "CPPT-13-06"
+"ei": 0.8461538461538461,
+"eit": null,
+"mr": null
 },
 {
 "row": 24,
@@ -1303,10 +1286,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 25,
@@ -1321,10 +1303,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-14-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 26,
@@ -1339,10 +1320,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-15-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 27,
@@ -1357,10 +1337,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-15-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 28,
@@ -1375,10 +1354,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-20-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 29,
@@ -1393,10 +1371,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.11538461538461539,
-"rm": null,
-"mr": null,
-"sub": "CPPT-21-01"
+"ei": 0.11538461538461539,
+"eit": null,
+"mr": "Up to 24Nov26: on going hot oil flushing (it is better train #1)\nHot loop check, cool loop check\n26-Nov-26\n- SQCCL: 77 / 1,172 (7%), +14 today.\n- Loop SQCL: 49 / 1,077 (5%).\n- ITR-B: 16 / 436 (4%).\n- DAC issued for CPPT-11-04 and CPPT-21-04 (GT Lube Oil, E&I partial); CPPT-21-04 Electrical DAC signed.\n- HOF: SLO Train 1 ready for flushing;"
 },
 {
 "row": 30,
@@ -1411,10 +1388,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-21-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 31,
@@ -1429,10 +1405,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-21-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 32,
@@ -1447,10 +1422,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.4666666666666667,
-"rm": null,
-"mr": null,
-"sub": "CPPT-21-04"
+"ei": 0.4666666666666667,
+"eit": null,
+"mr": null
 },
 {
 "row": 33,
@@ -1465,10 +1439,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.21951219512195122,
-"rm": null,
-"mr": null,
-"sub": "CPPT-21-05"
+"ei": 0.21951219512195122,
+"eit": null,
+"mr": null
 },
 {
 "row": 34,
@@ -1483,10 +1456,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 35,
@@ -1501,10 +1473,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-22-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 36,
@@ -1519,10 +1490,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.9016393442622951,
-"rm": null,
-"mr": null,
-"sub": "CPPT-22-02"
+"ei": 0.9016393442622951,
+"eit": null,
+"mr": null
 },
 {
 "row": 37,
@@ -1537,10 +1507,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 38,
@@ -1555,10 +1524,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-23-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 39,
@@ -1573,10 +1541,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.15384615384615385,
-"rm": null,
-"mr": null,
-"sub": "CPPT-23-02"
+"ei": 0.15384615384615385,
+"eit": null,
+"mr": null
 },
 {
 "row": 40,
@@ -1591,10 +1558,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-23-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 41,
@@ -1609,10 +1575,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-23-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 42,
@@ -1627,10 +1592,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.125,
-"rm": null,
-"mr": null,
-"sub": "CPPT-23-05"
+"ei": 0.125,
+"eit": null,
+"mr": null
 },
 {
 "row": 43,
@@ -1645,10 +1609,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8333333333333334,
-"rm": null,
-"mr": null,
-"sub": "CPPT-23-06"
+"ei": 0.8333333333333334,
+"eit": null,
+"mr": null
 },
 {
 "row": 44,
@@ -1663,10 +1626,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 45,
@@ -1681,10 +1643,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-24-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 46,
@@ -1699,10 +1660,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-25-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 47,
@@ -1717,10 +1677,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-25-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 48,
@@ -1735,10 +1694,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-30-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 49,
@@ -1753,10 +1711,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 50,
@@ -1771,10 +1728,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-31-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 51,
@@ -1789,10 +1745,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-31-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 52,
@@ -1807,10 +1762,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-31-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 53,
@@ -1825,10 +1779,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-31-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 54,
@@ -1843,10 +1796,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 55,
@@ -1861,10 +1813,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-32-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 56,
@@ -1879,10 +1830,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-32-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 57,
@@ -1897,10 +1847,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-32-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 58,
@@ -1915,10 +1864,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-32-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 59,
@@ -1933,10 +1881,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-33-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 60,
@@ -1951,10 +1898,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.5,
-"rm": null,
-"mr": null,
-"sub": "CPPT-33-03"
+"ei": 0.5,
+"eit": null,
+"mr": null
 },
 {
 "row": 61,
@@ -1969,10 +1915,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-34-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 62,
@@ -1987,10 +1932,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.15384615384615385,
-"rm": null,
-"mr": null,
-"sub": "CPPT-34-02"
+"ei": 0.15384615384615385,
+"eit": null,
+"mr": null
 },
 {
 "row": 63,
@@ -2005,10 +1949,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.15384615384615385,
-"rm": null,
-"mr": null,
-"sub": "CPPT-34-03"
+"ei": 0.15384615384615385,
+"eit": null,
+"mr": null
 },
 {
 "row": 64,
@@ -2023,10 +1966,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-34-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 65,
@@ -2041,10 +1983,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-34-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 66,
@@ -2059,10 +2000,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 67,
@@ -2077,10 +2017,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.36065573770491804,
-"rm": null,
-"mr": null,
-"sub": "CPPT-35-01"
+"ei": 0.36065573770491804,
+"eit": null,
+"mr": null
 },
 {
 "row": 68,
@@ -2095,10 +2034,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 69,
@@ -2113,10 +2051,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-36-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 70,
@@ -2131,10 +2068,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-36-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 71,
@@ -2149,10 +2085,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-36-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 72,
@@ -2167,10 +2102,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-36-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 73,
@@ -2185,10 +2119,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-36-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 74,
@@ -2203,10 +2136,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 75,
@@ -2221,10 +2153,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 76,
@@ -2239,10 +2170,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-38-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 77,
@@ -2257,10 +2187,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-38-02"
+"ei": 0.1,
+"eit": null,
+"mr": null
 },
 {
 "row": 78,
@@ -2275,10 +2204,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 79,
@@ -2293,10 +2221,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.1111111111111111,
-"rm": null,
-"mr": null,
-"sub": "CPPT-40-01"
+"ei": 0.1111111111111111,
+"eit": null,
+"mr": null
 },
 {
 "row": 80,
@@ -2311,10 +2238,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-42-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 81,
@@ -2329,10 +2255,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-42-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 82,
@@ -2347,10 +2272,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-42-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 83,
@@ -2365,10 +2289,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 84,
@@ -2383,10 +2306,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-43-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 85,
@@ -2401,10 +2323,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-43-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 86,
@@ -2419,10 +2340,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 87,
@@ -2437,10 +2357,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-45-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 88,
@@ -2455,10 +2374,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-47-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 89,
@@ -2473,10 +2391,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-47-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 90,
@@ -2491,10 +2408,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-47-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 91,
@@ -2509,10 +2425,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-47-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 92,
@@ -2527,10 +2442,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-47-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 93,
@@ -2545,10 +2459,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 94,
@@ -2563,10 +2476,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-48-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 95,
@@ -2581,10 +2493,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-48-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 96,
@@ -2599,10 +2510,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 97,
@@ -2617,10 +2527,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-49-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 98,
@@ -2635,10 +2544,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-49-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 99,
@@ -2651,12 +2559,11 @@
 "pf": "2026-10-21",
 "as": "2026-10-03",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": "03-Oct: SS 50.01 M-DAC pending signing due to Cat A PL related to silencer require tightening",
-"mr": "23-Sep: CC DAC WD completed (Partial)",
-"sub": "CPPT-50-01"
+"ei": 1,
+"eit": "03-Oct: SS 50.01 M-DAC pending signing due to Cat A PL related to silencer require tightening",
+"mr": "23-Sep: CC DAC WD completed (Partial)"
 },
 {
 "row": 100,
@@ -2669,12 +2576,11 @@
 "pf": "2026-10-30",
 "as": "2026-10-03",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9090909090909091,
-"rm": null,
-"mr": null,
-"sub": "CPPT-50-02"
+"ei": 0.9090909090909091,
+"eit": null,
+"mr": null
 },
 {
 "row": 101,
@@ -2687,12 +2593,11 @@
 "pf": "2026-10-22",
 "as": "2026-10-03",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9166666666666666,
-"rm": null,
-"mr": "14 Oct: CC DAT WD completed (Partial)",
-"sub": "CPPT-50-05"
+"ei": 0.9166666666666666,
+"eit": null,
+"mr": "14 Oct: CC DAT WD completed (Partial)"
 },
 {
 "row": 102,
@@ -2705,12 +2610,11 @@
 "pf": "2026-11-09",
 "as": "2026-10-23",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.956,
-"rm": null,
-"mr": "23-Oct: Start FTP\n26-Oct:FTP Completed the function test of Dryer Train B with the compressor loaded (Steps 31–35): line-up, local start, full tower cycle, Emergency Stop and remote start/stop from UCP. Train A: The valve CPPT-XV-5001A-01 can not close full stroke.\n27-Oct: FTP Temporarily fixed the limit switches of XV-5001A-01(Dryer Train A) and completed the function test of both Air Dryer trains.\n29-Oct: FTP Performed the shutdown test from ICSS to the 2 Air Dryer LCPs (LCP-5001A/B) by removing the trip overrides in ICSS.\n3-Nov-26: Completed FTP for PCV-5012 and PCV-5018.",
-"sub": null
+"ei": 0.956,
+"eit": null,
+"mr": "23-Oct: Start FTP\n26-Oct:FTP Completed the function test of Dryer Train B with the compressor loaded (Steps 31–35): line-up, local start, full tower cycle, Emergency Stop and remote start/stop from UCP. Train A: The valve CPPT-XV-5001A-01 can not close full stroke.\n27-Oct: FTP Temporarily fixed the limit switches of XV-5001A-01(Dryer Train A) and completed the function test of both Air Dryer trains.\n29-Oct: FTP Performed the shutdown test from ICSS to the 2 Air Dryer LCPs (LCP-5001A/B) by removing the trip overrides in ICSS.\n3-Nov-26: Completed FTP for PCV-5012 and PCV-5018.\n9-Nov-26: Function test PCV=5101 and PCV-5102 step 74\n10-Nov-26: Fuction test SDV-5111 and SDV5112\n13-Nov-26: Fuction tesr PCV-5015A/B\n19-Nov-26: leak test system (Confirmed the pressure readings on pressure gauge PG-5016 and transmitter PIT-5018 at 8.75 barg. After 1 hour, the pressure reading was 8.72 barg)"
 },
 {
 "row": 103,
@@ -2723,12 +2627,11 @@
 "pf": "2026-10-20",
 "as": "2026-10-06",
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": "17-Sep:Vendor Mob 13-Oct-24-Oct\n25-Sep: SS51-01/02/03 Air Compressor Package M DAC WD completed \n03-Oct: SS 51-01/2/3  Air compressor package NO.1, 2, and 3 achieved DAC and Partial DAC. Mechanical ITR-B execution planned 6-Oct-26.",
-"mr": "23-Sep: CC DAC WD completed (Full)\n26-Oct: FTP air compressor function test (remote load/unload, run-on time test). dynamic process trip test, trips 8.1–8.5 completed\n28-Oct: FTP Completed the mechanical run test for all 3 Air Compressors successfully\n29-Oct: FTP  Performed the Lead/Lag test in 3-compressor mode successfully. Performed the shutdown test from ICSS to the 3 Air Compressor LCPs (LCP-5101/5102/5103)  by removing the trip overrides in ICSS.",
-"sub": "CPPT-51-01"
+"ei": 1,
+"eit": "17-Sep:Vendor Mob 13-Oct-24-Oct\n25-Sep: SS51-01/02/03 Air Compressor Package M DAC WD completed \n03-Oct: SS 51-01/2/3  Air compressor package NO.1, 2, and 3 achieved DAC and Partial DAC. Mechanical ITR-B execution planned 6-Oct-26.",
+"mr": "23-Sep: CC DAC WD completed (Full)\n26-Oct: FTP air compressor function test (remote load/unload, run-on time test). dynamic process trip test, trips 8.1–8.5 completed\n28-Oct: FTP Completed the mechanical run test for all 3 Air Compressors successfully\n29-Oct: FTP  Performed the Lead/Lag test in 3-compressor mode successfully. Performed the shutdown test from ICSS to the 3 Air Compressor LCPs (LCP-5101/5102/5103)  by removing the trip overrides in ICSS."
 },
 {
 "row": 104,
@@ -2741,12 +2644,11 @@
 "pf": "2026-10-20",
 "as": "2026-10-06",
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": "23-Sep: CC DAC WD completed (Full)\n26-Oct: FTP air compressor function test (remote load/unload, run-on time test). dynamic process trip test, trips 8.1–8.5 completed\n28-Oct: FTP Completed the mechanical run test for all 3 Air Compressors successfully\n29-Oct: FTP  Performed the Lead/Lag test in 3-compressor mode successfully. Performed the shutdown test from ICSS to the 3 Air Compressor LCPs (LCP-5101/5102/5103)  by removing the trip overrides in ICSS.",
-"sub": "CPPT-51-02"
+"ei": 1,
+"eit": null,
+"mr": "23-Sep: CC DAC WD completed (Full)\n26-Oct: FTP air compressor function test (remote load/unload, run-on time test). dynamic process trip test, trips 8.1–8.5 completed\n28-Oct: FTP Completed the mechanical run test for all 3 Air Compressors successfully\n29-Oct: FTP  Performed the Lead/Lag test in 3-compressor mode successfully. Performed the shutdown test from ICSS to the 3 Air Compressor LCPs (LCP-5101/5102/5103)  by removing the trip overrides in ICSS."
 },
 {
 "row": 105,
@@ -2759,12 +2661,11 @@
 "pf": "2026-10-15",
 "as": "2026-10-06",
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": "23-Sep: CC DAC WD completed (Full)\n26-Oct: FTP air compressor function test (remote load/unload, run-on time test). dynamic process trip test, trips 8.1–8.5 completed\n27-Oct: FTP In two runs, with AC3 as LEAD and with AC3 as LAG 2, we observed the following:\n- When AC3 changed from LOAD to UNLOAD, the pressure reading on PIT-5103-06 dropped too quickly (to around 8.x barg), causing the compressor to reload.\n- Immediately after reloading, PIT-5103-06 rose above 10 barg, causing the compressor to unload again.\n- This caused the solenoid valve to open and close continuously, so we had to stop the test.\n28-Oct: FTP Completed the mechanical run test for all 3 Air Compressors successfully (Re-ran AC3; the load/unload cycling issue still persists.)\n29-Oct: FTP updated software and re-ran the load/unload successfully. Performed the Lead/Lag test in 3-compressor mode successfully. Performed the shutdown test from ICSS to the 3 Air Compressor LCPs (LCP-5101/5102/5103)  by removing the trip overrides in ICSS.",
-"sub": "CPPT-51-03"
+"ei": 1,
+"eit": null,
+"mr": "23-Sep: CC DAC WD completed (Full)\n26-Oct: FTP air compressor function test (remote load/unload, run-on time test). dynamic process trip test, trips 8.1–8.5 completed\n27-Oct: FTP In two runs, with AC3 as LEAD and with AC3 as LAG 2, we observed the following:\n- When AC3 changed from LOAD to UNLOAD, the pressure reading on PIT-5103-06 dropped too quickly (to around 8.x barg), causing the compressor to reload.\n- Immediately after reloading, PIT-5103-06 rose above 10 barg, causing the compressor to unload again.\n- This caused the solenoid valve to open and close continuously, so we had to stop the test.\n28-Oct: FTP Completed the mechanical run test for all 3 Air Compressors successfully (Re-ran AC3; the load/unload cycling issue still persists.)\n29-Oct: FTP updated software and re-ran the load/unload successfully. Performed the Lead/Lag test in 3-compressor mode successfully. Performed the shutdown test from ICSS to the 3 Air Compressor LCPs (LCP-5101/5102/5103)  by removing the trip overrides in ICSS."
 },
 {
 "row": 106,
@@ -2779,10 +2680,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.7,
-"rm": null,
-"mr": "08-Oct: CC DAC WD completed (Parttial)",
-"sub": "CPPT-51-04"
+"ei": 0.7,
+"eit": null,
+"mr": "08-Oct: CC DAC WD completed (Parttial)"
 },
 {
 "row": 107,
@@ -2795,12 +2695,11 @@
 "pf": "2026-10-24",
 "as": "2026-10-10",
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-51-05"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 108,
@@ -2811,14 +2710,13 @@
 "name": "Pre-commissioning Nitrogen Generator Package (CPPT-52-01)",
 "ps": "2026-10-28",
 "pf": "2026-11-03",
-"as": "2026-10-13",
+"as": "2026-11-23",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9285714285714286,
-"rm": null,
-"mr": "13-Oct: CC DAC WD completed (Partial)",
-"sub": "CPPT-52-01"
+"ei": 0.9285714285714286,
+"eit": null,
+"mr": "13-Oct: CC DAC WD completed (Partial)\n23-Nov-26: FTP initial start up but did not change untill 07-Dec-26"
 },
 {
 "row": 109,
@@ -2831,12 +2729,11 @@
 "pf": "2027-01-11",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-52-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 110,
@@ -2849,12 +2746,11 @@
 "pf": "2026-12-03",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-52-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 111,
@@ -2867,12 +2763,11 @@
 "pf": "2026-12-25",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-52-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 112,
@@ -2885,12 +2780,11 @@
 "pf": "2027-01-12",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.25,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.25,
+"eit": null,
+"mr": null
 },
 {
 "row": 113,
@@ -2903,12 +2797,11 @@
 "pf": "2026-12-15",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 114,
@@ -2921,12 +2814,11 @@
 "pf": "2026-11-04",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-02"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 115,
@@ -2939,12 +2831,11 @@
 "pf": "2026-11-11",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-03"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 116,
@@ -2957,12 +2848,11 @@
 "pf": "2026-11-11",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-04"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 117,
@@ -2975,12 +2865,11 @@
 "pf": "2026-11-11",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-05"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 118,
@@ -2993,12 +2882,11 @@
 "pf": "2026-11-18",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-06"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 119,
@@ -3011,12 +2899,11 @@
 "pf": "2026-11-18",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-07"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 120,
@@ -3029,12 +2916,11 @@
 "pf": "2026-11-16",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-08"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 121,
@@ -3047,12 +2933,11 @@
 "pf": "2026-11-23",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.5161290322580645,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-09"
+"ei": 0.5161290322580645,
+"eit": null,
+"mr": null
 },
 {
 "row": 122,
@@ -3065,12 +2950,11 @@
 "pf": "2027-01-21",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-10"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 123,
@@ -3083,12 +2967,11 @@
 "pf": "2027-01-07",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.7444444444444445,
-"rm": null,
-"mr": null,
-"sub": "CPPT-53-11"
+"ei": 0.7444444444444445,
+"eit": null,
+"mr": null
 },
 {
 "row": 124,
@@ -3101,12 +2984,11 @@
 "pf": "2027-02-25",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 125,
@@ -3119,12 +3001,11 @@
 "pf": "2026-11-10",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-54-01"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 126,
@@ -3135,14 +3016,13 @@
 "name": "Pre-commissioning Diesel Bulk Storage Tank (West) (CPPT-54-02)",
 "ps": "2026-11-24",
 "pf": "2026-11-26",
-"as": "2026-10-05",
+"as": "2026-11-30",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-54-02"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 127,
@@ -3153,14 +3033,13 @@
 "name": "Pre-commissioning Diesel Bulk Storage Tank (East) and Transfer pumps (CPPT-54-03)",
 "ps": "2026-12-05",
 "pf": "2026-12-11",
-"as": "2026-09-17",
+"as": "2026-11-04",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-54-03"
+"ei": 1,
+"eit": null,
+"mr": "30-Nov-26: fill up 25m3 diesel to tank\n4-Dec-26: Supplied diesel from West Tank T-5401 to East Tank T-5402.\n6-Dec-26: Ran the Diesel Transfer Pumps and adjusted the minimum flow\n7-Dec-26: Performed the Mechanical Run Test (MRT) for Diesel Transfer Pump A (P-5401A). Performed a test run of diesel supply to GTG2.\n8-Dec-26: Performed the Mechanical Run Test (MRT) for Diesel Transfer Pump B (P-5401B) with diesel recirculated to T-5402 via CPPT-FCV-5403"
 },
 {
 "row": 128,
@@ -3171,14 +3050,13 @@
 "name": "Pre-commissioning Diesel Distribution (CPPT-54-04)",
 "ps": "2026-11-04",
 "pf": "2026-11-06",
-"as": null,
+"as": "2026-11-04",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.8333333333333334,
-"rm": null,
-"mr": null,
-"sub": "CPPT-54-04"
+"ei": 0.8333333333333334,
+"eit": null,
+"mr": null
 },
 {
 "row": 129,
@@ -3193,10 +3071,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-54-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 130,
@@ -3211,10 +3088,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.487,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.487,
+"eit": null,
+"mr": null
 },
 {
 "row": 131,
@@ -3229,10 +3105,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-55-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 132,
@@ -3247,10 +3122,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-55-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 133,
@@ -3265,10 +3139,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 134,
@@ -3283,10 +3156,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.16666666666666666,
-"rm": null,
-"mr": null,
-"sub": "CPPT-56-01"
+"ei": 0.16666666666666666,
+"eit": null,
+"mr": null
 },
 {
 "row": 135,
@@ -3301,10 +3173,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.03225806451612903,
-"rm": null,
-"mr": null,
-"sub": "CPPT-56-02"
+"ei": 0.03225806451612903,
+"eit": null,
+"mr": null
 },
 {
 "row": 136,
@@ -3319,10 +3190,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-56-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 137,
@@ -3337,10 +3207,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-56-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 138,
@@ -3355,10 +3224,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-56-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 139,
@@ -3373,10 +3241,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8260869565217391,
-"rm": null,
-"mr": null,
-"sub": "CPPT-56-06"
+"ei": 0.8260869565217391,
+"eit": null,
+"mr": null
 },
 {
 "row": 140,
@@ -3391,10 +3258,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8260869565217391,
-"rm": null,
-"mr": null,
-"sub": "CPPT-56-07"
+"ei": 0.8260869565217391,
+"eit": null,
+"mr": null
 },
 {
 "row": 141,
@@ -3409,10 +3275,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 142,
@@ -3427,10 +3292,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-57-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 143,
@@ -3445,10 +3309,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-58-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 144,
@@ -3463,10 +3326,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.18181818181818182,
-"rm": null,
-"mr": null,
-"sub": "CPPT-58-02"
+"ei": 0.18181818181818182,
+"eit": null,
+"mr": null
 },
 {
 "row": 145,
@@ -3481,10 +3343,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-58-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 146,
@@ -3499,10 +3360,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-58-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 147,
@@ -3517,10 +3377,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-58-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 148,
@@ -3535,10 +3394,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 149,
@@ -3549,14 +3407,13 @@
 "name": "Pre-commissioning Gas Turbine Generator No.1 (G-6001) (CPPT-60-01)",
 "ps": "2026-11-02",
 "pf": "2026-11-26",
-"as": null,
+"as": "2026-11-09",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9090909090909091,
-"rm": null,
-"mr": null,
-"sub": "CPPT-60-01"
+"ei": 0.9090909090909091,
+"eit": null,
+"mr": "09Nov26: Kick off meeting pre-com/com for 3 GTGs\nCarry out pre-com/com for G-6001 from 09Nov26 with FSR Solar:\n- 09Nov26: Check piping at site\n- 10Nov20: Check oil flushing\n- 11 to 13Nov26 cold loop check UCP\n- 14Nov26: Carry out pre-com/com by vendor: Mech visual check; Energize Unit Control Panel 6001; Hot loop check, run test 03 lube coolers\n- 15Nov26: Control software test, control hardware test\n- 16Nov26: Borecope LO tank is clean\n- 17Nov26:  install supper bolts for alternator; re-install belt of lube oil cooler\n- 18Nov26: Install enclosure filter\n- 19Nov26: Fire water activation check - there is a Gas detector fail.\n- 20Nov26: Re-alignment 03 belt of lube oil cooler fan\n- Up to 24Nov26: fill lube oil; do alignment coupling GB and Generator, run DC motor\n- 26Nov26:'- Coupling alignment (ongoing), re-check hub to hub distance; Run 3 cooler fan; Interface test GTG and ICSS"
 },
 {
 "row": 150,
@@ -3571,10 +3428,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.9090909090909091,
-"rm": null,
-"mr": null,
-"sub": "CPPT-60-02"
+"ei": 0.9090909090909091,
+"eit": null,
+"mr": "There are 02 FSR\n- 20Nov26: Cold loop check, energize battery charger and powered up Unit Control Pannel\n- Up to 24Nov26: - Hot loop Check.- Fill Lube Oil (on going).- Hardwired & Modbus interface.\n- 26Nov26: '- Hot loop Check - 134/137 done; Static Tests (C&E) - Done; Run test: Lube Oil Tank Heater, Enclosure Space Heater - Done"
 },
 {
 "row": 151,
@@ -3589,10 +3445,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.2597402597402597,
-"rm": null,
-"mr": null,
-"sub": "CPPT-60-03"
+"ei": 0.2597402597402597,
+"eit": null,
+"mr": "26Nov26: - Cold loop check JB70, JB72. (70%)"
 },
 {
 "row": 152,
@@ -3607,10 +3462,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.33,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.33,
+"eit": null,
+"mr": null
 },
 {
 "row": 153,
@@ -3625,10 +3479,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 154,
@@ -3643,10 +3496,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 155,
@@ -3661,10 +3513,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 156,
@@ -3677,12 +3528,11 @@
 "pf": "2026-08-22",
 "as": "2026-08-12",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": "17-Sep: Earth fault, BMS malfuntion : McPEC plan to mob Vendor to clear the issue 21-Sep (tentatively)\nCT to be replaced (Punch A)-PO Placed\n30-Sep: AEG informed, 2x FSR will arrive to site on 6-Oct, and will stay 4 days to clear all issues\n8-Oct: AEG arrived, ongoing resolving the issues, plan to demob on 10Oct\nStill pending 3 concerns: \n- BMS of UPS 6302 still malfunction\n- Load sharing of UPS A&B not balance\n- High earth leakage current from frame of UPS 6301 to ground",
-"mr": null,
-"sub": "CPPT-63-01"
+"ei": 1,
+"eit": "17-Sep: Earth fault, BMS malfuntion : McPEC plan to mob Vendor to clear the issue 21-Sep (tentatively)\nCT to be replaced (Punch A)-PO Placed\n30-Sep: AEG informed, 2x FSR will arrive to site on 6-Oct, and will stay 4 days to clear all issues\n8-Oct: AEG arrived, ongoing resolving the issues, plan to demob on 10Oct\nStill pending 3 concerns: \n- BMS of UPS 6302 still malfunction\n- Load sharing of UPS A&B not balance\n- High earth leakage current from frame of UPS 6301 to ground",
+"mr": null
 },
 {
 "row": 157,
@@ -3695,12 +3545,11 @@
 "pf": "2026-08-22",
 "as": "2026-08-12",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-63-02"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 158,
@@ -3713,12 +3562,11 @@
 "pf": "2026-09-17",
 "as": "2026-08-17",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.98,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.98,
+"eit": null,
+"mr": null
 },
 {
 "row": 159,
@@ -3731,12 +3579,11 @@
 "pf": "2026-12-16",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.948051948051948,
-"rm": "17-Sep: Partial Ele DAC (pending HV cables & 2 PL cat A). Started function test using 230VAC (utilize SE vendor availability at site). \n24-Sep: All main functions of cubicles have been tested with FSR, plan to demob SE vendor on 29-Sep (3 days earlier than the plan)\n30-Sep: Demobilized Vendor as planned (close out meeting has been held with all relevant parties). All cubicles will be checked by PTSC as per schemtic drawing, to ensure the wirings are correct as per the drawing\n8-Sep: Ongoing checking the wiring as per schematic drawing",
-"mr": null,
-"sub": "CPPT-64-01"
+"ei": 0.948051948051948,
+"eit": "17-Sep: Partial Ele DAC (pending HV cables & 2 PL cat A). Started function test using 230VAC (utilize SE vendor availability at site). \n24-Sep: All main functions of cubicles have been tested with FSR, plan to demob SE vendor on 29-Sep (3 days earlier than the plan)\n30-Sep: Demobilized Vendor as planned (close out meeting has been held with all relevant parties). All cubicles will be checked by PTSC as per schemtic drawing, to ensure the wirings are correct as per the drawing\n8-Sep: Ongoing checking the wiring as per schematic drawing",
+"mr": null
 },
 {
 "row": 160,
@@ -3751,10 +3598,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.3333333333333333,
-"rm": null,
-"mr": null,
-"sub": "CPPT-64-02"
+"ei": 0.3333333333333333,
+"eit": null,
+"mr": null
 },
 {
 "row": 161,
@@ -3769,10 +3615,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.3333333333333333,
-"rm": null,
-"mr": null,
-"sub": "CPPT-64-03"
+"ei": 0.3333333333333333,
+"eit": null,
+"mr": null
 },
 {
 "row": 162,
@@ -3787,10 +3632,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-64-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 163,
@@ -3803,12 +3647,11 @@
 "pf": "2026-12-12",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.33,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.33,
+"eit": null,
+"mr": null
 },
 {
 "row": 164,
@@ -3821,12 +3664,11 @@
 "pf": "2026-10-12",
 "as": "2026-08-07",
 "af": "2026-08-10",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": "24-Sep: Pending COS - Changeover switch test pending, because using temporary power supply. This function will be tested once UPS power supply connect back to LV SWGR. \nPending verification for TRIP function of breaker from ICSS-SIS by simulate SIS TRIP signal (from ICSS side)\n1-Oct: COS will be performed and completed within this week by PTSC.\n8-Oct: Step of LV SWGR in the FTP completed 100%, however, the FTP is covered both LV SWGR & MCC, therefore, the FTP has not been signed off completely",
-"mr": null,
-"sub": "CPPT-65-01"
+"ei": 1,
+"eit": "24-Sep: Pending COS - Changeover switch test pending, because using temporary power supply. This function will be tested once UPS power supply connect back to LV SWGR. \nPending verification for TRIP function of breaker from ICSS-SIS by simulate SIS TRIP signal (from ICSS side)\n1-Oct: COS will be performed and completed within this week by PTSC.\n8-Oct: Step of LV SWGR in the FTP completed 100%, however, the FTP is covered both LV SWGR & MCC, therefore, the FTP has not been signed off completely",
+"mr": null
 },
 {
 "row": 165,
@@ -3839,12 +3681,11 @@
 "pf": "2026-10-15",
 "as": "2026-08-10",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9314040728831725,
-"rm": "24-Sep: McD confirm the material for busbar will arrive in the 3rd week of October.\nMcD (named individual) emails that 42 Ele ITR-B should be hold due to modification work has not been completed yet. The VO has been approved on 22-Sep, McD and SE team is working on the modification. \n1-Oct: McD checked with SE for the plan of modification work completion plan date, however SE feedback SE has not received signed copy PO yet => no plan date for completion date of modification work\n8-Oct: McD will got meeting with SE on 9-Oct, they inform plan to start the work from 19th Oct (2FSR), duration 6 weeks including installation & teting all modified cubicles\nPTSC has done cross checked the completed ITR E41-B, there are 71% (282 ITR-B) of completed ones do not have testing report. PTSC is checking further with McPEC to get the reports. If they can't provide required testing report, the completed E-41B will be de-progressed\nPTSC, McD & McPEC are working on the modification list, to identify, which drawer will need to be re-tested after completion of modification, then the CMS database will be updated accordingly",
-"mr": null,
-"sub": "CPPT-65-02"
+"ei": 0.9314040728831725,
+"eit": "24-Sep: McD confirm the material for busbar will arrive in the 3rd week of October.\nMcD (named individual) emails that 42 Ele ITR-B should be hold due to modification work has not been completed yet. The VO has been approved on 22-Sep, McD and SE team is working on the modification. \n1-Oct: McD checked with SE for the plan of modification work completion plan date, however SE feedback SE has not received signed copy PO yet => no plan date for completion date of modification work\n8-Oct: McD will got meeting with SE on 9-Oct, they inform plan to start the work from 19th Oct (2FSR), duration 6 weeks including installation & teting all modified cubicles\nPTSC has done cross checked the completed ITR E41-B, there are 71% (282 ITR-B) of completed ones do not have testing report. PTSC is checking further with McPEC to get the reports. If they can't provide required testing report, the completed E-41B will be de-progressed\nPTSC, McD & McPEC are working on the modification list, to identify, which drawer will need to be re-tested after completion of modification, then the CMS database will be updated accordingly",
+"mr": null
 },
 {
 "row": 166,
@@ -3857,12 +3698,11 @@
 "pf": "2026-11-07",
 "as": "2026-09-17",
 "af": "2026-09-24",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-65-03"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 167,
@@ -3875,12 +3715,11 @@
 "pf": "2026-10-19",
 "as": "2026-08-27",
 "af": "2026-08-29",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-65-04"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 168,
@@ -3893,12 +3732,11 @@
 "pf": "2026-10-12",
 "as": "2026-08-12",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": "17-Sep: Demob Vendor 17-Sep.\nHMI screen is blurry, Vendor plan to change converter (VGA/HDMI), in case the solution not work, back up solution is change the screen\n24-Sep: a trial test with another VGA screen has been conducted and the temporary VGA shows good resolution. Vendor has been informed and McPC confirm a new screen will be replaced\n1-Oct: ongoing testing interface with other systems\n8-Oct: the new screen (VGA) will be deliveried along with FRA FSR in his 2nd mobilization trip (tentatively middle of Nov)",
-"mr": null,
-"sub": "CPPT-65-05"
+"ei": 1,
+"eit": "17-Sep: Demob Vendor 17-Sep.\nHMI screen is blurry, Vendor plan to change converter (VGA/HDMI), in case the solution not work, back up solution is change the screen\n24-Sep: a trial test with another VGA screen has been conducted and the temporary VGA shows good resolution. Vendor has been informed and McPC confirm a new screen will be replaced\n1-Oct: ongoing testing interface with other systems\n8-Oct: the new screen (VGA) will be deliveried along with FRA FSR in his 2nd mobilization trip (tentatively middle of Nov)",
+"mr": null
 },
 {
 "row": 169,
@@ -3911,12 +3749,11 @@
 "pf": "2026-10-16",
 "as": "2026-08-12",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9821428571428571,
-"rm": "17-Sep: MCC 6506 HVAC MCC powered up with vendor support and start doing function test, progress:  2 of 24 cubicles tested \n24-Sep: 24/24 cubicles tested, vendor is standby, awaiting for testing interface with HCP vendor.\n1-Oct: Need to re-do the relay protection testing, because ITRs-E 41B of cubicles do not have attached report.\nIncoming power cables for HVAC Heater DB were pulled to wrong cubicle of MCC, McPEC plans to pull a new cable, and complete it in the next week\n8-Oct: The incomingi cable has been re-pulled completely, the teting relay will be done once the setting relay been finalized. (26) ITRs E41-B will be deprogress from CMS database",
-"mr": null,
-"sub": "CPPT-65-06"
+"ei": 0.9821428571428571,
+"eit": "17-Sep: MCC 6506 HVAC MCC powered up with vendor support and start doing function test, progress:  2 of 24 cubicles tested \n24-Sep: 24/24 cubicles tested, vendor is standby, awaiting for testing interface with HCP vendor.\n1-Oct: Need to re-do the relay protection testing, because ITRs-E 41B of cubicles do not have attached report.\nIncoming power cables for HVAC Heater DB were pulled to wrong cubicle of MCC, McPEC plans to pull a new cable, and complete it in the next week\n8-Oct: The incomingi cable has been re-pulled completely, the teting relay will be done once the setting relay been finalized. (26) ITRs E41-B will be deprogress from CMS database",
+"mr": null
 },
 {
 "row": 170,
@@ -3931,10 +3768,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-65-08"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 171,
@@ -3947,12 +3783,11 @@
 "pf": "2026-11-04",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": "- Vendor Trip 01 completed. SWGR6501/6502/6503 testing reached ~99%, while MCC6501–6504 testing reached >70%. Remaining testing and outstanding items are under follow-up.",
-"mr": null,
-"sub": null
+"ei": 1,
+"eit": "- Vendor Trip 01 completed. SWGR6501/6502/6503 testing reached ~99%, while MCC6501–6504 testing reached >70%. Remaining testing and outstanding items are under follow-up.",
+"mr": null
 },
 {
 "row": 172,
@@ -3965,12 +3800,11 @@
 "pf": "2026-11-11",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9,
-"rm": "- Vendor Trip 01(26 Aug - 17 Sep) completed. PMS FTP reached 41%. PTSC is currently proceeding with PMS–ICSS interface testing.\n- Vendor Trip 02 is planned for mid-Nov to continue the remaining scope.",
-"mr": null,
-"sub": null
+"ei": 0.9,
+"eit": "- Vendor Trip 01(26 Aug - 17 Sep) completed. PMS FTP reached 41%. PTSC is currently proceeding with PMS–ICSS interface testing.\n- Vendor Trip 02 is planned for mid-Nov to continue the remaining scope.",
+"mr": null
 },
 {
 "row": 173,
@@ -3983,12 +3817,11 @@
 "pf": "2026-11-04",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.95,
-"rm": "See AC LV SWGR above",
-"mr": null,
-"sub": null
+"ei": 0.95,
+"eit": "See AC LV SWGR above",
+"mr": null
 },
 {
 "row": 174,
@@ -4001,12 +3834,11 @@
 "pf": "2026-10-20",
 "as": "2026-09-11",
 "af": "2026-09-16",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": "17-Sep: Internall inspection prior to energization is on going. Plan to energize on 18Sep\n24-Sep: The LDPs & lighting transformers have been energized, and ITR-B and function tests have been performed as per approved FTP, physical work progress 100%\n1-Oct: Pending IVS signature, PTSC is working with IVS to complete this FTP\n8-Oct: Onshore FTP completed 100%",
-"mr": null,
-"sub": "CPPT-66-01"
+"ei": 1,
+"eit": "17-Sep: Internall inspection prior to energization is on going. Plan to energize on 18Sep\n24-Sep: The LDPs & lighting transformers have been energized, and ITR-B and function tests have been performed as per approved FTP, physical work progress 100%\n1-Oct: Pending IVS signature, PTSC is working with IVS to complete this FTP\n8-Oct: Onshore FTP completed 100%",
+"mr": null
 },
 {
 "row": 175,
@@ -4019,12 +3851,11 @@
 "pf": "2026-10-20",
 "as": "2026-09-11",
 "af": "2026-09-16",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-02"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 176,
@@ -4037,12 +3868,11 @@
 "pf": "2026-11-17",
 "as": "2026-09-23",
 "af": "2026-09-30",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-03"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 177,
@@ -4055,12 +3885,11 @@
 "pf": "2026-11-17",
 "as": "2026-09-23",
 "af": "2026-09-30",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-04"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 178,
@@ -4073,12 +3902,11 @@
 "pf": "2027-01-15",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 179,
@@ -4091,12 +3919,11 @@
 "pf": "2027-01-15",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-06"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 180,
@@ -4109,12 +3936,11 @@
 "pf": "2027-01-15",
 "as": null,
 "af": null,
-"status": "Completed",
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-07"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 181,
@@ -4127,12 +3953,11 @@
 "pf": "2027-01-22",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-08"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 182,
@@ -4145,12 +3970,11 @@
 "pf": "2027-01-08",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-09"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 183,
@@ -4163,12 +3987,11 @@
 "pf": "2027-01-13",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-10"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 184,
@@ -4181,12 +4004,11 @@
 "pf": "2027-01-04",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-11"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 185,
@@ -4199,12 +4021,11 @@
 "pf": "2026-12-31",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-12"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 186,
@@ -4217,12 +4038,11 @@
 "pf": "2027-01-08",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.2,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-13"
+"ei": 0.2,
+"eit": null,
+"mr": null
 },
 {
 "row": 187,
@@ -4235,12 +4055,11 @@
 "pf": "2027-01-13",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.42857142857142855,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-14"
+"ei": 0.42857142857142855,
+"eit": null,
+"mr": null
 },
 {
 "row": 188,
@@ -4253,12 +4072,11 @@
 "pf": "2027-01-09",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.16666666666666666,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-15"
+"ei": 0.16666666666666666,
+"eit": null,
+"mr": null
 },
 {
 "row": 189,
@@ -4271,12 +4089,11 @@
 "pf": "2027-01-22",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.14285714285714285,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-16"
+"ei": 0.14285714285714285,
+"eit": null,
+"mr": null
 },
 {
 "row": 190,
@@ -4289,12 +4106,11 @@
 "pf": "2027-01-30",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-17"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 191,
@@ -4307,12 +4123,11 @@
 "pf": "2026-12-23",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-18"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 192,
@@ -4325,12 +4140,11 @@
 "pf": "2026-12-23",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-19"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 193,
@@ -4343,12 +4157,11 @@
 "pf": "2026-12-24",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-20"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 194,
@@ -4361,12 +4174,11 @@
 "pf": "2026-12-17",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-21"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 195,
@@ -4379,12 +4191,11 @@
 "pf": "2027-01-07",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-25"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 196,
@@ -4397,12 +4208,11 @@
 "pf": "2026-12-24",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-26"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 197,
@@ -4415,12 +4225,11 @@
 "pf": "2027-01-22",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.1111111111111111,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-27"
+"ei": 0.1111111111111111,
+"eit": null,
+"mr": null
 },
 {
 "row": 198,
@@ -4433,12 +4242,11 @@
 "pf": "2027-01-15",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-28"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 199,
@@ -4451,12 +4259,11 @@
 "pf": "2027-02-04",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-66-29"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 200,
@@ -4471,10 +4278,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.35,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.35,
+"eit": null,
+"mr": null
 },
 {
 "row": 201,
@@ -4487,12 +4293,11 @@
 "pf": "2026-10-26",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 202,
@@ -4505,12 +4310,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-24",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.9651162790697675,
-"rm": null,
-"mr": null,
-"sub": "CPPT-70-01"
+"ei": 0.9651162790697675,
+"eit": null,
+"mr": null
 },
 {
 "row": 203,
@@ -4523,12 +4327,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-28",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-70-03"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 204,
@@ -4541,12 +4344,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-28",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-70-04"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 205,
@@ -4559,12 +4361,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-28",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-70-05"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 206,
@@ -4577,12 +4378,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-24",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-70-10"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 207,
@@ -4597,10 +4397,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.83,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.83,
+"eit": null,
+"mr": null
 },
 {
 "row": 208,
@@ -4615,10 +4414,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-71-01"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 209,
@@ -4631,12 +4429,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-28",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-71-03"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 210,
@@ -4649,12 +4446,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-28",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-71-04"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 211,
@@ -4667,12 +4463,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-28",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-71-05"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 212,
@@ -4687,10 +4482,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.45,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.45,
+"eit": null,
+"mr": null
 },
 {
 "row": 213,
@@ -4703,12 +4497,11 @@
 "pf": "2026-10-12",
 "as": "2026-08-24",
 "af": "2026-09-12",
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-01"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 214,
@@ -4721,12 +4514,11 @@
 "pf": "2026-10-12",
 "as": "2026-08-24",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-02"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 215,
@@ -4739,12 +4531,11 @@
 "pf": "2026-10-09",
 "as": "2026-08-29",
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-03"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 216,
@@ -4757,12 +4548,11 @@
 "pf": "2026-10-27",
 "as": "2026-10-12",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-09"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 217,
@@ -4775,12 +4565,11 @@
 "pf": "2026-11-02",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9705882352941176,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-10"
+"ei": 0.9705882352941176,
+"eit": null,
+"mr": null
 },
 {
 "row": 218,
@@ -4795,10 +4584,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.9848484848484849,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-11"
+"ei": 0.9848484848484849,
+"eit": null,
+"mr": null
 },
 {
 "row": 219,
@@ -4813,10 +4601,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-12"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 220,
@@ -4831,10 +4618,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.9714285714285714,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-13"
+"ei": 0.9714285714285714,
+"eit": null,
+"mr": null
 },
 {
 "row": 221,
@@ -4847,12 +4633,11 @@
 "pf": "2026-10-20",
 "as": "2026-09-26",
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.987012987012987,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-14"
+"ei": 0.987012987012987,
+"eit": null,
+"mr": null
 },
 {
 "row": 222,
@@ -4865,12 +4650,11 @@
 "pf": "2026-10-21",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-15"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 223,
@@ -4883,12 +4667,11 @@
 "pf": "2026-10-30",
 "as": null,
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 0.989010989010989,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-16"
+"ei": 0.989010989010989,
+"eit": null,
+"mr": null
 },
 {
 "row": 224,
@@ -4901,12 +4684,11 @@
 "pf": "2026-11-18",
 "as": "2026-09-14",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9090909090909091,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-17"
+"ei": 0.9090909090909091,
+"eit": null,
+"mr": null
 },
 {
 "row": 225,
@@ -4921,10 +4703,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8823529411764706,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-18"
+"ei": 0.8823529411764706,
+"eit": null,
+"mr": null
 },
 {
 "row": 226,
@@ -4937,12 +4718,11 @@
 "pf": "2026-11-23",
 "as": "2026-09-18",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-19"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 227,
@@ -4955,12 +4735,11 @@
 "pf": "2026-11-25",
 "as": "2026-09-18",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9743589743589743,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-20"
+"ei": 0.9743589743589743,
+"eit": null,
+"mr": null
 },
 {
 "row": 228,
@@ -4973,12 +4752,11 @@
 "pf": "2026-11-24",
 "as": "2026-09-14",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.9285714285714286,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-21"
+"ei": 0.9285714285714286,
+"eit": null,
+"mr": null
 },
 {
 "row": 229,
@@ -4991,12 +4769,11 @@
 "pf": "2026-11-24",
 "as": "2026-09-14",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.5161290322580645,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-22"
+"ei": 0.5161290322580645,
+"eit": null,
+"mr": null
 },
 {
 "row": 230,
@@ -5009,12 +4786,11 @@
 "pf": "2026-10-19",
 "as": "2026-10-16",
 "af": null,
-"status": null,
+"status": "Done",
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-23"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 231,
@@ -5029,10 +4805,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.9,
-"rm": null,
-"mr": null,
-"sub": "CPPT-72-24"
+"ei": 0.9,
+"eit": null,
+"mr": null
 },
 {
 "row": 232,
@@ -5047,10 +4822,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.45,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.45,
+"eit": null,
+"mr": null
 },
 {
 "row": 233,
@@ -5065,10 +4839,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 234,
@@ -5083,10 +4856,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-73-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 235,
@@ -5101,10 +4873,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-73-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 236,
@@ -5119,10 +4890,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-73-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 237,
@@ -5137,10 +4907,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-73-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 238,
@@ -5155,10 +4924,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-73-06"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 239,
@@ -5173,10 +4941,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 240,
@@ -5191,10 +4958,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 241,
@@ -5209,10 +4975,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-01"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 242,
@@ -5227,10 +4992,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": "#DIV/0!",
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-02"
+"ei": "#DIV/0!",
+"eit": null,
+"mr": null
 },
 {
 "row": 243,
@@ -5245,10 +5009,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.4074074074074074,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-03"
+"ei": 0.4074074074074074,
+"eit": null,
+"mr": null
 },
 {
 "row": 244,
@@ -5263,10 +5026,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-04"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 245,
@@ -5281,10 +5043,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 1,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-05"
+"ei": 1,
+"eit": null,
+"mr": null
 },
 {
 "row": 246,
@@ -5299,10 +5060,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.9705882352941176,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-06"
+"ei": 0.9705882352941176,
+"eit": null,
+"mr": null
 },
 {
 "row": 247,
@@ -5317,10 +5077,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.6666666666666666,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-07"
+"ei": 0.6666666666666666,
+"eit": null,
+"mr": null
 },
 {
 "row": 248,
@@ -5335,10 +5094,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-08"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 249,
@@ -5353,10 +5111,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-09"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 250,
@@ -5371,10 +5128,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-10"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 251,
@@ -5389,10 +5145,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8823529411764706,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-11"
+"ei": 0.8823529411764706,
+"eit": null,
+"mr": null
 },
 {
 "row": 252,
@@ -5407,10 +5162,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.75,
-"rm": null,
-"mr": null,
-"sub": "CPPT-74-12"
+"ei": 0.75,
+"eit": null,
+"mr": null
 },
 {
 "row": 253,
@@ -5423,12 +5177,11 @@
 "pf": "2027-01-11",
 "as": null,
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.25,
-"rm": null,
-"mr": null,
-"sub": "CPPT-75-01"
+"ei": 0.25,
+"eit": null,
+"mr": null
 },
 {
 "row": 254,
@@ -5443,10 +5196,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-75-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 255,
@@ -5461,10 +5213,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-75-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 256,
@@ -5479,10 +5230,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 257,
@@ -5495,12 +5245,11 @@
 "pf": "2026-10-19",
 "as": "2026-09-07",
 "af": null,
-"status": null,
+"status": "Ongoing",
 "pp": null,
-"prog": 0.2727272727272727,
-"rm": null,
-"mr": null,
-"sub": "CPPT-76-01"
+"ei": 0.2727272727272727,
+"eit": null,
+"mr": null
 },
 {
 "row": 258,
@@ -5515,10 +5264,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-78-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 259,
@@ -5533,10 +5281,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-78-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 260,
@@ -5551,10 +5298,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-80-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 261,
@@ -5569,10 +5315,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-80-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 262,
@@ -5587,10 +5332,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 263,
@@ -5605,10 +5349,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 264,
@@ -5623,10 +5366,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 265,
@@ -5641,10 +5383,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 266,
@@ -5659,10 +5400,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-04"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 267,
@@ -5677,10 +5417,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-05"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 268,
@@ -5695,10 +5434,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-06"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 269,
@@ -5713,10 +5451,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-07"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 270,
@@ -5731,10 +5468,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-08"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 271,
@@ -5749,10 +5485,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-09"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 272,
@@ -5767,10 +5502,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-10"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 273,
@@ -5785,10 +5519,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-11"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 274,
@@ -5803,10 +5536,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-82-12"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 275,
@@ -5821,10 +5553,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 276,
@@ -5839,10 +5570,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": "#DIV/0!",
-"rm": null,
-"mr": null,
-"sub": "CPPT-85-02"
+"ei": "#DIV/0!",
+"eit": null,
+"mr": null
 },
 {
 "row": 277,
@@ -5855,12 +5585,11 @@
 "pf": "2026-11-03",
 "as": null,
 "af": null,
-"status": "ongoing",
+"status": null,
 "pp": null,
-"prog": 0.9393939393939394,
-"rm": null,
-"mr": null,
-"sub": "CPPT-85-03"
+"ei": 0.9393939393939394,
+"eit": null,
+"mr": null
 },
 {
 "row": 278,
@@ -5875,10 +5604,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.8620689655172413,
-"rm": null,
-"mr": null,
-"sub": "CPPT-85-04"
+"ei": 0.8620689655172413,
+"eit": null,
+"mr": null
 },
 {
 "row": 279,
@@ -5893,10 +5621,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.7894736842105263,
-"rm": null,
-"mr": null,
-"sub": "CPPT-85-05"
+"ei": 0.7894736842105263,
+"eit": null,
+"mr": null
 },
 {
 "row": 280,
@@ -5911,10 +5638,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.9090909090909091,
-"rm": null,
-"mr": null,
-"sub": "CPPT-85-06"
+"ei": 0.9090909090909091,
+"eit": null,
+"mr": null
 },
 {
 "row": 281,
@@ -5929,10 +5655,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.875,
-"rm": null,
-"mr": null,
-"sub": "CPPT-85-07"
+"ei": 0.875,
+"eit": null,
+"mr": null
 },
 {
 "row": 282,
@@ -5947,10 +5672,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.4,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.4,
+"eit": null,
+"mr": null
 },
 {
 "row": 283,
@@ -5965,10 +5689,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-86-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 284,
@@ -5983,10 +5706,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-86-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 285,
@@ -6001,10 +5723,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 286,
@@ -6019,10 +5740,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-87-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 287,
@@ -6037,10 +5757,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 288,
@@ -6055,10 +5774,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 1,
-"rm": "17-Sep: HVAC HCP Vendor mob for energization and do function test & ITR-B (interface testing to HVAC MCC / ICSS whether applicable)\n24-Sep:  HVAC HCP Vendor is available at site from 23-Sep, will update soft ware - latest cause effect, then will check the interface testing with MCC\n1-Oct: Interface test with HVAC MCC has been performed, no issue.\n3-Oct: HVAC SAT Procedure pending submission from McPec.",
-"mr": null,
-"sub": "CPPT-90-01"
+"ei": 1,
+"eit": "17-Sep: HVAC HCP Vendor mob for energization and do function test & ITR-B (interface testing to HVAC MCC / ICSS whether applicable)\n24-Sep:  HVAC HCP Vendor is available at site from 23-Sep, will update soft ware - latest cause effect, then will check the interface testing with MCC\n1-Oct: Interface test with HVAC MCC has been performed, no issue.\n3-Oct: HVAC SAT Procedure pending submission from McPec.",
+"mr": null
 },
 {
 "row": 289,
@@ -6073,10 +5791,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.2711864406779661,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-02"
+"ei": 0.2711864406779661,
+"eit": null,
+"mr": null
 },
 {
 "row": 290,
@@ -6091,10 +5808,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.2711864406779661,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-03"
+"ei": 0.2711864406779661,
+"eit": null,
+"mr": null
 },
 {
 "row": 291,
@@ -6109,10 +5825,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.5,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-05"
+"ei": 0.5,
+"eit": null,
+"mr": null
 },
 {
 "row": 292,
@@ -6127,10 +5842,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.5454545454545454,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-06"
+"ei": 0.5454545454545454,
+"eit": null,
+"mr": null
 },
 {
 "row": 293,
@@ -6145,10 +5859,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.41379310344827586,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-07"
+"ei": 0.41379310344827586,
+"eit": null,
+"mr": null
 },
 {
 "row": 294,
@@ -6163,10 +5876,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.34210526315789475,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-08"
+"ei": 0.34210526315789475,
+"eit": null,
+"mr": null
 },
 {
 "row": 295,
@@ -6181,10 +5893,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.4782608695652174,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-09"
+"ei": 0.4782608695652174,
+"eit": null,
+"mr": null
 },
 {
 "row": 296,
@@ -6199,10 +5910,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-90-11"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 297,
@@ -6217,10 +5927,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 298,
@@ -6235,10 +5944,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.15384615384615385,
-"rm": null,
-"mr": null,
-"sub": "CPPT-91-01"
+"ei": 0.15384615384615385,
+"eit": null,
+"mr": null
 },
 {
 "row": 299,
@@ -6253,10 +5961,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-91-02"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 300,
@@ -6271,10 +5978,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-91-03"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 301,
@@ -6289,10 +5995,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0.76,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0.76,
+"eit": null,
+"mr": null
 },
 {
 "row": 302,
@@ -6307,10 +6012,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 303,
@@ -6325,10 +6029,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": "CPPT-99-01"
+"ei": 0,
+"eit": null,
+"mr": null
 },
 {
 "row": 305,
@@ -6343,10 +6046,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 306,
@@ -6361,10 +6063,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 307,
@@ -6379,10 +6080,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 308,
@@ -6397,10 +6097,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 309,
@@ -6415,10 +6114,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 310,
@@ -6433,10 +6131,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 311,
@@ -6451,10 +6148,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 312,
@@ -6469,10 +6165,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 313,
@@ -6487,10 +6182,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 314,
@@ -6505,10 +6199,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 315,
@@ -6523,10 +6216,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 316,
@@ -6541,10 +6233,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 317,
@@ -6559,10 +6250,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 318,
@@ -6577,10 +6267,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 319,
@@ -6595,10 +6284,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 320,
@@ -6613,10 +6301,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 321,
@@ -6631,10 +6318,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 322,
@@ -6649,10 +6335,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 323,
@@ -6667,10 +6352,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 324,
@@ -6685,10 +6369,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 325,
@@ -6703,10 +6386,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 326,
@@ -6721,10 +6403,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 327,
@@ -6739,10 +6420,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 328,
@@ -6757,10 +6437,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 329,
@@ -6775,10 +6454,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 330,
@@ -6793,10 +6471,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 331,
@@ -6811,10 +6488,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 332,
@@ -6829,10 +6505,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 333,
@@ -6847,10 +6522,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 334,
@@ -6865,10 +6539,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 335,
@@ -6883,10 +6556,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 336,
@@ -6901,10 +6573,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 337,
@@ -6919,10 +6590,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 338,
@@ -6937,10 +6607,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 339,
@@ -6955,10 +6624,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 340,
@@ -6973,10 +6641,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 341,
@@ -6991,10 +6658,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 342,
@@ -7009,10 +6675,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 343,
@@ -7027,10 +6692,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 344,
@@ -7045,10 +6709,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 345,
@@ -7063,10 +6726,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 346,
@@ -7081,10 +6743,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 347,
@@ -7099,10 +6760,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 348,
@@ -7117,10 +6777,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 349,
@@ -7135,10 +6794,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 350,
@@ -7153,10 +6811,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 351,
@@ -7171,10 +6828,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 352,
@@ -7189,10 +6845,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 353,
@@ -7207,10 +6862,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 354,
@@ -7225,10 +6879,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 355,
@@ -7243,10 +6896,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 356,
@@ -7261,10 +6913,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 357,
@@ -7279,10 +6930,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 358,
@@ -7297,10 +6947,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 359,
@@ -7315,10 +6964,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 360,
@@ -7333,10 +6981,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 361,
@@ -7351,10 +6998,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 362,
@@ -7369,10 +7015,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 363,
@@ -7387,10 +7032,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 364,
@@ -7405,10 +7049,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 365,
@@ -7423,10 +7066,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 366,
@@ -7441,10 +7083,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 367,
@@ -7459,10 +7100,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 368,
@@ -7477,10 +7117,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 369,
@@ -7495,10 +7134,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 370,
@@ -7513,10 +7151,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 371,
@@ -7531,10 +7168,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 372,
@@ -7549,10 +7185,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 373,
@@ -7567,10 +7202,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 374,
@@ -7585,10 +7219,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 375,
@@ -7603,10 +7236,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 376,
@@ -7621,10 +7253,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 377,
@@ -7639,10 +7270,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 378,
@@ -7657,10 +7287,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 379,
@@ -7675,10 +7304,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 380,
@@ -7693,10 +7321,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 381,
@@ -7711,10 +7338,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 382,
@@ -7729,10 +7355,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 383,
@@ -7747,10 +7372,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 384,
@@ -7765,10 +7389,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 385,
@@ -7783,10 +7406,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 386,
@@ -7801,10 +7423,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 387,
@@ -7819,10 +7440,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 388,
@@ -7837,10 +7457,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 389,
@@ -7855,10 +7474,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 390,
@@ -7873,10 +7491,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 391,
@@ -7891,10 +7508,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 392,
@@ -7909,10 +7525,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 393,
@@ -7927,10 +7542,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 394,
@@ -7945,10 +7559,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 395,
@@ -7963,10 +7576,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 396,
@@ -7981,10 +7593,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 397,
@@ -7999,10 +7610,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 398,
@@ -8017,10 +7627,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 399,
@@ -8035,10 +7644,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 400,
@@ -8053,10 +7661,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 401,
@@ -8071,10 +7678,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 402,
@@ -8089,10 +7695,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 403,
@@ -8107,10 +7712,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 404,
@@ -8125,10 +7729,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 405,
@@ -8143,10 +7746,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 406,
@@ -8161,10 +7763,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 407,
@@ -8179,10 +7780,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 408,
@@ -8197,10 +7797,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 409,
@@ -8215,10 +7814,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 410,
@@ -8233,10 +7831,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 411,
@@ -8251,10 +7848,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 412,
@@ -8269,10 +7865,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 413,
@@ -8287,10 +7882,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 414,
@@ -8305,10 +7899,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 415,
@@ -8323,10 +7916,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 416,
@@ -8341,10 +7933,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 417,
@@ -8359,10 +7950,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 418,
@@ -8377,10 +7967,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 419,
@@ -8395,10 +7984,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 420,
@@ -8413,10 +8001,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 421,
@@ -8431,10 +8018,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 422,
@@ -8449,10 +8035,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 423,
@@ -8467,10 +8052,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 424,
@@ -8485,10 +8069,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 425,
@@ -8503,10 +8086,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 426,
@@ -8521,10 +8103,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 427,
@@ -8539,10 +8120,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 428,
@@ -8557,10 +8137,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 429,
@@ -8575,10 +8154,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 430,
@@ -8593,10 +8171,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 431,
@@ -8611,10 +8188,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 432,
@@ -8629,10 +8205,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 433,
@@ -8647,10 +8222,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 434,
@@ -8665,10 +8239,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 435,
@@ -8683,10 +8256,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 436,
@@ -8701,10 +8273,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 437,
@@ -8719,10 +8290,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 438,
@@ -8737,10 +8307,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 439,
@@ -8755,10 +8324,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 440,
@@ -8773,10 +8341,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 441,
@@ -8791,10 +8358,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 442,
@@ -8809,10 +8375,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 443,
@@ -8827,10 +8392,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 444,
@@ -8845,10 +8409,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 445,
@@ -8863,10 +8426,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 446,
@@ -8881,10 +8443,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 447,
@@ -8899,10 +8460,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 448,
@@ -8917,10 +8477,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 449,
@@ -8935,10 +8494,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 450,
@@ -8953,10 +8511,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 451,
@@ -8971,10 +8528,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 452,
@@ -8989,10 +8545,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 453,
@@ -9007,10 +8562,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 454,
@@ -9025,10 +8579,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 455,
@@ -9043,10 +8596,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 456,
@@ -9061,10 +8613,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 457,
@@ -9079,10 +8630,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 458,
@@ -9097,10 +8647,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 459,
@@ -9115,10 +8664,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 460,
@@ -9133,10 +8681,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 461,
@@ -9151,10 +8698,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 462,
@@ -9169,10 +8715,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 463,
@@ -9187,10 +8732,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 464,
@@ -9205,10 +8749,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 465,
@@ -9223,10 +8766,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 466,
@@ -9241,10 +8783,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 467,
@@ -9259,10 +8800,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 468,
@@ -9277,10 +8817,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 469,
@@ -9295,10 +8834,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 470,
@@ -9313,10 +8851,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 471,
@@ -9331,10 +8868,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 472,
@@ -9349,10 +8885,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 473,
@@ -9367,10 +8902,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 474,
@@ -9385,10 +8919,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 475,
@@ -9403,10 +8936,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 476,
@@ -9421,10 +8953,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 477,
@@ -9439,10 +8970,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 478,
@@ -9457,10 +8987,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 479,
@@ -9475,10 +9004,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 480,
@@ -9493,10 +9021,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 481,
@@ -9511,10 +9038,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 482,
@@ -9529,10 +9055,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 483,
@@ -9547,10 +9072,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 484,
@@ -9565,10 +9089,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 485,
@@ -9583,10 +9106,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 486,
@@ -9601,10 +9123,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 487,
@@ -9619,10 +9140,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 488,
@@ -9637,10 +9157,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 489,
@@ -9655,10 +9174,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 490,
@@ -9673,10 +9191,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 491,
@@ -9691,10 +9208,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 492,
@@ -9709,10 +9225,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 493,
@@ -9727,10 +9242,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 494,
@@ -9745,10 +9259,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 495,
@@ -9763,10 +9276,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 496,
@@ -9781,10 +9293,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 497,
@@ -9799,15 +9310,14 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 498,
 "unit": "LQ",
-"sys": "73 Telecom (LAN, Telephone, Radio, SATV)",
+"sys": "75 CCTV & Security",
 "type": "Commissioning",
 "id": "LQP-C-1230",
 "name": "Commissioning for Surveillance (CCTV and Security) System",
@@ -9817,10 +9327,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 499,
@@ -9835,10 +9344,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 500,
@@ -9853,10 +9361,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 501,
@@ -9871,10 +9378,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 502,
@@ -9889,10 +9395,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 503,
@@ -9907,10 +9412,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 504,
@@ -9925,10 +9429,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 505,
@@ -9943,10 +9446,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 506,
@@ -9961,10 +9463,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 507,
@@ -9979,17 +9480,16 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 508,
 "unit": "LQ",
 "sys": "80 Firewater",
-"type": "Pre-commissioning",
-"id": "LQP-PC-2710",
+"type": null,
+"id": null,
 "name": "Pre-commissioning Water/Foam Hose Reel Stations(CLQM-80-02)",
 "ps": "2027-01-27",
 "pf": "2027-01-27",
@@ -9997,10 +9497,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 509,
@@ -10015,17 +9514,16 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 510,
 "unit": "LQ",
-"sys": "80 Firewater",
-"type": "Commissioning",
-"id": "LQP-C-1250",
+"sys": "82 Deluge / DIFFS",
+"type": null,
+"id": null,
 "name": "Commissioning for Fire water &  Deluge System",
 "ps": "2027-01-28",
 "pf": "2027-02-02",
@@ -10033,10 +9531,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 511,
@@ -10051,10 +9548,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 512,
@@ -10069,10 +9565,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 513,
@@ -10087,10 +9582,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 514,
@@ -10105,10 +9599,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 515,
@@ -10123,10 +9616,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 516,
@@ -10141,10 +9633,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 517,
@@ -10159,10 +9650,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 518,
@@ -10177,10 +9667,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 519,
@@ -10195,10 +9684,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 520,
@@ -10213,10 +9701,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 521,
@@ -10231,10 +9718,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 522,
@@ -10249,10 +9735,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 523,
@@ -10267,10 +9752,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 524,
@@ -10285,10 +9769,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 525,
@@ -10303,10 +9786,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 526,
@@ -10321,10 +9803,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 527,
@@ -10339,10 +9820,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 528,
@@ -10357,10 +9837,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 529,
@@ -10375,10 +9854,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 530,
@@ -10393,10 +9871,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 531,
@@ -10411,10 +9888,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 532,
@@ -10429,10 +9905,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 533,
@@ -10447,10 +9922,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 534,
@@ -10465,10 +9939,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 535,
@@ -10483,10 +9956,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 536,
@@ -10501,10 +9973,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 537,
@@ -10519,10 +9990,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 538,
@@ -10537,10 +10007,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 539,
@@ -10555,10 +10024,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 540,
@@ -10573,10 +10041,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 541,
@@ -10591,10 +10058,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 542,
@@ -10609,10 +10075,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 543,
@@ -10627,10 +10092,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 544,
@@ -10645,10 +10109,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 545,
@@ -10663,10 +10126,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 546,
@@ -10681,10 +10143,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 547,
@@ -10699,10 +10160,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 548,
@@ -10717,10 +10177,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 549,
@@ -10735,10 +10194,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 550,
@@ -10753,10 +10211,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 551,
@@ -10771,10 +10228,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 552,
@@ -10789,10 +10245,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 553,
@@ -10807,10 +10262,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 554,
@@ -10825,10 +10279,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 555,
@@ -10843,10 +10296,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 556,
@@ -10861,10 +10313,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 557,
@@ -10879,10 +10330,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 558,
@@ -10897,10 +10347,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 559,
@@ -10915,10 +10364,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 560,
@@ -10933,10 +10381,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 561,
@@ -10951,10 +10398,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 562,
@@ -10969,10 +10415,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 563,
@@ -10987,10 +10432,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 564,
@@ -11005,10 +10449,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
+"ei": null,
+"eit": null,
+"mr": null
 },
 {
 "row": 565,
@@ -11023,19 +10466,9 @@
 "af": null,
 "status": null,
 "pp": null,
-"prog": 0,
-"rm": null,
-"mr": null,
-"sub": null
-}
-],
-"hist": [
-{
-"date": "2026-12-21",
-"done": [
-"CON-CPP-COM-17300"
-],
-"total": 558
+"ei": null,
+"eit": null,
+"mr": null
 }
 ]
 }
