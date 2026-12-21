@@ -809,6 +809,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pvx-tab.on, :root:not([data-theme="light"]) .pvx-tab.on small { color: #0F172A; } }
 .pvx-tab:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .pvx-sheet { display: grid; gap: 16px; }
+.pvx-sw { display: grid; gap: 12px; padding-top: 4px; border-top: 1px dashed var(--gl-line, var(--color-border-line)); }
 .pvx-sh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 12.5px; color: var(--color-fg-muted); }
 .pvx-sh b { font-size: 15px; color: var(--color-fg); } .pvx-sh .w { font-size: 11.5px; font-style: italic; }
 .pvx-blk { display: grid; gap: 10px; }
@@ -816,6 +817,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pvx-pls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 12px; align-items: start; }
 .pvx-pl { container-type: inline-size; display: grid; align-content: start; gap: 8px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line));
   background: radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--acc) 7%, transparent), transparent 62%), var(--gl-bg2, var(--color-panel)); }
+.pvx-pl.sel { box-shadow: 0 0 0 2px var(--acc), 0 14px 30px -22px color-mix(in srgb, var(--acc) 70%, transparent); }
 .pvx-pl .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .pvx-pl .nm { display: grid; gap: 2px; } .pvx-pl .nm b { font-size: 14px; letter-spacing: .03em; } .pvx-pl .nm span { font-size: 12px; color: var(--color-fg-muted); }
 .pvx-pl .pc { flex: none; padding: 3px 12px; border-radius: 999px; font-size: 16px; font-weight: 750; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); font-variant-numeric: tabular-nums; }
@@ -10937,48 +10939,111 @@ function drawPreservation() {
 }
 function pvLatest(P) { const m = P.months.at(-1); return m; }
 function pvSum(m) { const t = m.total.p; return { total: d3.sum(t, (x) => +x[0] || 0), done: d3.sum(t, (x) => +x[1] || 0) }; }
+// Preservation over the whole period (user decision 21/12/2026): each Summary Month sheet gives the mean of the AQWA, CVWA
+// and KLWA Total % (KLWB not included); the tile shows the mean of those monthly figures over every sheet.
+const PV_AVG_PL = ['AQWA', 'CVWA', 'KLWA'];
+function pvAvg(P) {
+  const idx = P.platforms.map((pl, i) => (PV_AVG_PL.includes(pvShort(pl)) ? i : -1)).filter((i) => i >= 0);
+  const mo = P.months.map((m) => { const v = idx.map((i) => m.total.p[i][2]).filter((x) => typeof x === 'number'); return { m, v: v.length === idx.length ? d3.mean(v) : null }; });
+  const ok = mo.filter((x) => x.v != null);
+  return { months: mo, n: ok.length, v: ok.length ? d3.mean(ok, (x) => x.v) : null };
+}
 function drawPvKpis(P) {
-  const m = pvLatest(P), s = pvSum(m), F = pvFr(P), tot = F.rec.length;
+  const A = pvAvg(P), F = pvFr(P), tot = F.rec.length, M = P.months;
   const facOpen = F.fac.map((f) => `${pvShort(f.fac)} ${f.total - f.closed}`).join(' · ');
+  const rng = `${M[0].sheet.replace(/^Summary\s+/, '')} – ${M.at(-1).sheet.replace(/^Summary\s+/, '')}`;
   document.getElementById('pv-kpis').replaceChildren(
-    kpiTile(L(`Preservation · ${m.sheet}`, `Bảo quản · ${m.sheet}`), s.total ? PV_P2(s.done / s.total) : '—',
-      L(`${H.num(s.done)} of ${H.num(s.total)} equipment, four platforms · `, `${H.num(s.done)}/${H.num(s.total)} thiết bị, bốn giàn · `) + m.total.p.map((x, i) => `${pvShort(P.platforms[i])} ${typeof x[2] === 'number' ? PV_P2(x[2]) : x[2]}`).join(' · '),
-      { frac: s.total ? s.done / s.total : null }),
+    kpiTile(L('Preservation progress', 'Tiến độ bảo quản'), A.v == null ? '—' : PV_P2(A.v),
+      L(`Average of ${A.n} monthly figures (${rng}); each month = average of AQWA, CVWA and KLWA, KLWB not included`,
+        `Trung bình ${A.n} tháng (${rng}); mỗi tháng = trung bình AQWA, CVWA và KLWA, không tính KLWB`),
+      { frac: A.v }),
     kpiTile(L('Failure reports closed', 'Failure report đã đóng'), tot ? PV_P2(F.closed.length / tot) : '—',
       L(`${F.closed.length} of ${tot} failure reports`, `${F.closed.length}/${tot} failure report`), { frac: tot ? F.closed.length / tot : null }),
-    kpiTile(L('Failure reports open', 'Failure report chưa đóng'), H.num(F.open.length), facOpen),
-    kpiTile(L('Rows in the Failure Report sheet', 'Số dòng trong sheet Failure Report'), H.num(F.rows),
-      L(`${F.multi.length} reports cover several rows (${d3.sum(F.multi, (r) => r.rows)} rows)`, `${F.multi.length} report gồm nhiều dòng (${d3.sum(F.multi, (r) => r.rows)} dòng)`)
-        + (F.blank.length ? L(` · ${F.blank.length} more numbers have no details yet`, ` · thêm ${F.blank.length} số chưa có thông tin`) : '')),
+    kpiTile(L('Failure reports open', 'Failure report chưa đóng'), tot ? PV_P2(F.open.length / tot) : '—',
+      L(`${F.open.length} of ${tot} failure reports · `, `${F.open.length}/${tot} failure report · `) + facOpen, { frac: tot ? F.open.length / tot : null }),
   );
 }
 
-// Monthly preservation progress, laid out as each "Summary Month" sheet (user request 21/12/2026): pick a sheet, then its
-// two blocks as written: the summary by discipline (one block per platform: Total equipments, Completed equipments,
-// % Completed, Remained equipments, % Remained, Remark) and the record sheet type table (Total, Completed, % Completed).
-let pvMoSel = null;
+// Monthly preservation progress (user request 21/12/2026): a matrix of the Total rows (platform × Summary Month sheet,
+// all four platforms at the bottom); select a month or a cell to lay out that sheet below, as written in the sheet.
+let pvMoSel = null, pvMoPl = null;
 const pvTxt = (v) => (typeof v === 'number' ? H.num(v) : v == null ? '—' : String(v));
 const pvPct = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
 const pvCut = (m) => (m.cutoff.today ? null : m.cutoff.text.replace(/^Cut-off date:\s*/i, ''));
 function drawPvMonths(P) {
-  const box = document.getElementById('pv-mo'), M = P.months;
+  const box = document.getElementById('pv-mo'), M = P.months, PL = P.platforms, key = 'pv-mo';
   if (pvMoSel == null || !M.some((m) => m.no === pvMoSel)) pvMoSel = M.at(-1).no;
-  box.closest('.ops-card').querySelector('.ops-banner-n').textContent = `${M[0].sheet} – ${M.at(-1).sheet}`;
-  // sheet picker: one chip per Summary Month sheet, in the file's order of months
-  const bar = H.el('div', 'pvx-tabs'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', L('Summary Month sheets', 'Các sheet Summary Month'));
-  M.forEach((m) => {
-    const b = H.el('button', 'pvx-tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.no = m.no;
-    b.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, pvCut(m) || L('Cut-off not recorded *', 'Không ghi cut-off *')));
-    b.addEventListener('click', () => { if (pvMoSel === m.no) return; pvMoSel = m.no; TC.seen.delete('pv-mo-' + m.no); drawPvMonths(P); });
-    b.addEventListener('keydown', (ev) => {
-      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; ev.preventDefault();
-      const n = M[M.indexOf(m) + (ev.key === 'ArrowRight' ? 1 : -1)]; if (!n) return;
-      pvMoSel = n.no; drawPvMonths(P); const f = box.querySelector(`.pvx-tab[data-no="${n.no}"]`); if (f) f.focus();
+  const card = box.closest('.ops-card'), last = M.at(-1), ls = pvSum(last);
+  card.querySelector('.ops-banner-n').textContent = `${M[0].sheet} – ${last.sheet}`;
+  const cut = (m) => (m.cutoff.today ? null : m.cutoff.text.replace(/^Cut-off date:\s*/i, ''));
+  const cells = (m) => [...m.total.p.map((x, i) => ({ pl: PL[i], total: x[0], done: x[1], pct: x[2] })), (() => { const s = pvSum(m); return { pl: null, total: s.total, done: s.done, pct: s.total ? s.done / s.total : null }; })()];
+  const pctTxt = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
+  const head = H.el('div', 'pvx-head');
+  head.append(H.el('p', 'pvx-lead', L('Total row of each "Summary Month" sheet: completed equipment out of the total, by platform. Select a month to see its sheet below.',
+    'Dòng Total của từng sheet "Summary Month": số thiết bị đã hoàn thành trên tổng, theo giàn. Chọn một tháng để xem sheet của tháng đó bên dưới.')));
+  const legend = H.el('div', 'pvx-scale'); legend.append(H.el('span', null, '0%'), H.el('i'), H.el('span', null, '100%')); head.append(legend);
+  const W = TC.cw(box), full = W >= 140 + M.length * 68, wide = full || W >= 110 + M.length * 52;
+  const grid = H.el('div', 'pvx-mx' + (wide ? (full ? '' : ' compact') : ' rows'));
+  const shade = (v) => (typeof v === 'number' ? Math.max(0, Math.min(1, v)) : 0);
+  const pick = (no, pl) => { pvMoSel = no; pvMoPl = pl; mark(); pvSheet(P, dt); };
+  const btns = [];
+  const cellBtn = (m, c, i, j) => {
+    const b = H.el('button', 'pvx-c' + (c.pl ? '' : ' sum') + (shade(c.pct) >= 0.62 ? ' hi' : '')); b.type = 'button';
+    b.style.setProperty('--f', shade(c.pct)); b.style.setProperty('--i', wide ? j + i * 0.5 : i);
+    b.dataset.no = m.no; b.dataset.pl = c.pl || '';
+    const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
+    b.append(v, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`));
+    b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
+    b.addEventListener('click', () => pick(m.no, c.pl));
+    btns.push(b); return b;
+  };
+  if (wide) {
+    grid.style.setProperty('--n', M.length);
+    grid.append(H.el('span', 'ch l', L('Platform', 'Giàn')));
+    M.forEach((m) => { const h = H.el('button', 'ch m'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) || L('not recorded *', 'không ghi *'))); h.addEventListener('click', () => pick(m.no, null)); grid.append(h); btns.push(h); });
+    [...PL, null].forEach((pl, j) => {
+      grid.append(H.el('span', 'rh' + (pl ? '' : ' sum'), pl || L('All four platforms', 'Bốn giàn')));
+      M.forEach((m, i) => grid.append(cellBtn(m, cells(m)[j], i, j)));
     });
-    const on = m.no === pvMoSel; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.classList.toggle('on', on);
-    bar.append(b);
+  } else {
+    M.forEach((m, i) => {
+      const card2 = H.el('div', 'pvx-mr'); card2.style.setProperty('--i', i);
+      const h = H.el('button', 'hd'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) ? L('Cut-off ', 'Cut-off ') + cut(m) : L('Cut-off not recorded *', 'Không ghi cut-off *')));
+      h.addEventListener('click', () => pick(m.no, null)); btns.push(h);
+      const cs = H.el('div', 'cs'); cells(m).forEach((c, j) => {
+        const b = H.el('button', 'pvx-c pvx-ln' + (c.pl ? '' : ' sum')); b.type = 'button'; b.dataset.no = m.no; b.dataset.pl = c.pl || '';
+        const tr = H.el('span', 'tr'), f = H.el('i'); f.style.width = shade(c.pct) * 100 + '%'; tr.append(f);
+        const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
+        b.append(H.el('span', 'pl', c.pl ? pvShort(c.pl) : L('All four', 'Bốn giàn')), tr, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`), v);
+        b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
+        b.addEventListener('click', () => pick(m.no, c.pl)); btns.push(b); cs.append(b);
+      });
+      card2.append(h, cs); grid.append(card2);
+    });
+  }
+  const dt = H.el('div', 'pvx-sw');
+  const notes = H.el('div', 'pvx-notes');
+  const td = M.filter((m) => m.cutoff.today).map((m) => m.sheet.replace(/^Summary\s+/, ''));
+  if (td.length) notes.append(H.el('p', 'ops-note', L(`* ${td[0]} to ${td.at(-1)}: the cut-off date and month cells of the sheet are TODAY() formulas, so they show the day the file was last calculated (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), not a cut-off of the month.`,
+    `* ${td[0]} đến ${td.at(-1)}: ô cut-off date và month của sheet là công thức TODAY(), nên hiện ngày file được tính lại lần cuối (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), không phải cut-off của tháng.`)));
+  const odd = M.filter((m) => !m.cutoff.today && m.month && !m.month.today).filter((m) => { const a = /(\w{3})-(\d{4})/.exec(m.cutoff.text), b = /(\w{3})-(\d{4})/.exec(m.month.text); return a && b && (a[1] !== b[1] || a[2] !== b[2]); });
+  odd.forEach((m) => notes.append(H.el('p', 'ops-note', L(`${m.sheet.replace(/^Summary\s+/, '')} is written "${m.cutoff.text}" and "${m.month.text}" in the sheet.`, `${m.sheet.replace(/^Summary\s+/, '')} ghi "${m.cutoff.text}" và "${m.month.text}" trong sheet.`))));
+  if (wide && !full) notes.append(H.el('p', 'ops-note', L('Narrow view: percentages only; select a month to see completed and total equipment.', 'Màn hình hẹp: chỉ hiện %; chọn một tháng để xem số thiết bị đã hoàn thành và tổng.')));
+  notes.append(H.el('p', 'ops-note', L('All four platforms = sum of the four platform Total rows (the sheet has no combined total).', 'Bốn giàn = tổng của bốn dòng Total theo giàn (sheet không có dòng tổng chung).')));
+  box.replaceChildren(head, grid, notes, dt);
+  function mark() { btns.forEach((b) => { const on = +b.dataset.no === pvMoSel, cell = b.classList.contains('pvx-c'), sel = on && (!cell || (!!pvMoPl && b.dataset.pl === pvMoPl)); b.classList.toggle('on', sel); b.classList.toggle('col', on); b.setAttribute('aria-pressed', String(sel || (on && !pvMoPl))); }); }
+  mark(); pvSheet(P, dt);
+  if (!TC.anim(key)) return;
+  const vs = [...grid.querySelectorAll('.pvx-c .v')].filter((v) => v.dataset.v != null);
+  grid.classList.add('wait'); vs.forEach((v) => { v.textContent = PV_P2(0); });
+  TC.wait(key, grid.firstElementChild || grid, () => {
+    void grid.offsetWidth; grid.classList.remove('wait'); grid.classList.add('go');
+    vs.forEach((v) => TC.count(d3.select(v), PV_P2, 0, +getComputedStyle(v.closest('.pvx-c')).getPropertyValue('--i') * 45 + 200, 900));
   });
-  const m = M.find((x) => x.no === pvMoSel), sheet = H.el('div', 'pvx-sheet');
+}
+// The Summary Month sheet picked, laid out as the sheet: the summary by discipline (one block per platform) and the record sheet types.
+function pvSheet(P, holder) {
+  const M = P.months, m = M.find((x) => x.no === pvMoSel) || M.at(-1), sheet = H.el('div', 'pvx-sheet');
   // sheet header as written
   const hd = H.el('div', 'pvx-sh');
   hd.append(H.el('b', null, m.sheet), H.el('span', null, m.cutoff.text), H.el('span', null, m.month.text));
@@ -10987,7 +11052,7 @@ function drawPvMonths(P) {
   const b1 = H.el('div', 'pvx-blk'); b1.append(H.el('h4', null, m.title || L('Summary by discipline', 'Tổng hợp theo bộ môn')));
   const plats = H.el('div', 'pvx-pls');
   P.platforms.forEach((pl, i) => {
-    const t = m.total.p[i], card = H.el('div', 'pvx-pl'); card.style.setProperty('--i', i);
+    const t = m.total.p[i], card = H.el('div', 'pvx-pl' + (pvMoPl === pl ? ' sel' : '')); card.style.setProperty('--i', i);
     const top = H.el('div', 'top'), nm = H.el('div', 'nm'); nm.append(H.el('b', null, pl), H.el('span', null, L(`${pvTxt(t[1])} of ${pvTxt(t[0])} equipment completed · ${pvTxt(t[3])} remained`, `${pvTxt(t[1])}/${pvTxt(t[0])} thiết bị hoàn thành · còn ${pvTxt(t[3])}`)));
     const big = H.el('span', 'pc tc-n', pvPct(t[2])); if (typeof t[2] === 'number') big.dataset.v = t[2];
     top.append(nm, big);
@@ -11028,7 +11093,7 @@ function drawPvMonths(P) {
   sheet.append(hd, b1, b2);
   const notes = H.el('div', 'pvx-notes');
   notes.append(H.el('p', 'ops-note', L('Figures and labels as written in the sheet, including values above 100% and "N/A".', 'Số liệu và nhãn giữ nguyên như trong sheet, kể cả giá trị trên 100% và "N/A".')));
-  box.replaceChildren(bar, sheet, notes);
+  holder.replaceChildren(sheet, notes);
   const key = 'pv-mo-' + m.no;
   if (!TC.anim(key)) return;
   const ns = [...plats.querySelectorAll('.tc-n')].filter((n) => n.dataset.v != null);
