@@ -6667,7 +6667,8 @@ function prItem(x, i) {
 }
 function drawPrs() {
   const M = PR_MASTER, C = M.cols;
-  document.getElementById('pr-title').textContent = M.title;
+  // Banner title set by the user 21/12/2026 (was the file's A1 title "OFFSHORE PLATFORM PERMIT-LICENSE REGISTER LIST").
+  document.getElementById('pr-title').textContent = L('OPS PERMIT AND LICENSE', 'GIẤY PHÉP VÀ CHỨNG CHỈ OPS');
   // Split the file's rows into team blocks (sub-group rows stay inside their team, in file order).
   const blank = (x) => x[0] === 'row' && x.slice(3).every((c) => c == null);
   const teams = []; M.rows.forEach((x) => { if (blank(x)) return; if (x[0] === 'team') teams.push({ t: x[2].trim(), xr: x[1], rows: [] }); else teams[teams.length - 1].rows.push(x); });
@@ -6723,7 +6724,7 @@ function prSum(teams) {
   stat(L('Issued', 'Đã cấp'), I, 'ok'); stat(L('Not yet issued', 'Chưa cấp'), T - I, 'no'); stat(L('Teams', 'Team'), teams.length, '');
   const tx = H.el('div', 'tx'); tx.append(H.el('span', 'k', L('Certificates and licences issued', 'Chứng chỉ, giấy phép đã cấp')), big);
   const top = H.el('div', 'top'); top.append(ring, tx); left.append(top, st);
-  const right = H.el('div', 'r'); right.append(H.el('div', 'h', L('Issued by team', 'Đã cấp theo team')));
+  const right = H.el('div', 'r'); right.append(H.el('div', 'h', L('Manage by team', 'Quản lý theo team')));
   per.forEach(([tm, i, t], ti) => {
     const m = tm.t.match(/^(\d+)\.\s*(.*)$/), b = H.el('button', 'tr' + (t ? '' : ' none') + (t && i === t ? ' all' : '')); b.type = 'button';
     const bar = H.el('span', 'bar'), fi = H.el('i'); fi.style.width = (t ? (i / t) * 100 : 0) + '%'; bar.append(fi);
