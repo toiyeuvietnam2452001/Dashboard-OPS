@@ -878,6 +878,79 @@
 :root[data-theme="dark"] #training { --cb-p1: #5EC9B8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --cb-p1: #5EC9B8; } }
 #training .ops-big.warn { color: var(--color-warn); }
+/* Schedule and progress (user request 21/12/2026): KPI tiles, S-curve and progress by system from the Master Plan. */
+#pcs { container-type: inline-size; display: grid; gap: 16px; }
+.pcs-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pcs-sel { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 650; color: var(--color-fg-muted); }
+.pcs-sel select { max-width: min(22rem, 70vw); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); font: inherit; font-size: 12.5px; }
+.pcs-sel select:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+#pcs .ops-big.bad { color: var(--color-bad); } #pcs .ops-big.warn { color: var(--color-warn); }
+#pcs-k .trn-click { cursor: pointer; transition: transform .18s ease, outline-color .18s; outline: 2px solid transparent; outline-offset: 2px; }
+#pcs-k .trn-click:hover { transform: translateY(-2px); }
+#pcs-k .trn-click:focus-visible, #pcs-k .trn-click.on { outline-color: var(--acc); }
+#pcs-k .trn-more { order: 5; align-self: flex-end; margin-top: auto; padding-top: 6px; font-size: 11.5px; font-weight: 650; color: var(--acc); }
+#pcs-k .trn-more::after { content: " ▾"; display: inline-block; transition: transform .2s; }
+#pcs-k .trn-click.on .trn-more::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { #pcs-k .trn-click:hover { transform: none; } }
+.pcs-lw { max-height: 26rem; overflow: auto; }
+.pcs-lt td.nm { white-space: normal; min-width: 18rem; } .pcs-lt td.id { font-weight: 650; }
+.pcs-lt thead th { position: sticky; top: 0; background: var(--color-panel); z-index: 1; }
+.pcs-notes { display: grid; gap: 4px; margin-top: -6px; }
+.pcs-sc, .pcs-sy { display: grid; gap: 10px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--gl-bg2, color-mix(in srgb, var(--color-panel) 70%, transparent)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.pcs-ro .c.b i { background: var(--acc); } .pcs-ro .c.a i { background: var(--tm-e); border-radius: 50%; } .pcs-ro .c.f i { background: transparent; border: 1.5px dashed var(--color-fg-muted); }
+.pcs-ro .c.b b { color: var(--acc); } .pcs-ro .c.a b { color: var(--tm-e); } .pcs-ro .c.f { opacity: .75; }
+.pcs-ro .g { font-size: 12px; font-weight: 700; padding: 4px 4px; }
+.pcs-plot { min-height: 250px; }
+.pcs-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pcs-plot text { font-size: 11px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.pcs-plot .gy line { stroke: var(--color-border-line); stroke-dasharray: 3 4; }
+.pcs-plot .gx line { stroke: color-mix(in srgb, var(--color-border-line) 60%, transparent); }
+.pcs-plot .g0 { stop-color: var(--acc); stop-opacity: .22; } .pcs-plot .g1 { stop-color: var(--acc); stop-opacity: 0; }
+.pcs-plot .bl { fill: none; stroke: var(--acc); stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--acc) 35%, transparent)); }
+.pcs-plot .rd { stroke: var(--color-bad); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.pcs-plot .rdt { fill: var(--color-bad); font-weight: 750; font-size: 10.5px; }
+.pcs-plot .ac path { fill: none; stroke: var(--tm-e); stroke-width: 2.4; }
+.pcs-plot .ac circle { fill: var(--tm-e); stroke: var(--color-panel); stroke-width: 2; }
+.pcs-plot .bd { fill: var(--acc); stroke: var(--color-panel); stroke-width: 2; }
+.pcs-plot .tl { font-size: 11.5px; font-weight: 750; paint-order: stroke; stroke: var(--color-panel); stroke-width: 4px; stroke-linejoin: round; }
+.pcs-plot .tl.lb { fill: var(--acc); } .pcs-plot .tl.la { fill: var(--tm-e); }
+.pcs-plot .gd { stroke: var(--color-fg-muted); stroke-dasharray: 2 3; pointer-events: none; } .pcs-plot .gdd { fill: var(--acc); stroke: var(--color-panel); stroke-width: 2; pointer-events: none; }
+.pcs-plot .hit { fill: transparent; cursor: crosshair; }
+.pcs-plot svg.wait :is(.ar, .ac, .bd, .tl) { opacity: 0; }
+.pcs-plot svg.go :is(.ar, .ac, .bd, .tl) { animation: pcsFade .6s ease .9s backwards; }
+@keyframes pcsFade { from { opacity: 0; } }
+.pcs-lg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11.5px; color: var(--color-fg-muted); }
+.pcs-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.pcs-lg i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.pcs-lg .b i { background: var(--acc); } .pcs-lg .a i { width: 9px; height: 9px; border-radius: 50%; background: var(--tm-e); } .pcs-lg .f i { height: 0; border-top: 2px dashed var(--color-fg-muted); }
+.pcs-yl { display: grid; }
+.pcs-yr { display: grid; grid-template-columns: minmax(13rem, 32%) minmax(0, 1fr) minmax(6.5rem, auto) 7.5rem; align-items: center; column-gap: 14px; padding: 7px 4px; border-bottom: 1px solid color-mix(in srgb, var(--color-border-line) 70%, transparent); }
+.pcs-yr.hd { padding-top: 0; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-fg-muted); }
+.pcs-yr .nm { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 12.5px; font-weight: 600; }
+.pcs-yr .nm .t { overflow-wrap: anywhere; }
+.pcs-yr .nm .u { flex: none; font-size: 10px; font-weight: 800; color: var(--acc); }
+.pcs-yr .nm .no { flex: none; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--acc); padding: 0 5px; border-radius: 5px; }
+.pcs-yr .nm .cnt { flex: none; font-size: 11px; font-weight: 500; color: var(--color-fg-muted); }
+.pcs-yr .br { display: grid; gap: 3px; }
+.pcs-yr .br > span { display: block; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--color-fg-muted) 14%, transparent); position: relative; overflow: hidden; }
+.pcs-yr .br > span::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 4px; transform-origin: left center; }
+.pcs-yr .br .bp::after { background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 45%, #fff), var(--acc)); }
+.pcs-yr .br .ba::after { background: linear-gradient(90deg, color-mix(in srgb, var(--tm-e) 55%, #fff), var(--tm-e)); }
+.pcs-yr .fg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-variant-numeric: tabular-nums; }
+.pcs-yr .fg b { font-size: 12.5px; } .pcs-yr .fg b.p { color: var(--acc); } .pcs-yr .fg b.a { color: var(--tm-e); }
+.pcs-yr .fg .ss { flex-basis: 100%; font-size: 10.5px; color: var(--color-fg-muted); }
+.pcs-yr .pf { font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.pcs-yr .pf.late { color: var(--color-bad); font-weight: 650; }
+.pcs-yl.wait .pcs-yr:not(.hd) { opacity: 0; }
+.pcs-yl.go .pcs-yr:not(.hd) { animation: pcmIn .45s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 20ms); }
+.pcs-yl.go .pcs-yr .br > span::after { animation: pcmBar .8s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 20ms + 120ms); }
+@media (prefers-reduced-motion: reduce) { .pcs-yl.go .pcs-yr, .pcs-yl.go .pcs-yr .br > span::after, .pcs-plot svg.go * { animation: none !important; } .pcs-yl.wait .pcs-yr { opacity: 1; } .pcs-plot svg.wait * { opacity: 1; } }
+@container (max-width: 640px) {
+  .pcs-yr { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 5px; }
+  .pcs-yr .nm { grid-column: 1 / -1; }
+  .pcs-yr.hd .br, .pcs-yr.hd .fg { display: none; } .pcs-yr.hd .nm { grid-column: 1 / 3; }
+  .pcs-yr .pf { min-width: 5.5rem; }
+}
 /* Pre-commissioning and commissioning (user request 21/12/2026): STATUS + Master Plan of the CPP/LQ schedule file. */
 #training { --pc-on: #B45309; --pc-rm: #7C3AED; --pc-d: #1D4ED8; }
 :root[data-theme="dark"] #training { --pc-on: #F5B454; --pc-rm: #B79CFF; --pc-d: #7FA8FF; }
@@ -3350,6 +3423,10 @@
     </div>
     <h2 class="ops-sec" id="pcm-h"><span class="t">Pre-commissioning and commissioning</span></h2>
     <div id="pcm-sec">
+      <div class="ops-card ops-bcard" id="card-pcs">
+        <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Schedule and progress</span><span class="ops-banner-n" id="pcs-n">—</span></h2>
+        <div id="pcs"></div>
+      </div>
       <div class="ops-card ops-bcard" id="card-pcm">
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CPP and LQ pre-commissioning and commissioning schedule</span><span class="ops-banner-n" id="pcm-n">—</span></h2>
         <div class="ops-sx" data-ic="gantt"><h3>Systems by unit</h3><p>Every system in the STATUS sheet with its planned dates, actual progress and actual status as written. Select a system to see its Master Plan activities.</p></div>
@@ -4790,7 +4867,7 @@ TC.count = (sel, fmt, from, delay, dur) => sel.transition().delay(delay).duratio
 addEventListener('beforeprint', () => {
   if (!TC.pend.size) return;
   TC.pend.forEach((p, k) => TC.seen.add(k)); TC.pend.clear(); if (TC.io) TC.io.disconnect(); TC.io = null;
-  drawTrainingMand(); drawCbtaAsmChart(); drawPrecom(); if (window.PRES && currentPage === 'startup') drawPreservation();
+  drawTrainingMand(); drawCbtaAsmChart(); drawPrecom(); drawPcs(); if (window.PRES && currentPage === 'startup') drawPreservation();
 });
 
 // Mandatory training progress by group (user request 20/12/2026): sheet "PROGRESS BY GROUPS" of
@@ -4865,7 +4942,8 @@ const pcmSpan = (a, b) => (a && b ? H.fmtDay(pcmD(a)) + ' – ' + H.fmtDay(pcmD(
 function pcmStatus(st) {
   if (st == null) return H.el('span', 'st none', '—');
   if (st.d) { const e = H.el('span', 'st date', H.fmtDay(pcmD(st.d))); e.title = L('Actual status as written in the file (a date)', 'Actual status ghi trong file (là một ngày)'); return e; }
-  return H.el('span', 'st ' + (st === 'Done' ? 'done' : st === 'Ongoing' ? 'on' : 'oth'), String(st));
+  const k = String(st).toLowerCase();
+  return H.el('span', 'st ' + (k === 'done' || k === 'completed' ? 'done' : k === 'ongoing' ? 'on' : 'oth'), String(st));
 }
 function pcmProg(v) {
   const e = H.el('span', 'pg'); if (v == null) { e.classList.add('none'); e.append(H.el('b', null, '—')); e.title = L('No actual progress in the file', 'File chưa ghi tiến độ thực tế'); return e; }
@@ -4895,7 +4973,7 @@ function pcmDetail(r, M, q) {
     if (a.as || a.af) t2.append(H.el('span', 'kv act', L('Actual ', 'Thực tế ') + pcmSpan(a.as, a.af)));
     const t3 = H.el('span', 'l2');
     if (a.status != null) t3.append(pcmStatus(a.status));
-    if (a.ei != null) { const e = H.el('span', 'ei'); e.append(H.el('span', 'k', L('E&I status', 'E&I status')), typeof a.ei === 'number' ? pcmProg(a.ei) : H.el('b', 'err', String(a.ei))); if (typeof a.ei !== 'number') e.title = L('As written in the file', 'Nguyên văn trong file'); t3.append(e); }
+    if (a.prog != null) { const e = H.el('span', 'ei'); e.append(H.el('span', 'k', L('Progress', 'Progress')), typeof a.prog === 'number' ? pcmProg(a.prog) : H.el('b', 'err', String(a.prog.d ? H.fmtDay(pcmD(a.prog.d)) : a.prog))); if (typeof a.prog !== 'number') e.title = L('As written in the file', 'Nguyên văn trong file'); t3.append(e); }
     lf.append(t1, nm, t2); if (t3.childNodes.length) lf.append(t3);
     const tr = pcmTrack(M, (tr, X) => {
       pcmBar(tr, X, a.ps, a.pf, 'pb', L('Plan ', 'Kế hoạch ') + pcmSpan(a.ps, a.pf));
@@ -4903,10 +4981,10 @@ function pcmDetail(r, M, q) {
       else if (a.as) { const k = H.el('i', 'am'); k.style.left = X(pcmD(a.as)) + '%'; k.title = L('Actual start ', 'Bắt đầu thực tế ') + H.fmtDay(pcmD(a.as)); tr.append(k); }
     });
     row.append(lf, tr);
-    if (a.eit || a.mr || a.pp) {
+    if (a.rm || a.mr || a.pp) {
       const dt = document.createElement('details'); dt.className = 'nt';
-      dt.append(H.el('summary', null, L('Team remarks', 'Ghi chú của team')));
-      [[a.pp, 'P&P Team'], [a.eit, 'E&I Team'], [a.mr, 'M&R Team']].forEach(([v, k]) => { if (v) { const b = H.el('div', 'nb'); b.append(H.el('span', 'k', k), H.el('span', 'v', String(v))); dt.append(b); } });
+      dt.append(H.el('summary', null, L('Remarks', 'Ghi chú')));
+      [[a.pp, 'P&P Team'], [a.rm, 'Remark'], [a.mr, 'M&R Team']].forEach(([v, k]) => { if (v) { const b = H.el('div', 'nb'); b.append(H.el('span', 'k', k), H.el('span', 'v', String(v))); dt.append(b); } });
       row.append(dt);
     }
     row.style.setProperty('--i', Math.min(i, 24)); box.append(row);
@@ -4914,6 +4992,215 @@ function pcmDetail(r, M, q) {
   return box;
 }
 function pcmTyCls(t) { return t === 'Pre-commissioning' ? 'pre' : t === 'Commissioning' ? 'com' : t === 'Milestone' ? 'ms' : 'nt0'; }
+// Schedule and progress (user request 21/12/2026, the user's "Dashboard 01" spec) from the Master Plan activities of the
+// pre-com file (window.PRECOM). Decisions of 21/12/2026: Done = Status "Completed", Ongoing = Status "ongoing" (as
+// written, case ignored); overdue = Planned Finish on or before the report date and Progress (column L) below 100%,
+// split into Confirmed (Progress above 0%) and Unconfirmed (Progress 0% or no figure); Upcoming = Planned Start within
+// the next 14 / 28 days; S-curve: Baseline = cumulative share of activities by Planned Finish, Actual = one point per
+// file received (PRECOM.hist), Latest forecast not in the file. Every figure counts activities (no weighting).
+const PCS = { unit: 'all', type: 'all', sys: '', scale: 'week', k: null };
+const pcsP = d3.format('.2%'), pcsP0 = d3.format('.0%');
+const pcsDone = (a) => String(a.status || '').toLowerCase() === 'completed';
+const pcsOn = (a) => String(a.status || '').toLowerCase() === 'ongoing';
+const pcsNum = (v) => typeof v === 'number' && isFinite(v);
+const pcsKey = (a) => a.id || 'row' + a.row;
+const pcsTy = (a) => a.type || '';
+function pcsSets(F) {
+  const R = H.REPORT_DATE, d14 = d3.utcDay.offset(R, 14), d28 = d3.utcDay.offset(R, 28);
+  const due = F.filter((a) => a.pf && pcmD(a.pf) <= R), od = due.filter((a) => a.prog !== 1 && !pcsDone(a));
+  return {
+    all: F, due, done: F.filter(pcsDone), on: F.filter(pcsOn),
+    conf: od.filter((a) => pcsNum(a.prog) && a.prog > 0), unconf: od.filter((a) => !(pcsNum(a.prog) && a.prog > 0)),
+    full: due.filter((a) => a.prog === 1 && !pcsDone(a)), nofin: F.filter((a) => !a.pf),
+    up14: F.filter((a) => a.ps && pcmD(a.ps) > R && pcmD(a.ps) <= d14), up28: F.filter((a) => a.ps && pcmD(a.ps) > R && pcmD(a.ps) <= d28),
+    d14, d28,
+  };
+}
+function drawPcs() {
+  const host = document.getElementById('pcs'), P = window.PRECOM; if (!host || !P) return;
+  const A = P.activities, R = H.REPORT_DATE;
+  const sysList = [...new Set(A.filter((a) => PCS.unit === 'all' || a.unit === PCS.unit).map((a) => a.unit + '|' + a.sys))];
+  if (PCS.sys && !sysList.includes(PCS.sys)) PCS.sys = '';
+  const base = A.filter((a) => PCS.unit === 'all' || a.unit === PCS.unit), F = base.filter((a) => (PCS.type === 'all' || pcsTy(a) === PCS.type) && (!PCS.sys || a.unit + '|' + a.sys === PCS.sys));
+  document.getElementById('pcs-n').textContent = L(`${F.length} of ${A.length} activities`, `${F.length} / ${A.length} hoạt động`);
+  host.replaceChildren();
+  // filters
+  const fb = H.el('div', 'pcs-f');
+  fb.append(fltChips('pcs-unit', PCS.unit, [['all', null, L('CPP and LQ', 'CPP và LQ'), A.length], ['CPP', null, 'CPP', A.filter((a) => a.unit === 'CPP').length], ['LQ', null, 'LQ', A.filter((a) => a.unit === 'LQ').length]],
+    (o) => { PCS.unit = o; drawPcs(); }, L('Unit', 'Khối')));
+  const tys = [['all', null, L('All types', 'Tất cả loại'), base.length]];
+  ['Pre-commissioning', 'Commissioning', 'Milestone', ''].forEach((t) => { const n = base.filter((a) => pcsTy(a) === t).length; if (n || t === 'Pre-commissioning' || t === 'Commissioning') tys.push([t || 'none', null, t || L('No type in the file', 'File không ghi loại'), n]); });
+  fb.append(fltChips('pcs-type', PCS.type === '' ? 'none' : PCS.type, tys, (o) => { PCS.type = o === 'none' ? '' : o; drawPcs(); }, L('Activity type', 'Loại hoạt động')));
+  const sel = document.createElement('select'); sel.setAttribute('aria-label', L('System', 'Hệ thống'));
+  sel.append(new Option(L('All systems', 'Tất cả hệ thống'), ''));
+  sysList.forEach((k) => { const [u, s] = k.split('|'); sel.append(new Option((PCS.unit === 'all' ? u + ' · ' : '') + s, k)); });
+  sel.value = PCS.sys; sel.addEventListener('change', () => { PCS.sys = sel.value; drawPcs(); });
+  const sw = H.el('label', 'pcs-sel'); sw.append(H.el('span', null, L('System', 'Hệ thống')), sel); fb.append(sw);
+  host.append(fb);
+  // KPI tiles
+  const S = pcsSets(F), N = F.length, pl = N ? S.due.length / N : 0, ac = N ? S.done.length / N : 0, sv = ac - pl;
+  const fr = (n) => L(`${H.num(n)} of ${H.num(N)}`, `${H.num(n)} / ${H.num(N)}`);
+  const svTxt = (sv * 100 >= 0 ? '+' : '−') + d3.format('.2f')(Math.abs(sv * 100)).replace('.', L('.', ','));
+  const tiles = [
+    ['all', L('Total activities', 'Tổng số activities'), H.num(N), [...d3.rollup(F, (v) => v.length, (a) => a.unit)].map(([u, n]) => u + ' ' + H.num(n)).join(' · '), {}],
+    ['due', L('Planned completion', 'Hoàn thành theo kế hoạch'), pcsP(pl), fr(S.due.length) + L(` with Planned Finish by ${H.fmtDay(R)}`, ` có Planned Finish đến ${H.fmtDay(R)}`), { frac: pl }],
+    ['done', L('Actual completion', 'Hoàn thành thực tế'), pcsP(ac), fr(S.done.length) + L(' with Status “Completed”', ' có Status “Completed”'), { frac: ac }],
+    [null, L('Schedule variance', 'Chênh lệch tiến độ'), svTxt, L('Percentage points · actual % − planned %', 'Điểm phần trăm · % thực tế − % kế hoạch'), { cls: sv < 0 ? 'bad' : '' }],
+    ['on', L('Ongoing activities', 'Activities đang thực hiện'), H.num(S.on.length), L('Status “ongoing”', 'Status “ongoing”'), {}],
+    ['conf', L('Confirmed overdue', 'Quá hạn đã xác nhận'), H.num(S.conf.length), L('Planned Finish passed · Progress above 0% and below 100%', 'Đã qua Planned Finish · Progress trên 0% và dưới 100%'), { cls: S.conf.length ? 'bad' : '' }],
+    ['unconf', L('Unconfirmed status', 'Trạng thái chưa xác nhận'), H.num(S.unconf.length), L('Planned Finish passed · Progress 0% or no figure', 'Đã qua Planned Finish · Progress 0% hoặc không có số'), { cls: S.unconf.length ? 'warn' : '' }],
+    ['up14', L('Upcoming 14 days', '14 ngày tới'), H.num(S.up14.length), L(`Planned Start ${H.fmtDay(d3.utcDay.offset(R, 1))} – ${H.fmtDay(S.d14)}`, `Planned Start ${H.fmtDay(d3.utcDay.offset(R, 1))} – ${H.fmtDay(S.d14)}`), {}],
+    ['up28', L('Upcoming 28 days', '28 ngày tới'), H.num(S.up28.length), L(`Planned Start ${H.fmtDay(d3.utcDay.offset(R, 1))} – ${H.fmtDay(S.d28)}`, `Planned Start ${H.fmtDay(d3.utcDay.offset(R, 1))} – ${H.fmtDay(S.d28)}`), {}],
+  ];
+  const tg = H.el('div', 'ops-tiles pcs-k'); tg.id = 'pcs-k';
+  tiles.forEach(([k, lab, big, note, o]) => {
+    const t = kpiTile(lab, big, note, o); if (k) t.dataset.k = k; tg.append(t);
+    if (k) {
+      t.classList.add('trn-click'); t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-expanded', 'false');
+      t.append(H.el('span', 'trn-more', L('View list', 'Xem danh sách')));
+      t.addEventListener('click', () => { PCS.k = PCS.k === k ? null : k; pcsOpen(tg, S, true); });
+      t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
+    }
+  });
+  host.append(tg);
+  const notes = [];
+  if (S.full.length) notes.push(L(`${S.full.length} activities past Planned Finish show Progress 100% without Status “Completed”: counted neither as completed nor as overdue.`, `${S.full.length} activities đã qua Planned Finish có Progress 100% nhưng Status không phải “Completed”: không tính là hoàn thành, cũng không tính là quá hạn.`));
+  if (S.nofin.length) notes.push(L(`${S.nofin.length} activities have no Planned Finish in the file (${S.nofin.map(pcsKey).join(', ')}): counted in the total only.`, `${S.nofin.length} activities không có Planned Finish trong file (${S.nofin.map(pcsKey).join(', ')}): chỉ tính vào tổng.`));
+  if (notes.length) { const nb = H.el('div', 'pcs-notes'); notes.forEach((n) => nb.append(H.el('p', 'ops-note', n))); host.append(nb); }
+  pcsOpen(tg, S, false);
+  // S-curve
+  const sc = H.el('div', 'pcs-sc'), sh = H.el('div', 'ca-head'), st = H.el('div', 'ca-t');
+  st.append(H.el('h3', null, L('Planned vs actual progress', 'Tiến độ kế hoạch và thực tế')), H.el('p', null, L('Cumulative share of activities completed. Baseline: by Planned Finish in the Master Plan. Actual: one point for each schedule file received.', 'Tỷ lệ activities hoàn thành cộng dồn. Baseline: theo Planned Finish trong Master Plan. Actual: mỗi file lịch nhận được là một điểm.')));
+  const seg = H.el('div', 'ca-sw'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', L('Time scale', 'Thang thời gian'));
+  [['week', L('Weekly', 'Theo tuần')], ['month', L('Monthly', 'Theo tháng')]].forEach(([k, t]) => { const b = H.el('button', PCS.scale === k ? 'on' : null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(PCS.scale === k)); b.addEventListener('click', () => { if (PCS.scale !== k) { PCS.scale = k; drawPcs(); } }); seg.append(b); });
+  sh.append(st, seg); sc.append(sh);
+  const ro = H.el('div', 'ca-read pcs-ro'), plot = H.el('div', 'pcs-plot'), lg = H.el('div', 'pcs-lg');
+  [['b', L('Baseline plan', 'Baseline plan')], ['a', L('Actual progress', 'Actual progress')], ['f', L('Latest forecast · not in the file', 'Latest forecast · không có trong file')]].forEach(([c, t]) => { const s = H.el('span', c); s.append(H.el('i'), t); lg.append(s); });
+  sc.append(ro, plot, lg); host.append(sc);
+  // Progress by system
+  const sy = H.el('div', 'pcs-sy'), yh = H.el('div', 'ca-head'), yt = H.el('div', 'ca-t');
+  yt.append(H.el('h3', null, L('Progress by system', 'Tiến độ theo hệ thống')), H.el('p', null, L('Planned: share of the system’s activities with Planned Finish by the report date. Actual: share with Status “Completed”. Planned finish: the latest Planned Finish of its activities.', 'Kế hoạch: tỷ lệ activities của hệ thống có Planned Finish đến ngày báo cáo. Thực tế: tỷ lệ có Status “Completed”. Planned finish: Planned Finish muộn nhất trong các activities.')));
+  yh.append(yt); sy.append(yh, pcsSys(P, F)); host.append(sy);
+  pcsCurve(plot, ro, P, F);
+}
+function pcsOpen(tg, S, scroll) {
+  const old = tg.querySelector('.trn-dt'); if (old) old.remove();
+  const tiles = [...tg.querySelectorAll('.trn-click')], t = tiles.find((x) => x.dataset.k === PCS.k);
+  tiles.forEach((x) => { x.classList.toggle('on', x === t); x.setAttribute('aria-expanded', String(x === t)); });
+  if (!t) { PCS.k = null; return; }
+  const list = S[PCS.k] || [], p = H.el('div', 'trn-dt'), hd = H.el('div', 'trn-dt-h'), x = H.el('button', 'trn-x', '✕');
+  x.type = 'button'; x.setAttribute('aria-label', L('Close the list', 'Đóng danh sách')); x.addEventListener('click', () => { PCS.k = null; pcsOpen(tg, S, false); t.focus(); });
+  hd.append(H.el('h3', null, t.querySelector('.ops-tile-label').textContent + ' · ' + H.num(list.length)), x); p.append(hd);
+  if (!list.length) p.append(H.el('p', 'ops-note', L('No activity.', 'Không có activity nào.')));
+  else {
+    const w = H.el('div', 'trn-tw pcs-lw'), tb = H.el('table', 'trn-t pcs-lt'), hr = H.el('tr');
+    [L('Activity ID', 'Mã'), L('Activity', 'Hoạt động'), L('Unit · system', 'Khối · hệ thống'), L('Type', 'Loại'), L('Planned start – finish', 'Bắt đầu – hoàn thành KH'), 'Progress', 'Status'].forEach((h, i) => hr.append(H.el('th', i === 5 ? 'n' : null, h)));
+    const th = H.el('thead'); th.append(hr); tb.append(th); const bd = H.el('tbody');
+    list.forEach((a) => {
+      const tr = H.el('tr');
+      tr.append(H.el('td', 'id', a.id || '—'), H.el('td', 'nm', a.name || '—'), H.el('td', null, a.unit + ' · ' + (a.sys || '—')), H.el('td', null, a.type || '—'),
+        H.el('td', null, pcmSpan(a.ps, a.pf)), H.el('td', 'n', pcsNum(a.prog) ? pcsP0(a.prog) : a.prog == null ? '—' : String(a.prog.d ? H.fmtDay(pcmD(a.prog.d)) : a.prog)), H.el('td', null, a.status ? String(a.status) : '—'));
+      bd.append(tr);
+    });
+    tb.append(bd); w.append(tb); p.append(w);
+  }
+  const row = tiles.filter((y) => Math.abs(y.offsetTop - t.offsetTop) < 4), last = row[row.length - 1] || t; last.after(p);
+  if (scroll) requestAnimationFrame(() => { const r = p.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight - 120) scrollBy({ top: r.top - Math.min(innerHeight * 0.35, 220), behavior: 'smooth' }); });
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && PCS.k) { PCS.k = null; drawPcs(); } });
+function pcsCurve(plot, ro, P, F) {
+  plot.replaceChildren(); const N = F.length; if (!N) { plot.append(H.el('p', 'ops-note', L('No activity for this filter.', 'Không có activity nào theo bộ lọc.'))); ro.replaceChildren(); return; }
+  const R = H.REPORT_DATE, fin = F.filter((a) => a.pf).map((a) => pcmD(a.pf)), sts = F.filter((a) => a.ps).map((a) => pcmD(a.ps));
+  const iv = PCS.scale === 'week' ? d3.utcMonday : d3.utcMonth;
+  const t0 = iv.floor(d3.min([...sts, ...fin, R])), t1 = iv.ceil(d3.utcDay.offset(d3.max([...fin, R]), 1));
+  const ends = iv.range(iv.offset(t0, 1), d3.utcDay.offset(t1, 1));
+  const srt = fin.slice().sort((a, b) => a - b), cum = (d) => d3.bisectRight(srt, d) / N;
+  const pts = [{ d: t0, v: 0 }].concat(ends.map((e) => ({ d: e, v: cum(d3.utcDay.offset(e, -1)), p0: iv.offset(e, -1) })));
+  const keys = new Set(F.map(pcsKey)), act = (P.hist || []).map((h) => ({ d: H.day(h.date), v: h.done.filter((k) => keys.has(k)).length / N, n: h.done.filter((k) => keys.has(k)).length }));
+  const narrow = plot.clientWidth < 560, W = Math.max(280, plot.clientWidth), Hh = narrow ? 250 : 310, m = { l: 46, r: narrow ? 14 : 22, t: 26, b: 34 };
+  const x = d3.scaleUtc().domain([t0, t1]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, 1]).range([Hh - m.b, m.t]);
+  const svg = d3.select(plot).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'img')
+    .attr('aria-label', L(`S-curve: baseline ${pcsP(cum(R))} and actual ${act.length ? pcsP(act[act.length - 1].v) : '—'} at ${H.fmtDay(R)}`, `Đường S: baseline ${pcsP(cum(R))}, thực tế ${act.length ? pcsP(act[act.length - 1].v) : '—'} tại ${H.fmtDay(R)}`));
+  const defs = svg.append('defs'), gid = 'pcs-ga' + Math.random().toString(36).slice(2, 7), gr = defs.append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  gr.append('stop').attr('offset', '0%').attr('class', 'g0'); gr.append('stop').attr('offset', '100%').attr('class', 'g1');
+  const gy = svg.append('g').attr('class', 'gy');
+  [0, .2, .4, .6, .8, 1].forEach((v) => { gy.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)); gy.append('text').attr('x', m.l - 8).attr('y', y(v) + 4).attr('text-anchor', 'end').text(pcsP0(v)); });
+  const gx = svg.append('g').attr('class', 'gx'), months = d3.utcMonth.range(d3.utcMonth.ceil(t0), t1), step = Math.ceil(months.length / Math.max(1, Math.floor((W - m.l - m.r) / 52)));
+  months.forEach((mo, i) => { gx.append('line').attr('x1', x(mo)).attr('x2', x(mo)).attr('y1', m.t).attr('y2', Hh - m.b); if (i % step === 0) gx.append('text').attr('x', x(mo)).attr('y', Hh - m.b + 16).attr('text-anchor', 'middle').text(d3.utcFormat(mo.getUTCMonth() === 0 || i === 0 ? L('%b %Y', 'T%-m/%Y') : L('%b', 'T%-m'))(mo)); });
+  const line = d3.line().x((p) => x(p.d)).y((p) => y(p.v)).curve(d3.curveMonotoneX);
+  svg.append('path').attr('class', 'ar').attr('fill', `url(#${gid})`).attr('d', d3.area().x((p) => x(p.d)).y0(y(0)).y1((p) => y(p.v)).curve(d3.curveMonotoneX)(pts));
+  const bl = svg.append('path').attr('class', 'bl').attr('d', line(pts));
+  // report date
+  const rx = x(R); svg.append('line').attr('class', 'rd').attr('x1', rx).attr('x2', rx).attr('y1', m.t - 6).attr('y2', Hh - m.b);
+  const rt = svg.append('text').attr('class', 'rdt').attr('x', rx).attr('y', m.t - 10).attr('text-anchor', rx > W - 70 ? 'end' : rx < m.l + 60 ? 'start' : 'middle').text((H.META.state === 'open' ? L('Today · ', 'Hôm nay · ') : '') + H.fmtDayShort(R));
+  // actual
+  const ag = svg.append('g').attr('class', 'ac');
+  if (act.length > 1) ag.append('path').attr('d', d3.line().x((p) => x(p.d)).y((p) => y(p.v))(act));
+  act.forEach((p) => ag.append('circle').attr('cx', x(p.d)).attr('cy', y(p.v)).attr('r', 5));
+  const bR = cum(R), aR = act.length ? act[act.length - 1] : null;
+  svg.append('circle').attr('class', 'bd').attr('cx', rx).attr('cy', y(bR)).attr('r', 4.5);
+  // labels at the report date, left of the line, pushed apart
+  // Labels at the report date: each tries a few spots around its dot and takes the first that touches neither curve,
+  // a dot nor the other label (TC.free on the sampled baseline), inside the plot.
+  const rtb = rt.node().getBBox(), curve = TC.sample(bl, 2), placed = [{ x: rtb.x - 4, y: rtb.y - 2, w: rtb.width + 8, h: rtb.height + 4 }], dots = [{ cx: rx, cy: y(bR), r: 6 }].concat(aR ? [{ cx: x(aR.d), cy: y(aR.v), r: 7 }] : []);
+  const put = (t, c, px, py, spots) => {
+    const w = TC.textW(t, 11.5), hgt = 16;
+    const box = ([dx, dy]) => ({ x: dx < 0 ? px + dx - w : px + dx, y: py + dy - 12, w, h: hgt });
+    const ok = (bx) => bx.x >= m.l && bx.x + bx.w <= W - m.r + 8 && bx.y >= 2 && bx.y + bx.h <= Hh - m.b + 2 && TC.free(bx, { pts: curve, circles: dots, boxes: placed });
+    // no clear spot (a cramped plot): leave the label out, the read-out above the chart gives the figure
+    const sp = spots.find((d) => ok(box(d))); if (!sp) return; const bx = box(sp); placed.push(bx);
+    svg.append('text').attr('class', 'tl ' + c).attr('x', sp[0] < 0 ? px + sp[0] : px + sp[0]).attr('y', py + sp[1]).attr('text-anchor', sp[0] < 0 ? 'end' : 'start').text(t);
+  };
+  put(L('Baseline ', 'Baseline ') + pcsP(bR), 'lb', rx, y(bR), [[-10, -9], [10, 16], [10, -9], [-10, 16], [-10, 30], [10, 30], [-10, 46], [10, 46], [-10, 62], [10, 62], [-10, 80], [10, 80]]);
+  if (aR) put(L('Actual ', 'Actual ') + pcsP(aR.v), 'la', x(aR.d), y(aR.v), [[10, -8], [-10, -8], [10, -24], [-10, -24], [10, 16], [-10, 16], [10, -40], [-10, -40]]);
+  // read-out and hover
+  const show = (p) => {
+    ro.replaceChildren();
+    const per = p ? (PCS.scale === 'week' ? L('Week ending ', 'Tuần kết thúc ') + H.fmtDay(d3.utcDay.offset(p.d, -1)) : H.fmtMonth(p.p0)) : L('At the report date · ', 'Tại ngày báo cáo · ') + H.fmtDay(R);
+    const bv = p ? p.v : bR, a = p ? act.find((q) => q.d >= p.p0 && q.d < p.d) : aR;
+    const c = (cls, k, v, s) => { const e = H.el('span', 'c ' + cls); e.append(H.el('i'), H.el('span', 'k', k), H.el('b', null, v)); if (s) e.append(H.el('small', null, s)); return e; };
+    ro.append(H.el('span', 'g', per), c('b', L('Baseline', 'Baseline'), pcsP(bv), L(`${H.num(Math.round(bv * N))} of ${H.num(N)}`, `${H.num(Math.round(bv * N))} / ${H.num(N)}`)),
+      c('a', L('Actual', 'Actual'), a ? pcsP(a.v) : '—', a ? L(`${H.num(a.n)} of ${H.num(N)} · file of ${H.fmtDay(a.d)}`, `${H.num(a.n)} / ${H.num(N)} · file ngày ${H.fmtDay(a.d)}`) : L('no file in this period', 'không có file trong kỳ')),
+      c('f', L('Latest forecast', 'Latest forecast'), '—', L('not in the file', 'không có trong file')));
+  };
+  show(null);
+  const guide = svg.append('line').attr('class', 'gd').attr('y1', m.t).attr('y2', Hh - m.b).style('opacity', 0), gdot = svg.append('circle').attr('class', 'gdd').attr('r', 4).style('opacity', 0);
+  let pin = null;
+  const near = (ev) => { const [mx] = d3.pointer(ev); const d = x.invert(mx); const i = Math.max(1, Math.min(pts.length - 1, d3.bisector((p) => p.d).left(pts, d))); return pts[i]; };
+  const mark = (p) => { guide.style('opacity', p ? 1 : 0).attr('x1', p ? x(p.d) : 0).attr('x2', p ? x(p.d) : 0); gdot.style('opacity', p ? 1 : 0).attr('cx', p ? x(p.d) : 0).attr('cy', p ? y(p.v) : 0); show(p); };
+  svg.append('rect').attr('class', 'hit').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', Hh - m.t - m.b)
+    .on('pointermove', (ev) => { if (!pin) mark(near(ev)); }).on('pointerleave', () => { if (!pin) mark(null); })
+    .on('click', (ev) => { const p = near(ev); pin = pin === p ? null : p; mark(pin); });
+  // motion: the baseline draws from left to right once
+  if (TC.anim('pcs-curve')) {
+    const len = bl.node().getTotalLength(); bl.attr('stroke-dasharray', len).attr('stroke-dashoffset', len); svg.classed('wait', true);
+    TC.wait('pcs-curve', plot, () => { svg.classed('wait', false).classed('go', true); bl.transition().duration(1300).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0).on('end', () => bl.attr('stroke-dasharray', null)); });
+  }
+}
+function pcsSys(P, F) {
+  const R = H.REPORT_DATE, M = pcmModel(P), stp = new Map();
+  M.rows.forEach((r) => { if (r.mp && r.prog != null && r.map !== 'only') { const k = r.unit + '|' + r.mp; if (!stp.has(k)) stp.set(k, []); stp.get(k).push(r); } });
+  const g = d3.groups(F, (a) => a.unit + '|' + a.sys), box = H.el('div', 'pcs-yl');
+  if (!g.length) { box.append(H.el('p', 'ops-note', L('No activity for this filter.', 'Không có activity nào theo bộ lọc.'))); return box; }
+  const hd = H.el('div', 'pcs-yr hd'); hd.append(H.el('span', 'nm', L('System', 'Hệ thống')), H.el('span', 'br', L('Planned and actual progress', 'Tiến độ kế hoạch và thực tế')), H.el('span', 'fg', L('Plan · actual', 'KH · thực tế')), H.el('span', 'pf', L('Planned finish', 'Planned finish'))); box.append(hd);
+  const units = new Set(F.map((a) => a.unit)).size > 1;
+  g.forEach(([k, as], i) => {
+    const [u, s] = k.split('|'), n = as.length, pv = as.filter((a) => a.pf && pcmD(a.pf) <= R).length / n, av = as.filter(pcsDone).length / n;
+    const pf = d3.max(as, (a) => a.pf), late = pf && pcmD(pf) <= R && av < 1;
+    const row = H.el('div', 'pcs-yr'), nm = H.el('span', 'nm'), no = pcmNo(s);
+    row.style.setProperty('--i', Math.min(i, 30));
+    if (units) nm.append(H.el('span', 'u', u));
+    nm.append(H.el('span', 'no', no || '•'), H.el('span', 't', no ? s.replace(/^\s*\d+\s*/, '') : s), H.el('span', 'cnt', L(`${n} act.`, `${n} hđ`)));
+    const br = H.el('span', 'br'), b1 = H.el('span', 'bp'), b2 = H.el('span', 'ba'); b1.style.setProperty('--w', pv * 100 + '%'); b2.style.setProperty('--w', av * 100 + '%');
+    b1.title = L('Planned ', 'Kế hoạch ') + pcsP0(pv); b2.title = L('Actual ', 'Thực tế ') + pcsP0(av); br.append(b1, b2);
+    const fg = H.el('span', 'fg'); fg.append(H.el('b', 'p', pcsP0(pv)), H.el('b', 'a', pcsP0(av)));
+    const sp = stp.get(k); if (sp) { const e = H.el('small', 'ss', L('STATUS sheet: ', 'Sheet STATUS: ') + sp.map((r) => (typeof r.prog === 'number' ? pcsP0(r.prog) : String(r.prog)) + (sp.length > 1 ? ' (' + r.sys.replace(/^\s*\d+\s*/, '') + ')' : '')).join(' · ')); e.title = L('ACTUAL PROGRESS in the STATUS sheet, as written', 'ACTUAL PROGRESS trong sheet STATUS, nguyên văn'); fg.append(e); }
+    const pe = H.el('span', 'pf' + (late ? ' late' : ''), pf ? H.fmtDay(pcmD(pf)) : '—');
+    row.append(nm, br, fg, pe); box.append(row);
+  });
+  if (TC.anim('pcs-sys')) { box.classList.add('wait'); TC.wait('pcs-sys', hd, () => { box.classList.remove('wait'); box.classList.add('go'); }); }
+  return box;
+}
 function drawPrecom() {
   const sec = document.getElementById('pcm-sec'), P = window.PRECOM;
   sec.hidden = !P; document.getElementById('pcm-h').hidden = !P; if (!P) return;
@@ -4932,10 +5219,10 @@ function drawPrecom() {
     const fs = H.el('span', 'fs'); fs.append(fig(S.length, L('systems', 'hệ thống')), fig(on, L('status “Ongoing”', 'trạng thái “Ongoing”')), fig(pr, L('with actual progress', 'có tiến độ thực tế')));
     if (dt) fs.append(fig(dt, L('status written as a date', 'trạng thái ghi là ngày')));
     const win = H.el('span', 'win', L('Planned ', 'Kế hoạch ') + pcmSpan(d3.min(S, (s) => s.ps), d3.max(S, (s) => s.pf)));
-    const st = d3.rollup(A, (v) => v.length, (a) => a.status || ''), ty = d3.rollup(A, (v) => v.length, (a) => a.type || '');
+    const st = d3.rollup(A, (v) => v.length, (a) => String(a.status || '').toLowerCase()), ty = d3.rollup(A, (v) => v.length, (a) => a.type || '');
     const ah = H.el('span', 'ah', L(`Master Plan · ${A.length} activities`, `Master Plan · ${A.length} hoạt động`));
     const bar = H.el('span', 'sb'), leg = H.el('span', 'lg');
-    [['Done', 'done', L('Done', 'Done')], ['Ongoing', 'on', L('Ongoing', 'Ongoing')], ['', 'none', L('No status in the file', 'File chưa ghi trạng thái')]].forEach(([k, cl, t]) => {
+    [['completed', 'done', 'Completed'], ['done', 'done', 'Done'], ['ongoing', 'on', 'Ongoing'], ['', 'none', L('No status in the file', 'File chưa ghi trạng thái')]].forEach(([k, cl, t]) => {
       const n = st.get(k) || 0; if (!n) return; const i = H.el('i', cl); i.style.flexGrow = n; i.title = t + ': ' + n; bar.append(i);
       const l = H.el('span', cl); l.append(H.el('i'), t + ' ' + n); leg.append(l);
     });
@@ -7992,7 +8279,7 @@ function pvRows(wrap, ctx) {
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
-  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaAsmChart(); drawCbtaModules(); drawTrainingMand(); drawPrecom(); }
+  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaAsmChart(); drawCbtaModules(); drawTrainingMand(); drawPrecom(); drawPcs(); }
   if (currentPage === 'apps') drawWorkstreams();
   if (currentPage === 'permits') drawPrs();
   if (currentPage === 'procedures') drawProcedures();
