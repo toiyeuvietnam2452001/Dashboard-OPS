@@ -79,7 +79,7 @@ def month_sheet(ws, wf, m):
     for cell in ('A2', 'AA2'):
         f = wf[cell].value
         head[cell] = {'text': txt(ws[cell].value), 'today': isinstance(f, str) and 'TODAY()' in f.upper()}
-    return {'sheet': ws.title, 'no': m, 'type_title': txt(ws.cell(r0, 1).value), 'cutoff': head['A2'], 'month': head['AA2'], 'disc': disc, 'total': total, 'types': types}
+    return {'sheet': ws.title, 'no': m, 'title': txt(ws['A4'].value), 'type_title': txt(ws.cell(r0, 1).value), 'cutoff': head['A2'], 'month': head['AA2'], 'disc': disc, 'total': total, 'types': types}
 
 
 def failures(ws):

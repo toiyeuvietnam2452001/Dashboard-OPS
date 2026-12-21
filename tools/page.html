@@ -761,6 +761,64 @@
   .pvx-dg .dc.tot { padding-top: 0; border-top: 0; }
 }
 @media print { .pvx-mx.wait .pvx-c, .pvx-mx.rows.wait .pvx-mr { opacity: 1; transform: none; } }
+/* Monthly preservation progress laid out as each Summary Month sheet (21/12/2026) */
+.pvx-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pvx-tab { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--gl-line, var(--color-border-line));
+  background: var(--color-panel); font: inherit; color: var(--color-fg); cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s, transform .2s; }
+.pvx-tab b { font-size: 12.5px; } .pvx-tab small { font-size: 10.5px; color: var(--color-fg-muted); white-space: nowrap; }
+.pvx-tab:hover { border-color: var(--acc-line, var(--acc)); transform: translateY(-1px); }
+.pvx-tab.on { background: var(--acc); border-color: var(--acc); color: #fff; box-shadow: 0 8px 18px -10px var(--acc); }
+.pvx-tab.on small { color: color-mix(in srgb, #fff 82%, transparent); }
+:root[data-theme="dark"] .pvx-tab.on, :root[data-theme="dark"] .pvx-tab.on small { color: #0F172A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pvx-tab.on, :root:not([data-theme="light"]) .pvx-tab.on small { color: #0F172A; } }
+.pvx-tab:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.pvx-sheet { display: grid; gap: 16px; }
+.pvx-sh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 12.5px; color: var(--color-fg-muted); }
+.pvx-sh b { font-size: 15px; color: var(--color-fg); } .pvx-sh .w { font-size: 11.5px; font-style: italic; }
+.pvx-blk { display: grid; gap: 10px; }
+.pvx-blk h4 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--acc); }
+.pvx-pls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 12px; align-items: start; }
+.pvx-pl { container-type: inline-size; display: grid; align-content: start; gap: 8px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line));
+  background: radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--acc) 7%, transparent), transparent 62%), var(--gl-bg2, var(--color-panel)); }
+.pvx-pl .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pvx-pl .nm { display: grid; gap: 2px; } .pvx-pl .nm b { font-size: 14px; letter-spacing: .03em; } .pvx-pl .nm span { font-size: 12px; color: var(--color-fg-muted); }
+.pvx-pl .pc { flex: none; padding: 3px 12px; border-radius: 999px; font-size: 16px; font-weight: 750; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); font-variant-numeric: tabular-nums; }
+.pvx-pl .gauge { display: block; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 12%, transparent); overflow: hidden; }
+.pvx-pl .gauge i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 50%, #fff), var(--acc)); transform-origin: left; }
+.pvx-dt2 { display: grid; grid-template-columns: minmax(5.5rem, 1.1fr) repeat(2, minmax(0, .8fr)) minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .8fr); gap: 0 10px; align-items: center; font-size: 12.5px; }
+.pvx-dt2 > span { padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--gl-line, var(--color-border-line)) 70%, transparent); min-width: 0; }
+.pvx-dt2 .h { font-size: 10.5px; font-weight: 700; color: var(--color-fg-muted); line-height: 1.25; align-self: end; }
+.pvx-dt2 .n { text-align: right; font-variant-numeric: tabular-nums; }
+.pvx-dt2 .dn { font-weight: 650; }
+.pvx-dt2 .tot { font-weight: 750; border-bottom: 0; border-top: 1px dashed var(--gl-line, var(--color-border-line)); }
+.pvx-dt2 .pcc { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; text-align: right; }
+.pvx-dt2 .pcc b { font-weight: 700; min-width: 3.9em; } .pvx-dt2 .pcc .tr { display: block; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); overflow: hidden; }
+.pvx-dt2 .pcc .tr i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 50%, #fff), var(--acc)); transform-origin: left; }
+.pvx-dt2 .rm { color: var(--color-fg-muted); }
+.pvx-dt2 .rk { grid-column: 1 / -1; font-size: 11.5px; font-style: italic; color: var(--color-fg-muted); padding: 2px 0 6px; }
+.pvx-pls.wait .pvx-pl { opacity: 0; }
+.pvx-pls.wait :is(.gauge i, .tr i) { transform: scaleX(0); }
+.pvx-pls.go .pvx-pl { animation: tcIn .6s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+.pvx-pls.go :is(.gauge i, .tr i) { transition: transform 1s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 90ms + 150ms); }
+.pvx-tt th.grp { text-align: center; border-left: 1px solid var(--gl-line, var(--color-border-line)); }
+.pvx-tt .g0 { border-left: 1px solid var(--gl-line, var(--color-border-line)); }
+.pvx-tt td:nth-child(3) { white-space: nowrap; }
+.pvx-tt tr.nd td { border-top: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); }
+.pvx-tt td.pc { font-weight: 700; background: color-mix(in srgb, var(--acc) calc(var(--f, 0) * 16%), transparent); }
+.pvx-tt tbody tr:hover td { background-color: color-mix(in srgb, var(--acc) 6%, transparent); }
+@media (max-width: 620px) { .pvx-tab { padding: 5px 9px; } }
+@container (max-width: 470px) {
+  .pvx-dt2 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 6px; font-size: 12px; }
+  .pvx-dt2 .h { display: none; }
+  .pvx-dt2 .dn { grid-column: 1 / -1; border-bottom: 0; padding: 8px 0 0; }
+  .pvx-dt2 .n { padding-top: 2px; }
+  .pvx-dt2 { align-items: start; }
+  .pvx-dt2 .n::before { content: attr(data-k); display: flex; align-items: flex-end; justify-content: flex-end; min-height: 2.4em; font-size: 9.5px; font-weight: 600; color: var(--color-fg-muted); line-height: 1.2; margin-bottom: 2px; }
+  .pvx-dt2 .pcc { display: block; } .pvx-dt2 .pcc .tr { display: none; } .pvx-dt2 .pcc b { min-width: 0; }
+  .pvx-dt2 .tot.dn { border-top: 1px dashed var(--gl-line, var(--color-border-line)); margin-top: 4px; }
+  .pvx-dt2 .tot:not(.dn) { border-top: 0; }
+}
+@media print { .pvx-pls.wait .pvx-pl { opacity: 1; } .pvx-pls.wait :is(.gauge i, .tr i) { transform: none; } }
 /* Training KPI tiles open the list behind them (20/12/2026) */
 #trn-kpis .trn-click { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, outline-color .18s; outline: 2px solid transparent; outline-offset: 2px; }
 #trn-kpis .trn-click:hover { transform: translateY(-2px); }
@@ -7188,118 +7246,90 @@ function drawPvKpis(P) {
   );
 }
 
-// Monthly preservation progress: a matrix of the Total rows (platform × month sheet), then the discipline rows of the month picked.
-let pvMoSel = null, pvMoPl = null;
+// Monthly preservation progress, laid out as each "Summary Month" sheet (user request 21/12/2026): pick a sheet, then its
+// two blocks as written: the summary by discipline (one block per platform: Total equipments, Completed equipments,
+// % Completed, Remained equipments, % Remained, Remark) and the record sheet type table (Total, Completed, % Completed).
+let pvMoSel = null;
+const pvTxt = (v) => (typeof v === 'number' ? H.num(v) : v == null ? '—' : String(v));
+const pvPct = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
+const pvCut = (m) => (m.cutoff.today ? null : m.cutoff.text.replace(/^Cut-off date:\s*/i, ''));
 function drawPvMonths(P) {
-  const box = document.getElementById('pv-mo'), M = P.months, PL = P.platforms, key = 'pv-mo';
+  const box = document.getElementById('pv-mo'), M = P.months;
   if (pvMoSel == null || !M.some((m) => m.no === pvMoSel)) pvMoSel = M.at(-1).no;
-  const card = box.closest('.ops-card'), last = M.at(-1), ls = pvSum(last);
-  card.querySelector('.ops-banner-n').textContent = `${M[0].sheet} – ${last.sheet}`;
-  const cut = (m) => (m.cutoff.today ? null : m.cutoff.text.replace(/^Cut-off date:\s*/i, ''));
-  const cells = (m) => [...m.total.p.map((x, i) => ({ pl: PL[i], total: x[0], done: x[1], pct: x[2] })), (() => { const s = pvSum(m); return { pl: null, total: s.total, done: s.done, pct: s.total ? s.done / s.total : null }; })()];
-  const pctTxt = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
-  const head = H.el('div', 'pvx-head');
-  head.append(H.el('p', 'pvx-lead', L('Total row of each "Summary Month" sheet: completed equipment out of the total, by platform. Select a month to see its disciplines.',
-    'Dòng Total của từng sheet "Summary Month": số thiết bị đã hoàn thành trên tổng, theo giàn. Chọn một tháng để xem theo bộ môn.')));
-  const legend = H.el('div', 'pvx-scale'); legend.append(H.el('span', null, '0%'), H.el('i'), H.el('span', null, '100%')); head.append(legend);
-  const W = TC.cw(box), full = W >= 140 + M.length * 68, wide = full || W >= 110 + M.length * 52;
-  const grid = H.el('div', 'pvx-mx' + (wide ? (full ? '' : ' compact') : ' rows'));
-  const shade = (v) => (typeof v === 'number' ? Math.max(0, Math.min(1, v)) : 0);
-  const pick = (no, pl) => { pvMoSel = no; pvMoPl = pl; mark(); pvMoDetail(P, dt); };
-  const btns = [];
-  const cellBtn = (m, c, i, j) => {
-    const b = H.el('button', 'pvx-c' + (c.pl ? '' : ' sum') + (shade(c.pct) >= 0.62 ? ' hi' : '')); b.type = 'button';
-    b.style.setProperty('--f', shade(c.pct)); b.style.setProperty('--i', wide ? j + i * 0.5 : i);
-    b.dataset.no = m.no; b.dataset.pl = c.pl || '';
-    const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
-    b.append(v, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`));
-    b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
-    b.addEventListener('click', () => pick(m.no, c.pl));
-    btns.push(b); return b;
-  };
-  if (wide) {
-    grid.style.setProperty('--n', M.length);
-    grid.append(H.el('span', 'ch l', L('Platform', 'Giàn')));
-    M.forEach((m) => { const h = H.el('button', 'ch m'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) || L('not recorded *', 'không ghi *'))); h.addEventListener('click', () => pick(m.no, null)); grid.append(h); btns.push(h); });
-    [...PL, null].forEach((pl, j) => {
-      grid.append(H.el('span', 'rh' + (pl ? '' : ' sum'), pl || L('All four platforms', 'Bốn giàn')));
-      M.forEach((m, i) => grid.append(cellBtn(m, cells(m)[j], i, j)));
+  box.closest('.ops-card').querySelector('.ops-banner-n').textContent = `${M[0].sheet} – ${M.at(-1).sheet}`;
+  // sheet picker: one chip per Summary Month sheet, in the file's order of months
+  const bar = H.el('div', 'pvx-tabs'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', L('Summary Month sheets', 'Các sheet Summary Month'));
+  M.forEach((m) => {
+    const b = H.el('button', 'pvx-tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.no = m.no;
+    b.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, pvCut(m) || L('Cut-off not recorded *', 'Không ghi cut-off *')));
+    b.addEventListener('click', () => { if (pvMoSel === m.no) return; pvMoSel = m.no; TC.seen.delete('pv-mo-' + m.no); drawPvMonths(P); });
+    b.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; ev.preventDefault();
+      const n = M[M.indexOf(m) + (ev.key === 'ArrowRight' ? 1 : -1)]; if (!n) return;
+      pvMoSel = n.no; drawPvMonths(P); const f = box.querySelector(`.pvx-tab[data-no="${n.no}"]`); if (f) f.focus();
     });
-  } else {
-    M.forEach((m, i) => {
-      const card2 = H.el('div', 'pvx-mr'); card2.style.setProperty('--i', i);
-      const h = H.el('button', 'hd'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) ? L('Cut-off ', 'Cut-off ') + cut(m) : L('Cut-off not recorded *', 'Không ghi cut-off *')));
-      h.addEventListener('click', () => pick(m.no, null)); btns.push(h);
-      const cs = H.el('div', 'cs'); cells(m).forEach((c, j) => {
-        const b = H.el('button', 'pvx-c pvx-ln' + (c.pl ? '' : ' sum')); b.type = 'button'; b.dataset.no = m.no; b.dataset.pl = c.pl || '';
-        const tr = H.el('span', 'tr'), f = H.el('i'); f.style.width = shade(c.pct) * 100 + '%'; tr.append(f);
-        const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
-        b.append(H.el('span', 'pl', c.pl ? pvShort(c.pl) : L('All four', 'Bốn giàn')), tr, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`), v);
-        b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
-        b.addEventListener('click', () => pick(m.no, c.pl)); btns.push(b); cs.append(b);
-      });
-      card2.append(h, cs); grid.append(card2);
-    });
-  }
-  const dt = H.el('div', 'pvx-dt');
-  const notes = H.el('div', 'pvx-notes');
-  const td = M.filter((m) => m.cutoff.today).map((m) => m.sheet.replace(/^Summary\s+/, ''));
-  if (td.length) notes.append(H.el('p', 'ops-note', L(`* ${td[0]} to ${td.at(-1)}: the cut-off date and month cells of the sheet are TODAY() formulas, so they show the day the file was last calculated (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), not a cut-off of the month.`,
-    `* ${td[0]} đến ${td.at(-1)}: ô cut-off date và month của sheet là công thức TODAY(), nên hiện ngày file được tính lại lần cuối (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), không phải cut-off của tháng.`)));
-  const odd = M.filter((m) => !m.cutoff.today && m.month && !m.month.today).filter((m) => { const a = /(\w{3})-(\d{4})/.exec(m.cutoff.text), b = /(\w{3})-(\d{4})/.exec(m.month.text); return a && b && (a[1] !== b[1] || a[2] !== b[2]); });
-  odd.forEach((m) => notes.append(H.el('p', 'ops-note', L(`${m.sheet.replace(/^Summary\s+/, '')} is written "${m.cutoff.text}" and "${m.month.text}" in the sheet.`, `${m.sheet.replace(/^Summary\s+/, '')} ghi "${m.cutoff.text}" và "${m.month.text}" trong sheet.`))));
-  if (wide && !full) notes.append(H.el('p', 'ops-note', L('Narrow view: percentages only; select a month to see completed and total equipment.', 'Màn hình hẹp: chỉ hiện %; chọn một tháng để xem số thiết bị đã hoàn thành và tổng.')));
-  notes.append(H.el('p', 'ops-note', L('All four platforms = sum of the four platform Total rows (the sheet has no combined total).', 'Bốn giàn = tổng của bốn dòng Total theo giàn (sheet không có dòng tổng chung).')));
-  box.replaceChildren(head, grid, notes, dt);
-  function mark() { btns.forEach((b) => { const on = +b.dataset.no === pvMoSel, cell = b.classList.contains('pvx-c'), sel = on && (!cell || (!!pvMoPl && b.dataset.pl === pvMoPl)); b.classList.toggle('on', sel); b.classList.toggle('col', on); b.setAttribute('aria-pressed', String(sel || (on && !pvMoPl))); }); }
-  mark(); pvMoDetail(P, dt);
-  if (!TC.anim(key)) return;
-  const vs = [...grid.querySelectorAll('.pvx-c .v')].filter((v) => v.dataset.v != null);
-  grid.classList.add('wait'); vs.forEach((v) => { v.textContent = PV_P2(0); });
-  TC.wait(key, box, () => {
-    void grid.offsetWidth; grid.classList.remove('wait'); grid.classList.add('go');
-    vs.forEach((v) => TC.count(d3.select(v), PV_P2, 0, +getComputedStyle(v.closest('.pvx-c')).getPropertyValue('--i') * 45 + 200, 900));
+    const on = m.no === pvMoSel; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.classList.toggle('on', on);
+    bar.append(b);
   });
-}
-// Discipline rows of the month picked (as written, with the sheet's remarks), then the record sheet types.
-function pvMoDetail(P, dt) {
-  const m = P.months.find((x) => x.no === pvMoSel) || P.months.at(-1), PL = P.platforms, pctTxt = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
-  const hd = H.el('div', 'pvx-dh');
-  hd.append(H.el('b', null, m.sheet), H.el('span', null, (m.cutoff.today ? L('Cut-off not recorded', 'Không ghi cut-off') : m.cutoff.text) + ' · ' + L('by discipline', 'theo bộ môn')));
-  if (pvMoPl) { const x = H.el('button', 'pvx-clr', L(`${pvShort(pvMoPl)} highlighted · show all ✕`, `Đang làm nổi ${pvShort(pvMoPl)} · bỏ ✕`)); x.type = 'button'; x.addEventListener('click', () => { pvMoPl = null; drawPvMonths(P); }); hd.append(x); }
-  const tb = H.el('div', 'pvx-dg'); tb.style.setProperty('--n', PL.length);
-  tb.append(H.el('span', 'h l', L('Discipline', 'Bộ môn')));
-  PL.forEach((p) => tb.append(H.el('span', 'h' + (pvMoPl && pvMoPl !== p ? ' dim' : pvMoPl === p ? ' on' : ''), p)));
-  [...m.disc, m.total].forEach((d) => {
-    const tot = d === m.total;
-    tb.append(H.el('span', 'dn' + (tot ? ' tot' : ''), d.name));
-    d.p.forEach((x, i) => {
-      const c = H.el('span', 'dc' + (tot ? ' tot' : '') + (pvMoPl && pvMoPl !== PL[i] ? ' dim' : pvMoPl === PL[i] ? ' on' : ''));
-      c.dataset.pl = pvShort(PL[i]);
-      const top = H.el('span', 'tp'); top.append(H.el('b', null, pctTxt(x[2])), H.el('small', null, `${x[1] == null ? '—' : H.num(x[1])} / ${x[0] == null ? '—' : H.num(x[0])}`));
-      const tr = H.el('span', 'tr'), f = H.el('i'); f.style.width = (typeof x[2] === 'number' ? Math.max(0, Math.min(1, x[2])) * 100 : 0) + '%'; tr.append(f);
-      c.append(top, tr);
-      if (d.remark && d.remark[i]) c.append(H.el('span', 'rm', String(d.remark[i])));
-      tb.append(c);
+  const m = M.find((x) => x.no === pvMoSel), sheet = H.el('div', 'pvx-sheet');
+  // sheet header as written
+  const hd = H.el('div', 'pvx-sh');
+  hd.append(H.el('b', null, m.sheet), H.el('span', null, m.cutoff.text), H.el('span', null, m.month.text));
+  if (m.cutoff.today) hd.append(H.el('span', 'w', L('* TODAY() formula: the day the file was last calculated', '* Công thức TODAY(): ngày file được tính lại lần cuối')));
+  // block 1: by discipline, one panel per platform
+  const b1 = H.el('div', 'pvx-blk'); b1.append(H.el('h4', null, m.title || L('Summary by discipline', 'Tổng hợp theo bộ môn')));
+  const plats = H.el('div', 'pvx-pls');
+  P.platforms.forEach((pl, i) => {
+    const t = m.total.p[i], card = H.el('div', 'pvx-pl'); card.style.setProperty('--i', i);
+    const top = H.el('div', 'top'), nm = H.el('div', 'nm'); nm.append(H.el('b', null, pl), H.el('span', null, L(`${pvTxt(t[1])} of ${pvTxt(t[0])} equipment completed · ${pvTxt(t[3])} remained`, `${pvTxt(t[1])}/${pvTxt(t[0])} thiết bị hoàn thành · còn ${pvTxt(t[3])}`)));
+    const big = H.el('span', 'pc tc-n', pvPct(t[2])); if (typeof t[2] === 'number') big.dataset.v = t[2];
+    top.append(nm, big);
+    const g = H.el('span', 'gauge'), gi = H.el('i'); gi.style.width = (typeof t[2] === 'number' ? Math.max(0, Math.min(1, t[2])) * 100 : 0) + '%'; g.append(gi);
+    const tb = H.el('div', 'pvx-dt2');
+    [L('Discipline', 'Bộ môn'), L('Total equipments', 'Tổng thiết bị'), L('Completed equipments', 'Đã hoàn thành'), L('% Completed', '% Hoàn thành'), L('Remained equipments', 'Còn lại'), L('% Remained', '% Còn lại')]
+      .forEach((h, k) => tb.append(H.el('span', 'h' + (k ? ' n' : ''), h)));
+    const K = [L('Total', 'Tổng'), L('Completed', 'Hoàn thành'), L('% Completed', '% Hoàn thành'), L('Remained', 'Còn lại'), L('% Remained', '% Còn lại')];
+    const cell = (cls, txt, k) => { const e = H.el('span', cls, txt); e.dataset.k = K[k]; return e; };
+    [...m.disc, m.total].forEach((d) => {
+      const x = d.p[i], tot = d === m.total, c = tot ? ' tot' : '';
+      tb.append(H.el('span', 'dn' + c, d.name), cell('n' + c, pvTxt(x[0]), 0), cell('n' + c, pvTxt(x[1]), 1));
+      const pc = cell('n pcc' + c, null, 2), tr = H.el('span', 'tr'), f = H.el('i'); f.style.width = (typeof x[2] === 'number' ? Math.max(0, Math.min(1, x[2])) * 100 : 0) + '%'; tr.append(f);
+      pc.append(H.el('b', null, pvPct(x[2])), tr);
+      tb.append(pc, cell('n' + c, pvTxt(x[3]), 3), cell('n rm' + c, pvPct(x[4]), 4));
+      const r = d.remark && d.remark[i]; if (r) tb.append(H.el('span', 'rk', L('Remark: ', 'Remark: ') + r));
     });
+    card.append(top, g, tb); plats.append(card);
   });
-  const det = document.createElement('details'); det.className = 'pvx-ty';
-  const sm = document.createElement('summary'); sm.textContent = L(`By record sheet type · ${m.types.length} forms`, `Theo loại record sheet · ${m.types.length} biểu mẫu`); det.append(sm);
-  if (m.type_title) det.append(H.el('p', 'ops-note', L(`Block "${m.type_title}" of the sheet, as written.`, `Khối "${m.type_title}" của sheet, giữ nguyên văn.`)));
+  b1.append(plats);
+  // block 2: record sheet type
+  const b2 = H.el('div', 'pvx-blk'); b2.append(H.el('h4', null, m.type_title || L('Summary by record sheet type', 'Tổng hợp theo loại record sheet')));
   const tw = H.el('div', 'pvx-tw'), t = document.createElement('table'); t.className = 'pvx-tt';
-  const th = document.createElement('thead'), r1 = document.createElement('tr');
-  [L('Form No.', 'Form No.'), L('Discipline', 'Bộ môn'), L('Description', 'Mô tả')].forEach((s) => { const e = document.createElement('th'); e.textContent = s; e.rowSpan = 1; r1.append(e); });
-  PL.forEach((p) => { const e = document.createElement('th'); e.className = 'num'; e.textContent = pvShort(p); r1.append(e); });
-  th.append(r1); t.append(th);
+  const th = document.createElement('thead'), r1 = document.createElement('tr'), r2 = document.createElement('tr');
+  [L('Discipline', 'Bộ môn'), L('Description', 'Mô tả'), 'Form No.'].forEach((s) => { const e = document.createElement('th'); e.textContent = s; e.rowSpan = 2; r1.append(e); });
+  P.platforms.forEach((p) => { const e = document.createElement('th'); e.textContent = p; e.colSpan = 3; e.className = 'grp'; r1.append(e);
+    ['Total', 'Completed', '% Completed'].forEach((s, k) => { const f = document.createElement('th'); f.textContent = s; f.className = 'num' + (k === 0 ? ' g0' : ''); r2.append(f); }); });
+  th.append(r1, r2); t.append(th);
   const bd = document.createElement('tbody');
-  m.types.forEach((y) => {
-    const tr = document.createElement('tr');
-    [y.form, y.disc, y.desc].forEach((s) => { const e = document.createElement('td'); e.textContent = s; tr.append(e); });
-    y.p.forEach((x) => { const e = document.createElement('td'); e.className = 'num'; e.innerHTML = ''; e.append(H.el('b', null, pctTxt(x[2])), H.el('small', null, ` ${x[1] == null ? '—' : typeof x[1] === 'number' ? H.num(x[1]) : x[1]} / ${x[0] == null ? '—' : typeof x[0] === 'number' ? H.num(x[0]) : x[0]}`)); tr.append(e); });
+  m.types.forEach((y, k) => {
+    const tr = document.createElement('tr'); if (k && m.types[k - 1].disc !== y.disc) tr.className = 'nd';
+    [y.disc, y.desc, y.form].forEach((s) => { const e = document.createElement('td'); e.textContent = s; tr.append(e); });
+    y.p.forEach((x) => x.forEach((v, j) => { const e = document.createElement('td'); e.className = 'num' + (j === 0 ? ' g0' : '') + (j === 2 ? ' pc' : ''); e.textContent = j === 2 ? pvPct(v) : pvTxt(v);
+      if (j === 2 && typeof v === 'number') e.style.setProperty('--f', Math.max(0, Math.min(1, v))); tr.append(e); }));
     bd.append(tr);
   });
-  t.append(bd); tw.append(t); det.append(tw);
-  dt.replaceChildren(hd, tb, det);
+  t.append(bd); tw.append(t); b2.append(tw);
+  sheet.append(hd, b1, b2);
+  const notes = H.el('div', 'pvx-notes');
+  notes.append(H.el('p', 'ops-note', L('Figures and labels as written in the sheet, including values above 100% and "N/A".', 'Số liệu và nhãn giữ nguyên như trong sheet, kể cả giá trị trên 100% và "N/A".')));
+  box.replaceChildren(bar, sheet, notes);
+  const key = 'pv-mo-' + m.no;
+  if (!TC.anim(key)) return;
+  const ns = [...plats.querySelectorAll('.tc-n')].filter((n) => n.dataset.v != null);
+  plats.classList.add('wait'); ns.forEach((n) => { n.textContent = PV_P2(0); });
+  TC.wait(key, plats.firstElementChild || plats, () => {
+    void plats.offsetWidth; plats.classList.remove('wait'); plats.classList.add('go');
+    ns.forEach((n) => TC.count(d3.select(n), PV_P2, 0, +n.closest('.pvx-pl').style.getPropertyValue('--i') * 90 + 200, 900));
+  });
 }
 
 // Failure reports: closed out of the total, by platform, and a month-by-month chart (new and closed columns, cumulative line).
