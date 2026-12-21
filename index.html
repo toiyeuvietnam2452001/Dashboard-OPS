@@ -531,69 +531,151 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-cbta .ops-stack > div.s2 { color: var(--color-fg); }
 .ops-cbtat td.pl { font-weight: 700; color: var(--acc); }
 .ops-cbtat th.pc { text-align: right; }
-/* Assessment comparison chart (21/12/2026) */
-.cb-achart { margin-top: 14px; padding: 14px 16px 10px; border-radius: 14px; border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--gl-bg2, var(--color-panel)); display: flex; flex-direction: column; gap: 10px; }
+/* Training charts (redesigned 21/12/2026): mandatory training and assessment. Shared look: glass plot panel, gradient
+   columns with rounded tops, figures with a halo in the panel colour, read-out outside the plot, rows on narrow screens. */
+#training { --tm-p: #64748B; --tm-e: #0F766E; --tm-b: #EA8A5B; --tm-c: #1D4ED8; --tc-halo: var(--color-panel); }
+:root[data-theme="dark"] #training { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; } }
+.tcg.p .s0 { stop-color: color-mix(in srgb, var(--tm-p) 74%, #fff); } .tcg.p .s1 { stop-color: var(--tm-p); }
+.tcg.e .s0 { stop-color: color-mix(in srgb, var(--tm-e) 72%, #fff); } .tcg.e .s1 { stop-color: var(--tm-e); }
+.tcg.b .s0 { stop-color: color-mix(in srgb, var(--tm-b) 72%, #fff); } .tcg.b .s1 { stop-color: var(--tm-b); }
+.tcg.th .s0 { stop-color: color-mix(in srgb, var(--cb-p0) 70%, #fff); } .tcg.th .s1 { stop-color: var(--cb-p0); }
+.tcg.oj .s0 { stop-color: color-mix(in srgb, var(--cb-p1) 70%, #fff); } .tcg.oj .s1 { stop-color: var(--cb-p1); }
+.tc-lab { paint-order: stroke fill; stroke: var(--tc-halo); stroke-width: 4px; stroke-linejoin: round; }
+#tm-sec { display: flex; flex-direction: column; gap: var(--cds-gap-lg, 18px); }
+.tm-box { display: flex; flex-direction: column; gap: 12px; }
+.tm-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 26px; }
+.tm-cap .g, .ca-read .g { padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--acc); background: var(--acc-soft, color-mix(in srgb, var(--acc) 12%, transparent)); border: 1px solid var(--acc-line, transparent); transition: background .25s, color .25s; }
+.tm-cap.sel .g, .ca-read.sel .g { background: var(--acc); color: #fff; box-shadow: 0 6px 16px -8px var(--acc); }
+.tm-cap .h, .ca-read .h { font-size: 12px; color: var(--color-fg-muted); }
+.tm-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tm-sum .it { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; padding: 12px 14px 11px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--gl-line, var(--color-border-line)); background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 6%, transparent), var(--gl-bg2, var(--color-panel)) 60%);
+  transition: border-color .3s, box-shadow .3s, transform .3s; }
+.tm-sum .it::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--tc-k, var(--acc)); opacity: .85; }
+.tm-sum .p { --tc-k: var(--tm-p); } .tm-sum .e { --tc-k: var(--tm-e); } .tm-sum .b { --tc-k: var(--tm-b); } .tm-sum .c { --tc-k: var(--tm-c); }
+.tm-sum .it i { width: 10px; height: 10px; border-radius: 3px; grid-row: 1 / 3; background: var(--tc-k); }
+.tm-sum .c i { border-radius: 50%; }
+.tm-sum .it .k { font-size: 12px; color: var(--color-fg-muted); }
+.tm-sum .it b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.tm-sum .c b { color: var(--tm-c); }
+.tm-sum.sel .it { border-color: color-mix(in srgb, var(--tc-k) 45%, transparent); box-shadow: 0 10px 24px -18px var(--tc-k); transform: translateY(-1px); }
+.tm-leg { display: flex; flex-wrap: wrap; gap: 6px; }
+.tm-leg .l { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel);
+  font: inherit; font-size: 12px; color: var(--color-fg-muted); cursor: pointer; transition: background .2s, border-color .2s, color .2s, box-shadow .2s; }
+.tm-leg .l:hover, .tm-leg .l[aria-pressed="true"] { color: var(--color-fg); border-color: var(--acc-line, var(--acc)); background: color-mix(in srgb, var(--acc) 8%, var(--color-panel)); }
+.tm-leg .l[aria-pressed="true"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 25%, transparent); }
+.tm-leg .l:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.tm-leg i { width: 11px; height: 11px; border-radius: 4px; flex: none; }
+.tm-leg .p i { background: var(--tm-p); } .tm-leg .e i { background: var(--tm-e); } .tm-leg .b i { background: var(--tm-b); }
+.tm-leg .c i { width: 18px; height: 4px; border-radius: 2px; background: var(--tm-c); }
+.tm-leg .th i { background: var(--cb-p0); } .tm-leg .oj i { background: var(--cb-p1); }
+.tm-leg .thl i, .tm-leg .ojl i { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--cb-p0); background: none; } .tm-leg .ojl i { border-top-color: var(--cb-p1); }
+.tm-plot { position: relative; padding: 10px 8px 6px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line));
+  background: radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--acc) 7%, transparent), transparent 62%), var(--gl-bg2, var(--color-panel)); }
+.tm-plot.rows { padding: 10px; }
+.tm-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tm-grid line { stroke: var(--cds-chart-grid, var(--color-border-line)); stroke-dasharray: 2 5; }
+.tm-base { stroke: color-mix(in srgb, var(--color-fg-muted) 55%, transparent); stroke-width: 1.2; }
+.tm-ax text { font-size: 11.5px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.tm-ax.r text { fill: var(--tm-c); font-weight: 600; }
+.tm-at { font-size: 11px; fill: var(--color-fg-muted); letter-spacing: .04em; } .tm-at.r { fill: var(--tm-c); }
+.tm-xl text, .tm-xl tspan { font-size: 11.5px; font-weight: 650; fill: var(--color-fg); letter-spacing: .02em; }
+.tm-g, .ca-g { cursor: pointer; outline: none; transition: opacity .3s; }
+.tm-g .cap, .ca-g .cap { fill: transparent; stroke: transparent; transition: fill .25s, stroke .25s; }
+.tm-g.on .cap, .ca-g.on .cap { fill: color-mix(in srgb, var(--acc) 8%, transparent); stroke: color-mix(in srgb, var(--acc) 26%, transparent); }
+.tm-g:focus-visible .cap, .ca-g:focus-visible .cap { stroke: var(--acc); stroke-width: 2; }
+.tm-g.dim, .tm-lg.dim, .tm-pc.dim, .ca-g.dim { opacity: .3; }
+.tm-lg, .tm-pc { transition: opacity .3s; }
+.tcx .bar { transition: opacity .25s, filter .25s; }
+.tm-g.on .bar, .ca-g.on .bar { filter: brightness(1.07) saturate(1.12) drop-shadow(0 4px 8px rgba(15, 23, 42, .18)); }
+.tm-hl { stroke: color-mix(in srgb, var(--color-fg-muted) 26%, transparent); stroke-width: 2; }
+.tm-g .na { stroke: var(--color-border-line); stroke-dasharray: 4 4; }
+.na-t { font-size: 11.5px; font-style: italic; fill: var(--color-fg-muted); }
+.tcx .bv { font-size: 11px; font-weight: 700; fill: var(--color-fg); font-variant-numeric: tabular-nums; transition: opacity .25s; }
+.tcx .bv.in { fill: #fff; }
+:root[data-theme="dark"] .tcx .bv.in, :root[data-theme="dark"] .tcx .bv.in.th, :root[data-theme="dark"] .tcx .bv.in.oj { fill: #0F172A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tcx .bv.in, :root:not([data-theme="light"]) .tcx .bv.in.th, :root:not([data-theme="light"]) .tcx .bv.in.oj { fill: #0F172A; } }
+.tm-line { fill: none; stroke: var(--tm-c); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity .25s;
+  filter: drop-shadow(0 3px 5px color-mix(in srgb, var(--tm-c) 40%, transparent)); }
+.tm-dot { fill: var(--color-panel); stroke: var(--tm-c); stroke-width: 2.6; transform-box: fill-box; transform-origin: center; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), fill .25s, opacity .25s; }
+.tm-dot.on { transform: scale(1.5); fill: var(--tm-c); }
+.tm-pc rect { fill: color-mix(in srgb, var(--tm-c) 11%, var(--color-panel)); stroke: color-mix(in srgb, var(--tm-c) 42%, transparent); transition: fill .25s; }
+.tm-pc text { font-size: 12px; font-weight: 750; fill: var(--tm-c); font-variant-numeric: tabular-nums; transition: fill .25s; }
+.tm-pc.on rect { fill: var(--tm-c); } .tm-pc.on text { fill: #fff; }
+.tm-pc.na rect { fill: transparent; stroke: var(--color-border-line); stroke-dasharray: 3 3; } .tm-pc.na text { fill: var(--color-fg-muted); }
+/* series focus from the legend */
+.tm-box[data-focus] :is(.bar, .bv, .tm-line, .tm-dot, .tm-pc, .tm-row .ln, .tm-row .gauge, .tm-row .pc),
+.cb-achart[data-focus] :is(.bar, .stub, .bv, .ca-ref, .tm-row .ln) { opacity: .16; }
+.tm-box[data-focus="p"] :is(.bar.p, .bv.p, .ln.p), .tm-box[data-focus="e"] :is(.bar.e, .bv.e, .ln.e), .tm-box[data-focus="b"] :is(.bar.b, .bv.b, .ln.b),
+.tm-box[data-focus="c"] :is(.tm-line, .tm-dot, .tm-pc, .tm-row .gauge, .tm-row .pc),
+.cb-achart[data-focus="th"] :is(.bar.th, .stub.th, .bv.th, .ca-ref.th, .ln.th), .cb-achart[data-focus="oj"] :is(.bar.oj, .stub.oj, .bv.oj, .ca-ref.oj, .ln.oj) { opacity: 1; }
+/* rows (narrow screens) */
+.tm-rows { display: flex; flex-direction: column; gap: 8px; }
+.tm-row { display: grid; gap: 6px; width: 100%; text-align: left; font: inherit; color: inherit; padding: 11px 12px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--color-panel); transition: border-color .25s, box-shadow .25s, opacity .25s, transform .25s; }
+.tm-row:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.tm-row.on { border-color: var(--acc-line, var(--acc)); box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--acc) 70%, transparent); transform: translateY(-1px); }
+.tm-row.dim { opacity: .5; }
+.tm-row.miss { border-style: dashed; background: transparent; }
+.tm-row .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tm-row .hd b { font-size: 13px; letter-spacing: .02em; }
+.tm-row .hd small { font-size: 11.5px; color: var(--color-fg-muted); text-align: right; }
+.tm-row .pc { flex: none; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 750; color: var(--tm-c); background: color-mix(in srgb, var(--tm-c) 12%, transparent); font-variant-numeric: tabular-nums; }
+.tm-row .gauge { display: block; height: 5px; border-radius: 999px; background: color-mix(in srgb, var(--tm-c) 12%, transparent); overflow: hidden; }
+.tm-row .gauge i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--tm-c) 50%, #fff), var(--tm-c)); }
+.tm-row .ln { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 3.6rem; align-items: center; gap: 8px; font-size: 12px; }
+.tm-row .ln .k { color: var(--color-fg-muted); }
+.tm-row .ln .tr { position: relative; display: block; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg-muted) 11%, transparent); }
+.tm-row .ln .tr > i { display: block; height: 100%; min-width: 2px; border-radius: inherit; }
+.tm-row .ln .v { text-align: right; font-variant-numeric: tabular-nums; }
+.tm-row .ln.p .tr > i { background: linear-gradient(90deg, color-mix(in srgb, var(--tm-p) 55%, #fff), var(--tm-p)); }
+.tm-row .ln.e .tr > i { background: linear-gradient(90deg, color-mix(in srgb, var(--tm-e) 55%, #fff), var(--tm-e)); }
+.tm-row .ln.b .tr > i { background: linear-gradient(90deg, color-mix(in srgb, var(--tm-b) 55%, #fff), var(--tm-b)); }
+.tm-row .ln.th .tr > i { background: linear-gradient(90deg, color-mix(in srgb, var(--cb-p0) 55%, #fff), var(--cb-p0)); }
+.tm-row .ln.oj .tr > i { background: linear-gradient(90deg, color-mix(in srgb, var(--cb-p1) 55%, #fff), var(--cb-p1)); }
+.tm-row .ln .ref { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed var(--cb-p0); }
+.tm-row .ln.oj .ref { border-left-color: var(--cb-p1); }
+.tm-row .na { font-size: 12px; font-style: italic; color: var(--color-fg-muted); }
+.tm-rows :is(.tr > i, .gauge i) { transform-origin: left center; }
+.tm-rows.wait .tm-row { opacity: 0; }
+.tm-rows.wait :is(.tr > i, .gauge i) { transform: scaleX(0); }
+.tm-rows.go .tm-row { animation: tcIn .6s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.tm-rows.go :is(.tr > i, .gauge i) { transition: transform 1s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 70ms + 150ms); }
+@keyframes tcIn { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+/* assessment chart */
+.cb-achart { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
 .ca-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 16px; }
 .ca-t h3 { margin: 0; font-size: 15px; } .ca-t p { margin: 3px 0 0; font-size: 12.5px; color: var(--color-fg-muted); }
 .ca-sw { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); }
-.ca-sw button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font: inherit; font-size: 12px; color: var(--color-fg-muted); cursor: pointer; }
-.ca-sw button.on { background: var(--acc); color: #fff; font-weight: 600; }
+.ca-sw button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font: inherit; font-size: 12px; color: var(--color-fg-muted); cursor: pointer; transition: background .25s, color .25s; }
+.ca-sw button.on { background: var(--acc); color: #fff; font-weight: 600; box-shadow: 0 6px 14px -8px var(--acc); }
 .ca-sw button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
-.ca-leg .th i { background: var(--cb-p0); } .ca-leg .oj i { background: var(--cb-p1); }
-.ca-leg .thl i, .ca-leg .ojl i { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--cb-p0); background: none; }
-.ca-leg .ojl i { border-top-color: var(--cb-p1); }
-.ca-g .hit { fill: transparent; } .ca-g.on .hit { fill: color-mix(in srgb, var(--acc) 8%, transparent); }
-.ca-g .bar.th { fill: var(--cb-p0); } .ca-g .bar.oj { fill: var(--cb-p1); }
-.ca-v { font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; } .ca-v.th { fill: var(--cb-p0); } .ca-v.oj { fill: var(--cb-p1); }
-.ca-ol { stroke-width: 1.5; stroke-dasharray: 6 5; opacity: .85; } .ca-ol.thl { stroke: var(--cb-p0); } .ca-ol.ojl { stroke: var(--cb-p1); }
-.ca-pb { fill: color-mix(in srgb, var(--color-fg-muted) 4%, transparent); stroke: color-mix(in srgb, var(--color-fg-muted) 18%, transparent); }
-.ca-pl { font-size: 12px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; } .ca-pl .n { font-weight: 700; fill: var(--color-fg); }
-.ca-tl { font-size: 12px; font-weight: 650; fill: var(--color-fg); } .ca-ts { font-size: 10.5px; fill: var(--color-fg-muted); }
-@media (max-width: 620px) { .cb-achart { padding: 12px 10px 8px; } .ca-tl { font-size: 10.5px; } .ca-v { font-size: 10px; } }
-/* Mandatory training charts (20/12/2026) */
-#training { --tm-p: #64748B; --tm-e: #0F766E; --tm-b: #EA8A5B; --tm-c: #1D4ED8; }
-:root[data-theme="dark"] #training { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; } }
-#tm-sec { display: flex; flex-direction: column; gap: var(--cds-gap-lg, 18px); }
-.tm-box { display: flex; flex-direction: column; gap: 12px; }
-.tm-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.tm-sum .it { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--gl-line, var(--color-border-line));
-  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 6%, transparent), var(--gl-bg2, var(--color-panel)) 60%); }
-.tm-sum .it i { width: 10px; height: 10px; border-radius: 3px; grid-row: 1 / 3; }
-.tm-sum .it .k { font-size: 12px; color: var(--color-fg-muted); } .tm-sum .it b { font-size: 20px; font-weight: 700; }
-.tm-sum .p i, .tm-leg .p i { background: var(--tm-p); } .tm-sum .e i, .tm-leg .e i { background: var(--tm-e); } .tm-sum .b i, .tm-leg .b i { background: var(--tm-b); }
-.tm-sum .c i { background: var(--tm-c); border-radius: 50%; } .tm-sum .c b { color: var(--tm-c); }
-.tm-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--color-fg-muted); }
-.tm-leg .l { display: inline-flex; align-items: center; gap: 6px; } .tm-leg i { width: 11px; height: 11px; border-radius: 3px; }
-.tm-leg .c i { width: 18px; height: 3px; border-radius: 2px; background: var(--tm-c); box-shadow: 0 0 0 0 transparent; position: relative; }
-.tm-plot { position: relative; }
-.tm-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
-.tm-grid line { stroke: var(--cds-chart-grid, var(--color-border-line)); stroke-dasharray: 3 4; }
-.tm-base { stroke: var(--color-fg-muted); stroke-opacity: .5; }
-.tm-ax text, .tm-xl text, .tm-xl tspan { font-size: 11.5px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-.tm-xl text { font-weight: 600; fill: var(--color-fg); }
-.tm-ax.r text { fill: var(--tm-c); }
-.tm-at { font-size: 11px; fill: var(--color-fg-muted); letter-spacing: .03em; }
-.tm-g .hit { fill: transparent; }
-.tm-g.on .hit { fill: color-mix(in srgb, var(--acc) 7%, transparent); }
-.tm-g .bar.p { fill: var(--tm-p); } .tm-g .bar.e { fill: var(--tm-e); } .tm-g .bar.b { fill: var(--tm-b); }
-.tm-g .bv { font-size: 10.5px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-.tm-g .na { fill: color-mix(in srgb, var(--color-fg-muted) 6%, transparent); stroke: var(--color-border-line); stroke-dasharray: 4 4; }
-.tm-g .na-t { font-size: 11px; fill: var(--color-fg-muted); font-style: italic; }
-.tm-line { fill: none; stroke: var(--tm-c); stroke-width: 2.2; stroke-linejoin: round; }
-.tm-dot { fill: var(--color-panel); stroke: var(--tm-c); stroke-width: 2.4; }
-.tm-pc rect { fill: color-mix(in srgb, var(--tm-c) 12%, var(--color-panel)); stroke: color-mix(in srgb, var(--tm-c) 45%, transparent); }
-.tm-pc text { font-size: 12px; font-weight: 750; fill: var(--tm-c); font-variant-numeric: tabular-nums; }
-.tm-pc.na rect { fill: transparent; stroke-dasharray: 3 3; stroke: var(--color-border-line); } .tm-pc.na text { fill: var(--color-fg-muted); }
-.tm-tip { position: absolute; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 8px 11px; border-radius: 10px; font-size: 12px; white-space: nowrap;
-  background: var(--color-panel); border: 1px solid var(--acc-line); box-shadow: 0 12px 28px -14px rgba(15, 23, 42, .45); }
-.tm-tip > b { font-size: 12.5px; color: var(--acc); }
-.tm-anim .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: tmGrow .75s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--d, 0ms); }
-.tm-anim .tm-line { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: tmDraw 1.1s .55s ease-out forwards; }
-.tm-anim .tm-dot, .tm-anim .tm-pc { animation: tmFade .4s 1s both; }
-@keyframes tmGrow { from { transform: scaleY(0); } } @keyframes tmDraw { to { stroke-dashoffset: 0; } } @keyframes tmFade { from { opacity: 0; } }
-@media print { .tm-anim .bar, .tm-anim .tm-line, .tm-anim .tm-dot, .tm-anim .tm-pc { animation: none; stroke-dashoffset: 0; } }
-@media (max-width: 620px) { .tm-sum { grid-template-columns: 1fr 1fr; } .tm-sum .it b { font-size: 17px; } .tm-ax text, .tm-xl text { font-size: 10px; } .tm-pc text { font-size: 10px; letter-spacing: -.02em; } }
+.ca-read { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 30px; }
+.ca-read .c { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); font-size: 12px; }
+.ca-read .c i { width: 9px; height: 9px; border-radius: 3px; align-self: center; } .ca-read .c.th i { background: var(--cb-p0); } .ca-read .c.oj i { background: var(--cb-p1); }
+.ca-read .c .k { color: var(--color-fg-muted); } .ca-read .c b { font-size: 13px; font-variant-numeric: tabular-nums; }
+.ca-read .c.th b { color: var(--cb-p0); } .ca-read .c.oj b { color: var(--cb-p1); } .ca-read .c small { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.tcx .stub.th { fill: var(--cb-p0); } .tcx .stub.oj { fill: var(--cb-p1); }
+.ca-g .bar.th { fill: url(#ca-gth); } .ca-g .bar.oj { fill: url(#ca-goj); }
+.tcx .stub { opacity: .55; }
+.tcx .bv.th { fill: var(--cb-p0); } .tcx .bv.oj { fill: var(--cb-p1); } .tcx .bv.in.th, .tcx .bv.in.oj { fill: #fff; }
+.ca-ref .ln { stroke-width: 1.6; stroke-dasharray: 7 5; } .ca-ref.th .ln, .ca-ref.th .lead { stroke: var(--cb-p0); } .ca-ref.oj .ln, .ca-ref.oj .lead { stroke: var(--cb-p1); }
+.ca-ref .lead { fill: none; stroke-width: 1.4; }
+.ca-ref .pill rect { fill: color-mix(in srgb, currentColor 10%, var(--color-panel)); stroke: color-mix(in srgb, currentColor 40%, transparent); }
+.ca-ref.th { color: var(--cb-p0); } .ca-ref.oj { color: var(--cb-p1); }
+.ca-ref .pill .k { font-size: 10px; fill: var(--color-fg-muted); } .ca-ref .pill .v { font-size: 12.5px; font-weight: 750; fill: currentColor; font-variant-numeric: tabular-nums; }
+.ca-ref { transition: opacity .25s; }
+.ca-pb { fill: color-mix(in srgb, var(--color-fg-muted) 4%, transparent); stroke: color-mix(in srgb, var(--color-fg-muted) 16%, transparent); }
+.ca-pl { font-size: 12px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; } .ca-pl .n { font-weight: 750; fill: var(--color-fg); }
+.ca-tl { font-size: 12px; font-weight: 700; fill: var(--color-fg); } .ca-ts { font-size: 10.5px; fill: var(--color-fg-muted); }
+.ca-ph { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 4px 0; font-size: 12px; color: var(--color-fg-muted); }
+.ca-ph b { font-size: 13px; color: var(--color-fg); letter-spacing: .04em; }
+@media (max-width: 620px) {
+  .tm-sum { grid-template-columns: 1fr 1fr; } .tm-sum .it b { font-size: 18px; }
+  .tm-row .ln { grid-template-columns: 4.2rem minmax(0, 1fr) 3.4rem; }
+}
+@media print { .tm-rows.wait .tm-row { opacity: 1; } .tm-rows.wait :is(.tr > i, .gauge i) { transform: none; } }
 /* Training KPI tiles open the list behind them (20/12/2026) */
 #trn-kpis .trn-click { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, outline-color .18s; outline: 2px solid transparent; outline-offset: 2px; }
 #trn-kpis .trn-click:hover { transform: translateY(-2px); }
@@ -8027,94 +8109,266 @@ function trnBody(k, S) {
   }
   return out;
 }
+// ---- Training charts: shared look and motion (redesign requested 21/12/2026: "thiết kế concept thật hiện đại, bắt mắt,
+// dễ hiểu, có các hiệu ứng xịn xò, và không được che bất kể thông tin số liệu ở trong chính biểu đồ đó").
+// Rules every chart on this tab follows:
+// - no tooltip floats over the plot: pointing at or tapping a group updates a read-out placed outside the plot;
+// - value labels are drawn last, with a halo in the panel colour, and are moved off any marker they would touch;
+// - when columns get too narrow for their figures, the chart switches to rows (one bar per series, the figure after
+//   the bar, never on it), so every number stays readable;
+// - the entrance animation runs once, when the chart scrolls into view; reduced motion and print show the final state.
+const TC = { seen: new Set(), pend: new Map(), io: null };
+TC.anim = (key) => !cuReduce.matches && !TC.seen.has(key) && 'IntersectionObserver' in window;
+TC.wait = (key, el, play) => {
+  const old = TC.pend.get(key); if (old && TC.io) TC.io.unobserve(old.el);
+  if (!TC.io) TC.io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    for (const [k, p] of TC.pend) if (p.el === e.target) { TC.io.unobserve(p.el); TC.pend.delete(k); TC.seen.add(k); p.play(); }
+  }), { threshold: 0.2 });
+  TC.pend.set(key, { el, play }); TC.io.observe(el);
+};
+TC.now = (key, play) => { const old = TC.pend.get(key); if (old && TC.io) TC.io.unobserve(old.el); TC.pend.delete(key); TC.seen.add(key); play(); };
+// a column with rounded top corners only
+TC.bar = (x, y, w, h, r) => {
+  if (!(h > 0)) return `M${x},${y}h${w}v0h${-w}Z`;
+  r = Math.min(r, w / 2, h);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+};
+TC.textW = (s, fs) => String(s).length * fs * 0.6 + 2;
+TC.hitCirc = (bx, by, bw, bh, c) => { const nx = Math.max(bx, Math.min(c.cx, bx + bw)), ny = Math.max(by, Math.min(c.cy, by + bh)); return (nx - c.cx) ** 2 + (ny - c.cy) ** 2 < c.r * c.r; };
+TC.hitBox = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+// true when a label box touches nothing in obs: { circles: [{cx, cy, r}], pts: [{x, y}] (sampled lines), ys: [y] (horizontal lines), boxes: [] }
+TC.free = (box, obs) => !(obs.circles || []).some((c) => TC.hitCirc(box.x, box.y, box.w, box.h, c))
+  && !(obs.pts || []).some((q) => q.x >= box.x - 2 && q.x <= box.x + box.w + 2 && q.y >= box.y - 2 && q.y <= box.y + box.h + 2)
+  && !(obs.ys || []).some((y) => y >= box.y - 2 && y <= box.y + box.h + 2)
+  && !(obs.boxes || []).some((b) => TC.hitBox(b, box));
+TC.sample = (path, step = 2) => { const n = path.node(), L0 = n.getTotalLength(), out = []; for (let l = 0; l <= L0; l += step) { const q = n.getPointAtLength(l); out.push({ x: q.x, y: q.y }); } return out; };
+TC.grad = (defs, id, cls) => {
+  const g = defs.append('linearGradient').attr('id', id).attr('class', 'tcg ' + cls).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  g.append('stop').attr('offset', '0%').attr('class', 's0'); g.append('stop').attr('offset', '100%').attr('class', 's1');
+};
+TC.cw = (el) => { const cs = getComputedStyle(el); return Math.max(280, el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); };
+TC.count = (sel, fmt, from, delay, dur) => sel.transition().delay(delay).duration(dur).ease(d3.easeCubicOut)
+  .tween('text', function () { const v = +this.dataset.v, i = d3.interpolateNumber(from == null ? 0 : from, v); return (t) => { this.textContent = fmt(i(t)); }; });
+addEventListener('beforeprint', () => {
+  if (!TC.pend.size) return;
+  TC.pend.forEach((p, k) => TC.seen.add(k)); TC.pend.clear(); if (TC.io) TC.io.disconnect(); TC.io = null;
+  drawTrainingMand(); drawCbtaAsmChart();
+});
+
 // Mandatory training progress by group (user request 20/12/2026): sheet "PROGRESS BY GROUPS" of
 // 01_TRAINING PROGRESS AND RECORDS - ALL.xlsm (window.TRN_MAND). Two charts, as in the file's own charts:
-// ALL CREW and PQPOC (the file titles it "PQPOC OFFSHORE STAFF"). Bars on the left axis: Planned, Earned, Balance;
+// ALL CREW and PQPOC (the file titles it "PQPOC OFFSHORE STAFF"). Columns on the left axis: Planned, Earned, Balance;
 // % COMP on the right axis, with the figure written above each group. Group order as the user listed it, with WHP TEAM
 // before CATERING (user request 21/12/2026, so the groups with figures run on without a gap).
 const TM_ORDER = ['MANAGEMENT', 'CPP P&P', 'CPP M&R', 'CPP E&I', 'CPP DECK CREW', 'WHP TEAM', 'CATERING', 'OTHER'];
-const TM_S = [['planned', L('Planned · total mandatory courses', 'Planned · tổng số khóa bắt buộc'), 'p'], ['earned', L('Earned · completed', 'Earned · đã hoàn thành'), 'e'], ['balance', L('Balance · not yet completed', 'Balance · chưa hoàn thành'), 'b']];
+const TM_S = [['planned', 'p', 'Planned', L('total mandatory courses', 'tổng số khóa bắt buộc')], ['earned', 'e', 'Earned', L('completed', 'đã hoàn thành')], ['balance', 'b', 'Balance', L('not yet completed', 'chưa hoàn thành')]];
+const TM_M = { l: 56, r: 56, t: 54, b: 58 };
 const tmPct = d3.format('.1%');
+let tmW = 0;
 function drawTrainingMand() {
   const sec = document.getElementById('tm-sec'), T = window.TRN_MAND;
   sec.hidden = !T;
   if (!T) return;
   tmW = document.getElementById('tm-all').clientWidth;
-  [['all_crew', 'tm-all'], ['pqpoc', 'tm-pq']].forEach(([k, id]) => tmChart(document.getElementById(id), T[k], k));
+  [['all_crew', 'tm-all'], ['pqpoc', 'tm-pq']].forEach(([k, id]) => tmChart(document.getElementById(id), T[k], 'tm-' + k));
+}
+addEventListener('resize', () => { const b = document.getElementById('tm-all'); if (currentPage !== 'training' || !b || !window.TRN_MAND) return; const w = b.clientWidth; if (w && Math.abs(w - tmW) > 30) drawTrainingMand(); });
+function tmGeo(W, rows) {
+  const x = d3.scaleBand().domain(rows.map((r) => r.group)).range([TM_M.l, W - TM_M.r]).paddingInner(0.2).paddingOuter(0.06);
+  const xi = d3.scaleBand().domain(TM_S.map((s) => s[0])).range([0, x.bandwidth()]).padding(0.12);
+  return { x, xi };
 }
 function tmChart(box, B, key) {
   const t = B.total, card = box.closest('.ops-card');
   card.querySelector('.ops-banner-n').textContent = L(`${H.num(t.earned)} / ${H.num(t.planned)} courses · ${tmPct(t.pct)}`, `${H.num(t.earned)} / ${H.num(t.planned)} khóa · ${tmPct(t.pct)}`);
   const rows = TM_ORDER.map((g) => B.rows.find((r) => r.group === g) || { group: g, missing: true });
-  const extra = B.rows.filter((r) => !TM_ORDER.includes(r.group)); rows.push(...extra);
-  // summary figures (Total row of the block)
-  const sum = H.el('div', 'tm-sum');
-  [[L('Planned', 'Planned'), H.num(t.planned), 'p'], [L('Earned', 'Earned'), H.num(t.earned), 'e'], [L('Balance', 'Balance'), H.num(t.balance), 'b'], [L('% COMP', '% COMP'), tmPct(t.pct), 'c']]
-    .forEach(([a, b, c]) => { const e = H.el('div', 'it ' + c); e.append(H.el('i'), H.el('span', 'k', a), H.el('b', 'cb-n', b)); sum.append(e); });
-  const leg = H.el('div', 'tm-leg');
-  TM_S.forEach(([, lab, c]) => { const e = H.el('span', 'l ' + c); e.append(H.el('i'), lab); leg.append(e); });
-  const lc = H.el('span', 'l c'); lc.append(H.el('i'), L('% COMP · competency (right axis)', '% COMP · tỷ lệ hoàn thành (trục phải)')); leg.append(lc);
-  const wrap = H.el('div', 'tm-plot'), tip = H.el('div', 'tm-tip'); tip.hidden = true;
-  box.replaceChildren(sum, leg, wrap);
+  rows.push(...B.rows.filter((r) => !TM_ORDER.includes(r.group)));
+  const num = (k, v) => (k === 'pct' ? tmPct(v) : H.num(Math.round(v)));
+  // read-out: the four figures of the Total row, or of the group pointed at (no tooltip over the plot)
+  const cap = H.el('div', 'tm-cap'), sum = H.el('div', 'tm-sum'), tiles = {};
+  [['planned', 'p', 'Planned'], ['earned', 'e', 'Earned'], ['balance', 'b', 'Balance'], ['pct', 'c', '% COMP']].forEach(([k, c, a]) => {
+    const e = H.el('div', 'it ' + c), b = H.el('b'); e.append(H.el('i'), H.el('span', 'k', a), b); tiles[k] = b; sum.append(e);
+  });
+  let pin = null;
+  const read = (r, dur) => {
+    const src = r || t;
+    cap.classList.toggle('sel', !!r); sum.classList.toggle('sel', !!r);
+    cap.replaceChildren(H.el('span', 'g', r ? r.group : L('All groups', 'Tất cả nhóm')), H.el('span', 'h', r
+      ? (r.missing ? L(`Not in the ${B.title} table of the file`, `Không có trong bảng ${B.title} của file`) : pin === r ? L('Pinned · select again to release', 'Đã ghim · bấm lại để bỏ ghim') : L('Selected group', 'Nhóm đang chọn'))
+      : L(`Total row of the ${B.title} table · point at or tap a group to see its figures`, `Dòng Total của bảng ${B.title} · trỏ hoặc bấm vào một nhóm để xem số của nhóm`)));
+    Object.entries(tiles).forEach(([k, b]) => {
+      const v = r && r.missing ? null : src[k];
+      d3.select(b).interrupt();
+      if (typeof v !== 'number') { b.textContent = v == null ? '—' : String(v); delete b.dataset.v; return; }
+      const from = b.dataset.cur != null ? +b.dataset.cur : v; b.dataset.v = v;
+      if (!dur || cuReduce.matches || from === v) { b.textContent = num(k, v); b.dataset.cur = v; return; }
+      d3.select(b).transition().duration(dur).ease(d3.easeCubicOut).tween('text', () => { const i = d3.interpolateNumber(from, v); return (x) => { b.textContent = num(k, i(x)); b.dataset.cur = i(x); }; });
+    });
+  };
+  const ctx = { rows, B, key, box, read, mark: () => {} };
+  ctx.hover = (r) => { if (pin) return; read(r, 280); ctx.mark(r); };
+  ctx.leave = () => { if (pin) return; read(null, 280); ctx.mark(null); };
+  ctx.tap = (r) => { pin = pin === r ? null : r; read(pin, 280); ctx.mark(pin); };
+  ctx.zeroTiles = () => Object.entries(tiles).forEach(([k, b]) => { if (b.dataset.v != null) { b.textContent = num(k, 0); b.dataset.cur = 0; } });
+  ctx.countTiles = (delay, dur) => Object.entries(tiles).forEach(([k, b]) => { if (b.dataset.v == null) return; const v = +b.dataset.v; d3.select(b).interrupt().transition().delay(delay).duration(dur).ease(d3.easeCubicOut).tween('text', () => { const i = d3.interpolateNumber(0, v); return (x) => { b.textContent = num(k, i(x)); b.dataset.cur = i(x); }; }); });
+  // legend: point at an item to bring its series forward, select it to keep it forward
+  const leg = H.el('div', 'tm-leg'); let lf = null;
+  const focus = (f) => { if (f) box.dataset.focus = f; else delete box.dataset.focus; leg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === lf))); };
+  [...TM_S.map(([, c, a, d]) => [c, `${a} · ${d}`]), ['c', L('% COMP · competency (right axis)', '% COMP · tỷ lệ hoàn thành (trục phải)')]].forEach(([c, lab]) => {
+    const b = H.el('button', 'l ' + c); b.type = 'button'; b.dataset.f = c; b.setAttribute('aria-pressed', 'false'); b.append(H.el('i'), lab);
+    b.addEventListener('pointerenter', () => focus(c)); b.addEventListener('pointerleave', () => focus(lf));
+    b.addEventListener('click', () => { lf = lf === c ? null : c; focus(lf); });
+    leg.append(b);
+  });
+  const wrap = H.el('div', 'tm-plot');
+  box.replaceChildren(cap, sum, leg, wrap);
+  delete box.dataset.focus;
   const miss = rows.filter((r) => r.missing);
   if (miss.length) box.append(H.el('p', 'ops-note', L(`${miss.map((r) => r.group).join(' and ')}: not in the ${B.title} table of the file, so no figures are shown.`, `${miss.map((r) => r.group).join(' và ')}: không có trong bảng ${B.title} của file, nên không có số liệu.`)));
-  const W = Math.max(300, wrap.clientWidth), narrow = W < 640, Hh = narrow ? 330 : 380;
-  const m = { l: narrow ? 40 : 54, r: narrow ? 40 : 54, t: 40, b: narrow ? 96 : 52 };
-  const x = d3.scaleBand().domain(rows.map((r) => r.group)).range([m.l, W - m.r]).paddingInner(narrow ? 0.18 : 0.24).paddingOuter(0.1);
-  const xi = d3.scaleBand().domain(TM_S.map((s) => s[0])).range([0, x.bandwidth()]).padding(0.12);
-  const yL = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.planned || 0) || 1]).nice(5).range([Hh - m.b, m.t]);
+  read(null, 0);
+  const W = TC.cw(wrap), { xi } = tmGeo(W, rows);
+  const lw = d3.max(rows, (r) => (r.missing ? 0 : TC.textW(H.num(r.planned), 11))) || 0;
+  (xi.bandwidth() >= 16 && lw <= xi.step() - 1 ? tmVert : tmRows)(wrap, ctx, W);
+}
+function tmVert(wrap, ctx, W) {
+  const { rows, key } = ctx, Hh = 420, m = TM_M, { x, xi } = tmGeo(W, rows);
+  const yL = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.planned || 0) || 1) * 1.1]).nice(5).range([Hh - m.b, m.t]);
   const yR = d3.scaleLinear().domain([0, 1]).range([Hh - m.b, m.t]);
-  const svg = d3.select(wrap).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'img')
-    .attr('aria-label', `${card.querySelector('.ops-banner-t').textContent}: ` + rows.filter((r) => !r.missing).map((r) => `${r.group} ${r.earned}/${r.planned} (${tmPct(r.pct)})`).join('; '));
-  const anim = !tmChart.seen.has(key) && !cuReduce.matches; tmChart.seen.add(key);
-  if (anim) svg.classed('tm-anim', true);
+  const y0 = yL(0), bw = xi.bandwidth(), rr = Math.min(6, bw / 3), gx = (r) => x(r.group) + x.bandwidth() / 2;
+  const svg = d3.select(wrap).append('svg').attr('class', 'tcx').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'group')
+    .attr('aria-label', ctx.box.closest('.ops-card').querySelector('.ops-banner-t').textContent);
+  const defs = svg.append('defs');
+  ['p', 'e', 'b'].forEach((c) => TC.grad(defs, `${key}-g${c}`, c));
+  defs.append('pattern').attr('id', key + '-h').attr('width', 8).attr('height', 8).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
+    .append('line').attr('class', 'tm-hl').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 8);
   const g = svg.append('g');
   g.append('g').attr('class', 'tm-grid').selectAll('line').data(yL.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yL).attr('y2', yL);
-  g.append('g').attr('class', 'tm-ax l').selectAll('text').data(yL.ticks(5)).join('text').attr('x', m.l - 8).attr('y', (d) => yL(d) + 4).attr('text-anchor', 'end').text(d3.format(','));
-  g.append('g').attr('class', 'tm-ax r').selectAll('text').data([0, 0.25, 0.5, 0.75, 1]).join('text').attr('x', W - m.r + 8).attr('y', (d) => yR(d) + 4).text(d3.format('.0%'));
-  g.append('text').attr('class', 'tm-at').attr('transform', `translate(12,${(m.t + Hh - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(L('Mandatory courses', 'Số khóa bắt buộc'));
-  g.append('text').attr('class', 'tm-at').attr('transform', `translate(${W - 10},${(m.t + Hh - m.b) / 2}) rotate(90)`).attr('text-anchor', 'middle').text(L('% competency', '% hoàn thành'));
-  const gr = g.append('g').selectAll('g').data(rows).join('g').attr('class', (r) => 'tm-g' + (r.missing ? ' miss' : '')).attr('transform', (r) => `translate(${x(r.group)},0)`);
-  gr.append('rect').attr('class', 'hit').attr('x', -x.step() * x.paddingInner() / 2).attr('y', m.t - 30).attr('width', x.step()).attr('height', Hh - m.b - m.t + 30);
-  gr.filter((r) => r.missing).append('rect').attr('class', 'na').attr('x', 0).attr('y', m.t).attr('width', x.bandwidth()).attr('height', Hh - m.b - m.t).attr('rx', 6);
-  if (x.bandwidth() >= 44) gr.filter((r) => r.missing).append('text').attr('class', 'na-t').attr('x', x.bandwidth() / 2).attr('y', (m.t + Hh - m.b) / 2).attr('text-anchor', 'middle').text(L('No data', 'Không có'));
-  const bars = gr.filter((r) => !r.missing).selectAll('rect.bar').data((r) => TM_S.map(([k, , c], i) => ({ k, c, i, v: r[k] || 0 }))).join('rect')
-    .attr('class', (d) => 'bar ' + d.c).attr('x', (d) => xi(d.k)).attr('width', xi.bandwidth()).attr('y', (d) => yL(d.v)).attr('height', (d) => yL(0) - yL(d.v)).attr('rx', Math.min(3, xi.bandwidth() / 3))
-    .style('--d', (d, i, n) => `${rows.findIndex((r) => r === d3.select(n[i].parentNode).datum()) * 70 + d.i * 60}ms`);
-  if (xi.bandwidth() >= 17) gr.filter((r) => !r.missing).selectAll('text.bv').data((r) => TM_S.map(([k], i) => ({ k, i, v: r[k] || 0 }))).join('text')
-    .attr('class', 'bv').attr('x', (d) => xi(d.k) + xi.bandwidth() / 2).attr('y', (d) => yL(d.v) - 4).attr('text-anchor', 'middle').text((d) => d3.format(',')(d.v));
-  // % COMP: line and dots on the right axis, the figure written above each group
-  const pts = rows.filter((r) => !r.missing && typeof r.pct === 'number');
-  g.append('path').attr('class', 'tm-line').attr('d', d3.line().defined((r) => !r.missing && typeof r.pct === 'number').x((r) => x(r.group) + x.bandwidth() / 2).y((r) => yR(r.pct))(rows));
-  g.append('g').selectAll('circle').data(pts).join('circle').attr('class', 'tm-dot').attr('cx', (r) => x(r.group) + x.bandwidth() / 2).attr('cy', (r) => yR(r.pct)).attr('r', narrow ? 3.5 : 4.5);
-  const pill = gr.append('g').attr('class', (r) => 'tm-pc' + (r.missing ? ' na' : '')).attr('transform', `translate(${x.bandwidth() / 2},${m.t - 22})`);
-  const pw = narrow ? Math.min(38, x.step() - 3) : 52;
-  pill.append('rect').attr('x', -pw / 2).attr('y', -10).attr('width', pw).attr('height', 20).attr('rx', 10);
-  pill.append('text').attr('y', 4).attr('text-anchor', 'middle').text((r) => (r.missing ? '—' : typeof r.pct === 'number' ? (narrow ? d3.format('.0%')(r.pct) : tmPct(r.pct)) : String(r.pct)));
-  // group labels
-  const lab = g.append('g').attr('class', 'tm-xl').selectAll('text').data(rows).join('text');
-  if (narrow) lab.attr('transform', (r) => `translate(${x(r.group) + x.bandwidth() / 2},${Hh - m.b + 12}) rotate(-58)`).attr('text-anchor', 'end').text((r) => r.group);
-  else lab.attr('x', (r) => x(r.group) + x.bandwidth() / 2).attr('y', Hh - m.b + 18).attr('text-anchor', 'middle')
-    .each(function (r) { const w = r.group.split(' '), a = w.length > 1 && /^(CPP|WHP)$/.test(w[0]) ? [w[0], w.slice(1).join(' ')] : [r.group]; d3.select(this).selectAll('tspan').data(a).join('tspan').attr('x', x(r.group) + x.bandwidth() / 2).attr('dy', (d, i) => (i ? 14 : 0)).text((d) => d); });
-  g.append('line').attr('class', 'tm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yL(0)).attr('y2', yL(0));
-  // tooltip
-  wrap.append(tip);
-  const show = (ev, r) => {
-    gr.classed('on', (d) => d === r);
-    tip.replaceChildren(H.el('b', null, r.group));
-    if (r.missing) tip.append(H.el('span', null, L('Not in this table of the file', 'Không có trong bảng này của file')));
-    else [[L('Planned', 'Planned'), H.num(r.planned)], [L('Earned', 'Earned'), H.num(r.earned)], [L('Balance', 'Balance'), H.num(r.balance)], ['% COMP', typeof r.pct === 'number' ? tmPct(r.pct) : String(r.pct)]]
-      .forEach(([a, b]) => { const e = H.el('span'); e.append(a + ': ', H.el('b', null, b)); tip.append(e); });
-    tip.hidden = false;
-    const cx = x(r.group) + x.bandwidth() / 2, tw = tip.offsetWidth;
-    tip.style.left = Math.max(4, Math.min(W - tw - 4, cx - tw / 2)) + 'px'; tip.style.top = (m.t + 6) + 'px';
+  g.append('g').attr('class', 'tm-ax l').selectAll('text').data(yL.ticks(5)).join('text').attr('x', m.l - 10).attr('y', (d) => yL(d) + 4).attr('text-anchor', 'end').text((d) => H.num(d));
+  g.append('g').attr('class', 'tm-ax r').selectAll('text').data([0, 0.25, 0.5, 0.75, 1]).join('text').attr('x', W - m.r + 10).attr('y', (d) => yR(d) + 4).text(d3.format('.0%'));
+  g.append('text').attr('class', 'tm-at').attr('transform', `translate(14,${(m.t + Hh - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(L('Mandatory courses', 'Số khóa bắt buộc'));
+  g.append('text').attr('class', 'tm-at r').attr('transform', `translate(${W - 12},${(m.t + Hh - m.b) / 2}) rotate(90)`).attr('text-anchor', 'middle').text(L('% competency', '% hoàn thành'));
+  // one group per area: highlight capsule, hatched slot when the file has no row, columns
+  const padX = x.step() * x.paddingInner() / 2;
+  const gr = g.append('g').selectAll('g').data(rows).join('g').attr('class', (r) => 'tm-g' + (r.missing ? ' miss' : '')).attr('transform', (r) => `translate(${x(r.group)},0)`)
+    .attr('tabindex', 0).attr('role', 'button')
+    .attr('aria-label', (r) => (r.missing ? `${r.group}: ${L('no data in this table', 'không có số liệu trong bảng này')}` : `${r.group}: Planned ${H.num(r.planned)}, Earned ${H.num(r.earned)}, Balance ${H.num(r.balance)}, % COMP ${typeof r.pct === 'number' ? tmPct(r.pct) : r.pct}`));
+  gr.append('rect').attr('class', 'cap').attr('x', -padX + 2).attr('y', m.t - 42).attr('width', x.step() - 4).attr('height', Hh - m.t + 42 - 4).attr('rx', 14);
+  const ms = gr.filter((r) => r.missing);
+  ms.append('rect').attr('class', 'na').attr('x', 0).attr('y', m.t).attr('width', x.bandwidth()).attr('height', y0 - m.t).attr('rx', 10).attr('fill', `url(#${key}-h)`);
+  if (x.bandwidth() >= 54) ms.append('text').attr('class', 'na-t tc-lab').attr('x', x.bandwidth() / 2).attr('y', (m.t + y0) / 2).attr('text-anchor', 'middle').text(L('No data', 'Không có số liệu'));
+  const bd = (r) => TM_S.map(([k, c], si) => { const v = r[k] || 0, top = yL(v); return { r, k, c, si, gi: rows.indexOf(r), v, x: xi(k), w: bw, top, h: y0 - top }; });
+  const bars = gr.filter((r) => !r.missing).selectAll('path.bar').data(bd).join('path')
+    .attr('class', (d) => 'bar ' + d.c).attr('fill', (d) => `url(#${key}-g${d.c})`).attr('d', (d) => TC.bar(d.x, d.top, d.w, d.h, rr));
+  g.append('line').attr('class', 'tm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0).attr('y2', y0);
+  // % COMP: line and dots on the right axis (broken where the file has no row)
+  const okP = (r) => !r.missing && typeof r.pct === 'number', pts = rows.filter(okP);
+  const line = g.append('path').attr('class', 'tm-line').attr('d', d3.line().defined(okP).x(gx).y((r) => yR(r.pct)).curve(d3.curveMonotoneX)(rows));
+  const dots = g.append('g').selectAll('circle').data(pts).join('circle').attr('class', 'tm-dot').attr('cx', gx).attr('cy', (r) => yR(r.pct)).attr('r', 5);
+  // % figure above each group
+  const pw = Math.min(60, x.step() - 6);
+  const pills = g.append('g').selectAll('g').data(rows).join('g').attr('class', (r) => 'tm-pc' + (r.missing ? ' na' : '')).attr('transform', (r) => `translate(${gx(r)},${m.t - 26})`);
+  const pin = pills.append('g').attr('class', 'in');
+  pin.append('rect').attr('x', -pw / 2).attr('y', -12).attr('width', pw).attr('height', 24).attr('rx', 12);
+  const pt = pin.append('text').attr('y', 4.5).attr('text-anchor', 'middle').text((r) => (r.missing ? '—' : typeof r.pct === 'number' ? tmPct(r.pct) : String(r.pct)))
+    .each(function (r) { if (okP(r)) this.dataset.v = r.pct; });
+  // group names
+  g.append('g').attr('class', 'tm-xl').selectAll('text').data(rows).join('text').attr('x', gx).attr('y', Hh - m.b + 20).attr('text-anchor', 'middle')
+    .each(function (r) { const w = r.group.split(' '), a = w.length > 1 && /^(CPP|WHP)$/.test(w[0]) ? [w[0], w.slice(1).join(' ')] : [r.group]; d3.select(this).selectAll('tspan').data(a).join('tspan').attr('x', gx(r)).attr('dy', (d, i) => (i ? 14 : 0)).text((d) => d); });
+  // value labels, last: above the column, or inside it, whichever touches no marker and no other label
+  const FS = 11, labs = g.append('g').attr('class', 'tm-labs');
+  const lgs = labs.selectAll('g').data(rows).join('g').attr('class', 'tm-lg').attr('transform', (r) => `translate(${x(r.group)},0)`);
+  const linePts = TC.sample(line);
+  lgs.each(function (r) {
+    if (r.missing) return;
+    const ox = x(r.group), dot = okP(r) ? { cx: x.bandwidth() / 2, cy: yR(r.pct), r: 9 } : null, placed = [];
+    const obs = { circles: dot ? [dot] : [], pts: linePts.filter((q) => q.x >= ox - 4 && q.x <= ox + x.bandwidth() + 4).map((q) => ({ x: q.x - ox, y: q.y })), boxes: placed };
+    bd(r).forEach((d) => {
+      const s = H.num(d.v), lw = TC.textW(s, FS), cx = d.x + d.w / 2, fitsIn = lw <= d.w + 1;
+      const cand = [{ y: d.top - 6 }];
+      if (fitsIn && d.h >= 26) cand.push({ y: d.top + 16 });
+      if (fitsIn && d.h >= 46) cand.push({ y: d.top + 34 });
+      if (fitsIn && d.h >= 66) cand.push({ y: d.top + 52 });
+      if (dot) cand.push({ y: dot.cy - dot.r - 4 }, { y: dot.cy + dot.r + 13 }, { y: dot.cy - dot.r - 18 });
+      const valid = (c) => {
+        const box = { x: cx - lw / 2, y: c.y - 10, w: lw, h: 13 };
+        const above = c.y <= d.top - 2, inside = box.y >= d.top + 2 && fitsIn && c.y <= y0 - 3;
+        if (!(above || inside) || box.y < m.t - 12 || c.y > y0 - 2) return null;
+        if (!TC.free(box, obs)) return null;
+        return { box, inside };
+      };
+      let pick = null;
+      for (const c of cand) { const v = valid(c); if (v) { pick = { ...c, ...v }; break; } }
+      if (!pick) pick = { y: d.top - 6, inside: false, box: { x: cx - lw / 2, y: d.top - 16, w: lw, h: 13 } };
+      placed.push(pick.box);
+      d3.select(this).append('text').datum(d).attr('class', 'bv ' + d.c + (pick.inside ? ' in' : ' tc-lab')).attr('x', cx).attr('y', pick.y).attr('text-anchor', 'middle').text(s)
+        .each(function () { this.dataset.v = d.v; });
+    });
+  });
+  // interaction: the read-out above the chart shows the group; the others fade back
+  ctx.mark = (r) => {
+    gr.classed('on', (d) => d === r).classed('dim', (d) => !!r && d !== r);
+    lgs.classed('dim', (d) => !!r && d !== r); pills.classed('on', (d) => d === r).classed('dim', (d) => !!r && d !== r);
+    dots.classed('on', (d) => d === r);
   };
-  gr.on('pointerenter', (ev, r) => show(ev, r)).on('click', (ev, r) => show(ev, r));
-  svg.on('pointerleave', () => { tip.hidden = true; gr.classed('on', false); });
+  gr.on('pointerenter', (ev, r) => { if (ev.pointerType === 'mouse') ctx.hover(r); }).on('click', (ev, r) => ctx.tap(r)).on('focus', (ev, r) => ctx.hover(r)).on('blur', () => ctx.leave())
+    .on('keydown', (ev, r) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ctx.tap(r); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { const n = gr.nodes()[rows.indexOf(r) + (ev.key === 'ArrowRight' ? 1 : -1)]; if (n) { ev.preventDefault(); n.focus(); } }
+    });
+  svg.on('pointerleave', () => ctx.leave());
+  if (!TC.anim(key)) return;
+  // entrance: columns rise group by group with their figures counting up, then the % line draws and the dots pop
+  const bvs = labs.selectAll('text.bv');
+  bars.attr('d', (d) => TC.bar(d.x, y0, d.w, 0, rr)); bvs.style('opacity', 0).text('0');
+  const len = line.node().getTotalLength() || 1; line.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len);
+  dots.attr('r', 0); pin.style('opacity', 0).attr('transform', 'scale(.4)'); pt.filter(function () { return this.dataset.v != null; }).text(tmPct(0));
+  ctx.zeroTiles();
+  TC.wait(key, ctx.box, () => {
+    bars.transition().delay((d) => d.gi * 80 + d.si * 90).duration(1000).ease(d3.easeCubicOut).attrTween('d', (d) => (k) => TC.bar(d.x, y0 - d.h * k, d.w, d.h * k, rr));
+    TC.count(bvs, (v) => H.num(Math.round(v)), 0, 0, 1).delay((d) => d.gi * 80 + d.si * 90 + 150).duration(900).style('opacity', 1);
+    pin.transition().delay((r, i) => 500 + i * 80).duration(600).ease(d3.easeBackOut.overshoot(1.7)).style('opacity', 1).attr('transform', 'scale(1)');
+    TC.count(pt.filter(function () { return this.dataset.v != null; }), tmPct, 0, 0, 1).delay((r) => 550 + rows.indexOf(r) * 80).duration(900);
+    line.transition().delay(800).duration(1300).ease(d3.easeCubicInOut).attr('stroke-dashoffset', 0).on('end', () => line.attr('stroke-dasharray', null).attr('stroke-dashoffset', null));
+    dots.transition().delay((r) => 900 + rows.indexOf(r) * 120).duration(500).ease(d3.easeBackOut.overshoot(2.2)).attr('r', 5);
+    ctx.countTiles(100, 1200);
+  });
 }
-tmChart.seen = new Set();
-let tmW = 0;
-addEventListener('resize', () => { const b = document.getElementById('tm-all'); if (currentPage !== 'training' || !b || !window.TRN_MAND) return; const w = b.clientWidth; if (w && Math.abs(w - tmW) > 30) drawTrainingMand(); });
+// Narrow screens: one row per group (Planned, Earned, Balance as bars with the figure after each bar, % COMP as a gauge)
+function tmRows(wrap, ctx) {
+  const { rows, key, B } = ctx, max = d3.max(rows, (r) => r.planned || 0) || 1;
+  wrap.classList.add('rows');
+  const list = H.el('div', 'tm-rows');
+  const els = rows.map((r, i) => {
+    const e = H.el('button', 'tm-row' + (r.missing ? ' miss' : '')); e.type = 'button'; e.style.setProperty('--i', i); e.setAttribute('aria-pressed', 'false');
+    const hd = H.el('span', 'hd'), pc = H.el('span', 'pc tc-n', r.missing ? '—' : typeof r.pct === 'number' ? tmPct(r.pct) : String(r.pct));
+    if (!r.missing && typeof r.pct === 'number') { pc.dataset.v = r.pct; pc.dataset.f = 'p'; }
+    hd.append(H.el('b', null, r.group), pc); e.append(hd);
+    if (r.missing) e.append(H.el('span', 'na', L(`No data: not in the ${B.title} table of the file`, `Không có số liệu: không có trong bảng ${B.title} của file`)));
+    else {
+      const ga = H.el('span', 'gauge'), gi = H.el('i'); gi.style.width = Math.max(0, Math.min(1, +r.pct || 0)) * 100 + '%'; ga.append(gi); e.append(ga);
+      TM_S.forEach(([k, c, a]) => {
+        const ln = H.el('span', 'ln ' + c), tr = H.el('span', 'tr'), bi = H.el('i'), v = H.el('b', 'v tc-n', H.num(r[k] || 0));
+        bi.style.width = (r[k] || 0) / max * 100 + '%'; tr.append(bi); v.dataset.v = r[k] || 0; ln.append(H.el('span', 'k', a), tr, v); e.append(ln);
+      });
+    }
+    e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') ctx.hover(r); });
+    e.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') ctx.leave(); });
+    e.addEventListener('click', () => ctx.tap(r));
+    list.append(e); return e;
+  });
+  wrap.append(list);
+  ctx.mark = (r) => els.forEach((e, i) => { e.classList.toggle('on', rows[i] === r); e.classList.toggle('dim', !!r && rows[i] !== r); e.setAttribute('aria-pressed', String(rows[i] === r)); });
+  if (!TC.anim(key)) return;
+  const ns = [...list.querySelectorAll('.tc-n')].filter((n) => n.dataset.v != null);
+  list.classList.add('wait'); ns.forEach((n) => { n.textContent = n.dataset.f === 'p' ? tmPct(0) : '0'; }); ctx.zeroTiles();
+  TC.wait(key, ctx.box, () => {
+    void list.offsetWidth; list.classList.remove('wait'); list.classList.add('go');
+    ns.forEach((n) => TC.count(d3.select(n), n.dataset.f === 'p' ? tmPct : (v) => H.num(Math.round(v)), 0, +n.closest('.tm-row').style.getPropertyValue('--i') * 70 + 250, 900));
+    ctx.countTiles(100, 1100);
+  });
+}
+
 // A ring in the shared .ops-ring style (counts up with the page); f = 0..1.
 function cbRing(f, txt, cls) {
   const R = 34, C = 2 * Math.PI * R, ring = H.el('div', 'ops-ring' + (cls ? ' ' + cls : ''));
@@ -8240,112 +8494,181 @@ function drawCbtaAsm() {
   }));
 }
 
-// Assessment comparison chart (user request 21/12/2026: "vẽ đồ thị theo các nhóm để có thể so sánh mức độ assessment").
+// Assessment comparison chart (user request 21/12/2026: "vẽ đồ thị theo các nhóm để có thể so sánh mức độ assessment";
+// redesigned the same day with the other Training charts, see TC above).
 // One group per team (CPP P&P … WHP M&R, as in the weekly report), two columns: Theory and OJT progress
-// (assessed ÷ assess points, as written in the report). Dashed lines: the overall Theory and OJT figures of the report.
-// Scale: fitted to the largest value (default) or 0–100%.
-let caScale = 'fit';
-const caSeen = new Set();
-let caW = 0;
-function drawCbtaAsmChart() {
+// (assessed ÷ assess points, as written in the report). Dashed lines: the overall Theory and OJT figures of the report,
+// labelled in the right margin. Scale: fitted to the largest value (default) or 0–100%.
+let caScale = 'fit', caW = 0;
+function drawCbtaAsmChart(replay) {
   const box = document.getElementById('cb-achart'), S = cbSrc();
   if (!box) return;
   if (!S || !S.report || !S.report.theory) { box.replaceChildren(); box.hidden = true; return; }
-  const R = S.report;
-  const rows = [];
+  const R = S.report, rows = [];
   CB_PL.forEach((p) => (R.theory[p] || []).forEach((t) => {
-    const o = (R.ojt && R.ojt[p] || []).find((x) => x.team === t.team) || {};
+    const o = ((R.ojt && R.ojt[p]) || []).find((x) => x.team === t.team) || {};
     rows.push({ key: `${p} ${t.team}`, p, team: t.team, th: t, oj: o });
   }));
   if (!rows.length) { box.replaceChildren(); box.hidden = true; return; }
   box.hidden = false;
-  const full = !!(R.theory.totals);
-  const head = H.el('div', 'ca-head');
-  const ttl = H.el('div', 'ca-t');
+  const full = !!R.theory.totals, key = 'ca';
+  const v = (x) => (x && typeof x.progress === 'number' ? x.progress : null);
+  const head = H.el('div', 'ca-head'), ttl = H.el('div', 'ca-t');
   ttl.append(H.el('h3', null, L('Assessment progress by team', 'Tiến độ đánh giá theo team')),
     H.el('p', null, L('Theory and OJT progress of each team (assessed ÷ assess points), side by side for comparison.', 'Tiến độ đánh giá lý thuyết và OJT của từng team (số đã đánh giá ÷ số điểm đánh giá), đặt cạnh nhau để so sánh.')));
   const sw = H.el('div', 'ca-sw'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', L('Scale', 'Thang đo'));
   [['fit', L('Fitted scale', 'Thang vừa số liệu')], ['full', L('0–100% scale', 'Thang 0–100%')]].forEach(([k, lab]) => {
     const b = H.el('button', k === caScale ? 'on' : '', lab); b.type = 'button'; b.setAttribute('aria-pressed', String(k === caScale));
-    b.addEventListener('click', () => { if (caScale === k) return; caScale = k; drawCbtaAsmChart(); });
+    b.addEventListener('click', () => { if (caScale === k) return; caScale = k; drawCbtaAsmChart(true); });
     sw.append(b);
   });
   head.append(ttl, sw);
-  const leg = H.el('div', 'tm-leg ca-leg');
-  const li = (cls, lab) => { const e = H.el('span', 'l ' + cls); e.append(H.el('i'), lab); return e; };
-  leg.append(li('th', L('Theory assessment', 'Đánh giá lý thuyết')), li('oj', L('OJT assessment', 'Đánh giá OJT')));
-  if (full) leg.append(li('thl', L(`Overall theory ${cbP2(R.theory.overall)}`, `Lý thuyết chung ${cbP2(R.theory.overall)}`)), li('ojl', L(`Overall OJT ${cbP2(R.ojt.overall)}`, `OJT chung ${cbP2(R.ojt.overall)}`)));
-  const wrap = H.el('div', 'tm-plot'), tip = H.el('div', 'tm-tip'); tip.hidden = true;
-  box.replaceChildren(head, leg, wrap);
-  const W = Math.max(300, wrap.clientWidth); caW = box.clientWidth;
-  const narrow = W < 640, Hh = narrow ? 300 : 340;
-  const m = { l: narrow ? 40 : 50, r: narrow ? 12 : 20, t: 26, b: narrow ? 66 : 64 };
-  const v = (x) => (x && typeof x.progress === 'number' ? x.progress : null);
+  // read-out strip (outside the plot): all teams by default, the team pointed at or tapped otherwise
+  const rd = H.el('div', 'ca-read');
+  const chip = (cls, k, val, sub) => { const e = H.el('span', 'c ' + cls); e.append(H.el('i'), H.el('span', 'k', k), H.el('b', null, val)); if (sub) e.append(H.el('small', null, sub)); return e; };
+  let pin = null;
+  const read = (r) => {
+    rd.classList.toggle('sel', !!r);
+    if (!r) {
+      const tt = full ? R.theory.totals : null, ot = full ? R.ojt.totals : null;
+      rd.replaceChildren(H.el('span', 'g', L('All teams', 'Tất cả team')));
+      if (full) rd.append(chip('th', L('Theory', 'Lý thuyết'), cbP2(R.theory.overall), `${H.num(tt.CPP.assessed + tt.WHP.assessed)} / ${H.num(tt.all_points)}`), chip('oj', 'OJT', cbP2(R.ojt.overall), `${H.num(ot.CPP.assessed + ot.WHP.assessed)} / ${H.num(ot.all_points)}`));
+      rd.append(H.el('span', 'h', L('Point at or tap a team to see its figures', 'Trỏ hoặc bấm vào một team để xem số của team')));
+      return;
+    }
+    rd.replaceChildren(H.el('span', 'g', r.key),
+      chip('th', L('Theory', 'Lý thuyết'), v(r.th) == null ? '—' : cbP2(v(r.th)), r.th.points != null ? `${H.num(r.th.assessed)} / ${H.num(r.th.points)}` : ''),
+      chip('oj', 'OJT', v(r.oj) == null ? '—' : cbP2(v(r.oj)), r.oj.points != null ? `${H.num(r.oj.assessed)} / ${H.num(r.oj.points)}` : ''));
+    const meta = [r.th.manpower ? L('Manpower ', 'Nhân lực ') + r.th.manpower : '', r.th.modules != null ? L(`${r.th.modules} modules`, `${r.th.modules} module`) : '', pin === r ? L('Pinned · select again to release', 'Đã ghim · bấm lại để bỏ ghim') : ''].filter(Boolean).join(' · ');
+    if (meta) rd.append(H.el('span', 'h', meta));
+  };
+  const ctx = { mark: () => {} };
+  ctx.hover = (r) => { if (pin) return; read(r); ctx.mark(r); };
+  ctx.leave = () => { if (pin) return; read(null); ctx.mark(null); };
+  ctx.tap = (r) => { pin = pin === r ? null : r; read(pin); ctx.mark(pin); };
+  const leg = H.el('div', 'tm-leg ca-leg'); let lf = null;
+  const focus = (f) => { if (f) box.dataset.focus = f; else delete box.dataset.focus; leg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === lf))); };
+  const li = (f, cls, lab) => { const b = H.el('button', 'l ' + cls); b.type = 'button'; b.dataset.f = f; b.setAttribute('aria-pressed', 'false'); b.append(H.el('i'), lab); b.addEventListener('pointerenter', () => focus(f)); b.addEventListener('pointerleave', () => focus(lf)); b.addEventListener('click', () => { lf = lf === f ? null : f; focus(lf); }); leg.append(b); };
+  li('th', 'th', L('Theory assessment', 'Đánh giá lý thuyết')); li('oj', 'oj', L('OJT assessment', 'Đánh giá OJT'));
+  if (full) { li('th', 'thl', L(`Overall theory ${cbP2(R.theory.overall)}`, `Lý thuyết chung ${cbP2(R.theory.overall)}`)); li('oj', 'ojl', L(`Overall OJT ${cbP2(R.ojt.overall)}`, `OJT chung ${cbP2(R.ojt.overall)}`)); }
+  const wrap = H.el('div', 'tm-plot');
+  box.replaceChildren(head, rd, leg, wrap); delete box.dataset.focus;
+  read(null);
+  const W = TC.cw(wrap); caW = box.clientWidth;
   const vmax = d3.max(rows, (r) => Math.max(v(r.th) || 0, v(r.oj) || 0)) || 0;
-  const top = caScale === 'full' ? 1 : Math.max(0.01, vmax * 1.18);
-  const y = d3.scaleLinear().domain([0, top]).nice(5).range([Hh - m.b, m.t]);
-  const gapW = narrow ? 10 : 22;
-  // band per team, with a gap between the two platforms
+  const top = caScale === 'full' ? 1 : Math.max(0.01, vmax * 1.2);
+  const ov = full ? [['th', R.theory.overall, L('Overall theory', 'Lý thuyết chung')], ['oj', R.ojt.overall, L('Overall OJT', 'OJT chung')]] : [];
   const plats = CB_PL.filter((p) => rows.some((r) => r.p === p));
-  const inner = W - m.l - m.r - gapW * (plats.length - 1), step = inner / rows.length;
-  const xPos = (i) => { const r = rows[i]; return m.l + i * step + plats.indexOf(r.p) * gapW; };
-  const bw = step * (narrow ? 0.8 : 0.72), off = (step - bw) / 2, cw = bw / 2 - 2;
-  const svg = d3.select(wrap).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'img')
-    .attr('aria-label', L('Assessment progress by team: ', 'Tiến độ đánh giá theo team: ') + rows.map((r) => `${r.key} ${L('theory', 'lý thuyết')} ${v(r.th) == null ? '—' : cbP2(v(r.th))}, OJT ${v(r.oj) == null ? '—' : cbP2(v(r.oj))}`).join('; '));
-  const key = 'ca';
-  if (!caSeen.has(key) && !cuReduce.matches) { svg.classed('tm-anim', true); caSeen.add(key); }
-  const g = svg.append('g');
-  const fmtA = d3.format(top <= 0.05 ? '.1%' : '.0%');
-  g.append('g').attr('class', 'tm-grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
-  g.append('g').attr('class', 'tm-ax l').selectAll('text').data(y.ticks(5)).join('text').attr('x', m.l - 8).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(fmtA);
-  // platform bands
-  plats.forEach((p) => {
-    const idx = rows.map((r, i) => (r.p === p ? i : -1)).filter((i) => i >= 0), x0 = xPos(idx[0]), x1 = xPos(idx[idx.length - 1]) + step;
-    g.append('rect').attr('class', 'ca-pb p' + CB_PL.indexOf(p)).attr('x', x0 + 2).attr('y', m.t - 6).attr('width', x1 - x0 - 4).attr('height', Hh - m.b - m.t + 6).attr('rx', 10);
-    const T = full && R.theory.totals[p], O = full && R.ojt.totals[p];
-    const lab = g.append('text').attr('class', 'ca-pl').attr('x', (x0 + x1) / 2).attr('y', Hh - 6).attr('text-anchor', 'middle');
-    lab.append('tspan').attr('class', 'n').text(p);
-    if (T && !narrow) lab.append('tspan').text(L(`  ·  Theory ${cbP2(T.progress)}  ·  OJT ${cbP2(O.progress)}`, `  ·  Lý thuyết ${cbP2(T.progress)}  ·  OJT ${cbP2(O.progress)}`));
-  });
-  const gr = g.append('g').selectAll('g').data(rows).join('g').attr('class', 'ca-g').attr('transform', (r, i) => `translate(${xPos(i)},0)`);
-  gr.append('rect').attr('class', 'hit').attr('x', 0).attr('y', m.t - 6).attr('width', step).attr('height', Hh - m.b - m.t + 6);
-  const bars = (cls, pick, dx, i0) => {
-    const val = (r) => v(pick(r));
-    gr.append('rect').attr('class', 'bar ' + cls).attr('x', off + dx).attr('width', cw).attr('rx', Math.min(4, cw / 3))
-      .attr('y', (r) => y(val(r) || 0) - (val(r) === 0 ? 2 : 0)).attr('height', (r) => Math.max(val(r) === 0 ? 2 : 0, y(0) - y(val(r) || 0)))
-      .style('--d', (r, i) => `${i * 70 + i0 * 60}ms`);
-    gr.append('text').attr('class', 'ca-v ' + cls).attr('x', off + dx + cw / 2).attr('y', (r) => y(val(r) || 0) - 6).attr('text-anchor', 'middle')
-      .text((r) => (val(r) == null ? '—' : narrow ? d3.format('.1%')(val(r)) : cbP2(val(r))));
-  };
-  bars('th', (r) => r.th, 0, 0);
-  bars('oj', (r) => r.oj, cw + 4, 1);
-  if (narrow) gr.selectAll('text.ca-v').attr('transform', function () { const t = d3.select(this); return `rotate(-90 ${t.attr('x')} ${t.attr('y')})`; }).attr('text-anchor', 'start').attr('dy', '0.32em').attr('dx', 2);
-  // overall lines
-  if (full) [['thl', R.theory.overall], ['ojl', R.ojt.overall]].forEach(([c, val]) => {
-    g.append('line').attr('class', 'ca-ol ' + c).attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(val)).attr('y2', y(val));
-  });
-  g.append('line').attr('class', 'tm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
-  // team labels
-  gr.append('text').attr('class', 'ca-tl').attr('x', step / 2).attr('y', Hh - m.b + 17).attr('text-anchor', 'middle')
-    .each(function (r) { const a = narrow && r.team.includes(' ') ? r.team.split(' ') : [r.team]; d3.select(this).selectAll('tspan').data(a).join('tspan').attr('x', step / 2).attr('dy', (d, i) => (i ? 12 : 0)).text((d) => d); });
-  if (!narrow) gr.append('text').attr('class', 'ca-ts').attr('x', step / 2).attr('y', Hh - m.b + 31).attr('text-anchor', 'middle').text((r) => (r.th.manpower ? r.th.manpower : ''));
-  wrap.append(tip);
-  const show = (r, i) => {
-    gr.classed('on', (d) => d === r);
-    tip.replaceChildren(H.el('b', null, r.key));
-    const meta = [r.th.manpower ? L('Manpower ', 'Nhân lực ') + r.th.manpower : '', r.th.modules != null ? L(`${r.th.modules} modules`, `${r.th.modules} module`) : ''].filter(Boolean).join(' · ');
-    if (meta) tip.append(H.el('span', null, meta));
-    [[L('Theory', 'Lý thuyết'), r.th], ['OJT', r.oj]].forEach(([a, x]) => {
-      const e = H.el('span'); e.append(a + ': ', H.el('b', null, v(x) == null ? '—' : cbP2(v(x))));
-      if (x && x.points != null) e.append(` (${H.num(x.assessed)} / ${H.num(x.points)})`);
-      tip.append(e);
+  const m = { l: 52, r: full ? 118 : 18, t: 34, b: 74 }, gapW = 24;
+  const step = (W - m.l - m.r - gapW * (plats.length - 1)) / rows.length, cw = (step * 0.74 - 6) / 2;
+  const lw = d3.max(rows, (r) => Math.max(TC.textW(v(r.th) == null ? '—' : cbP2(v(r.th)), 11), TC.textW(v(r.oj) == null ? '—' : cbP2(v(r.oj)), 11)));
+  const play = (fn) => { if (replay && !cuReduce.matches) TC.now(key, fn); else if (TC.anim(key)) TC.wait(key, box, fn); };
+  if (cw >= 22 && lw <= cw + 4) caVert(); else caRows();
+
+  function caVert() {
+    const Hh = 380, xPos = (i) => m.l + i * step + plats.indexOf(rows[i].p) * gapW, off = step * 0.13;
+    const y = d3.scaleLinear().domain([0, top]).nice(5).range([Hh - m.b, m.t]), y0 = y(0), rr = Math.min(6, cw / 3);
+    const fmtA = d3.format(y.domain()[1] <= 0.05 ? '.1%' : '.0%');
+    const svg = d3.select(wrap).append('svg').attr('class', 'tcx').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'group').attr('aria-label', L('Assessment progress by team', 'Tiến độ đánh giá theo team'));
+    const defs = svg.append('defs'); TC.grad(defs, 'ca-gth', 'th'); TC.grad(defs, 'ca-goj', 'oj');
+    const g = svg.append('g');
+    plats.forEach((p) => {
+      const idx = rows.map((r, i) => (r.p === p ? i : -1)).filter((i) => i >= 0), x0 = xPos(idx[0]), x1 = xPos(idx[idx.length - 1]) + step;
+      g.append('rect').attr('class', 'ca-pb').attr('x', x0 + 2).attr('y', m.t - 18).attr('width', x1 - x0 - 4).attr('height', Hh - m.t + 18 - 30).attr('rx', 16);
+      const T = full && R.theory.totals[p], O = full && R.ojt.totals[p];
+      const lab = g.append('text').attr('class', 'ca-pl').attr('x', (x0 + x1) / 2).attr('y', Hh - 10).attr('text-anchor', 'middle');
+      lab.append('tspan').attr('class', 'n').text(p);
+      if (T) lab.append('tspan').text(L(`  ·  Theory ${cbP2(T.progress)}  ·  OJT ${cbP2(O.progress)}`, `  ·  Lý thuyết ${cbP2(T.progress)}  ·  OJT ${cbP2(O.progress)}`));
     });
-    tip.hidden = false;
-    const cx = xPos(i) + step / 2, tw = tip.offsetWidth;
-    tip.style.left = Math.max(4, Math.min(W - tw - 4, cx - tw / 2)) + 'px'; tip.style.top = (m.t + 4) + 'px';
-  };
-  gr.on('pointerenter', (ev, r) => show(r, rows.indexOf(r))).on('click', (ev, r) => show(r, rows.indexOf(r)));
-  svg.on('pointerleave', () => { tip.hidden = true; gr.classed('on', false); });
+    g.append('g').attr('class', 'tm-grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    g.append('g').attr('class', 'tm-ax l').selectAll('text').data(y.ticks(5)).join('text').attr('x', m.l - 10).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(fmtA);
+    const gr = g.append('g').selectAll('g').data(rows).join('g').attr('class', 'ca-g').attr('transform', (r, i) => `translate(${xPos(i)},0)`).attr('tabindex', 0).attr('role', 'button')
+      .attr('aria-label', (r) => `${r.key}: ${L('theory', 'lý thuyết')} ${v(r.th) == null ? '—' : cbP2(v(r.th))}, OJT ${v(r.oj) == null ? '—' : cbP2(v(r.oj))}`);
+    gr.append('rect').attr('class', 'cap').attr('x', 3).attr('y', m.t - 12).attr('width', step - 6).attr('height', Hh - m.b - m.t + 12 + 38).attr('rx', 12);
+    const bd = (r) => [['th', r.th, 0], ['oj', r.oj, 1]].map(([c, x, si]) => { const val = v(x) || 0, t = y(val); return { r, c, si, gi: rows.indexOf(r), val, nil: v(x) == null, x: off + si * (cw + 6), w: cw, top: t, h: y0 - t }; });
+    const bars = gr.selectAll('path.bar').data(bd).join('path').attr('class', (d) => 'bar ' + d.c).attr('fill', (d) => `url(#ca-g${d.c})`).attr('d', (d) => TC.bar(d.x, d.top, d.w, d.h, rr));
+    gr.selectAll('rect.stub').data((r) => bd(r).filter((d) => d.h < 3)).join('rect').attr('class', (d) => 'stub ' + d.c).attr('x', (d) => d.x).attr('y', y0 - 3).attr('width', (d) => d.w).attr('height', 3).attr('rx', 1.5);
+    g.append('line').attr('class', 'tm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0).attr('y2', y0);
+    // overall lines, labelled in the right margin (labels pushed apart when the two lines are close)
+    const refs = ov.map(([c, val, lab]) => ({ c, val, lab, y: y(val), ly: y(val) }));
+    if (refs.length === 2) { const [a, b] = refs[0].ly <= refs[1].ly ? refs : [refs[1], refs[0]], gap = 36; if (b.ly - a.ly < gap) { const mid = (a.ly + b.ly) / 2; a.ly = mid - gap / 2; b.ly = mid + gap / 2; } refs.forEach((r) => { r.ly = Math.max(m.t + 2, Math.min(y0 - 2, r.ly)); }); }
+    const rl = g.append('g').selectAll('g').data(refs).join('g').attr('class', (r) => 'ca-ref ' + r.c);
+    rl.append('line').attr('class', 'ln').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (r) => r.y).attr('y2', (r) => r.y);
+    rl.append('path').attr('class', 'lead').attr('d', (r) => `M${W - m.r},${r.y}C${W - m.r + 8},${r.y} ${W - m.r + 6},${r.ly} ${W - m.r + 14},${r.ly}`);
+    const rp = rl.append('g').attr('class', 'pill').attr('transform', (r) => `translate(${W - m.r + 14},${r.ly - 16})`);
+    rp.append('rect').attr('width', m.r - 18).attr('height', 32).attr('rx', 10);
+    rp.append('text').attr('class', 'k').attr('x', 10).attr('y', 13).text((r) => r.lab);
+    rp.append('text').attr('class', 'v').attr('x', 10).attr('y', 26).text((r) => cbP2(r.val));
+    // team names
+    gr.append('text').attr('class', 'ca-tl').attr('x', step / 2).attr('y', y0 + 19).attr('text-anchor', 'middle').text((r) => r.team);
+    gr.append('text').attr('class', 'ca-ts').attr('x', step / 2).attr('y', y0 + 33).attr('text-anchor', 'middle').text((r) => r.th.manpower || '');
+    // value labels last, with a halo, so the dashed lines never hide a figure
+    const labs = gr.append('g').attr('class', 'ca-lg');
+    const obs = { ys: refs.map((r) => r.y) };
+    const ly = (d) => {
+      const s = d.nil ? '—' : cbP2(d.val), lw = TC.textW(s, 11), cx = d.x + d.w / 2, top = Math.min(d.top, y0 - 3), fitsIn = lw <= d.w + 1;
+      const cand = [top - 7];
+      if (fitsIn && d.h >= 26) cand.push(d.top + 16, d.top + 32, d.top + 48);
+      cand.push(...obs.ys.map((y) => y - 6).filter((yy) => yy <= top - 6 && yy >= top - 22));
+      for (let k = 1; k <= 8; k++) cand.push(top - 7 - k * 5);
+      for (const yy of cand) { const box = { x: cx - lw / 2, y: yy - 10, w: lw, h: 13 }; const inside = yy - 10 >= d.top + 2; if (box.y < m.t - 14 || yy > y0 - 3) continue; if (inside && d.h < 26) continue; if (TC.free(box, obs)) { d.inLab = inside; return yy; } }
+      return top - 7;
+    };
+    const bvs = labs.selectAll('text').data(bd).join('text').attr('y', ly).attr('class', (d) => 'bv ' + d.c + (d.inLab ? ' in' : ' tc-lab')).attr('x', (d) => d.x + d.w / 2).attr('text-anchor', 'middle')
+      .text((d) => (d.nil ? '—' : cbP2(d.val))).each(function (d) { if (!d.nil) this.dataset.v = d.val; });
+    ctx.mark = (r) => { gr.classed('on', (d) => d === r).classed('dim', (d) => !!r && d !== r); };
+    gr.on('pointerenter', (ev, r) => { if (ev.pointerType === 'mouse') ctx.hover(r); }).on('click', (ev, r) => ctx.tap(r)).on('focus', (ev, r) => ctx.hover(r)).on('blur', () => ctx.leave())
+      .on('keydown', (ev, r) => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ctx.tap(r); }
+        else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { const n = gr.nodes()[rows.indexOf(r) + (ev.key === 'ArrowRight' ? 1 : -1)]; if (n) { ev.preventDefault(); n.focus(); } }
+      });
+    svg.on('pointerleave', () => ctx.leave());
+    if (!(replay && !cuReduce.matches) && !TC.anim(key)) return;
+    const q = replay ? 0.55 : 1, nb = bvs.filter(function () { return this.dataset.v != null; });
+    bars.attr('d', (d) => TC.bar(d.x, y0, d.w, 0, rr)); nb.style('opacity', 0).text(cbP2(0));
+    rl.select('.ln').attr('x2', m.l); rl.selectAll('.lead, .pill').style('opacity', 0);
+    play(() => {
+      bars.transition().delay((d) => (d.gi * 90 + d.si * 110) * q).duration(1000 * q).ease(d3.easeCubicOut).attrTween('d', (d) => (k) => TC.bar(d.x, y0 - d.h * k, d.w, d.h * k, rr));
+      TC.count(nb, cbP2, 0, 0, 1).delay((d) => (d.gi * 90 + d.si * 110 + 150) * q).duration(900 * q).style('opacity', 1);
+      rl.select('.ln').transition().delay(700 * q).duration(1000 * q).ease(d3.easeCubicInOut).attr('x2', W - m.r);
+      rl.selectAll('.lead, .pill').transition().delay(1500 * q).duration(450).style('opacity', 1);
+    });
+  }
+  // Narrow screens: a platform header, then one row per team with a Theory and an OJT bar, the figure after each bar,
+  // and a thin dashed tick in each track at the overall figure.
+  function caRows() {
+    wrap.classList.add('rows');
+    const list = H.el('div', 'tm-rows ca-rows'), els = [];
+    plats.forEach((p) => {
+      const T = full && R.theory.totals[p], O = full && R.ojt.totals[p], ph = H.el('div', 'ca-ph');
+      ph.append(H.el('b', null, p)); if (T) ph.append(H.el('span', null, L(`Theory ${cbP2(T.progress)} · OJT ${cbP2(O.progress)}`, `Lý thuyết ${cbP2(T.progress)} · OJT ${cbP2(O.progress)}`)));
+      list.append(ph);
+      rows.filter((r) => r.p === p).forEach((r) => {
+        const i = rows.indexOf(r), e = H.el('button', 'tm-row ca-row'); e.type = 'button'; e.style.setProperty('--i', i); e.setAttribute('aria-pressed', 'false');
+        const hd = H.el('span', 'hd'); hd.append(H.el('b', null, r.team), H.el('small', null, [r.th.manpower, r.th.modules != null ? L(`${r.th.modules} modules`, `${r.th.modules} module`) : ''].filter(Boolean).join(' · '))); e.append(hd);
+        [['th', L('Theory', 'Lý thuyết'), r.th], ['oj', 'OJT', r.oj]].forEach(([c, k, x]) => {
+          const ln = H.el('span', 'ln ' + c), tr = H.el('span', 'tr'), bi = H.el('i'), val = v(x), b = H.el('b', 'v tc-n', val == null ? '—' : cbP2(val));
+          bi.style.width = Math.min(1, (val || 0) / top) * 100 + '%'; tr.append(bi);
+          const o = ov.find((z) => z[0] === c); if (o) { const rf = H.el('span', 'ref'); rf.style.left = Math.min(1, o[1] / top) * 100 + '%'; tr.append(rf); }
+          if (val != null) b.dataset.v = val;
+          ln.append(H.el('span', 'k', k), tr, b); e.append(ln);
+        });
+        e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') ctx.hover(r); });
+        e.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') ctx.leave(); });
+        e.addEventListener('click', () => ctx.tap(r));
+        list.append(e); els[i] = e;
+      });
+    });
+    wrap.append(list);
+    ctx.mark = (r) => els.forEach((e, i) => { e.classList.toggle('on', rows[i] === r); e.classList.toggle('dim', !!r && rows[i] !== r); e.setAttribute('aria-pressed', String(rows[i] === r)); });
+    if (!(replay && !cuReduce.matches) && !TC.anim(key)) return;
+    const ns = [...list.querySelectorAll('.tc-n')].filter((n) => n.dataset.v != null);
+    list.classList.add('wait'); ns.forEach((n) => { n.textContent = cbP2(0); });
+    play(() => {
+      void list.offsetWidth; list.classList.remove('wait'); list.classList.add('go');
+      ns.forEach((n) => TC.count(d3.select(n), cbP2, 0, +n.closest('.tm-row').style.getPropertyValue('--i') * 70 + 250, replay ? 600 : 900));
+    });
+  }
 }
 addEventListener('resize', () => { const b = document.getElementById('cb-achart'); if (currentPage !== 'training' || !b || b.hidden) return; if (Math.abs(b.clientWidth - caW) > 30) drawCbtaAsmChart(); });
 
