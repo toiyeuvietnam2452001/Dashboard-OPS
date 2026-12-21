@@ -7304,7 +7304,9 @@ function pvMoDetail(P, dt) {
 // Failure reports: closed out of the total, by platform, and a month-by-month chart (new and closed columns, cumulative line).
 const PV_S = [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')]];
 const PV_M = { l: 52, r: 58, t: 54, b: 44 };
-let pvBasis = 'date', pvFac = null;
+// New failure reports are placed by the month of the Date column (user decision 21/12/2026).
+const pvBasis = 'date';
+let pvFac = null;
 function drawPvFr(P) {
   const box = document.getElementById('pv-fr'), F = pvFr(P), tot = F.rec.length, card = box.closest('.ops-card');
   card.querySelector('.ops-banner-n').textContent = L(`${F.closed.length} / ${tot} reports closed · ${tot ? PV_P2(F.closed.length / tot) : '—'}`, `${F.closed.length}/${tot} report đã đóng · ${tot ? PV_P2(F.closed.length / tot) : '—'}`);
@@ -7336,12 +7338,7 @@ function drawPvFr(P) {
   const hd = H.el('div', 'ca-head'), ht = H.el('div', 'ca-t');
   ht.append(H.el('h3', null, L('Failure reports by month', 'Failure report theo tháng') + (pvFac ? ' · ' + pvShort(pvFac) : '')),
     H.el('p', null, L('Columns: new failure reports and failure reports closed in the month. Line: cumulative new failure reports (right axis).', 'Cột: failure report mới và failure report đã đóng trong tháng. Đường: failure report mới cộng dồn (trục phải).')));
-  const sw = H.el('div', 'ca-sw'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', L('Month of a new failure', 'Tháng của failure mới'));
-  [['date', L('New by the Date column', 'Mới theo cột Date')], ['col', L('New by the Month column', 'Mới theo cột Month')]].forEach(([v, t]) => {
-    const b = H.el('button', v === pvBasis ? 'on' : '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === pvBasis));
-    b.addEventListener('click', () => { if (pvBasis === v) return; pvBasis = v; TC.seen.delete('pv-frc'); drawPvFr(P); }); sw.append(b);
-  });
-  hd.append(ht, sw);
+  hd.append(ht);
   const ctx = { rows, key: 'pv-frc', box: ch, tot: { new: rec.length, closed: rec.filter((r) => r.status === 'Closed').length } };
   ctx.tot.cum = ctx.tot.new; ctx.tot.open = ctx.tot.new - ctx.tot.closed;
   const cap = H.el('div', 'tm-cap'), sum = H.el('div', 'tm-sum'), tiles = {};
@@ -7378,14 +7375,11 @@ function drawPvFr(P) {
   });
   const wrap = H.el('div', 'tm-plot');
   ch.append(hd, cap, sum, leg, wrap);
-  const diff = F.rec.filter((r) => { const a = pvMonthKey(r.date), m = /^Month\s+(\d+)$/.exec(r.month || ''); return a && m && +a.slice(5, 7) !== +m[1]; }).length;
   const nt = H.el('div', 'pvx-notes');
-  nt.append(H.el('p', 'ops-note', L(`One failure report = one report number (column A); a number merged over several rows counts once and is closed when all its rows are closed. New = month of the Date column${pvBasis === 'col' ? ' (here: the Month column of the sheet)' : ''}; closed = month of the Closed Date column.`,
-    `Một failure report = một số report (cột A); số gộp nhiều dòng chỉ tính một lần và được tính đã đóng khi mọi dòng đã đóng. Mới = tháng của cột Date${pvBasis === 'col' ? ' (đang xem: cột Month của sheet)' : ''}; đã đóng = tháng của cột Closed Date.`)));
+  nt.append(H.el('p', 'ops-note', L(`One failure report = one report number (column A); a number merged over several rows counts once and is closed when all its rows are closed. New = month of the Date column; closed = month of the Closed Date column.`,
+    `Một failure report = một số report (cột A); số gộp nhiều dòng chỉ tính một lần và được tính đã đóng khi mọi dòng đã đóng. Mới = tháng của cột Date; đã đóng = tháng của cột Closed Date.`)));
   if (F.multi.length) nt.append(H.el('p', 'ops-note', L(`Reports with several rows: ${F.multi.map((r) => `${r.fr} (${r.rows})`).join(', ')}; the sheet has ${F.rows} rows in all.`, `Report gồm nhiều dòng: ${F.multi.map((r) => `${r.fr} (${r.rows})`).join(', ')}; sheet có tổng ${F.rows} dòng.`)));
   if (F.odd.length) nt.append(H.el('p', 'ops-note', L(`Rows of ${F.odd.map((r) => r.fr).join(', ')} differ in status, dates, month or facility; the first row is used and the report counts as closed only when every row is closed.`, `Các dòng của ${F.odd.map((r) => r.fr).join(', ')} khác nhau về trạng thái, ngày, tháng hoặc giàn; dùng dòng đầu, và report chỉ tính đã đóng khi mọi dòng đã đóng.`)));
-  if (diff) nt.append(H.el('p', 'ops-note', L(`${diff} failure reports have a Date in another month than their Month column (for example Month 7 rows dated June), so the two views differ; both are shown as written.`,
-    `${diff} failure report có ngày ở cột Date khác tháng với cột Month (ví dụ dòng Month 7 có ngày tháng 6), nên hai cách xem khác nhau; cả hai đều giữ nguyên văn.`)));
   if (F.blank.length) nt.append(H.el('p', 'ops-note', L(`Not counted: ${F.blank.map((r) => r.fr).join(', ')} (number only, no date or status in the sheet).`, `Không tính: ${F.blank.map((r) => r.fr).join(', ')} (chỉ có số, chưa có ngày và trạng thái trong sheet).`)));
   box.replaceChildren(top, ch, nt);
   read(null, 0);
