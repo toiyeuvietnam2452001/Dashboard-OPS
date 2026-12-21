@@ -8010,8 +8010,9 @@ function trnBody(k, S) {
 // Mandatory training progress by group (user request 20/12/2026): sheet "PROGRESS BY GROUPS" of
 // 01_TRAINING PROGRESS AND RECORDS - ALL.xlsm (window.TRN_MAND). Two charts, as in the file's own charts:
 // ALL CREW and PQPOC (the file titles it "PQPOC OFFSHORE STAFF"). Bars on the left axis: Planned, Earned, Balance;
-// % COMP on the right axis, with the figure written above each group. Group order as the user listed it.
-const TM_ORDER = ['MANAGEMENT', 'CPP P&P', 'CPP M&R', 'CPP E&I', 'CPP DECK CREW', 'CATERING', 'WHP TEAM', 'OTHER'];
+// % COMP on the right axis, with the figure written above each group. Group order as the user listed it, with WHP TEAM
+// before CATERING (user request 21/12/2026, so the groups with figures run on without a gap).
+const TM_ORDER = ['MANAGEMENT', 'CPP P&P', 'CPP M&R', 'CPP E&I', 'CPP DECK CREW', 'WHP TEAM', 'CATERING', 'OTHER'];
 const TM_S = [['planned', L('Planned · total mandatory courses', 'Planned · tổng số khóa bắt buộc'), 'p'], ['earned', L('Earned · completed', 'Earned · đã hoàn thành'), 'e'], ['balance', L('Balance · not yet completed', 'Balance · chưa hoàn thành'), 'b']];
 const tmPct = d3.format('.1%');
 function drawTrainingMand() {
