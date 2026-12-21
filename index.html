@@ -10924,7 +10924,7 @@ function pvFrMonths(rec, basis) {
     const nw = rec.filter((r) => newKey(r) === k).length, cl = rec.filter((r) => pvMonthKey(r.closed) === k).length;
     cum += nw; cumC += cl;
     const [yy, mm] = k.split('-').map(Number);
-    out.push({ key: k, d: H.month(k), sheet: (yy - y0) * 12 + mm, new: nw, closed: cl, cum, open: cum - cumC });
+    out.push({ key: k, d: H.month(k), sheet: (yy - y0) * 12 + mm, new: nw, closed: cl, cum, open: cum - cumC, rem: cum - cumC });
     if (k >= last) break;
     k = mm === 12 ? `${yy + 1}-01` : `${yy}-${String(mm + 1).padStart(2, '0')}`;
   }
@@ -10954,8 +10954,7 @@ function drawPvKpis(P) {
   const rng = `${M[0].sheet.replace(/^Summary\s+/, '')} – ${M.at(-1).sheet.replace(/^Summary\s+/, '')}`;
   document.getElementById('pv-kpis').replaceChildren(
     kpiTile(L('Preservation progress', 'Tiến độ bảo quản'), A.v == null ? '—' : PV_P2(A.v),
-      L(`Average of ${A.n} monthly figures (${rng}); each month = average of AQWA, CVWA and KLWA, KLWB not included`,
-        `Trung bình ${A.n} tháng (${rng}); mỗi tháng = trung bình AQWA, CVWA và KLWA, không tính KLWB`),
+      L(`Average of ${A.n} monthly figures (${rng})`, `Trung bình ${A.n} tháng (${rng})`),
       { frac: A.v }),
     kpiTile(L('Failure reports closed', 'Failure report đã đóng'), tot ? PV_P2(F.closed.length / tot) : '—',
       L(`${F.closed.length} of ${tot} failure reports`, `${F.closed.length}/${tot} failure report`), { frac: tot ? F.closed.length / tot : null }),
@@ -11104,7 +11103,7 @@ function pvSheet(P, holder) {
   });
 }
 
-// Failure reports: closed out of the total, by platform, and a month-by-month chart (new and closed columns, cumulative line).
+// Failure reports: closed out of the total, by platform, and a month-by-month chart (new and closed columns, line of failure reports remaining).
 const PV_S = [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')]];
 const PV_M = { l: 52, r: 58, t: 54, b: 44 };
 // New failure reports are placed by the month of the Date column (user decision 21/12/2026).
@@ -11140,12 +11139,12 @@ function drawPvFr(P) {
   const ch = H.el('div', 'tm-box pvx-ch');
   const hd = H.el('div', 'ca-head'), ht = H.el('div', 'ca-t');
   ht.append(H.el('h3', null, L('Failure reports by month', 'Failure report theo tháng') + (pvFac ? ' · ' + pvShort(pvFac) : '')),
-    H.el('p', null, L('Columns: new failure reports and failure reports closed in the month. Line: cumulative new failure reports (right axis).', 'Cột: failure report mới và failure report đã đóng trong tháng. Đường: failure report mới cộng dồn (trục phải).')));
+    H.el('p', null, L('Columns: new failure reports and failure reports closed in the month. Line: failure reports remaining = cumulative new minus cumulative closed (right axis).', 'Cột: failure report mới và failure report đã đóng trong tháng. Đường: failure report còn lại = mới cộng dồn trừ đã đóng cộng dồn (trục phải).')));
   hd.append(ht);
   const ctx = { rows, key: 'pv-frc', box: ch, tot: { new: rec.length, closed: rec.filter((r) => r.status === 'Closed').length } };
-  ctx.tot.cum = ctx.tot.new; ctx.tot.open = ctx.tot.new - ctx.tot.closed;
+  ctx.tot.open = ctx.tot.new - ctx.tot.closed; ctx.tot.rem = ctx.tot.open;
   const cap = H.el('div', 'tm-cap'), sum = H.el('div', 'tm-sum'), tiles = {};
-  [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')], ['cum', 'c', L('Cumulative new', 'Mới cộng dồn')], ['open', 'p', L('Open at month end', 'Chưa đóng cuối tháng')]].forEach(([kk, c, a]) => {
+  [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')], ['rem', 'c', L('Remaining', 'Còn lại')], ['open', 'p', L('Open at month end', 'Chưa đóng cuối tháng')]].forEach(([kk, c, a]) => {
     const e = H.el('div', 'it ' + c), b = H.el('b'); e.append(H.el('i'), H.el('span', 'k', a), b); tiles[kk] = b; sum.append(e);
   });
   let pin = null;
@@ -11153,7 +11152,7 @@ function drawPvFr(P) {
     cap.classList.toggle('sel', !!r); sum.classList.toggle('sel', !!r);
     cap.replaceChildren(H.el('span', 'g', r ? H.fmtMonth(r.d) : L('All months', 'Tất cả các tháng')), H.el('span', 'h', r
       ? (pin === r ? L('Pinned · select again to release', 'Đã ghim · bấm lại để bỏ ghim') : L('Selected month', 'Tháng đang chọn'))
-      : L('Totals of the sheet · point at or tap a month to see its figures', 'Tổng của sheet · trỏ hoặc bấm vào một tháng để xem số của tháng')));
+      : ''));
     const src = r || ctx.tot;
     Object.entries(tiles).forEach(([kk, b]) => {
       const v = src[kk]; d3.select(b).interrupt();
@@ -11170,7 +11169,7 @@ function drawPvFr(P) {
   ctx.countTiles = (delay, dur) => Object.values(tiles).forEach((b) => { const v = +b.dataset.v; d3.select(b).interrupt().transition().delay(delay).duration(dur).ease(d3.easeCubicOut).tween('text', () => { const i = d3.interpolateNumber(0, v); return (x) => { b.textContent = H.num(Math.round(i(x))); b.dataset.cur = i(x); }; }); });
   const leg = H.el('div', 'tm-leg'); let lf = null;
   const focus = (f) => { if (f) ch.dataset.focus = f; else delete ch.dataset.focus; leg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === lf))); };
-  [['b', L('New failure reports in the month', 'Failure report mới trong tháng')], ['e', L('Failure reports closed in the month (Closed Date)', 'Failure report đã đóng trong tháng (cột Closed Date)')], ['c', L('Cumulative new failure reports (right axis)', 'Failure report mới cộng dồn (trục phải)')]].forEach(([c, lab]) => {
+  [['b', L('New failure reports in the month', 'Failure report mới trong tháng')], ['e', L('Failure reports closed in the month (Closed Date)', 'Failure report đã đóng trong tháng (cột Closed Date)')], ['c', L('Failure reports remaining (right axis)', 'Failure report còn lại (trục phải)')]].forEach(([c, lab]) => {
     const b = H.el('button', 'l ' + c); b.type = 'button'; b.dataset.f = c; b.setAttribute('aria-pressed', 'false'); b.append(H.el('i'), lab);
     b.addEventListener('pointerenter', () => focus(c)); b.addEventListener('pointerleave', () => focus(lf));
     b.addEventListener('click', () => { lf = lf === c ? null : c; focus(lf); });
@@ -11198,7 +11197,7 @@ function pvGeo(W, rows) {
 function pvVert(wrap, ctx, W) {
   const { rows, key } = ctx, Hh = 400, m = PV_M, { x, xi } = pvGeo(W, rows);
   const yL = d3.scaleLinear().domain([0, (d3.max(rows, (r) => Math.max(r.new, r.closed)) || 1) * 1.12]).nice(5).range([Hh - m.b, m.t]);
-  const yR = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.cum) || 1) * 1.05]).nice(5).range([Hh - m.b, m.t]);
+  const yR = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.rem) || 1) * 1.05]).nice(5).range([Hh - m.b, m.t]);
   const y0 = yL(0), bw = xi.bandwidth(), rr = Math.min(6, bw / 3), gx = (r) => x(r.key) + x.bandwidth() / 2;
   const svg = d3.select(wrap).append('svg').attr('class', 'tcx').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'group').attr('aria-label', L('Failure reports by month', 'Failure report theo tháng'));
   const defs = svg.append('defs'); ['b', 'e'].forEach((c) => TC.grad(defs, `${key}-g${c}`, c));
@@ -11207,21 +11206,21 @@ function pvVert(wrap, ctx, W) {
   g.append('g').attr('class', 'tm-ax l').selectAll('text').data(yL.ticks(5).filter(Number.isInteger)).join('text').attr('x', m.l - 10).attr('y', (d) => yL(d) + 4).attr('text-anchor', 'end').text((d) => H.num(d));
   g.append('g').attr('class', 'tm-ax r').selectAll('text').data(yR.ticks(5).filter(Number.isInteger)).join('text').attr('x', W - m.r + 10).attr('y', (d) => yR(d) + 4).text((d) => H.num(d));
   g.append('text').attr('class', 'tm-at').attr('transform', `translate(14,${(m.t + Hh - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(L('Reports in the month', 'Report trong tháng'));
-  g.append('text').attr('class', 'tm-at r').attr('transform', `translate(${W - 12},${(m.t + Hh - m.b) / 2}) rotate(90)`).attr('text-anchor', 'middle').text(L('Cumulative new', 'Mới cộng dồn'));
+  g.append('text').attr('class', 'tm-at r').attr('transform', `translate(${W - 12},${(m.t + Hh - m.b) / 2}) rotate(90)`).attr('text-anchor', 'middle').text(L('Remaining', 'Còn lại'));
   const padX = x.step() * x.paddingInner() / 2;
   const gr = g.append('g').selectAll('g').data(rows).join('g').attr('class', 'tm-g').attr('transform', (r) => `translate(${x(r.key)},0)`).attr('tabindex', 0).attr('role', 'button')
-    .attr('aria-label', (r) => `${H.fmtMonth(r.d)}: ${L('new', 'mới')} ${r.new}, ${L('closed', 'đã đóng')} ${r.closed}, ${L('cumulative new', 'mới cộng dồn')} ${r.cum}`);
+    .attr('aria-label', (r) => `${H.fmtMonth(r.d)}: ${L('new', 'mới')} ${r.new}, ${L('closed', 'đã đóng')} ${r.closed}, ${L('remaining', 'còn lại')} ${r.rem}`);
   gr.append('rect').attr('class', 'cap').attr('x', -padX + 2).attr('y', m.t - 42).attr('width', x.step() - 4).attr('height', Hh - m.t + 42 - 4).attr('rx', 14);
   const bd = (r) => PV_S.map(([k, c], si) => { const v = r[k] || 0, top = yL(v); return { r, k, c, si, gi: rows.indexOf(r), v, x: xi(k), w: bw, top, h: y0 - top }; });
   const bars = gr.selectAll('path.bar').data(bd).join('path').attr('class', (d) => 'bar ' + d.c).attr('fill', (d) => `url(#${key}-g${d.c})`).attr('d', (d) => TC.bar(d.x, d.top, d.w, d.h, rr));
   g.append('line').attr('class', 'tm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0).attr('y2', y0);
-  const line = g.append('path').attr('class', 'tm-line').attr('d', d3.line().x(gx).y((r) => yR(r.cum)).curve(d3.curveMonotoneX)(rows));
-  const dots = g.append('g').selectAll('circle').data(rows).join('circle').attr('class', 'tm-dot').attr('cx', gx).attr('cy', (r) => yR(r.cum)).attr('r', 5);
+  const line = g.append('path').attr('class', 'tm-line').attr('d', d3.line().x(gx).y((r) => yR(r.rem)).curve(d3.curveMonotoneX)(rows));
+  const dots = g.append('g').selectAll('circle').data(rows).join('circle').attr('class', 'tm-dot').attr('cx', gx).attr('cy', (r) => yR(r.rem)).attr('r', 5);
   const pw = Math.min(54, x.step() - 6);
   const pills = g.append('g').selectAll('g').data(rows).join('g').attr('class', 'tm-pc').attr('transform', (r) => `translate(${gx(r)},${m.t - 26})`);
   const pin = pills.append('g').attr('class', 'in');
   pin.append('rect').attr('x', -pw / 2).attr('y', -12).attr('width', pw).attr('height', 24).attr('rx', 12);
-  const pt = pin.append('text').attr('y', 4.5).attr('text-anchor', 'middle').text((r) => H.num(r.cum)).each(function (r) { this.dataset.v = r.cum; });
+  const pt = pin.append('text').attr('y', 4.5).attr('text-anchor', 'middle').text((r) => H.num(r.rem)).each(function (r) { this.dataset.v = r.rem; });
   const xl = g.append('g').attr('class', 'tm-xl').selectAll('text').data(rows).join('text').attr('x', gx).attr('y', Hh - m.b + 20).attr('text-anchor', 'middle');
   xl.text((r) => d3.utcFormat(L('%b', 'T%-m'))(r.d));
   const yrs = [...new Set(rows.map((r) => r.d.getUTCFullYear()))];
@@ -11231,7 +11230,7 @@ function pvVert(wrap, ctx, W) {
   const lgs = labs.selectAll('g').data(rows).join('g').attr('class', 'tm-lg').attr('transform', (r) => `translate(${x(r.key)},0)`);
   const linePts = TC.sample(line);
   lgs.each(function (r) {
-    const ox = x(r.key), dot = { cx: x.bandwidth() / 2, cy: yR(r.cum), r: 9 }, placed = [];
+    const ox = x(r.key), dot = { cx: x.bandwidth() / 2, cy: yR(r.rem), r: 9 }, placed = [];
     const obs = { circles: [dot], pts: linePts.filter((q) => q.x >= ox - 4 && q.x <= ox + x.bandwidth() + 4).map((q) => ({ x: q.x - ox, y: q.y })), boxes: placed };
     bd(r).forEach((d) => {
       const s = H.num(d.v), lw = TC.textW(s, FS), cx = d.x + d.w / 2, fitsIn = lw <= d.w + 1;
@@ -11280,14 +11279,14 @@ function pvVert(wrap, ctx, W) {
     ctx.countTiles(100, 1200);
   });
 }
-// Narrow screens: one row per month (new and closed as bars with the figure after the bar, cumulative as a pill).
+// Narrow screens: one row per month (new and closed as bars with the figure after the bar, remaining as a pill).
 function pvRows(wrap, ctx) {
   const { rows, key } = ctx, max = d3.max(rows, (r) => Math.max(r.new, r.closed)) || 1;
   wrap.classList.add('rows');
   const list = H.el('div', 'tm-rows');
   const els = rows.map((r, i) => {
     const e = H.el('button', 'tm-row'); e.type = 'button'; e.style.setProperty('--i', i); e.setAttribute('aria-pressed', 'false');
-    const hd = H.el('span', 'hd'), pc = H.el('span', 'pc tc-n', H.num(r.cum)); pc.dataset.v = r.cum;
+    const hd = H.el('span', 'hd'), pc = H.el('span', 'pc tc-n', H.num(r.rem)); pc.dataset.v = r.rem;
     const nm = H.el('b', null, H.fmtMonth(r.d));
     hd.append(nm, pc); e.append(hd);
     PV_S.forEach(([k, c, a]) => {
@@ -11299,7 +11298,7 @@ function pvRows(wrap, ctx) {
     e.addEventListener('click', () => ctx.tap(r));
     list.append(e); return e;
   });
-  wrap.append(H.el('p', 'pvx-rk', L('Pill: cumulative new failure reports', 'Viên: failure report mới cộng dồn')), list);
+  wrap.append(H.el('p', 'pvx-rk', L('Pill: failure reports remaining (cumulative new minus cumulative closed)', 'Viên: failure report còn lại (mới cộng dồn trừ đã đóng cộng dồn)')), list);
   ctx.mark = (r) => els.forEach((e, i) => { e.classList.toggle('on', rows[i] === r); e.classList.toggle('dim', !!r && rows[i] !== r); e.setAttribute('aria-pressed', String(rows[i] === r)); });
   if (!TC.anim(key)) return;
   const ns = [...list.querySelectorAll('.tc-n')];
