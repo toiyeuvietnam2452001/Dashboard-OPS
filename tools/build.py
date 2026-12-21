@@ -159,6 +159,10 @@ window.dash = (function () {
   // blocks ALL CREW and PQPOC, as written (tools/training_sheet.json, from tools/training_sheet.py). Current report only.
   var TM = %s;
   if (!viewDate && TM && TM.all_crew) window.TRN_MAND = TM;
+  // Preservation (user request 21/12/2026): sheets Summary Month 1-12 and Failure Report of "Offshore Presevation
+  // Database.xlsx", as written (tools/preservation_sheet.json, from tools/preservation_sheet.py). Current report only.
+  var PV = %s;
+  if (!viewDate && PV && PV.months && PV.failures) window.PRES = PV;
   // The report just before this one, for "change since last report" figures; fetched after the page draws.
   var prevDate = null;
   (index.reports || []).forEach(function (r) { if (meta.report_date && r.date < meta.report_date && (!prevDate || r.date > prevDate)) prevDate = r.date; });
@@ -209,7 +213,8 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
 </script>""" % (json.dumps(data, ensure_ascii=False), json.dumps({'ui': VI['ui'], 'data': VI['data']}, ensure_ascii=False),
        open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manpower_sheet.json')).read(),
        open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbta_sheet.json')).read(),
-       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'training_sheet.json')).read())
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'training_sheet.json')).read(),
+       open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preservation_sheet.json')).read())
 
 foot = """<div class="ops-docctl" id="docctl" hidden></div>
 <p class="ops-foot" id="ops-foot"></p>

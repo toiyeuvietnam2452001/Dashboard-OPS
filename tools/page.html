@@ -640,6 +640,127 @@
   .tm-row .ln { grid-template-columns: 4.2rem minmax(0, 1fr) 3.4rem; }
 }
 @media print { .tm-rows.wait .tm-row { opacity: 1; } .tm-rows.wait :is(.tr > i, .gauge i) { transform: none; } }
+/* Preservation tab (21/12/2026): Offshore Presevation Database.xlsx. Same chart look as the Training charts. */
+#startup { --tm-p: #64748B; --tm-e: #0F766E; --tm-b: #EA8A5B; --tm-c: #1D4ED8; --tc-halo: var(--color-panel); }
+:root[data-theme="dark"] #startup { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #startup { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; } }
+#pv-mo, #pv-fr { display: flex; flex-direction: column; gap: 14px; }
+.pvx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.pvx-lead { margin: 0; font-size: 12.5px; color: var(--color-fg-muted); max-width: 52rem; }
+.pvx-scale { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--color-fg-muted); }
+.pvx-scale i { width: 120px; height: 9px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 8%, var(--color-panel)), var(--acc)); border: 1px solid var(--gl-line, var(--color-border-line)); }
+/* matrix: platform rows x month sheets */
+.pvx-mx { display: grid; grid-template-columns: minmax(8.5rem, 1.3fr) repeat(var(--n, 12), minmax(0, 1fr)); gap: 5px; padding: 12px; border-radius: 18px;
+  border: 1px solid var(--gl-line, var(--color-border-line)); background: radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--acc) 7%, transparent), transparent 62%), var(--gl-bg2, var(--color-panel)); }
+.pvx-mx .ch { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; padding: 4px 2px 6px; border: 0; border-radius: 10px; background: none; font: inherit; color: var(--color-fg); cursor: pointer; }
+.pvx-mx .ch.l { align-items: flex-start; font-size: 11.5px; color: var(--color-fg-muted); cursor: default; }
+.pvx-mx .ch b { font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pvx-mx .ch small { font-size: 10px; color: var(--color-fg-muted); white-space: nowrap; }
+.pvx-mx .ch.col { background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.pvx-mx .ch:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.pvx-mx .rh { display: flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .02em; padding-right: 6px; }
+.pvx-mx .rh.sum { color: var(--color-fg-muted); font-weight: 650; border-top: 1px dashed var(--gl-line, var(--color-border-line)); padding-top: 4px; }
+.pvx-c { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 50px; padding: 6px 2px; border-radius: 12px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--acc) calc(14% + var(--f, 0) * 30%), transparent); font: inherit; color: var(--color-fg);
+  background: color-mix(in srgb, var(--acc) calc(6% + var(--f, 0) * 74%), var(--color-panel)); transition: transform .2s, box-shadow .25s, opacity .25s, outline-color .2s; outline: 2px solid transparent; outline-offset: 1px; }
+.pvx-c.hi { color: #fff; }
+:root[data-theme="dark"] .pvx-c.hi { color: #0F172A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pvx-c.hi { color: #0F172A; } }
+.pvx-c .v { font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.pvx-c small { font-size: 10.5px; opacity: .82; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pvx-c.sum { border-style: dashed; }
+.pvx-c:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--acc) 80%, transparent); }
+.pvx-c.col { box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent); }
+.pvx-c.on { outline-color: var(--color-fg); }
+.pvx-c:focus-visible { outline-color: var(--acc); }
+.pvx-mx.compact { grid-template-columns: minmax(6.5rem, 1fr) repeat(var(--n, 12), minmax(0, 1fr)); gap: 4px; }
+.pvx-mx.compact .pvx-c small, .pvx-mx.compact .ch small { display: none; }
+.pvx-mx.compact .pvx-c { min-height: 40px; } .pvx-mx.compact .pvx-c .v { font-size: 11.5px; }
+.pvx-mx.compact .rh { font-size: 11px; }
+.pvx-ln.pvx-c.col { background: color-mix(in srgb, var(--acc) 7%, transparent); }
+.pvx-mx.wait .pvx-c { opacity: 0; transform: translateY(8px) scale(.96); }
+.pvx-mx.go .pvx-c { animation: tcIn .55s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+/* matrix on narrow screens: one card per month sheet */
+.pvx-mx.rows { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+.pvx-mr { display: grid; gap: 6px; padding: 9px 10px; border-radius: 14px; border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--color-panel); }
+.pvx-mr .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.pvx-mr .hd b { font-size: 13px; } .pvx-mr .hd small { font-size: 11px; color: var(--color-fg-muted); }
+.pvx-mr .hd.col b { color: var(--acc); }
+.pvx-mr .cs { display: grid; gap: 2px; }
+.pvx-ln.pvx-c { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) auto 4.2rem; align-items: center; gap: 8px; min-height: 0; padding: 4px 6px; border-radius: 9px;
+  border-color: transparent; background: none; color: var(--color-fg); text-align: left; }
+.pvx-ln.pvx-c:hover { transform: none; box-shadow: none; background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.pvx-ln.pvx-c.col { box-shadow: none; } .pvx-ln.pvx-c.on { outline-color: var(--acc); }
+.pvx-ln .pl { font-size: 11.5px; font-weight: 700; letter-spacing: .02em; } .pvx-ln.sum .pl { color: var(--color-fg-muted); }
+.pvx-ln .tr { display: block; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); overflow: hidden; }
+.pvx-ln .tr i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 50%, #fff), var(--acc)); }
+.pvx-ln small { font-size: 11px; opacity: 1; color: var(--color-fg-muted); }
+.pvx-ln .v { font-size: 12.5px; text-align: right; }
+.pvx-mx.rows.wait .pvx-mr { opacity: 0; }
+.pvx-mx.rows.go .pvx-mr { animation: tcIn .55s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+.pvx-mx.rows.go .pvx-c, .pvx-mx.rows.wait .pvx-c { animation: none; opacity: 1; transform: none; }
+.pvx-notes { display: grid; gap: 2px; } .pvx-notes .ops-note { margin: 0; }
+/* month detail by discipline */
+.pvx-dt { display: grid; gap: 10px; padding: 14px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--gl-bg2, var(--color-panel)); }
+.pvx-dh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pvx-dh b { padding: 3px 11px; border-radius: 999px; font-size: 12.5px; color: #fff; background: var(--acc); box-shadow: 0 6px 16px -8px var(--acc); }
+.pvx-dh span { font-size: 12px; color: var(--color-fg-muted); }
+.pvx-clr { margin-left: auto; border: 1px solid var(--color-border-line); background: var(--color-panel); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 12px; color: var(--color-fg); cursor: pointer; }
+.pvx-dg { display: grid; grid-template-columns: minmax(7rem, 1fr) repeat(var(--n, 4), minmax(0, 1.4fr)); gap: 6px 10px; align-items: start; }
+.pvx-dg .h { font-size: 11.5px; font-weight: 700; color: var(--color-fg-muted); letter-spacing: .02em; padding-bottom: 4px; border-bottom: 1px solid var(--gl-line, var(--color-border-line)); }
+.pvx-dg .h.on { color: var(--acc); } .pvx-dg .dim { opacity: .38; }
+.pvx-dg .dn { font-size: 12.5px; font-weight: 650; padding-top: 2px; } .pvx-dg .dn.tot, .pvx-dg .dc.tot { border-top: 1px dashed var(--gl-line, var(--color-border-line)); padding-top: 8px; }
+.pvx-dg .dc { display: grid; gap: 4px; min-width: 0; transition: opacity .25s; }
+.pvx-dg .dc .tp { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.pvx-dg .dc .tp b { font-size: 12.5px; font-variant-numeric: tabular-nums; } .pvx-dg .dc.tot .tp b { font-size: 14px; }
+.pvx-dg .dc .tp small { font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pvx-dg .dc .tr { display: block; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg-muted) 12%, transparent); overflow: hidden; }
+.pvx-dg .dc .tr i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 50%, #fff), var(--acc)); transition: width .8s cubic-bezier(.22, 1, .36, 1); }
+.pvx-dg .dc .rm { font-size: 11px; line-height: 1.35; color: var(--color-fg-muted); font-style: italic; }
+.pvx-ty summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--acc); }
+.pvx-ty[open] summary { margin-bottom: 6px; }
+.pvx-tw { overflow-x: auto; }
+.pvx-tt { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pvx-tt th, .pvx-tt td { padding: 5px 8px; border-bottom: 1px solid var(--gl-line, var(--color-border-line)); text-align: left; vertical-align: top; }
+.pvx-tt th { font-size: 11.5px; color: var(--color-fg-muted); font-weight: 700; }
+.pvx-tt .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pvx-tt td.num small { color: var(--color-fg-muted); }
+/* failure summary */
+.pvx-fs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 28px; align-items: center; }
+.pvx-fs .tot { display: flex; align-items: center; gap: 16px; padding-right: 26px; border-right: 1px solid var(--gl-line, var(--color-border-line)); }
+.pvx-fs .ops-ring { --rc: var(--tm-e); width: 112px; height: 112px; } .pvx-fs .ops-ring .v { font-size: 19px; }
+.pvx-fs .k { display: grid; gap: 6px; font-size: 12px; color: var(--color-fg-muted); white-space: nowrap; }
+.pvx-fs .k b { font-size: 20px; color: var(--color-fg); font-variant-numeric: tabular-nums; margin-right: 2px; }
+.pvx-fs .k .cl b { color: var(--tm-e); } .pvx-fs .k .op b { color: var(--tm-b); }
+.pvx-fs .fac { display: grid; gap: 8px; }
+.pvx-fs .rw { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 9rem; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 12px; border: 1px solid transparent;
+  background: none; font: inherit; font-size: 12.5px; color: inherit; text-align: left; cursor: pointer; transition: background .2s, border-color .2s; }
+.pvx-fs .rw:hover { background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.pvx-fs .rw[aria-pressed="true"] { border-color: var(--acc-line, var(--acc)); background: color-mix(in srgb, var(--acc) 9%, transparent); }
+.pvx-fs .rw:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.pvx-fs .rw .p { font-weight: 700; } .pvx-fs .rw.all .p { color: var(--color-fg-muted); }
+.pvx-fs .rw .tr { position: relative; height: 14px; border-radius: 8px; overflow: hidden; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tm-b) 30%, transparent) 0 6px, color-mix(in srgb, var(--tm-b) 14%, transparent) 6px 12px); }
+.pvx-fs .rw .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: linear-gradient(90deg, color-mix(in srgb, var(--tm-e) 55%, #fff), var(--tm-e)); }
+.pvx-fs .rw .v { text-align: right; color: var(--color-fg-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .pvx-fs .rw .v b { color: var(--color-fg); font-size: 13.5px; }
+.pvx-fs .fac .ops-note { margin: 0 10px; }
+.pvx-ch { margin-top: 4px; }
+.tm-xl tspan.sub { font-size: 10px; font-weight: 500; fill: var(--color-fg-muted); }
+.tcx .bv.b { fill: var(--color-fg); } .tcx .bv.e { fill: var(--color-fg); }
+.pvx-ch[data-focus] :is(.bar, .bv, .tm-line, .tm-dot, .tm-pc, .tm-row .ln, .tm-row .pc) { opacity: .16; }
+.pvx-ch[data-focus="b"] :is(.bar.b, .bv.b, .ln.b), .pvx-ch[data-focus="e"] :is(.bar.e, .bv.e, .ln.e), .pvx-ch[data-focus="c"] :is(.tm-line, .tm-dot, .tm-pc, .tm-row .pc) { opacity: 1; }
+.pvx-ms { font-weight: 500; color: var(--color-fg-muted); font-size: 11.5px; }
+.pvx-rk { margin: 0 0 6px; font-size: 11.5px; color: var(--color-fg-muted); }
+@media (max-width: 760px) {
+  .pvx-fs { grid-template-columns: minmax(0, 1fr); } .pvx-fs .tot { border-right: 0; padding-right: 0; justify-content: center; }
+  .pvx-fs .rw { grid-template-columns: 3.4rem minmax(0, 1fr) 7.6rem; gap: 8px; padding: 6px 4px; }
+  .pvx-dg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pvx-dg .h { display: none; }
+  .pvx-dg .dn { grid-column: 1 / -1; padding-top: 6px; border-top: 1px solid var(--gl-line, var(--color-border-line)); }
+  .pvx-dg .dn.tot, .pvx-dg .dc.tot { border-top-style: dashed; }
+  .pvx-dg .dc::before { content: attr(data-pl); font-size: 10.5px; font-weight: 700; color: var(--color-fg-muted); letter-spacing: .03em; }
+  .pvx-dg .dc.tot { padding-top: 0; border-top: 0; }
+}
+@media print { .pvx-mx.wait .pvx-c, .pvx-mx.rows.wait .pvx-mr { opacity: 1; transform: none; } }
 /* Training KPI tiles open the list behind them (20/12/2026) */
 #trn-kpis .trn-click { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, outline-color .18s; outline: 2px solid transparent; outline-offset: 2px; }
 #trn-kpis .trn-click:hover { transform: translateY(-2px); }
@@ -2877,7 +2998,7 @@
     <button class="ops-tab" role="tab" id="tab-contracts" data-page="contracts" aria-selected="false">Contracts</button>
     <button class="ops-tab" role="tab" id="tab-coordination" data-page="coordination" aria-selected="false">Coordination</button>
     <button class="ops-tab" role="tab" id="tab-orr" data-page="orr" aria-selected="false">ORR checklist</button>
-    <button class="ops-tab" role="tab" id="tab-startup" data-page="startup" aria-selected="false">Preservation &amp; commissioning</button>
+    <button class="ops-tab" role="tab" id="tab-startup" data-page="startup" aria-selected="false">Preservation</button>
     <button class="ops-tab" role="tab" id="tab-changes" data-page="changes" aria-selected="false" hidden>Changes</button>
   </nav>
 
@@ -3305,24 +3426,18 @@
     </div>
   </section>
 
-  <!-- 10 PRESERVATION, FAT, INSTALLATION, PRE-COM, COMMISSIONING -->
+  <!-- PRESERVATION (Offshore Presevation Database.xlsx, 21/12/2026) -->
   <section class="ops-page gl" id="startup" data-page="startup" hidden>
-    <div class="ops-com-top" id="com-top" data-source="workstreams"></div>
-    <div class="ops-card ops-bcard" id="card-pres-fail">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Preservation failures</span><span class="ops-banner-n" id="pf-n">—</span></h2>
-      <div class="ops-pf" id="pf" data-source="preservation_failures"></div>
+    <div class="ops-tiles" id="pv-kpis"></div>
+    <div class="ops-card ops-bcard" id="card-pv-mo">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Monthly preservation progress</span><span class="ops-banner-n" id="pv-mo-n">—</span></h2>
+      <div id="pv-mo"></div>
     </div>
-    <div class="ops-card ops-bcard" id="card-precom">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CPP pre-commissioning master plan (Train 1)</span><span class="ops-banner-n" id="precom-n">—</span></h2>
-      <div class="ops-precom-sum" id="precom-sum"></div>
-      <div class="ops-tl-legend" aria-hidden="true"><span><i class="gk done"></i>Completed (actual finish entered)</span><span><i class="gk now"></i>Planned to be under way on the report date</span><span><i class="gk soon"></i>Planned to start within 30 days</span><span><i class="gk later"></i>Later</span><span><i class="ln"></i>Report date</span></div>
-      <div class="ops-gantt" id="gantt" data-source="precom_plan"></div>
+    <div class="ops-card ops-bcard" id="card-pv-fr">
+      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Failure reports</span><span class="ops-banner-n" id="pv-fr-n">—</span></h2>
+      <div id="pv-fr"></div>
     </div>
-    <div class="ops-card ops-bcard" id="card-startup-seq">
-      <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CPP start-up sequence</span><span class="ops-banner-n" id="steps-n">—</span></h2>
-      <p class="ops-note">Summarised from the CPP start-up block diagram.</p>
-      <ol class="ops-seq" id="steps" data-source="startup_sequence"></ol>
-    </div>
+    <p class="ops-note" id="pv-none" hidden>The preservation database is shown for the current report only; this saved day has no figures from it.</p>
   </section>
 
   <!-- CHANGES SINCE LAST REPORT -->
@@ -4451,7 +4566,7 @@ TC.count = (sel, fmt, from, delay, dur) => sel.transition().delay(delay).duratio
 addEventListener('beforeprint', () => {
   if (!TC.pend.size) return;
   TC.pend.forEach((p, k) => TC.seen.add(k)); TC.pend.clear(); if (TC.io) TC.io.disconnect(); TC.io = null;
-  drawTrainingMand(); drawCbtaAsmChart();
+  drawTrainingMand(); drawCbtaAsmChart(); if (window.PRES && currentPage === 'startup') drawPreservation();
 });
 
 // Mandatory training progress by group (user request 20/12/2026): sheet "PROGRESS BY GROUPS" of
@@ -6999,147 +7114,390 @@ function drawCpRos(rows, stages) {
   box.replaceChildren(cols, key);
 }
 
-// ---------- startup ----------
-// 10.1 / 10.2 cards. The report's status is shown as written: "A -> B -> C" is drawn as a flow and a short
-// comma list as chips; anything else as plain text. Nothing is added.
-const COM_ICONS = {
-  '10.1': '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
-  '10.2': '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-};
-function statusBody(text) {
-  const t = String(text).trim();
-  if (/->|→/.test(t)) {
-    const flow = H.el('div', 'ops-flow');
-    t.split(/\s*(?:->|→)\s*/).filter(Boolean).forEach((x, i, all) => {
-      flow.append(H.el('span', 'st', i === all.length - 1 ? x.replace(/\.$/, '') : x));
-      if (i < all.length - 1) flow.append(H.el('span', 'ar', '→'));
+// ---------- preservation ----------
+// Preservation tab (user request 21/12/2026): only "Offshore Presevation Database.xlsx" (window.PRES, from
+// tools/preservation_sheet.py). Monthly progress = the "by Discipline" block of sheets Summary Month 1-12, as written;
+// failure reports = sheet "Failure Report", one failure per row. The earlier content of the tab (status cards, the
+// preservation failures by trip, the pre-commissioning plan and the start-up sequence) is no longer shown; Notion
+// keeps those tables unchanged.
+const PV_P2 = d3.format('.2%');
+const pvShort = (p) => String(p).replace(/\s+TOPSIDE$/, '');
+const pvMonthKey = (s) => (s ? String(s).slice(0, 7) : null);
+// Failures = rows of the sheet with details (a date or a status); report numbers listed without any detail are counted apart.
+function pvFr(P) {
+  const all = P.failures || [], rec = all.filter((r) => r.date || r.status), blank = all.filter((r) => !(r.date || r.status));
+  const closed = rec.filter((r) => r.status === 'Closed'), open = rec.filter((r) => r.status !== 'Closed');
+  const fac = d3.groups(rec, (r) => r.fac).map(([k, v]) => ({ fac: k, total: v.length, closed: v.filter((r) => r.status === 'Closed').length }));
+  const reps = d3.groups(rec, (r) => r.fr), repClosed = reps.filter(([, v]) => v.every((r) => r.status === 'Closed')).length;
+  return { rec, blank, closed, open, fac, reps: reps.length, repClosed };
+}
+// Monthly figures of the failures: new (by the Date column, or by the sheet's "Month" column), closed (by Closed Date).
+// "Month N" is placed under the N-th month of the year of the first failure, as the cut-off dates of Month 1-5 show.
+function pvFrMonths(rec, basis) {
+  const keys = [...rec.map((r) => pvMonthKey(r.date)), ...rec.map((r) => pvMonthKey(r.closed))].filter(Boolean).sort();
+  if (!keys.length) return [];
+  const rep = H.REPORT_DATE.toISOString().slice(0, 7), first = keys[0], last = [keys.at(-1), rep].sort().at(-1);
+  const y0 = +first.slice(0, 4), mk = (n) => `${y0 + Math.floor((n - 1) / 12)}-${String(((n - 1) % 12) + 1).padStart(2, '0')}`;
+  const newKey = (r) => (basis === 'col' ? (/^Month\s+(\d+)$/.exec(r.month || '') ? mk(+/^Month\s+(\d+)$/.exec(r.month)[1]) : null) : pvMonthKey(r.date));
+  const out = []; let k = first, cum = 0, cumC = 0;
+  for (;;) {
+    const nw = rec.filter((r) => newKey(r) === k).length, cl = rec.filter((r) => pvMonthKey(r.closed) === k).length;
+    cum += nw; cumC += cl;
+    const [yy, mm] = k.split('-').map(Number);
+    out.push({ key: k, d: H.month(k), sheet: (yy - y0) * 12 + mm, new: nw, closed: cl, cum, open: cum - cumC });
+    if (k >= last) break;
+    k = mm === 12 ? `${yy + 1}-01` : `${yy}-${String(mm + 1).padStart(2, '0')}`;
+  }
+  return out;
+}
+function drawPreservation() {
+  const P = window.PRES, none = document.getElementById('pv-none');
+  ['pv-kpis', 'card-pv-mo', 'card-pv-fr'].forEach((id) => { document.getElementById(id).hidden = !P; });
+  none.hidden = !!P;
+  if (!P) return;
+  drawPvKpis(P); drawPvMonths(P); drawPvFr(P);
+}
+function pvLatest(P) { const m = P.months.at(-1); return m; }
+function pvSum(m) { const t = m.total.p; return { total: d3.sum(t, (x) => +x[0] || 0), done: d3.sum(t, (x) => +x[1] || 0) }; }
+function drawPvKpis(P) {
+  const m = pvLatest(P), s = pvSum(m), F = pvFr(P), tot = F.rec.length;
+  const facOpen = F.fac.map((f) => `${pvShort(f.fac)} ${f.total - f.closed}`).join(' · ');
+  document.getElementById('pv-kpis').replaceChildren(
+    kpiTile(L(`Preservation · ${m.sheet}`, `Bảo quản · ${m.sheet}`), s.total ? PV_P2(s.done / s.total) : '—',
+      L(`${H.num(s.done)} of ${H.num(s.total)} equipment, four platforms · `, `${H.num(s.done)}/${H.num(s.total)} thiết bị, bốn giàn · `) + m.total.p.map((x, i) => `${pvShort(P.platforms[i])} ${typeof x[2] === 'number' ? PV_P2(x[2]) : x[2]}`).join(' · '),
+      { frac: s.total ? s.done / s.total : null }),
+    kpiTile(L('Failures closed', 'Failure đã đóng'), tot ? PV_P2(F.closed.length / tot) : '—',
+      L(`${F.closed.length} of ${tot} failures`, `${F.closed.length}/${tot} failure`), { frac: tot ? F.closed.length / tot : null }),
+    kpiTile(L('Failures open', 'Failure chưa đóng'), H.num(F.open.length), facOpen),
+    kpiTile(L('Failure report numbers', 'Số Failure Report'), H.num(F.reps),
+      L(`${F.repClosed} with every failure closed`, `${F.repClosed} số có mọi failure đã đóng`) + (F.blank.length ? L(` · ${F.blank.length} more numbers have no details yet`, ` · thêm ${F.blank.length} số chưa có thông tin`) : '')),
+  );
+}
+
+// Monthly preservation progress: a matrix of the Total rows (platform × month sheet), then the discipline rows of the month picked.
+let pvMoSel = null, pvMoPl = null;
+function drawPvMonths(P) {
+  const box = document.getElementById('pv-mo'), M = P.months, PL = P.platforms, key = 'pv-mo';
+  if (pvMoSel == null || !M.some((m) => m.no === pvMoSel)) pvMoSel = M.at(-1).no;
+  const card = box.closest('.ops-card'), last = M.at(-1), ls = pvSum(last);
+  card.querySelector('.ops-banner-n').textContent = `${M[0].sheet} – ${last.sheet}`;
+  const cut = (m) => (m.cutoff.today ? null : m.cutoff.text.replace(/^Cut-off date:\s*/i, ''));
+  const cells = (m) => [...m.total.p.map((x, i) => ({ pl: PL[i], total: x[0], done: x[1], pct: x[2] })), (() => { const s = pvSum(m); return { pl: null, total: s.total, done: s.done, pct: s.total ? s.done / s.total : null }; })()];
+  const pctTxt = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
+  const head = H.el('div', 'pvx-head');
+  head.append(H.el('p', 'pvx-lead', L('Total row of each "Summary Month" sheet: completed equipment out of the total, by platform. Select a month to see its disciplines.',
+    'Dòng Total của từng sheet "Summary Month": số thiết bị đã hoàn thành trên tổng, theo giàn. Chọn một tháng để xem theo bộ môn.')));
+  const legend = H.el('div', 'pvx-scale'); legend.append(H.el('span', null, '0%'), H.el('i'), H.el('span', null, '100%')); head.append(legend);
+  const W = TC.cw(box), full = W >= 140 + M.length * 68, wide = full || W >= 110 + M.length * 52;
+  const grid = H.el('div', 'pvx-mx' + (wide ? (full ? '' : ' compact') : ' rows'));
+  const shade = (v) => (typeof v === 'number' ? Math.max(0, Math.min(1, v)) : 0);
+  const pick = (no, pl) => { pvMoSel = no; pvMoPl = pl; mark(); pvMoDetail(P, dt); };
+  const btns = [];
+  const cellBtn = (m, c, i, j) => {
+    const b = H.el('button', 'pvx-c' + (c.pl ? '' : ' sum') + (shade(c.pct) >= 0.62 ? ' hi' : '')); b.type = 'button';
+    b.style.setProperty('--f', shade(c.pct)); b.style.setProperty('--i', wide ? j + i * 0.5 : i);
+    b.dataset.no = m.no; b.dataset.pl = c.pl || '';
+    const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
+    b.append(v, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`));
+    b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
+    b.addEventListener('click', () => pick(m.no, c.pl));
+    btns.push(b); return b;
+  };
+  if (wide) {
+    grid.style.setProperty('--n', M.length);
+    grid.append(H.el('span', 'ch l', L('Platform', 'Giàn')));
+    M.forEach((m) => { const h = H.el('button', 'ch m'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) || L('not recorded *', 'không ghi *'))); h.addEventListener('click', () => pick(m.no, null)); grid.append(h); btns.push(h); });
+    [...PL, null].forEach((pl, j) => {
+      grid.append(H.el('span', 'rh' + (pl ? '' : ' sum'), pl || L('All four platforms', 'Bốn giàn')));
+      M.forEach((m, i) => grid.append(cellBtn(m, cells(m)[j], i, j)));
     });
-    return flow;
+  } else {
+    M.forEach((m, i) => {
+      const card2 = H.el('div', 'pvx-mr'); card2.style.setProperty('--i', i);
+      const h = H.el('button', 'hd'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) ? L('Cut-off ', 'Cut-off ') + cut(m) : L('Cut-off not recorded *', 'Không ghi cut-off *')));
+      h.addEventListener('click', () => pick(m.no, null)); btns.push(h);
+      const cs = H.el('div', 'cs'); cells(m).forEach((c, j) => {
+        const b = H.el('button', 'pvx-c pvx-ln' + (c.pl ? '' : ' sum')); b.type = 'button'; b.dataset.no = m.no; b.dataset.pl = c.pl || '';
+        const tr = H.el('span', 'tr'), f = H.el('i'); f.style.width = shade(c.pct) * 100 + '%'; tr.append(f);
+        const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
+        b.append(H.el('span', 'pl', c.pl ? pvShort(c.pl) : L('All four', 'Bốn giàn')), tr, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`), v);
+        b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
+        b.addEventListener('click', () => pick(m.no, c.pl)); btns.push(b); cs.append(b);
+      });
+      card2.append(h, cs); grid.append(card2);
+    });
   }
-  const parts = t.replace(/\.$/, '').split(/\s*,\s*/);
-  if (parts.length > 2 && parts.every((x) => x && x.split(/\s+/).length <= 3)) {
-    const box = H.el('div', 'ops-chips'); box.append(...parts.map((x) => H.el('span', 'chip', x))); return box;
-  }
-  return H.el('p', 'tx', t);
-}
-function drawCommissioning() {
-  const d = dash.data('workstreams');
-  const rows = d.status === 'ok' ? d.data.filter((r) => r.area === 'Commissioning') : [];
-  const pres = (r) => /preserv/i.test(r.item || '');
-  const spec = [['10.1', L('Preservation', 'Bảo quản'), rows.find(pres)], ['10.2', L('Installation, pre-com, commissioning', 'Lắp đặt, tiền chạy thử, chạy thử'), rows.find((r) => !pres(r))]];
-  document.getElementById('com-top').replaceChildren(...spec.map(([no, sec, r]) => {
-    const card = H.el('article', 'ops-com-card' + (r && r.status ? '' : ' empty'));
-    const head = H.el('div', 'h'), ic = H.el('span', 'ops-coord-ic'); ic.setAttribute('aria-hidden', 'true');
-    ic.innerHTML = `<svg viewBox="0 0 24 24">${COM_ICONS[no]}</svg>`;
-    const tt = H.el('div'); tt.append(H.el('span', 'lab', sec), H.el('h3', null, r ? D(r.item) : '—'));
-    head.append(ic, tt);
-    card.append(head, r && r.status ? statusBody(D(r.status)) : H.el('p', 'tx ops-none', L('No information yet', 'Chưa có thông tin')));
-    return card;
-  }));
-}
-
-// Preservation failures by platform for the latest trip: closed against raised, as reported (item 2.3).
-// Open = raised - closed. Earlier trips, when entered, are listed under the bars.
-function drawPresFailures() {
-  const box = document.getElementById('pf'), n = document.getElementById('pf-n');
-  if (dash.data('preservation_failures').status === 'missing') { box.replaceChildren(H.el('p', 'ops-note', L('No information for this day', 'Chưa có thông tin cho ngày này'))); n.textContent = '—'; return; }
-  const data = H.state('preservation_failures', box);
-  if (!data || !data.length) { if (data) box.replaceChildren(H.el('p', 'ops-note', L('No information yet', 'Chưa có thông tin'))); n.textContent = '—'; return; }
-  const trips = d3.groups(data, (r) => r.trip || '').sort((a, b) => d3.ascending(a[0], b[0]));
-  const tripLbl = (t) => (/^\d{4}-\d{2}$/.test(t) ? `${t.slice(5)}/${t.slice(0, 4)}` : t);
-  const [trip, rows] = trips[trips.length - 1];
-  const sum = (rs, k) => d3.sum(rs, (r) => r[k] || 0);
-  const R = sum(rows, 'raised'), C = sum(rows, 'closed'), f = R ? C / R : 0;
-  n.textContent = L(`Trip ${tripLbl(trip)} · ${rows.length} platforms`, `Trip ${tripLbl(trip)} · ${rows.length} giàn`);
-  const tot = H.el('div', 'tot'), Rr = 34, Cc = 2 * Math.PI * Rr, ring = H.el('div', 'ops-ring');
-  ring.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${Rr}"/><circle class="fg" cx="42" cy="42" r="${Rr}" stroke-dasharray="${Cc * Math.min(1, f)} ${Cc}" transform="rotate(-90 42 42)"/></svg>`;
-  ring.append(H.el('span', 'v', d3.format('.1%')(f)));
-  const k = H.el('div', 'k'), line = (cls, v, t) => { const e = H.el('span', cls); e.append(H.el('b', null, H.num(v)), t); return e; };
-  k.append(line('', C, L('closed', 'đã đóng')), line('', R, L('raised', 'đã raise')), line('op', R - C, L('open', 'chưa đóng')));
-  tot.append(ring, k);
-  const list = H.el('div', 'rows'), maxR = d3.max(rows, (r) => r.raised || 0) || 1;
-  rows.forEach((r) => {
-    const rw = H.el('div', 'rw'), tr = H.el('div', 'tr'), i = H.el('i');
-    tr.style.width = ((r.raised || 0) / maxR) * 100 + '%';
-    i.style.width = (r.raised ? Math.min(1, (r.closed || 0) / r.raised) : 0) * 100 + '%'; tr.append(i);
-    tr.title = `${r.platform}: ${r.closed} / ${r.raised} ${L('closed', 'đã đóng')}`;
-    const tw = H.el('div'); tw.append(tr);
-    const v = H.el('span', 'v'); v.append(H.el('b', null, `${H.num(r.closed ?? 0)} / ${H.num(r.raised ?? 0)}`), ' · ' + (r.raised ? d3.format('.1%')((r.closed || 0) / r.raised) : '—'));
-    rw.append(H.el('span', 'p', r.platform), tw, v); list.append(rw);
+  const dt = H.el('div', 'pvx-dt');
+  const notes = H.el('div', 'pvx-notes');
+  const td = M.filter((m) => m.cutoff.today).map((m) => m.sheet.replace(/^Summary\s+/, ''));
+  if (td.length) notes.append(H.el('p', 'ops-note', L(`* ${td[0]} to ${td.at(-1)}: the cut-off date and month cells of the sheet are TODAY() formulas, so they show the day the file was last calculated (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), not a cut-off of the month.`,
+    `* ${td[0]} đến ${td.at(-1)}: ô cut-off date và month của sheet là công thức TODAY(), nên hiện ngày file được tính lại lần cuối (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), không phải cut-off của tháng.`)));
+  const odd = M.filter((m) => !m.cutoff.today && m.month && !m.month.today).filter((m) => { const a = /(\w{3})-(\d{4})/.exec(m.cutoff.text), b = /(\w{3})-(\d{4})/.exec(m.month.text); return a && b && (a[1] !== b[1] || a[2] !== b[2]); });
+  odd.forEach((m) => notes.append(H.el('p', 'ops-note', L(`${m.sheet.replace(/^Summary\s+/, '')} is written "${m.cutoff.text}" and "${m.month.text}" in the sheet.`, `${m.sheet.replace(/^Summary\s+/, '')} ghi "${m.cutoff.text}" và "${m.month.text}" trong sheet.`))));
+  if (wide && !full) notes.append(H.el('p', 'ops-note', L('Narrow view: percentages only; select a month to see completed and total equipment.', 'Màn hình hẹp: chỉ hiện %; chọn một tháng để xem số thiết bị đã hoàn thành và tổng.')));
+  notes.append(H.el('p', 'ops-note', L('All four platforms = sum of the four platform Total rows (the sheet has no combined total).', 'Bốn giàn = tổng của bốn dòng Total theo giàn (sheet không có dòng tổng chung).')));
+  box.replaceChildren(head, grid, notes, dt);
+  function mark() { btns.forEach((b) => { const on = +b.dataset.no === pvMoSel, cell = b.classList.contains('pvx-c'), sel = on && (!cell || (!!pvMoPl && b.dataset.pl === pvMoPl)); b.classList.toggle('on', sel); b.classList.toggle('col', on); b.setAttribute('aria-pressed', String(sel || (on && !pvMoPl))); }); }
+  mark(); pvMoDetail(P, dt);
+  if (!TC.anim(key)) return;
+  const vs = [...grid.querySelectorAll('.pvx-c .v')].filter((v) => v.dataset.v != null);
+  grid.classList.add('wait'); vs.forEach((v) => { v.textContent = PV_P2(0); });
+  TC.wait(key, box, () => {
+    void grid.offsetWidth; grid.classList.remove('wait'); grid.classList.add('go');
+    vs.forEach((v) => TC.count(d3.select(v), PV_P2, 0, +getComputedStyle(v.closest('.pvx-c')).getPropertyValue('--i') * 45 + 200, 900));
   });
-  const lg = H.el('div', 'lg');
-  [['background:var(--color-ok)', L('Closed', 'Đã đóng')], ['background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-warn) 30%, transparent) 0 4px, color-mix(in srgb, var(--color-warn) 12%, transparent) 4px 8px)', L('Open (raised less closed)', 'Chưa đóng (đã raise trừ đã đóng)')]]
-    .forEach(([css, t]) => { const sp = H.el('span'), ic = H.el('i'); ic.setAttribute('style', css); sp.append(ic, t); lg.append(sp); });
-  lg.append(H.el('span', null, L('Bar length = failures raised on the platform', 'Độ dài thanh = số failures đã raise của giàn')));
-  const out = [tot, list, lg];
-  if (trips.length > 1) {
-    const tp = H.el('div', 'trips');
-    trips.forEach(([t, rs]) => { const e = H.el('div', 't'); e.append(H.el('b', null, `${H.num(sum(rs, 'closed'))} / ${H.num(sum(rs, 'raised'))}`), L(`Trip ${tripLbl(t)}`, `Trip ${tripLbl(t)}`)); tp.append(e); });
-    out.push(tp);
-  }
-  box.replaceChildren(...out);
+}
+// Discipline rows of the month picked (as written, with the sheet's remarks), then the record sheet types.
+function pvMoDetail(P, dt) {
+  const m = P.months.find((x) => x.no === pvMoSel) || P.months.at(-1), PL = P.platforms, pctTxt = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
+  const hd = H.el('div', 'pvx-dh');
+  hd.append(H.el('b', null, m.sheet), H.el('span', null, (m.cutoff.today ? L('Cut-off not recorded', 'Không ghi cut-off') : m.cutoff.text) + ' · ' + L('by discipline', 'theo bộ môn')));
+  if (pvMoPl) { const x = H.el('button', 'pvx-clr', L(`${pvShort(pvMoPl)} highlighted · show all ✕`, `Đang làm nổi ${pvShort(pvMoPl)} · bỏ ✕`)); x.type = 'button'; x.addEventListener('click', () => { pvMoPl = null; drawPvMonths(P); }); hd.append(x); }
+  const tb = H.el('div', 'pvx-dg'); tb.style.setProperty('--n', PL.length);
+  tb.append(H.el('span', 'h l', L('Discipline', 'Bộ môn')));
+  PL.forEach((p) => tb.append(H.el('span', 'h' + (pvMoPl && pvMoPl !== p ? ' dim' : pvMoPl === p ? ' on' : ''), p)));
+  [...m.disc, m.total].forEach((d) => {
+    const tot = d === m.total;
+    tb.append(H.el('span', 'dn' + (tot ? ' tot' : ''), d.name));
+    d.p.forEach((x, i) => {
+      const c = H.el('span', 'dc' + (tot ? ' tot' : '') + (pvMoPl && pvMoPl !== PL[i] ? ' dim' : pvMoPl === PL[i] ? ' on' : ''));
+      c.dataset.pl = pvShort(PL[i]);
+      const top = H.el('span', 'tp'); top.append(H.el('b', null, pctTxt(x[2])), H.el('small', null, `${x[1] == null ? '—' : H.num(x[1])} / ${x[0] == null ? '—' : H.num(x[0])}`));
+      const tr = H.el('span', 'tr'), f = H.el('i'); f.style.width = (typeof x[2] === 'number' ? Math.max(0, Math.min(1, x[2])) * 100 : 0) + '%'; tr.append(f);
+      c.append(top, tr);
+      if (d.remark && d.remark[i]) c.append(H.el('span', 'rm', String(d.remark[i])));
+      tb.append(c);
+    });
+  });
+  const det = document.createElement('details'); det.className = 'pvx-ty';
+  const sm = document.createElement('summary'); sm.textContent = L(`By record sheet type · ${m.types.length} forms`, `Theo loại record sheet · ${m.types.length} biểu mẫu`); det.append(sm);
+  if (m.type_title) det.append(H.el('p', 'ops-note', L(`Block "${m.type_title}" of the sheet, as written.`, `Khối "${m.type_title}" của sheet, giữ nguyên văn.`)));
+  const tw = H.el('div', 'pvx-tw'), t = document.createElement('table'); t.className = 'pvx-tt';
+  const th = document.createElement('thead'), r1 = document.createElement('tr');
+  [L('Form No.', 'Form No.'), L('Discipline', 'Bộ môn'), L('Description', 'Mô tả')].forEach((s) => { const e = document.createElement('th'); e.textContent = s; e.rowSpan = 1; r1.append(e); });
+  PL.forEach((p) => { const e = document.createElement('th'); e.className = 'num'; e.textContent = pvShort(p); r1.append(e); });
+  th.append(r1); t.append(th);
+  const bd = document.createElement('tbody');
+  m.types.forEach((y) => {
+    const tr = document.createElement('tr');
+    [y.form, y.disc, y.desc].forEach((s) => { const e = document.createElement('td'); e.textContent = s; tr.append(e); });
+    y.p.forEach((x) => { const e = document.createElement('td'); e.className = 'num'; e.innerHTML = ''; e.append(H.el('b', null, pctTxt(x[2])), H.el('small', null, ` ${x[1] == null ? '—' : typeof x[1] === 'number' ? H.num(x[1]) : x[1]} / ${x[0] == null ? '—' : typeof x[0] === 'number' ? H.num(x[0]) : x[0]}`)); tr.append(e); });
+    bd.append(tr);
+  });
+  t.append(bd); tw.append(t); det.append(tw);
+  dt.replaceChildren(hd, tb, det);
 }
 
-// Pre-commissioning plan as a Gantt chart. A bar's state comes from its dates only.
-function drawGantt() {
-  const box = document.getElementById('gantt'), sum = document.getElementById('precom-sum'), n = document.getElementById('precom-n');
-  const data = H.state('precom_plan', box);
-  if (!data) { sum.replaceChildren(); n.textContent = '—'; return; }
-  const today = H.REPORT_DATE, soon = d3.utcDay.offset(today, 30);
-  const rows = data.map((d) => {
-    const s = H.day(d.plan_start), f = H.day(d.plan_finish);
-    const state = d.actual_finish ? 'done' : s <= today && f >= today ? 'now' : s > today && s <= soon ? 'soon' : 'later';
-    return { ...d, s, f, state };
-  }).sort((a, b) => a.s - b.s || a.f - b.f);
-  const lo = d3.utcMonth.floor(d3.min(rows, (r) => r.s)), hi = d3.utcMonth.ceil(d3.utcDay.offset(d3.max(rows, (r) => r.f), 1));
-  const pos = (t) => ((t - lo) / (hi - lo)) * 100;
-  const months = d3.utcMonth.range(lo, hi);
-  const cnt = (k) => rows.filter((r) => r.state === k).length;
-  n.textContent = L(`${rows.length} activities`, `${rows.length} hạng mục`);
-  const stat = (cls, big, label) => { const e = H.el('div', 'it ' + cls); e.append(H.el('b', null, big), H.el('span', null, label)); return e; };
-  sum.replaceChildren(
-    stat('done', String(cnt('done')), L('completed', 'đã hoàn thành')),
-    stat('now', String(cnt('now')), L('planned under way on the report date', 'theo KH đang thực hiện tại ngày báo cáo')),
-    stat('soon', String(cnt('soon')), L('planned to start within 30 days', 'theo KH bắt đầu trong 30 ngày tới')),
-    stat('win', `${H.fmtDay(rows[0].s)} – ${H.fmtDay(d3.max(rows, (r) => r.f))}`, L('planned window, first start to last finish', 'khung kế hoạch, từ ngày bắt đầu sớm nhất đến ngày kết thúc muộn nhất')));
-  const lines = () => months.slice(1).map((m) => { const l = H.el('div', 'ops-gline'); l.style.left = pos(m) + '%'; return l; });
-  const todayLine = () => { const t = H.el('div', 'ops-gtoday'); t.style.left = pos(today) + '%'; return t; };
-  const axisRow = H.el('div', 'ops-grow head'); axisRow.append(H.el('div', 'gl', L('Activity', 'Hạng mục')));
-  const axis = H.el('div', 'ops-gaxis');
-  months.forEach((m) => { const sp = H.el('span', null, H.fmtMonthShort(m)); sp.style.left = pos(d3.utcDay.offset(m, 15)) + '%'; axis.append(sp); });
-  axis.append(...lines(), todayLine());
-  axisRow.append(axis);
-  const CODE = /\s*\(([A-Z]{2,}[A-Z0-9]*-[\d-]+)\)/;
-  box.replaceChildren(axisRow, ...rows.map((r) => {
-    const row = H.el('div', 'ops-grow ' + r.state);
-    const lane = H.el('div', 'ops-glane');
-    const b = H.el('div', 'ops-gbar ' + r.state);
-    b.style.left = pos(r.s) + '%'; b.style.width = Math.max(0.8, pos(d3.utcDay.offset(r.f, 1)) - pos(r.s)) + '%';
-    b.title = L('Plan ', 'Kế hoạch ') + `${H.fmtDay(r.s)} – ${H.fmtDay(r.f)}` + (r.actual_finish ? L(' · done ', ' · xong ') + H.fmtDay(H.day(r.actual_finish)) : '');
-    lane.append(...lines(), todayLine(), b);
-    const lab = H.el('div', 'gl'), m = (r.activity || '').match(CODE);
-    const name = H.el('span', 'nm', m ? r.activity.replace(CODE, '') : r.activity);
-    const meta = H.el('span', 'mt');
-    if (m) meta.append(H.el('span', 'code', m[1]));
-    meta.append(H.el('span', 'dd', `${H.fmtDay(r.s)} – ${H.fmtDay(r.f)}`));
-    lab.append(name, meta);
-    row.append(lab, lane);
-    return row;
-  }));
+// Failure reports: closed out of the total, by platform, and a month-by-month chart (new and closed columns, cumulative line).
+const PV_S = [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')]];
+const PV_M = { l: 52, r: 58, t: 54, b: 58 };
+let pvBasis = 'date', pvFac = null;
+function drawPvFr(P) {
+  const box = document.getElementById('pv-fr'), F = pvFr(P), tot = F.rec.length, card = box.closest('.ops-card');
+  card.querySelector('.ops-banner-n').textContent = L(`${F.closed.length} / ${tot} closed · ${tot ? PV_P2(F.closed.length / tot) : '—'}`, `${F.closed.length}/${tot} đã đóng · ${tot ? PV_P2(F.closed.length / tot) : '—'}`);
+  // summary: ring, figures, platform bars (select a platform to filter the chart)
+  const top = H.el('div', 'pvx-fs'), tl = H.el('div', 'tot');
+  tl.append(cbRing(tot ? F.closed.length / tot : 0, tot ? PV_P2(F.closed.length / tot) : '—', 'pvx-ring'));
+  const k = H.el('div', 'k');
+  [[F.closed.length, L('closed', 'đã đóng'), 'cl'], [F.open.length, L('open', 'chưa đóng'), 'op'], [tot, L('failures in total', 'tổng số failure'), '']].forEach(([v, t, c]) => { const e = H.el('span', c); e.append(H.el('b', 'cb-n', H.num(v)), ' ' + t); k.append(e); });
+  tl.append(k);
+  const bars = H.el('div', 'fac');
+  const order = [...P.platforms.filter((p) => F.fac.some((f) => f.fac === p)), ...F.fac.map((f) => f.fac).filter((p) => !P.platforms.includes(p))];
+  const facBtns = [];
+  [null, ...order].forEach((p) => {
+    const f = p ? F.fac.find((x) => x.fac === p) : { total: tot, closed: F.closed.length };
+    const b = H.el('button', 'rw' + (p ? '' : ' all')); b.type = 'button'; b.dataset.fac = p || '';
+    const tr = H.el('span', 'tr'), i = H.el('i'); i.style.width = (f.total ? f.closed / f.total : 0) * 100 + '%'; tr.append(i);
+    const v = H.el('span', 'v'); v.append(H.el('b', null, `${f.closed} / ${f.total}`), ' · ' + (f.total ? PV_P2(f.closed / f.total) : '—'));
+    b.append(H.el('span', 'p', p ? pvShort(p) : L('All', 'Tất cả')), tr, v);
+    b.addEventListener('click', () => { pvFac = p; drawPvFr(P); });
+    facBtns.push(b); bars.append(b);
+  });
+  facBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.fac || null) === (pvFac || null))));
+  const miss = P.platforms.filter((p) => !F.fac.some((f) => f.fac === p));
+  if (miss.length) bars.append(H.el('p', 'ops-note', L(`${miss.map(pvShort).join(', ')}: no failure report in the sheet.`, `${miss.map(pvShort).join(', ')}: không có failure report trong sheet.`)));
+  top.append(tl, bars);
+  // chart
+  const rec = pvFac ? F.rec.filter((r) => r.fac === pvFac) : F.rec, rows = pvFrMonths(rec, pvBasis);
+  const ch = H.el('div', 'tm-box pvx-ch');
+  const hd = H.el('div', 'ca-head'), ht = H.el('div', 'ca-t');
+  ht.append(H.el('h3', null, L('Failures by month', 'Failure theo tháng') + (pvFac ? ' · ' + pvShort(pvFac) : '')),
+    H.el('p', null, L('Columns: new failures and failures closed in the month. Line: cumulative new failures (right axis).', 'Cột: failure mới và failure đã đóng trong tháng. Đường: failure mới cộng dồn (trục phải).')));
+  const sw = H.el('div', 'ca-sw'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', L('Month of a new failure', 'Tháng của failure mới'));
+  [['date', L('New by the Date column', 'Mới theo cột Date')], ['col', L('New by the Month column', 'Mới theo cột Month')]].forEach(([v, t]) => {
+    const b = H.el('button', v === pvBasis ? 'on' : '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(v === pvBasis));
+    b.addEventListener('click', () => { if (pvBasis === v) return; pvBasis = v; TC.seen.delete('pv-frc'); drawPvFr(P); }); sw.append(b);
+  });
+  hd.append(ht, sw);
+  const ctx = { rows, key: 'pv-frc', box: ch, tot: { new: rec.length, closed: rec.filter((r) => r.status === 'Closed').length } };
+  ctx.tot.cum = ctx.tot.new; ctx.tot.open = ctx.tot.new - ctx.tot.closed;
+  const cap = H.el('div', 'tm-cap'), sum = H.el('div', 'tm-sum'), tiles = {};
+  [['new', 'b', L('New', 'Mới')], ['closed', 'e', L('Closed', 'Đã đóng')], ['cum', 'c', L('Cumulative new', 'Mới cộng dồn')], ['open', 'p', L('Open at month end', 'Chưa đóng cuối tháng')]].forEach(([kk, c, a]) => {
+    const e = H.el('div', 'it ' + c), b = H.el('b'); e.append(H.el('i'), H.el('span', 'k', a), b); tiles[kk] = b; sum.append(e);
+  });
+  let pin = null;
+  const read = (r, dur) => {
+    cap.classList.toggle('sel', !!r); sum.classList.toggle('sel', !!r);
+    cap.replaceChildren(H.el('span', 'g', r ? `${H.fmtMonth(r.d)} · Month ${r.sheet}` : L('All months', 'Tất cả các tháng')), H.el('span', 'h', r
+      ? (pin === r ? L('Pinned · select again to release', 'Đã ghim · bấm lại để bỏ ghim') : L('Selected month', 'Tháng đang chọn'))
+      : L('Totals of the sheet · point at or tap a month to see its figures', 'Tổng của sheet · trỏ hoặc bấm vào một tháng để xem số của tháng')));
+    const src = r || ctx.tot;
+    Object.entries(tiles).forEach(([kk, b]) => {
+      const v = src[kk]; d3.select(b).interrupt();
+      const from = b.dataset.cur != null ? +b.dataset.cur : v; b.dataset.v = v;
+      if (!dur || cuReduce.matches || from === v) { b.textContent = H.num(v); b.dataset.cur = v; return; }
+      d3.select(b).transition().duration(dur).ease(d3.easeCubicOut).tween('text', () => { const i = d3.interpolateNumber(from, v); return (x) => { b.textContent = H.num(Math.round(i(x))); b.dataset.cur = i(x); }; });
+    });
+  };
+  ctx.read = read; ctx.mark = () => {};
+  ctx.hover = (r) => { if (pin) return; read(r, 280); ctx.mark(r); };
+  ctx.leave = () => { if (pin) return; read(null, 280); ctx.mark(null); };
+  ctx.tap = (r) => { pin = pin === r ? null : r; read(pin, 280); ctx.mark(pin); };
+  ctx.zeroTiles = () => Object.values(tiles).forEach((b) => { b.textContent = '0'; b.dataset.cur = 0; });
+  ctx.countTiles = (delay, dur) => Object.values(tiles).forEach((b) => { const v = +b.dataset.v; d3.select(b).interrupt().transition().delay(delay).duration(dur).ease(d3.easeCubicOut).tween('text', () => { const i = d3.interpolateNumber(0, v); return (x) => { b.textContent = H.num(Math.round(i(x))); b.dataset.cur = i(x); }; }); });
+  const leg = H.el('div', 'tm-leg'); let lf = null;
+  const focus = (f) => { if (f) ch.dataset.focus = f; else delete ch.dataset.focus; leg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === lf))); };
+  [['b', L('New failures in the month', 'Failure mới trong tháng')], ['e', L('Failures closed in the month (Closed Date)', 'Failure đã đóng trong tháng (cột Closed Date)')], ['c', L('Cumulative new failures (right axis)', 'Failure mới cộng dồn (trục phải)')]].forEach(([c, lab]) => {
+    const b = H.el('button', 'l ' + c); b.type = 'button'; b.dataset.f = c; b.setAttribute('aria-pressed', 'false'); b.append(H.el('i'), lab);
+    b.addEventListener('pointerenter', () => focus(c)); b.addEventListener('pointerleave', () => focus(lf));
+    b.addEventListener('click', () => { lf = lf === c ? null : c; focus(lf); });
+    leg.append(b);
+  });
+  const wrap = H.el('div', 'tm-plot');
+  ch.append(hd, cap, sum, leg, wrap);
+  const diff = F.rec.filter((r) => { const a = pvMonthKey(r.date), m = /^Month\s+(\d+)$/.exec(r.month || ''); return a && m && +a.slice(5, 7) !== +m[1]; }).length;
+  const nt = H.el('div', 'pvx-notes');
+  nt.append(H.el('p', 'ops-note', L(`One failure = one row of the Failure Report sheet (a report number can cover several rows). New = month of the Date column${pvBasis === 'col' ? ' (here: the Month column of the sheet)' : ''}; closed = month of the Closed Date column.`,
+    `Một failure = một dòng của sheet Failure Report (một số report có thể gồm nhiều dòng). Mới = tháng của cột Date${pvBasis === 'col' ? ' (đang xem: cột Month của sheet)' : ''}; đã đóng = tháng của cột Closed Date.`)));
+  if (diff) nt.append(H.el('p', 'ops-note', L(`${diff} failures have a Date in another month than their Month column (for example Month 7 rows dated June), so the two views differ; both are shown as written.`,
+    `${diff} failure có ngày ở cột Date khác tháng với cột Month (ví dụ dòng Month 7 có ngày tháng 6), nên hai cách xem khác nhau; cả hai đều giữ nguyên văn.`)));
+  if (F.blank.length) nt.append(H.el('p', 'ops-note', L(`Not counted: ${F.blank.map((r) => r.fr).join(', ')} (number only, no date or status in the sheet).`, `Không tính: ${F.blank.map((r) => r.fr).join(', ')} (chỉ có số, chưa có ngày và trạng thái trong sheet).`)));
+  box.replaceChildren(top, ch, nt);
+  read(null, 0);
+  if (!rows.length) { wrap.append(H.el('p', 'ops-none', L('No failure with a date.', 'Không có failure nào có ngày.'))); return; }
+  const W = TC.cw(wrap), { xi } = pvGeo(W, rows), lw = d3.max(rows, (r) => TC.textW(H.num(Math.max(r.new, r.closed)), 11)) || 0;
+  (xi.bandwidth() >= 14 && lw <= xi.step() - 1 && W >= 520 ? pvVert : pvRows)(wrap, ctx, W);
 }
-
-function drawSteps() {
-  const ol = document.getElementById('steps');
-  const data = H.state('startup_sequence', ol);
-  document.getElementById('steps-n').textContent = data ? L(`${data.length} steps`, `${data.length} bước`) : '—';
-  if (!data) return;
-  ol.replaceChildren(...data.map((r) => {
-    const li = H.el('li'), top = H.el('div', 'h');
-    top.append(H.el('span', 'n', String(r.step)), H.el('span', 'p', D(r.phase)));
-    li.append(top, H.el('div', 'a', r.action)); return li;
-  }));
+function pvGeo(W, rows) {
+  const x = d3.scaleBand().domain(rows.map((r) => r.key)).range([PV_M.l, W - PV_M.r]).paddingInner(0.22).paddingOuter(0.06);
+  const xi = d3.scaleBand().domain(PV_S.map((s) => s[0])).range([0, x.bandwidth()]).padding(0.12);
+  return { x, xi };
 }
-
+function pvVert(wrap, ctx, W) {
+  const { rows, key } = ctx, Hh = 400, m = PV_M, { x, xi } = pvGeo(W, rows);
+  const yL = d3.scaleLinear().domain([0, (d3.max(rows, (r) => Math.max(r.new, r.closed)) || 1) * 1.12]).nice(5).range([Hh - m.b, m.t]);
+  const yR = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.cum) || 1) * 1.05]).nice(5).range([Hh - m.b, m.t]);
+  const y0 = yL(0), bw = xi.bandwidth(), rr = Math.min(6, bw / 3), gx = (r) => x(r.key) + x.bandwidth() / 2;
+  const svg = d3.select(wrap).append('svg').attr('class', 'tcx').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'group').attr('aria-label', L('Failures by month', 'Failure theo tháng'));
+  const defs = svg.append('defs'); ['b', 'e'].forEach((c) => TC.grad(defs, `${key}-g${c}`, c));
+  const g = svg.append('g');
+  g.append('g').attr('class', 'tm-grid').selectAll('line').data(yL.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yL).attr('y2', yL);
+  g.append('g').attr('class', 'tm-ax l').selectAll('text').data(yL.ticks(5).filter(Number.isInteger)).join('text').attr('x', m.l - 10).attr('y', (d) => yL(d) + 4).attr('text-anchor', 'end').text((d) => H.num(d));
+  g.append('g').attr('class', 'tm-ax r').selectAll('text').data(yR.ticks(5).filter(Number.isInteger)).join('text').attr('x', W - m.r + 10).attr('y', (d) => yR(d) + 4).text((d) => H.num(d));
+  g.append('text').attr('class', 'tm-at').attr('transform', `translate(14,${(m.t + Hh - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(L('Failures in the month', 'Failure trong tháng'));
+  g.append('text').attr('class', 'tm-at r').attr('transform', `translate(${W - 12},${(m.t + Hh - m.b) / 2}) rotate(90)`).attr('text-anchor', 'middle').text(L('Cumulative new', 'Mới cộng dồn'));
+  const padX = x.step() * x.paddingInner() / 2;
+  const gr = g.append('g').selectAll('g').data(rows).join('g').attr('class', 'tm-g').attr('transform', (r) => `translate(${x(r.key)},0)`).attr('tabindex', 0).attr('role', 'button')
+    .attr('aria-label', (r) => `${H.fmtMonth(r.d)}: ${L('new', 'mới')} ${r.new}, ${L('closed', 'đã đóng')} ${r.closed}, ${L('cumulative new', 'mới cộng dồn')} ${r.cum}`);
+  gr.append('rect').attr('class', 'cap').attr('x', -padX + 2).attr('y', m.t - 42).attr('width', x.step() - 4).attr('height', Hh - m.t + 42 - 4).attr('rx', 14);
+  const bd = (r) => PV_S.map(([k, c], si) => { const v = r[k] || 0, top = yL(v); return { r, k, c, si, gi: rows.indexOf(r), v, x: xi(k), w: bw, top, h: y0 - top }; });
+  const bars = gr.selectAll('path.bar').data(bd).join('path').attr('class', (d) => 'bar ' + d.c).attr('fill', (d) => `url(#${key}-g${d.c})`).attr('d', (d) => TC.bar(d.x, d.top, d.w, d.h, rr));
+  g.append('line').attr('class', 'tm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0).attr('y2', y0);
+  const line = g.append('path').attr('class', 'tm-line').attr('d', d3.line().x(gx).y((r) => yR(r.cum)).curve(d3.curveMonotoneX)(rows));
+  const dots = g.append('g').selectAll('circle').data(rows).join('circle').attr('class', 'tm-dot').attr('cx', gx).attr('cy', (r) => yR(r.cum)).attr('r', 5);
+  const pw = Math.min(54, x.step() - 6);
+  const pills = g.append('g').selectAll('g').data(rows).join('g').attr('class', 'tm-pc').attr('transform', (r) => `translate(${gx(r)},${m.t - 26})`);
+  const pin = pills.append('g').attr('class', 'in');
+  pin.append('rect').attr('x', -pw / 2).attr('y', -12).attr('width', pw).attr('height', 24).attr('rx', 12);
+  const pt = pin.append('text').attr('y', 4.5).attr('text-anchor', 'middle').text((r) => H.num(r.cum)).each(function (r) { this.dataset.v = r.cum; });
+  const xl = g.append('g').attr('class', 'tm-xl').selectAll('text').data(rows).join('text').attr('x', gx).attr('y', Hh - m.b + 20).attr('text-anchor', 'middle');
+  xl.each(function (r) { d3.select(this).selectAll('tspan').data([d3.utcFormat(L('%b', 'T%-m'))(r.d), L(`Month ${r.sheet}`, `Month ${r.sheet}`)]).join('tspan').attr('x', gx(r)).attr('dy', (d, i) => (i ? 14 : 0)).attr('class', (d, i) => (i ? 'sub' : null)).text((d) => d); });
+  const yrs = [...new Set(rows.map((r) => r.d.getUTCFullYear()))];
+  if (yrs.length) g.append('text').attr('class', 'tm-at').attr('x', m.l).attr('y', Hh - 6).text(yrs.join(' – '));
+  // value labels: above the column or inside it, never over a dot, the line or another label
+  const FS = 11, labs = g.append('g').attr('class', 'tm-labs');
+  const lgs = labs.selectAll('g').data(rows).join('g').attr('class', 'tm-lg').attr('transform', (r) => `translate(${x(r.key)},0)`);
+  const linePts = TC.sample(line);
+  lgs.each(function (r) {
+    const ox = x(r.key), dot = { cx: x.bandwidth() / 2, cy: yR(r.cum), r: 9 }, placed = [];
+    const obs = { circles: [dot], pts: linePts.filter((q) => q.x >= ox - 4 && q.x <= ox + x.bandwidth() + 4).map((q) => ({ x: q.x - ox, y: q.y })), boxes: placed };
+    bd(r).forEach((d) => {
+      const s = H.num(d.v), lw = TC.textW(s, FS), cx = d.x + d.w / 2, fitsIn = lw <= d.w + 1;
+      const cand = [{ y: d.top - 6 }];
+      if (fitsIn && d.h >= 26) cand.push({ y: d.top + 16 });
+      if (fitsIn && d.h >= 46) cand.push({ y: d.top + 34 });
+      if (fitsIn && d.h >= 66) cand.push({ y: d.top + 52 });
+      for (let k2 = 1; k2 <= 10; k2++) cand.push({ y: d.top - 6 - k2 * 6 });
+      const valid = (c) => {
+        const box = { x: cx - lw / 2, y: c.y - 10, w: lw, h: 13 };
+        const above = c.y <= d.top - 2, inside = box.y >= d.top + 2 && fitsIn && c.y <= y0 - 3;
+        if (!(above || inside) || box.y < m.t - 12 || c.y > y0 - 2) return null;
+        if (!TC.free(box, obs)) return null;
+        return { box, inside };
+      };
+      let pk = null;
+      for (const c of cand) { const v = valid(c); if (v) { pk = { ...c, ...v }; break; } }
+      if (!pk) pk = { y: d.top - 6, inside: false, box: { x: cx - lw / 2, y: d.top - 16, w: lw, h: 13 } };
+      placed.push(pk.box);
+      d3.select(this).append('text').datum(d).attr('class', 'bv ' + d.c + (pk.inside ? ' in' : ' tc-lab')).attr('x', cx).attr('y', pk.y).attr('text-anchor', 'middle').text(s).each(function () { this.dataset.v = d.v; });
+    });
+  });
+  ctx.mark = (r) => {
+    gr.classed('on', (d) => d === r).classed('dim', (d) => !!r && d !== r);
+    lgs.classed('dim', (d) => !!r && d !== r); pills.classed('on', (d) => d === r).classed('dim', (d) => !!r && d !== r); dots.classed('on', (d) => d === r);
+  };
+  gr.on('pointerenter', (ev, r) => { if (ev.pointerType === 'mouse') ctx.hover(r); }).on('click', (ev, r) => ctx.tap(r)).on('focus', (ev, r) => ctx.hover(r)).on('blur', () => ctx.leave())
+    .on('keydown', (ev, r) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ctx.tap(r); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { const n = gr.nodes()[rows.indexOf(r) + (ev.key === 'ArrowRight' ? 1 : -1)]; if (n) { ev.preventDefault(); n.focus(); } }
+    });
+  svg.on('pointerleave', () => ctx.leave());
+  if (!TC.anim(key)) return;
+  const bvs = labs.selectAll('text.bv');
+  bars.attr('d', (d) => TC.bar(d.x, y0, d.w, 0, rr)); bvs.style('opacity', 0).text('0');
+  const len = line.node().getTotalLength() || 1; line.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len);
+  dots.attr('r', 0); pin.style('opacity', 0).attr('transform', 'scale(.4)'); pt.text('0');
+  ctx.zeroTiles();
+  TC.wait(key, ctx.box, () => {
+    bars.transition().delay((d) => d.gi * 70 + d.si * 90).duration(950).ease(d3.easeCubicOut).attrTween('d', (d) => (k) => TC.bar(d.x, y0 - d.h * k, d.w, d.h * k, rr));
+    TC.count(bvs, (v) => H.num(Math.round(v)), 0, 0, 1).delay((d) => d.gi * 70 + d.si * 90 + 150).duration(850).style('opacity', 1);
+    pin.transition().delay((r, i) => 450 + i * 70).duration(600).ease(d3.easeBackOut.overshoot(1.7)).style('opacity', 1).attr('transform', 'scale(1)');
+    TC.count(pt, (v) => H.num(Math.round(v)), 0, 0, 1).delay((r) => 500 + rows.indexOf(r) * 70).duration(900);
+    line.transition().delay(750).duration(1300).ease(d3.easeCubicInOut).attr('stroke-dashoffset', 0).on('end', () => line.attr('stroke-dasharray', null).attr('stroke-dashoffset', null));
+    dots.transition().delay((r) => 850 + rows.indexOf(r) * 100).duration(500).ease(d3.easeBackOut.overshoot(2.2)).attr('r', 5);
+    ctx.countTiles(100, 1200);
+  });
+}
+// Narrow screens: one row per month (new and closed as bars with the figure after the bar, cumulative as a pill).
+function pvRows(wrap, ctx) {
+  const { rows, key } = ctx, max = d3.max(rows, (r) => Math.max(r.new, r.closed)) || 1;
+  wrap.classList.add('rows');
+  const list = H.el('div', 'tm-rows');
+  const els = rows.map((r, i) => {
+    const e = H.el('button', 'tm-row'); e.type = 'button'; e.style.setProperty('--i', i); e.setAttribute('aria-pressed', 'false');
+    const hd = H.el('span', 'hd'), pc = H.el('span', 'pc tc-n', H.num(r.cum)); pc.dataset.v = r.cum;
+    const nm = H.el('b', null, H.fmtMonth(r.d)); nm.append(H.el('small', 'pvx-ms', ` · Month ${r.sheet}`));
+    hd.append(nm, pc); e.append(hd);
+    PV_S.forEach(([k, c, a]) => {
+      const ln = H.el('span', 'ln ' + c), tr = H.el('span', 'tr'), bi = H.el('i'), v = H.el('b', 'v tc-n', H.num(r[k]));
+      bi.style.width = r[k] / max * 100 + '%'; tr.append(bi); v.dataset.v = r[k]; ln.append(H.el('span', 'k', a), tr, v); e.append(ln);
+    });
+    e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') ctx.hover(r); });
+    e.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') ctx.leave(); });
+    e.addEventListener('click', () => ctx.tap(r));
+    list.append(e); return e;
+  });
+  wrap.append(H.el('p', 'pvx-rk', L('Pill: cumulative new failures', 'Viên: failure mới cộng dồn')), list);
+  ctx.mark = (r) => els.forEach((e, i) => { e.classList.toggle('on', rows[i] === r); e.classList.toggle('dim', !!r && rows[i] !== r); e.setAttribute('aria-pressed', String(rows[i] === r)); });
+  if (!TC.anim(key)) return;
+  const ns = [...list.querySelectorAll('.tc-n')];
+  list.classList.add('wait'); ns.forEach((n) => { n.textContent = '0'; }); ctx.zeroTiles();
+  TC.wait(key, ctx.box, () => {
+    void list.offsetWidth; list.classList.remove('wait'); list.classList.add('go');
+    ns.forEach((n) => TC.count(d3.select(n), (v) => H.num(Math.round(v)), 0, +n.closest('.tm-row').style.getPropertyValue('--i') * 60 + 250, 900));
+    ctx.countTiles(100, 1100);
+  });
+}
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
@@ -7151,7 +7509,7 @@ function draw() {
   if (currentPage === 'contracts') { drawContracts(); drawPr(); drawPackages(); }
   if (currentPage === 'coordination') drawCoordination();
   if (currentPage === 'orr') { drawOrrHead(); drawOrrCurve(); drawOrrTeams(); drawOrrPlan(); drawOrrDept(); drawOrrRisk(); drawOrrElements(); }
-  if (currentPage === 'startup') { drawCommissioning(); drawPresFailures(); drawGantt(); drawSteps(); }
+  if (currentPage === 'startup') drawPreservation();
 }
 dash.onData(draw);
 let cuFirst = false;
@@ -7347,7 +7705,6 @@ function metrics(src) {
 function rag() {
   const m = metrics('cur'), R = H.REPORT_DATE, DAY = 86400000;
   const cm = rows('cur', 'cmms'), cmGap = cm.length ? Math.min(...cm.map((r) => (r.actual_pct ?? 0) - (r.plan_pct ?? 0))) : null;
-  const pc = rows('cur', 'precom_plan'), pcLate = pc.filter((r) => r.plan_finish && !r.actual_finish && H.day(r.plan_finish) < R).length;
   const lvl = (v, g, a, higherIsBetter = true) => v == null ? 'n' : higherIsBetter ? (v >= g ? 'g' : v >= a ? 'a' : 'r') : (v <= g ? 'g' : v <= a ? 'a' : 'r');
   const pctTxt = (v) => (v == null ? '—' : d3.format('.0%')(v));
   const ptsTxt = (v) => (v == null ? '—' : (v >= 0 ? '+' : '') + H.f1(v) + L(' pts', ' điểm'));
@@ -7373,8 +7730,9 @@ function rag() {
         rule: L('Permit register: red if any licence has expired, amber if a renewal lead time date is reached or a licence is waiting, green otherwise', 'Danh mục giấy phép: đỏ khi có giấy phép hết hạn, vàng khi đến ngày chuẩn bị gia hạn hoặc có giấy phép đang chờ, xanh khi còn lại'), tab: 'permits' }; })(),
     'Applications & Systems': { s: lvl(cmGap, 0, -5), why: L('CMMS worst gap ', 'CMMS chênh lệch lớn nhất ') + `<em>${ptsTxt(cmGap)}</em> ` + L('vs plan', 'so với KH'),
       rule: L('CMMS: green on plan, amber up to 5 pts behind', 'CMMS: xanh khi đúng kế hoạch, vàng khi chậm tối đa 5 điểm'), tab: 'apps' },
-    'Commissioning & Start-up': { s: pc.length ? lvl(pcLate, 0, 2, false) : 'n', why: `<em>${pcLate}</em> ` + L('pre-com activities past planned finish', 'hoạt động pre-com quá ngày kết thúc kế hoạch'),
-      rule: L('Green none overdue, amber 1–2 overdue', 'Xanh khi không có hạng mục quá hạn, vàng khi quá hạn 1–2'), tab: 'startup' },
+    // Preservation shows only the preservation database (user request 21/12/2026); no rating rule has been set for it yet.
+    'Commissioning & Start-up': { s: 'n', why: window.PRES ? (() => { const r = window.PRES.failures.filter((x) => x.date || x.status), c = r.filter((x) => x.status === 'Closed').length; return L(`Failures closed <em>${c} / ${r.length}</em>`, `Failure đã đóng <em>${c}/${r.length}</em>`); })() : '—',
+      rule: L('No rating rule has been set for preservation yet', 'Chưa có quy tắc đánh giá cho bảo quản'), tab: 'startup' },
   };
 }
 
@@ -7476,13 +7834,10 @@ function drawOverview() {
   const APP = window.APP_PROGRESS || {};
   // Certificates & licenses: the Estimate Issued Date column (Issued when column H has a date or text).
   const prIss = PR.filter((r) => r.iss != null && String(r.iss).trim() !== '').length, prEstN = PR.filter((r) => !(r.iss != null && String(r.iss).trim() !== '') && r.refd != null).length;
-  // Preservation failures: latest trip, as on the Preservation & commissioning tab.
-  const pfr = rows('cur', 'preservation_failures'), pfTrip = pfr.length ? d3.max(pfr, (r) => r.trip || '') : null, pfRows = pfr.filter((r) => (r.trip || '') === pfTrip);
-  const pfR = d3.sum(pfRows, (r) => r.raised || 0), pfC = d3.sum(pfRows, (r) => r.closed || 0);
+  // Preservation: the same figures as the Preservation tab (window.PRES, Offshore Presevation Database.xlsx).
+  const PV = window.PRES, pvRec = PV ? PV.failures.filter((r) => r.date || r.status) : [], pvCl = pvRec.filter((r) => r.status === 'Closed').length;
+  const pvM = PV ? PV.months.at(-1) : null;
   const cps = rows('cur', 'contract_packages'), cpRos = cps.map((r) => r.ros_required).filter(Boolean).sort();
-  const pre = rows('cur', 'precom_plan');
-  const preNow = pre.filter((r) => !r.actual_finish && H.day(r.plan_start) <= R && H.day(r.plan_finish) >= R).length;
-  const preLate = pre.filter((r) => r.plan_finish && !r.actual_finish && H.day(r.plan_finish) < R).length;
   const mpg = rows('cur', 'manpower_groups');
   const S = [
     { no: 1, tab: 'manpower', t: L('Manpower', 'Nhân sự'), area: 'Manpower', big: mc ? `${mc.total_actual}<small> / ${mc.total_plan}</small>` : '—', frac: mc ? mc.total_actual / mc.total_plan : null,
@@ -7507,9 +7862,10 @@ function drawOverview() {
       lines: wsArea('Coordination').slice().sort((a, b) => (a.no < b.no ? -1 : 1)).map((r) => [D(r.item || '') + ':', D(r.status || '')]) },
     { no: 9, tab: 'orr', t: L('ORR checklist', 'ORR checklist'), area: 'ORR Checklist', big: oc ? p1(oc.actual_pct) : '—', frac: oc ? oc.actual_pct / 100 : null,
       sub: oc ? L(`Plan ${p1(oc.plan_pct)} · ${(gap >= 0 ? '+' : '−') + H.f1(Math.abs(gap))} pts`, `KH ${p1(oc.plan_pct)} · ${(gap >= 0 ? '+' : '−') + H.f1(Math.abs(gap))} điểm`) : '' },
-    { no: 10, tab: 'startup', t: L('Preservation & commissioning', 'Bảo quản & chạy thử'), area: 'Commissioning & Start-up', big: `${pre.length}<small> ${L('pre-com activities', 'hạng mục pre-com')}</small>`,
-      sub: L(`${preNow} planned under way · ${preLate} past planned finish` + (pfR ? ` · preservation failures closed ${pfC}/${pfR}` : ''),
-        `${preNow} đang thực hiện theo KH · ${preLate} quá ngày kết thúc KH` + (pfR ? ` · lỗi bảo quản đã đóng ${pfC}/${pfR}` : '')) },
+    { no: 10, tab: 'startup', t: L('Preservation', 'Bảo quản'), area: 'Commissioning & Start-up', big: PV ? `${pvCl}<small> / ${pvRec.length} ${L('failures closed', 'failure đã đóng')}</small>` : '—',
+      frac: pvRec.length ? pvCl / pvRec.length : null,
+      sub: pvM ? L(`${pvM.sheet.replace(/^Summary\s+/, '')}: `, `${pvM.sheet.replace(/^Summary\s+/, '')}: `) + pvM.total.p.map((x, k) => `${String(PV.platforms[k]).replace(/\s+TOPSIDE$/, '')} ${typeof x[2] === 'number' ? d3.format('.2%')(x[2]) : x[2]}`).join(' · ')
+        + L(` · ${pvRec.length - pvCl} failures open`, ` · ${pvRec.length - pvCl} failure chưa đóng`) : '' },
   ];
   const STATE2 = { g: L('On track', 'Đúng tiến độ'), a: L('At risk', 'Có rủi ro'), r: L('Off track', 'Chậm tiến độ'), n: L('Not assessed', 'Chưa đánh giá') };
   document.getElementById('ov-sections').replaceChildren(...S.map((c, i) => {

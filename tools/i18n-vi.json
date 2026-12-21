@@ -362,7 +362,11 @@
   "Progress = assessed ÷ assess points, as in the weekly CBTA progress report. The overall figures weight each team by its share of the 2,530 assess points.": "Tiến độ = số đã đánh giá ÷ số điểm đánh giá, theo báo cáo tiến độ CBTA hằng tuần. Số tổng tính theo tỷ trọng điểm đánh giá của từng team trong tổng 2.530 điểm.",
   "Mandatory training": "Đào tạo bắt buộc",
   "Mandatory training progress – all crew": "Tiến độ đào tạo bắt buộc – toàn bộ nhân sự",
-  "Mandatory training progress – PQPOC offshore staff": "Tiến độ đào tạo bắt buộc – nhân sự Offshore PQPOC"
+  "Mandatory training progress – PQPOC offshore staff": "Tiến độ đào tạo bắt buộc – nhân sự Offshore PQPOC",
+  "Preservation": "Bảo quản",
+  "Monthly preservation progress": "Tiến độ bảo quản theo tháng",
+  "Failure reports": "Failure report",
+  "The preservation database is shown for the current report only; this saved day has no figures from it.": "Cơ sở dữ liệu bảo quản chỉ hiển thị cho báo cáo hiện tại; ngày đã lưu này không có số liệu từ file."
  },
  "data": {
   "Manpower": "Nhân sự",
