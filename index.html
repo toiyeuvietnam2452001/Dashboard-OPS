@@ -381,7 +381,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 [data-page="coordination"] { --acc-l: #1D4ED8; --acc-d: #7FA8FF; }
 [data-page="orr"]          { --acc-l: #5B3FB0; --acc-d: #AD97F4; }
 [data-page="startup"]      { --acc-l: #0B8445; --acc-d: #4CD691; }
-[data-page="precom"]       { --acc-l: #A21CAF; --acc-d: #E879F9; }
+[data-page="precom"]       { --acc-l: #DC4C4C; --acc-d: #F79B9B; }
 [data-page="changes"]      { --acc-l: #475569; --acc-d: #A3B1C6; }
 [data-page] { --acc: var(--acc-l); --mix: 9%; --acc-tint: color-mix(in srgb, var(--acc) var(--mix), var(--color-panel)); --acc-soft: color-mix(in srgb, var(--acc) calc(var(--mix) / 2.2), var(--color-panel)); --acc-line: color-mix(in srgb, var(--acc) 34%, var(--color-panel)); }
 :root[data-theme="dark"] [data-page] { --acc: var(--acc-d); --mix: 13%; }
@@ -28514,7 +28514,7 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
     <button class="ops-tab" role="tab" id="tab-coordination" data-page="coordination" aria-selected="false">Coordination</button>
     <button class="ops-tab" role="tab" id="tab-orr" data-page="orr" aria-selected="false">ORR checklist</button>
     <button class="ops-tab" role="tab" id="tab-startup" data-page="startup" aria-selected="false">Preservation</button>
-    <button class="ops-tab" role="tab" id="tab-precom" data-page="precom" aria-selected="false">Pre-com</button>
+    <button class="ops-tab" role="tab" id="tab-precom" data-page="precom" aria-selected="false">Pre-com/commissioning</button>
     <button class="ops-tab" role="tab" id="tab-changes" data-page="changes" aria-selected="false" hidden>Changes</button>
   </nav>
 
@@ -33884,7 +33884,7 @@ function drawOverview() {
       frac: pvRec.length ? pvCl / pvRec.length : null,
       sub: pvM ? L(`${pvM.sheet.replace(/^Summary\s+/, '')}: `, `${pvM.sheet.replace(/^Summary\s+/, '')}: `) + pvM.total.p.map((x, k) => `${String(PV.platforms[k]).replace(/\s+TOPSIDE$/, '')} ${typeof x[2] === 'number' ? d3.format('.2%')(x[2]) : x[2]}`).join(' · ')
         + L(` · ${pvRec.length - pvCl} reports open`, ` · ${pvRec.length - pvCl} report chưa đóng`) : '' },
-    { no: 11, tab: 'precom', t: 'Pre-com', big: psS ? `${H.num(psS.done.length)}<small> / ${H.num(psA.length)} ${L('activities completed', 'hoạt động hoàn thành')}</small>` : '—',
+    { no: 11, tab: 'precom', t: 'Pre-com/commissioning', big: psS ? `${H.num(psS.done.length)}<small> / ${H.num(psA.length)} ${L('activities completed', 'hoạt động hoàn thành')}</small>` : '—',
       frac: psA.length ? psS.done.length / psA.length : null,
       sub: psS ? L(`Planned ${psP(psS.due.length / psA.length)} · actual ${psP(psS.done.length / psA.length)} · ${H.num(psS.conf.length)} confirmed overdue · ${H.num(psS.unconf.length)} unconfirmed status`,
         `Kế hoạch ${psP(psS.due.length / psA.length)} · thực tế ${psP(psS.done.length / psA.length)} · ${H.num(psS.conf.length)} quá hạn đã xác nhận · ${H.num(psS.unconf.length)} trạng thái chưa xác nhận`) : '' },
