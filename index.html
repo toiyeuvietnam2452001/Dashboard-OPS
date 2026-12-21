@@ -30249,6 +30249,7 @@ function pcsSets(F) {
     d14, d28,
   };
 }
+window.pcsSets = pcsSets; // also used by the Overview tile
 function drawPcs() {
   const host = document.getElementById('pcs'), P = window.PRECOM2; if (!host || !P) return;
   const A = P.activities, R = H.REPORT_DATE;
@@ -33852,6 +33853,8 @@ function drawOverview() {
   // Preservation: the same figures as the Preservation tab (window.PRES, Offshore Presevation Database.xlsx).
   const PV = window.PRES, pvRec = PV && window.pvReports ? window.pvReports(PV).reps : [], pvCl = pvRec.filter((r) => r.status === 'Closed').length;
   const pvM = PV ? PV.months.at(-1) : null;
+  // Pre-com (user request 21/12/2026): the same figures and rules as the Pre-com tab (window.PRECOM2, pcsSets), all activities.
+  const PS2 = window.PRECOM2, psA = PS2 ? PS2.activities : [], psS = PS2 && window.pcsSets ? window.pcsSets(psA) : null, psP = d3.format('.2%');
   const cps = rows('cur', 'contract_packages'), cpRos = cps.map((r) => r.ros_required).filter(Boolean).sort();
   const mpg = rows('cur', 'manpower_groups');
   const S = [
@@ -33881,6 +33884,10 @@ function drawOverview() {
       frac: pvRec.length ? pvCl / pvRec.length : null,
       sub: pvM ? L(`${pvM.sheet.replace(/^Summary\s+/, '')}: `, `${pvM.sheet.replace(/^Summary\s+/, '')}: `) + pvM.total.p.map((x, k) => `${String(PV.platforms[k]).replace(/\s+TOPSIDE$/, '')} ${typeof x[2] === 'number' ? d3.format('.2%')(x[2]) : x[2]}`).join(' · ')
         + L(` · ${pvRec.length - pvCl} reports open`, ` · ${pvRec.length - pvCl} report chưa đóng`) : '' },
+    { no: 11, tab: 'precom', t: 'Pre-com', big: psS ? `${H.num(psS.done.length)}<small> / ${H.num(psA.length)} ${L('activities completed', 'hoạt động hoàn thành')}</small>` : '—',
+      frac: psA.length ? psS.done.length / psA.length : null,
+      sub: psS ? L(`Planned ${psP(psS.due.length / psA.length)} · actual ${psP(psS.done.length / psA.length)} · ${H.num(psS.conf.length)} confirmed overdue · ${H.num(psS.unconf.length)} unconfirmed status`,
+        `Kế hoạch ${psP(psS.due.length / psA.length)} · thực tế ${psP(psS.done.length / psA.length)} · ${H.num(psS.conf.length)} quá hạn đã xác nhận · ${H.num(psS.unconf.length)} trạng thái chưa xác nhận`) : '' },
   ];
   const STATE2 = { g: L('On track', 'Đúng tiến độ'), a: L('At risk', 'Có rủi ro'), r: L('Off track', 'Chậm tiến độ'), n: L('Not assessed', 'Chưa đánh giá') };
   document.getElementById('ov-sections').replaceChildren(...S.map((c, i) => {
