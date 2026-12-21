@@ -876,6 +876,142 @@
 :root[data-theme="dark"] #training { --cb-p1: #5EC9B8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --cb-p1: #5EC9B8; } }
 #training .ops-big.warn { color: var(--color-warn); }
+/* Pre-commissioning and commissioning (user request 21/12/2026): STATUS + Master Plan of the CPP/LQ schedule file. */
+#training { --pc-on: #B45309; --pc-rm: #7C3AED; --pc-d: #1D4ED8; }
+:root[data-theme="dark"] #training { --pc-on: #F5B454; --pc-rm: #B79CFF; --pc-d: #7FA8FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #training { --pc-on: #F5B454; --pc-rm: #B79CFF; --pc-d: #7FA8FF; } }
+#pcm { container-type: inline-size; }
+.pcm-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.pcm-u { display: grid; align-content: start; gap: 9px; text-align: left; font: inherit; color: var(--color-fg); padding: 14px 16px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--gl-bg2, color-mix(in srgb, var(--color-panel) 70%, transparent)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; transition: box-shadow .2s, transform .2s, border-color .2s; }
+.pcm-u:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -18px var(--acc); }
+.pcm-u:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.pcm-u.sel { border-color: var(--acc); box-shadow: 0 0 0 1.5px var(--acc), 0 10px 24px -18px var(--acc); }
+.pcm-u .uh { display: flex; align-items: baseline; gap: 10px; }
+.pcm-u .un { font-size: 18px; font-weight: 800; color: var(--acc); letter-spacing: .02em; }
+.pcm-u .us, .pcm-u .win { font-size: 11.5px; color: var(--color-fg-muted); }
+.pcm-u .fs { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.pcm-u .f { display: grid; gap: 1px; }
+.pcm-u .f b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.pcm-u .f span { font-size: 11.5px; color: var(--color-fg-muted); }
+.pcm-u .ah { font-size: 12.5px; font-weight: 700; padding-top: 6px; border-top: 1px solid var(--color-border-line); }
+.pcm-u .sb { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; }
+.pcm-u .sb i { display: block; min-width: 3px; }
+.pcm-u .sb i.done, .pcm-u .lg .done i { background: var(--color-ok); }
+.pcm-u .sb i.on, .pcm-u .lg .on i { background: var(--pc-on); }
+.pcm-u .sb i.none, .pcm-u .lg .none i { background: color-mix(in srgb, var(--color-fg-muted) 30%, transparent); }
+.pcm-u .lg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--color-fg-muted); }
+.pcm-u .lg span { display: inline-flex; align-items: center; gap: 5px; }
+.pcm-u .lg i { width: 8px; height: 8px; border-radius: 50%; }
+.pcm-u .tys, #pcm .ty { display: flex; flex-wrap: wrap; gap: 5px; }
+#pcm .tch { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 650; white-space: nowrap; border: 1px solid transparent; }
+#pcm .tch.pre { color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+#pcm .tch.com { color: var(--tm-e); background: color-mix(in srgb, var(--tm-e) 13%, transparent); }
+#pcm .tch.ms { color: var(--pc-d); background: color-mix(in srgb, var(--pc-d) 13%, transparent); }
+#pcm .tch.nt0 { color: var(--color-fg-muted); border: 1px dashed var(--color-border-line); }
+.pcm-tools { display: grid; gap: 10px; margin-bottom: 12px; }
+.pcm-tools .r1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pcm-tools input[type="search"] { flex: 1 1 14rem; min-width: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); font: inherit; font-size: 12.5px; }
+.pcm-tools input[type="search"]:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.pcm-tools .ops-ed-flt i.dt { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.pcm-g { position: relative; }
+.pcm-ax, .pcm-r, .pcm-a { display: grid; grid-template-columns: minmax(15rem, 36%) minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.pcm-ax { position: sticky; top: calc(var(--stick-top, 0px) + 10px); z-index: 3; padding: 16px 0 6px; background: var(--color-panel); border-bottom: 1px solid var(--color-border-line); box-shadow: 0 6px 10px -10px rgba(0,0,0,.3); border-radius: 10px 10px 0 0; }
+.pcm-ax .axl { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-fg-muted); padding-left: 6px; }
+.pcm-ax .axr { position: relative; height: 30px; }
+.pcm-ax .mo { position: absolute; top: 0; bottom: 0; display: grid; align-content: start; justify-items: center; border-left: 1px solid var(--color-border-line); line-height: 1.2; overflow: hidden; }
+.pcm-ax .mo:first-child { border-left: 0; }
+.pcm-ax .mo b { font-size: 11.5px; font-weight: 700; }
+.pcm-ax .mo small { font-size: 10px; color: var(--color-fg-muted); }
+.pcm-ax .rdp { position: absolute; top: -15px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 750; color: #fff; background: var(--color-bad); white-space: nowrap; z-index: 2; box-shadow: 0 3px 8px -3px var(--color-bad); }
+.pcm-ax .rdp i { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.pcm-ax .rdp.live { animation: rdpGlow 1.6s ease-in-out infinite; } .pcm-ax .rdp.live i { box-shadow: 0 0 6px 1px rgba(255,255,255,.9); animation: rdpBlink 1.1s steps(1, end) infinite; }
+.pcm-uh { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--acc) 9%, transparent); }
+.pcm-uh b { font-size: 14px; font-weight: 800; color: var(--acc); } .pcm-uh span { font-size: 11.5px; color: var(--color-fg-muted); }
+.pcm-r { width: 100%; text-align: left; font: inherit; color: var(--color-fg); background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--color-border-line) 70%, transparent); padding: 8px 0; cursor: pointer; transition: background .15s; }
+.pcm-r:hover { background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.pcm-r:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--acc); border-radius: 8px; }
+.pcm-r.open { background: color-mix(in srgb, var(--acc) 8%, transparent); border-bottom-color: transparent; }
+.pcm-r .lf, .pcm-a .lf { display: grid; gap: 4px; min-width: 0; padding-left: 6px; }
+.pcm-r .l1, .pcm-a .l1 { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.pcm-r .cv { flex: none; width: 10px; color: var(--color-fg-muted); font-weight: 800; transition: transform .2s; display: inline-block; }
+.pcm-r.open .cv { transform: rotate(90deg); color: var(--acc); }
+.pcm-r .no { flex: none; font-size: 11px; font-weight: 800; color: #fff; background: var(--acc); padding: 1px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.pcm-r.only .no { background: var(--color-fg-muted); }
+.pcm-r .nm { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+#pcm .l2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 11.5px; color: var(--color-fg-muted); min-width: 0; }
+#pcm .pg { display: inline-flex; align-items: center; gap: 6px; }
+#pcm .pg b { color: var(--color-fg); font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; min-width: 2.4em; }
+#pcm .pg.none b { color: var(--color-fg-muted); min-width: 0; }
+#pcm .pg .m { width: 46px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--color-fg-muted) 20%, transparent); overflow: hidden; }
+#pcm .pg .m i { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
+#pcm .st { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+#pcm .st.on { color: var(--pc-on); background: color-mix(in srgb, var(--pc-on) 14%, transparent); }
+#pcm .st.done { color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 14%, transparent); }
+#pcm .st.date { color: var(--pc-d); background: color-mix(in srgb, var(--pc-d) 12%, transparent); }
+#pcm .st.oth { color: var(--color-fg-muted); border: 1px dashed var(--color-border-line); }
+#pcm .st.none { padding: 0 2px; }
+#pcm .kv { font-variant-numeric: tabular-nums; white-space: nowrap; } #pcm .kv.act { color: var(--tm-e); font-weight: 600; }
+.pcm-r .rk { color: var(--pc-rm); font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+#pcm .trk { position: relative; display: block; height: 22px; }
+#pcm .trk .ml { position: absolute; top: -8px; bottom: -8px; width: 1px; background: color-mix(in srgb, var(--color-border-line) 75%, transparent); }
+#pcm .trk .rd { position: absolute; top: -8px; bottom: -8px; width: 2px; margin-left: -1px; background: var(--color-bad); opacity: .5; }
+#pcm .trk .pb { position: absolute; top: 5px; height: 12px; box-sizing: border-box; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--acc) 20%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); transform-origin: left center; }
+#pcm .trk .pb.mp { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-fg-muted) 22%, transparent) 0 4px, transparent 4px 8px); border: 1px dashed var(--color-fg-muted); }
+#pcm .trk .pb, #pcm .trk .ab { min-width: 6px; }
+#pcm .trk .pb .pf { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 65%, #fff), var(--acc)); }
+#pcm .trk .sd, #pcm .trk .am { position: absolute; top: 6px; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg); border-radius: 2px; box-shadow: 0 0 0 2px var(--color-panel); }
+#pcm .trk .sd { background: var(--pc-d); }
+.pcm-a .trk { height: 18px; }
+#pcm .pcm-a .trk .pb { top: 2px; height: 7px; background: color-mix(in srgb, var(--acc) 18%, transparent); }
+#pcm .pcm-a .trk .ab { position: absolute; top: 11px; height: 5px; border-radius: 3px; background: var(--tm-e); }
+#pcm .pcm-a .trk .am { top: 9px; width: 8px; height: 8px; margin-left: -4px; background: var(--tm-e); }
+.pcm-dt { display: grid; gap: 8px; margin: 0 0 10px; padding: 12px 0 8px; box-shadow: inset 3px 0 0 var(--acc); border-radius: 0 14px 14px 0; background: var(--gl-bg2, color-mix(in srgb, var(--color-panel) 70%, transparent)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.pcm-dt .hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 0 12px 0 20px; }
+.pcm-dt .ty { padding-left: 20px; }
+.pcm-dt .hd b { font-size: 13.5px; font-weight: 750; }
+.pcm-dt .map { font-size: 11.5px; color: var(--color-fg-muted); font-style: italic; }
+.pcm-dt .rmk { display: grid; gap: 3px; margin: 0 12px 0 20px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--pc-rm) 9%, transparent); }
+#pcm .k { font-size: 10.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--color-fg-muted); }
+#pcm .rmk .v, #pcm .nb .v { white-space: pre-line; font-size: 12.5px; overflow-wrap: anywhere; }
+.pcm-a { row-gap: 4px; padding: 7px 0; border-top: 1px dashed var(--color-border-line); }
+.pcm-a .lf { padding-left: 20px; }
+.pcm-a.hit { background: color-mix(in srgb, var(--color-warn) 13%, transparent); border-radius: 8px; }
+.pcm-a .l1 { flex-wrap: wrap; gap: 6px; }
+.pcm-a .id { font-size: 11.5px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.pcm-a .an { font-size: 12.5px; overflow-wrap: anywhere; }
+.pcm-a .ei { display: inline-flex; align-items: center; gap: 6px; }
+.pcm-a .ei .err { color: var(--color-bad); font-size: 12px; }
+.pcm-a .nt { grid-column: 1 / -1; padding: 0 12px 0 20px; }
+.pcm-a .nt summary { font-size: 11.5px; font-weight: 650; color: var(--acc); cursor: pointer; width: max-content; }
+.pcm-a .nb { display: grid; gap: 2px; margin-top: 6px; max-width: 70rem; }
+.pcm-lg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 11.5px; color: var(--color-fg-muted); }
+.pcm-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.pcm-lg i { display: inline-block; flex: none; width: 18px; height: 8px; border-radius: 4px; }
+.pcm-lg i.pb { background: color-mix(in srgb, var(--acc) 20%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); }
+.pcm-lg i.pf { background: var(--acc); } .pcm-lg i.ab { height: 5px; background: var(--tm-e); }
+.pcm-lg i.am, .pcm-lg i.sd { width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: var(--tm-e); } .pcm-lg i.sd { background: var(--pc-d); }
+.pcm-none { padding: 14px 6px; }
+.pcm-g.wait .pcm-r, .pcm-g.wait .pcm-uh { opacity: 0; }
+.pcm-g.go .pcm-r, .pcm-g.go .pcm-uh { animation: pcmIn .45s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 22ms); }
+.pcm-g.go .pcm-r .pb { animation: pcmBar .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 22ms + 120ms); }
+.pcm-g.go .pcm-r .sd { animation: pcmPop .4s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: calc(var(--i, 0) * 22ms + 500ms); }
+.pcm-dt { animation: pcmIn .3s ease backwards; }
+.pcm-dt .pcm-a { animation: pcmIn .35s ease backwards; animation-delay: calc(var(--i, 0) * 16ms); }
+.pcm-dt .pcm-a .pb, .pcm-dt .pcm-a .ab { animation: pcmBar .55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 16ms + 80ms); transform-origin: left center; }
+@keyframes pcmIn { from { opacity: 0; transform: translateY(6px); } }
+@keyframes pcmBar { from { transform: scaleX(0); } }
+@keyframes pcmPop { from { opacity: 0; scale: .2; } }
+@media (prefers-reduced-motion: reduce) { .pcm-g.go .pcm-r, .pcm-g.go .pcm-uh, .pcm-g .pb, .pcm-g .sd, .pcm-dt, .pcm-dt .pcm-a, .pcm-dt .pcm-a .ab, .pcm-ax .rdp, .pcm-ax .rdp i { animation: none !important; } .pcm-g.wait .pcm-r, .pcm-g.wait .pcm-uh { opacity: 1; } }
+@container (max-width: 720px) {
+  .pcm-sum { grid-template-columns: minmax(0, 1fr); }
+  .pcm-ax, .pcm-r, .pcm-a { grid-template-columns: minmax(0, 1fr); }
+  .pcm-ax .axl { display: none; }
+  .pcm-ax .axr, .pcm-r .trk, .pcm-a .trk { margin: 0 8px 0 6px; }
+  .pcm-r .trk { margin-top: 8px; }
+  .pcm-a .trk { margin-top: 4px; }
+  .pcm-ax .mo b { font-size: 10.5px; }
+}
+@media print { .pcm-ax { position: static; box-shadow: none; } .pcm-tools input, .pcm-tools .ops-pm-x { display: none; } }
 .cb-k { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); }
 .cb-s { font-size: 12.5px; color: var(--color-fg-muted); }
 .cb-n { font-variant-numeric: tabular-nums; }
@@ -3202,6 +3338,14 @@
         <div class="tm-box" id="tm-pq"></div>
       </div>
     </div>
+    <h2 class="ops-sec" id="pcm-h"><span class="t">Pre-commissioning and commissioning</span></h2>
+    <div id="pcm-sec">
+      <div class="ops-card ops-bcard" id="card-pcm">
+        <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">CPP and LQ pre-commissioning and commissioning schedule</span><span class="ops-banner-n" id="pcm-n">—</span></h2>
+        <div class="ops-sx" data-ic="gantt"><h3>Systems by unit</h3><p>Every system in the STATUS sheet with its planned dates, actual progress and actual status as written. Select a system to see its Master Plan activities.</p></div>
+        <div id="pcm"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 3 APPLICATIONS -->
@@ -4636,7 +4780,7 @@ TC.count = (sel, fmt, from, delay, dur) => sel.transition().delay(delay).duratio
 addEventListener('beforeprint', () => {
   if (!TC.pend.size) return;
   TC.pend.forEach((p, k) => TC.seen.add(k)); TC.pend.clear(); if (TC.io) TC.io.disconnect(); TC.io = null;
-  drawTrainingMand(); drawCbtaAsmChart(); if (window.PRES && currentPage === 'startup') drawPreservation();
+  drawTrainingMand(); drawCbtaAsmChart(); drawPrecom(); if (window.PRES && currentPage === 'startup') drawPreservation();
 });
 
 // Mandatory training progress by group (user request 20/12/2026): sheet "PROGRESS BY GROUPS" of
@@ -4657,6 +4801,202 @@ function drawTrainingMand() {
   [['all_crew', 'tm-all'], ['pqpoc', 'tm-pq']].forEach(([k, id]) => tmChart(document.getElementById(id), T[k], 'tm-' + k));
 }
 addEventListener('resize', () => { const b = document.getElementById('tm-all'); if (currentPage !== 'training' || !b || !window.TRN_MAND) return; const w = b.clientWidth; if (w && Math.abs(w - tmW) > 30) drawTrainingMand(); });
+
+// Pre-commissioning and commissioning (user request 21/12/2026): sheets STATUS and Master Plan of
+// "CPP_LQ pre-com and commissioning schedule (Execution) N02.xlsx" (window.PRECOM, from tools/precom_sheet.py), as written.
+// One row per system of STATUS (unit CPP / LQ, actual progress, actual status, planned start/finish, remark) on a month
+// timeline; selecting a system opens its Master Plan activities. Systems are matched to the Master Plan by name, otherwise
+// by the system number within the unit, and the panel then names the Master Plan system. Master Plan systems with no
+// STATUS row are listed after their unit. LQ "ACTUAL STATUS" cells are dates in the file and are shown as written.
+const PCM = { unit: 'all', flt: 'all', q: '', open: new Set(), shut: new Set() };
+const pcmPct = d3.format('.0%');
+const pcmNo = (s) => { const m = /^\s*(\d+)/.exec(s || ''); return m ? m[1] : null; };
+const pcmD = (iso) => (iso ? H.day(iso) : null);
+function pcmModel(P) {
+  const bySys = new Map();
+  P.activities.forEach((a) => { const k = a.unit + '|' + a.sys; if (!bySys.has(k)) bySys.set(k, []); bySys.get(k).push(a); });
+  const used = new Set(), rows = [];
+  P.systems.forEach((s) => {
+    let k = s.unit + '|' + s.sys, map = 'name';
+    if (!bySys.has(k)) {
+      const no = pcmNo(s.sys), hit = [...bySys.keys()].filter((x) => x.split('|')[0] === s.unit && pcmNo(x.split('|')[1]) === no);
+      k = hit.length === 1 ? hit[0] : null; map = k ? 'no' : 'none';
+    }
+    if (k) used.add(k);
+    rows.push({ ...s, acts: k ? bySys.get(k) : [], mp: k ? k.split('|')[1] : null, map });
+  });
+  [...bySys.keys()].filter((k) => !used.has(k)).forEach((k) => {
+    const [unit, sys] = k.split('|'), acts = bySys.get(k), i = rows.map((r) => r.unit).lastIndexOf(unit);
+    rows.splice(i + 1, 0, { unit, sys, row: null, prog: null, status: null, ps: null, pf: null, remark: null, acts, mp: sys, map: 'only' });
+  });
+  rows.forEach((r, i) => { r.key = r.unit + '|' + (r.row || 'mp' + i) + '|' + r.sys; });
+  const ds = [];
+  P.systems.forEach((s) => ds.push(s.ps, s.pf, s.status && s.status.d));
+  P.activities.forEach((a) => ds.push(a.ps, a.pf, a.as, a.af));
+  const dd = ds.filter(Boolean).map(H.day).concat([H.day(P.months[0] + '-01'), d3.utcMonth.offset(H.day(P.months[P.months.length - 1] + '-01'), 1)]);
+  const t0 = d3.utcMonth.floor(d3.min(dd)), t1 = d3.utcMonth.ceil(d3.max(dd));
+  return { rows, t0, t1, months: d3.utcMonth.range(t0, t1) };
+}
+const pcmFlt = (r, f) => f === 'all' ? true : f === 'ongoing' ? r.status === 'Ongoing' : f === 'noprog' ? r.map !== 'only' && r.prog == null
+  : f === 'remark' ? !!r.remark : f === 'late' ? !!r.pf && pcmD(r.pf) < H.REPORT_DATE && !(r.prog >= 1) : true;
+const pcmHit = (s, q) => !!s && String(s).toLowerCase().includes(q);
+function pcmQ(r, q) { return !q || pcmHit(r.sys, q) || r.acts.some((a) => pcmHit(a.id, q) || pcmHit(a.name, q)); }
+function pcmTrack(M, kids) {
+  const tr = H.el('span', 'trk'), X = (d) => ((d - M.t0) / (M.t1 - M.t0)) * 100;
+  M.months.forEach((m, i) => { if (i) { const l = H.el('i', 'ml'); l.style.left = X(m) + '%'; tr.append(l); } });
+  if (H.REPORT_DATE >= M.t0 && H.REPORT_DATE <= M.t1) { const l = H.el('i', 'rd'); l.style.left = X(H.REPORT_DATE) + '%'; tr.append(l); }
+  kids(tr, X); return tr;
+}
+function pcmBar(tr, X, a, b, cls, title) {
+  if (!a || !b) return null;
+  const e = H.el('i', cls), x0 = X(pcmD(a)), x1 = X(d3.utcDay.offset(pcmD(b), 1));
+  e.style.left = x0 + '%'; e.style.width = Math.max(0.35, x1 - x0) + '%'; if (title) e.title = title; tr.append(e); return e;
+}
+const pcmSpan = (a, b) => (a && b ? H.fmtDay(pcmD(a)) + ' – ' + H.fmtDay(pcmD(b)) : a ? H.fmtDay(pcmD(a)) : b ? '– ' + H.fmtDay(pcmD(b)) : '—');
+function pcmStatus(st) {
+  if (st == null) return H.el('span', 'st none', '—');
+  if (st.d) { const e = H.el('span', 'st date', H.fmtDay(pcmD(st.d))); e.title = L('Actual status as written in the file (a date)', 'Actual status ghi trong file (là một ngày)'); return e; }
+  return H.el('span', 'st ' + (st === 'Done' ? 'done' : st === 'Ongoing' ? 'on' : 'oth'), String(st));
+}
+function pcmProg(v) {
+  const e = H.el('span', 'pg'); if (v == null) { e.classList.add('none'); e.append(H.el('b', null, '—')); e.title = L('No actual progress in the file', 'File chưa ghi tiến độ thực tế'); return e; }
+  const m = H.el('span', 'm'), i = H.el('i'); i.style.width = Math.max(0, Math.min(1, v)) * 100 + '%'; m.append(i); e.append(H.el('b', null, pcmPct(v)), m); return e;
+}
+function pcmDetail(r, M, q) {
+  const box = H.el('div', 'pcm-dt'); box.id = 'pcm-dt-' + r.key.replace(/[^A-Za-z0-9]/g, '_');
+  const head = H.el('div', 'hd');
+  head.append(H.el('b', null, L('Master Plan activities', 'Hoạt động trong Master Plan') + ' · ' + r.acts.length));
+  if (r.map === 'no') head.append(H.el('span', 'map', L('Matched by system number. Master Plan system: ', 'Ghép theo số hệ thống. Hệ thống trong Master Plan: ') + r.mp));
+  if (r.map === 'only') head.append(H.el('span', 'map', L('Listed in the Master Plan only; the STATUS sheet has no row for this system.', 'Chỉ có trong Master Plan; sheet STATUS không có dòng cho hệ thống này.')));
+  if (r.map === 'none') head.append(H.el('span', 'map', L('No Master Plan activities found for this system.', 'Không tìm thấy hoạt động Master Plan cho hệ thống này.')));
+  box.append(head);
+  if (r.remark) { const rm = H.el('div', 'rmk'); rm.append(H.el('span', 'k', L('Remark (STATUS sheet)', 'Ghi chú (sheet STATUS)')), H.el('span', 'v', r.remark)); box.append(rm); }
+  const types = d3.rollups(r.acts, (v) => v.length, (a) => a.type || '');
+  if (types.length) {
+    const tc = H.el('div', 'ty');
+    types.forEach(([t, n]) => tc.append(H.el('span', 'tch ' + pcmTyCls(t), (t ? t : L('No type in the file', 'File không ghi loại')) + ' · ' + n)));
+    box.append(tc);
+  }
+  r.acts.forEach((a, i) => {
+    const row = H.el('div', 'pcm-a'), lf = H.el('span', 'lf'), t1 = H.el('span', 'l1'), t2 = H.el('span', 'l2');
+    if (q && (pcmHit(a.id, q) || pcmHit(a.name, q))) row.classList.add('hit');
+    t1.append(H.el('span', 'id', a.id || L('No ID', 'Không có ID')), H.el('span', 'tch ' + pcmTyCls(a.type), a.type ? a.type : L('No type', 'Không ghi loại')));
+    const nm = H.el('span', 'an', a.name || '—');
+    t2.append(H.el('span', 'kv', L('Plan ', 'Kế hoạch ') + pcmSpan(a.ps, a.pf)));
+    if (a.as || a.af) t2.append(H.el('span', 'kv act', L('Actual ', 'Thực tế ') + pcmSpan(a.as, a.af)));
+    const t3 = H.el('span', 'l2');
+    if (a.status != null) t3.append(pcmStatus(a.status));
+    if (a.ei != null) { const e = H.el('span', 'ei'); e.append(H.el('span', 'k', L('E&I status', 'E&I status')), typeof a.ei === 'number' ? pcmProg(a.ei) : H.el('b', 'err', String(a.ei))); if (typeof a.ei !== 'number') e.title = L('As written in the file', 'Nguyên văn trong file'); t3.append(e); }
+    lf.append(t1, nm, t2); if (t3.childNodes.length) lf.append(t3);
+    const tr = pcmTrack(M, (tr, X) => {
+      pcmBar(tr, X, a.ps, a.pf, 'pb', L('Plan ', 'Kế hoạch ') + pcmSpan(a.ps, a.pf));
+      if (a.as && a.af) pcmBar(tr, X, a.as, a.af, 'ab', L('Actual ', 'Thực tế ') + pcmSpan(a.as, a.af));
+      else if (a.as) { const k = H.el('i', 'am'); k.style.left = X(pcmD(a.as)) + '%'; k.title = L('Actual start ', 'Bắt đầu thực tế ') + H.fmtDay(pcmD(a.as)); tr.append(k); }
+    });
+    row.append(lf, tr);
+    if (a.eit || a.mr || a.pp) {
+      const dt = document.createElement('details'); dt.className = 'nt';
+      dt.append(H.el('summary', null, L('Team remarks', 'Ghi chú của team')));
+      [[a.pp, 'P&P Team'], [a.eit, 'E&I Team'], [a.mr, 'M&R Team']].forEach(([v, k]) => { if (v) { const b = H.el('div', 'nb'); b.append(H.el('span', 'k', k), H.el('span', 'v', String(v))); dt.append(b); } });
+      row.append(dt);
+    }
+    row.style.setProperty('--i', Math.min(i, 24)); box.append(row);
+  });
+  return box;
+}
+function pcmTyCls(t) { return t === 'Pre-commissioning' ? 'pre' : t === 'Commissioning' ? 'com' : t === 'Milestone' ? 'ms' : 'nt0'; }
+function drawPrecom() {
+  const sec = document.getElementById('pcm-sec'), P = window.PRECOM;
+  sec.hidden = !P; document.getElementById('pcm-h').hidden = !P; if (!P) return;
+  const M = pcmModel(P), host = document.getElementById('pcm'), q = PCM.q.trim().toLowerCase();
+  document.getElementById('pcm-n').textContent = L(`${P.systems.length} systems · ${P.activities.length} activities`, `${P.systems.length} hệ thống · ${P.activities.length} hoạt động`);
+  host.replaceChildren();
+  // Summary per unit: counts as written in the two sheets.
+  const sum = H.el('div', 'pcm-sum');
+  ['CPP', 'LQ'].forEach((u) => {
+    const S = P.systems.filter((s) => s.unit === u), A = P.activities.filter((a) => a.unit === u);
+    const c = H.el('button', 'pcm-u' + (PCM.unit === u ? ' sel' : '')); c.type = 'button'; c.setAttribute('aria-pressed', String(PCM.unit === u));
+    c.addEventListener('click', () => { PCM.unit = PCM.unit === u ? 'all' : u; drawPrecom(); });
+    const h = H.el('span', 'uh'); h.append(H.el('span', 'un', u), H.el('span', 'us', L('STATUS sheet', 'Sheet STATUS')));
+    const on = S.filter((s) => s.status === 'Ongoing').length, pr = S.filter((s) => s.prog != null).length, dt = S.filter((s) => s.status && s.status.d).length;
+    const fig = (big, lab) => { const f = H.el('span', 'f'); f.append(H.el('b', null, String(big)), H.el('span', null, lab)); return f; };
+    const fs = H.el('span', 'fs'); fs.append(fig(S.length, L('systems', 'hệ thống')), fig(on, L('status “Ongoing”', 'trạng thái “Ongoing”')), fig(pr, L('with actual progress', 'có tiến độ thực tế')));
+    if (dt) fs.append(fig(dt, L('status written as a date', 'trạng thái ghi là ngày')));
+    const win = H.el('span', 'win', L('Planned ', 'Kế hoạch ') + pcmSpan(d3.min(S, (s) => s.ps), d3.max(S, (s) => s.pf)));
+    const st = d3.rollup(A, (v) => v.length, (a) => a.status || ''), ty = d3.rollup(A, (v) => v.length, (a) => a.type || '');
+    const ah = H.el('span', 'ah', L(`Master Plan · ${A.length} activities`, `Master Plan · ${A.length} hoạt động`));
+    const bar = H.el('span', 'sb'), leg = H.el('span', 'lg');
+    [['Done', 'done', L('Done', 'Done')], ['Ongoing', 'on', L('Ongoing', 'Ongoing')], ['', 'none', L('No status in the file', 'File chưa ghi trạng thái')]].forEach(([k, cl, t]) => {
+      const n = st.get(k) || 0; if (!n) return; const i = H.el('i', cl); i.style.flexGrow = n; i.title = t + ': ' + n; bar.append(i);
+      const l = H.el('span', cl); l.append(H.el('i'), t + ' ' + n); leg.append(l);
+    });
+    const tys = H.el('span', 'tys'); [...ty].forEach(([t, n]) => tys.append(H.el('span', 'tch ' + pcmTyCls(t), (t ? t : L('No type', 'Không ghi loại')) + ' ' + n)));
+    c.append(h, fs, win, ah, bar, leg, tys); sum.append(c);
+  });
+  host.append(sum);
+  // Tools: unit, filters, search, expand.
+  const tools = H.el('div', 'pcm-tools'), base = M.rows.filter((r) => PCM.unit === 'all' || r.unit === PCM.unit);
+  const units = fltChips('pcm-unit', PCM.unit, [['all', null, L('CPP and LQ', 'CPP và LQ'), M.rows.length], ['CPP', null, 'CPP', M.rows.filter((r) => r.unit === 'CPP').length], ['LQ', null, 'LQ', M.rows.filter((r) => r.unit === 'LQ').length]],
+    (o) => { PCM.unit = o; drawPrecom(); }, L('Unit', 'Khối'));
+  const dot = (c) => { const e = H.el('i', 'dt'); e.style.background = c; return e; };
+  const fl = [['all', null, L('All systems', 'Tất cả hệ thống')], ['ongoing', dot('var(--pc-on)'), L('Status “Ongoing”', 'Trạng thái “Ongoing”')], ['noprog', dot('var(--color-fg-muted)'), L('No actual progress', 'Chưa có tiến độ thực tế')],
+    ['remark', dot('var(--pc-rm)'), L('With a remark', 'Có ghi chú')], ['late', dot('var(--color-bad)'), L('Planned finish passed · progress under 100%', 'Đã qua ngày hoàn thành KH · tiến độ dưới 100%')]]
+    .map(([o, ic, t]) => [o, ic, t, base.filter((r) => pcmFlt(r, o)).length]);
+  if (!fl.some((f) => f[0] === PCM.flt && f[3])) PCM.flt = 'all';
+  const flts = fltChips('pcm-flt', PCM.flt, fl, (o) => { PCM.flt = o; drawPrecom(); }, L('Filter systems', 'Lọc hệ thống'));
+  const srch = document.createElement('input'); srch.type = 'search'; srch.value = PCM.q; srch.placeholder = L('Search system, activity ID or name…', 'Tìm hệ thống, mã hoặc tên hoạt động…'); srch.setAttribute('aria-label', L('Search the schedule', 'Tìm trong lịch'));
+  srch.addEventListener('input', () => { PCM.q = srch.value; PCM.shut.clear(); clearTimeout(drawPrecom.t); drawPrecom.t = setTimeout(() => { drawPrecom(); const s = document.querySelector('#pcm .pcm-tools input'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }, 200); });
+  const vis = base.filter((r) => pcmFlt(r, PCM.flt) && pcmQ(r, q));
+  const xb = H.el('button', 'ops-pm-x', vis.some((r) => PCM.open.has(r.key)) ? L('Collapse all', 'Thu gọn tất cả') : L('Expand all', 'Mở tất cả')); xb.type = 'button';
+  xb.addEventListener('click', () => { if (vis.some((r) => PCM.open.has(r.key))) vis.forEach((r) => PCM.open.delete(r.key)); else vis.forEach((r) => PCM.open.add(r.key)); drawPrecom(); });
+  const tr1 = H.el('div', 'r1'); tr1.append(units, srch, xb); tools.append(tr1, flts); host.append(tools);
+  // Timeline.
+  const g = H.el('div', 'pcm-g'), ax = H.el('div', 'pcm-ax'), axl = H.el('span', 'axl', L('System · actual progress · actual status', 'Hệ thống · tiến độ thực tế · trạng thái thực tế')), axr = H.el('span', 'axr');
+  const X = (d) => ((d - M.t0) / (M.t1 - M.t0)) * 100;
+  M.months.forEach((m, i) => {
+    const e = H.el('span', 'mo'), nx = d3.utcMonth.offset(m, 1); e.style.left = X(m) + '%'; e.style.width = X(nx) - X(m) + '%';
+    e.append(H.el('b', null, d3.utcFormat(L('%b', 'T%-m'))(m))); if (i === 0 || m.getUTCMonth() === 0) e.append(H.el('small', null, d3.utcFormat('%Y')(m)));
+    axr.append(e);
+  });
+  if (H.REPORT_DATE >= M.t0 && H.REPORT_DATE <= M.t1) axr.append(edRdPill(X(H.REPORT_DATE)));
+  ax.append(axl, axr); g.append(ax);
+  let unit = null, n = 0;
+  vis.forEach((r) => {
+    if (r.unit !== unit) {
+      unit = r.unit; const k = vis.filter((x) => x.unit === unit);
+      const uh = H.el('div', 'pcm-uh'); uh.append(H.el('b', null, unit), H.el('span', null, L(`${k.length} systems shown`, `${k.length} hệ thống đang hiện`))); g.append(uh);
+    }
+    const auto = !!q && !pcmHit(r.sys, q) && r.acts.some((a) => pcmHit(a.id, q) || pcmHit(a.name, q)), open = PCM.open.has(r.key) || (auto && !PCM.shut.has(r.key));
+    const row = H.el('button', 'pcm-r' + (open ? ' open' : '') + (r.map === 'only' ? ' only' : '')); row.type = 'button'; row.setAttribute('aria-expanded', String(!!open));
+    row.style.setProperty('--i', Math.min(n++, 30));
+    const lf = H.el('span', 'lf'), l1 = H.el('span', 'l1'), l2 = H.el('span', 'l2');
+    const no = pcmNo(r.sys), name = no ? r.sys.replace(/^\s*\d+\s*/, '') : r.sys;
+    l1.append(H.el('span', 'cv', '›'), H.el('span', 'no', no || '•'), H.el('span', 'nm', name));
+    if (r.map === 'only') l2.append(H.el('span', 'st oth', L('Master Plan only', 'Chỉ có trong Master Plan')));
+    else if (r.prog == null && r.status == null) l2.append(H.el('span', 'st oth', L('No actual progress or status in the file', 'File chưa ghi tiến độ và trạng thái thực tế')));
+    else { if (r.prog != null) l2.append(pcmProg(r.prog)); if (r.status != null) l2.append(pcmStatus(r.status)); }
+    l2.append(H.el('span', 'kv', r.ps ? pcmSpan(r.ps, r.pf) : L(`${r.acts.length} activities`, `${r.acts.length} hoạt động`)));
+    if (r.remark) { const rm = H.el('span', 'rk', r.remark.split('\n')[0]); rm.title = r.remark; l2.append(rm); }
+    lf.append(l1, l2);
+    const tr = pcmTrack(M, (tr, X) => {
+      const b = pcmBar(tr, X, r.ps, r.pf, 'pb sys', L('Plan ', 'Kế hoạch ') + pcmSpan(r.ps, r.pf) + (r.prog != null ? ' · ' + L('actual progress ', 'tiến độ thực tế ') + pcmPct(r.prog) : ''));
+      if (b && r.prog != null) { const f = H.el('i', 'pf'); f.style.width = Math.max(0, Math.min(1, r.prog)) * 100 + '%'; b.append(f); }
+      if (!r.ps && r.acts.length) pcmBar(tr, X, d3.min(r.acts, (a) => a.ps), d3.max(r.acts, (a) => a.pf), 'pb mp', L('Master Plan window', 'Khoảng thời gian trong Master Plan'));
+      if (r.status && r.status.d) { const k = H.el('i', 'sd'); k.style.left = X(pcmD(r.status.d)) + '%'; k.title = L('Actual status (date as written) ', 'Trạng thái thực tế (ngày ghi trong file) ') + H.fmtDay(pcmD(r.status.d)); tr.append(k); }
+    });
+    row.append(lf, tr);
+    row.addEventListener('click', () => { if (open) { PCM.open.delete(r.key); if (auto) PCM.shut.add(r.key); } else { PCM.open.add(r.key); PCM.shut.delete(r.key); } drawPrecom(); });
+    g.append(row);
+    if (open) { const dt = pcmDetail(r, M, q); row.setAttribute('aria-controls', dt.id); g.append(dt); }
+  });
+  if (!vis.length) g.append(H.el('p', 'ops-note pcm-none', L('No system matches the filter.', 'Không có hệ thống phù hợp bộ lọc.')));
+  const lg = H.el('div', 'pcm-lg');
+  [['pb', L('Planned start – finish (STATUS sheet; Master Plan for activities)', 'Bắt đầu – hoàn thành kế hoạch (sheet STATUS; Master Plan với hoạt động)')], ['pf', L('Actual progress (share of the planned bar)', 'Tiến độ thực tế (phần tô trong thanh kế hoạch)')],
+    ['ab', L('Actual start – finish (Master Plan)', 'Bắt đầu – hoàn thành thực tế (Master Plan)')], ['am', L('Actual start only', 'Chỉ có ngày bắt đầu thực tế')], ['sd', L('LQ actual status (date as written)', 'Trạng thái thực tế LQ (ngày ghi trong file)')]]
+    .forEach(([c, t]) => { const s = H.el('span'); s.append(H.el('i', c), t); lg.append(s); });
+  host.append(g, lg);
+  if (TC.anim('pcm')) { g.classList.add('wait'); TC.wait('pcm', ax, () => { g.classList.remove('wait'); g.classList.add('go'); }); }
+}
 function tmGeo(W, rows) {
   const x = d3.scaleBand().domain(rows.map((r) => r.group)).range([TM_M.l, W - TM_M.r]).paddingInner(0.2).paddingOuter(0.06);
   const xi = d3.scaleBand().domain(TM_S.map((s) => s[0])).range([0, x.bandwidth()]).padding(0.12);
@@ -7634,7 +7974,7 @@ function pvRows(wrap, ctx) {
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
-  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaAsmChart(); drawCbtaModules(); drawTrainingMand(); }
+  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaAsmChart(); drawCbtaModules(); drawTrainingMand(); drawPrecom(); }
   if (currentPage === 'apps') drawWorkstreams();
   if (currentPage === 'permits') drawPrs();
   if (currentPage === 'procedures') drawProcedures();
