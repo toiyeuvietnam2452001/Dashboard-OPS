@@ -495,6 +495,25 @@
 .ops-cbta .ops-stack > div.s2 { color: var(--color-fg); }
 .ops-cbtat td.pl { font-weight: 700; color: var(--acc); }
 .ops-cbtat th.pc { text-align: right; }
+/* Assessment comparison chart (21/12/2026) */
+.cb-achart { margin-top: 14px; padding: 14px 16px 10px; border-radius: 14px; border: 1px solid var(--gl-line, var(--color-border-line)); background: var(--gl-bg2, var(--color-panel)); display: flex; flex-direction: column; gap: 10px; }
+.ca-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 16px; }
+.ca-t h3 { margin: 0; font-size: 15px; } .ca-t p { margin: 3px 0 0; font-size: 12.5px; color: var(--color-fg-muted); }
+.ca-sw { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); }
+.ca-sw button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font: inherit; font-size: 12px; color: var(--color-fg-muted); cursor: pointer; }
+.ca-sw button.on { background: var(--acc); color: #fff; font-weight: 600; }
+.ca-sw button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.ca-leg .th i { background: var(--cb-p0); } .ca-leg .oj i { background: var(--cb-p1); }
+.ca-leg .thl i, .ca-leg .ojl i { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--cb-p0); background: none; }
+.ca-leg .ojl i { border-top-color: var(--cb-p1); }
+.ca-g .hit { fill: transparent; } .ca-g.on .hit { fill: color-mix(in srgb, var(--acc) 8%, transparent); }
+.ca-g .bar.th { fill: var(--cb-p0); } .ca-g .bar.oj { fill: var(--cb-p1); }
+.ca-v { font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; } .ca-v.th { fill: var(--cb-p0); } .ca-v.oj { fill: var(--cb-p1); }
+.ca-ol { stroke-width: 1.5; stroke-dasharray: 6 5; opacity: .85; } .ca-ol.thl { stroke: var(--cb-p0); } .ca-ol.ojl { stroke: var(--cb-p1); }
+.ca-pb { fill: color-mix(in srgb, var(--color-fg-muted) 4%, transparent); stroke: color-mix(in srgb, var(--color-fg-muted) 18%, transparent); }
+.ca-pl { font-size: 12px; fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; } .ca-pl .n { font-weight: 700; fill: var(--color-fg); }
+.ca-tl { font-size: 12px; font-weight: 650; fill: var(--color-fg); } .ca-ts { font-size: 10.5px; fill: var(--color-fg-muted); }
+@media (max-width: 620px) { .cb-achart { padding: 12px 10px 8px; } .ca-tl { font-size: 10.5px; } .ca-v { font-size: 10px; } }
 /* Mandatory training charts (20/12/2026) */
 #training { --tm-p: #64748B; --tm-e: #0F766E; --tm-b: #EA8A5B; --tm-c: #1D4ED8; }
 :root[data-theme="dark"] #training { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; }
@@ -2896,6 +2915,7 @@
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Theory and OJT assessment by team</span><span class="ops-banner-n" id="cb-asm-count">—</span></h2>
       <p class="ops-note">Progress = assessed ÷ assess points, as in the weekly CBTA progress report. The overall figures weight each team by its share of the 2,530 assess points.</p>
       <div class="cb-asum" id="cb-asum"></div>
+      <div class="cb-achart" id="cb-achart" hidden></div>
       <div class="cb-aplats" id="cb-aplats"></div>
     </div>
     <h2 class="ops-sec"><span class="t">Mandatory training</span></h2>
@@ -4517,6 +4537,115 @@ function drawCbtaAsm() {
     return edAnim(g, 'cbas-' + p);
   }));
 }
+
+// Assessment comparison chart (user request 21/12/2026: "vẽ đồ thị theo các nhóm để có thể so sánh mức độ assessment").
+// One group per team (CPP P&P … WHP M&R, as in the weekly report), two columns: Theory and OJT progress
+// (assessed ÷ assess points, as written in the report). Dashed lines: the overall Theory and OJT figures of the report.
+// Scale: fitted to the largest value (default) or 0–100%.
+let caScale = 'fit';
+const caSeen = new Set();
+let caW = 0;
+function drawCbtaAsmChart() {
+  const box = document.getElementById('cb-achart'), S = cbSrc();
+  if (!box) return;
+  if (!S || !S.report || !S.report.theory) { box.replaceChildren(); box.hidden = true; return; }
+  const R = S.report;
+  const rows = [];
+  CB_PL.forEach((p) => (R.theory[p] || []).forEach((t) => {
+    const o = (R.ojt && R.ojt[p] || []).find((x) => x.team === t.team) || {};
+    rows.push({ key: `${p} ${t.team}`, p, team: t.team, th: t, oj: o });
+  }));
+  if (!rows.length) { box.replaceChildren(); box.hidden = true; return; }
+  box.hidden = false;
+  const full = !!(R.theory.totals);
+  const head = H.el('div', 'ca-head');
+  const ttl = H.el('div', 'ca-t');
+  ttl.append(H.el('h3', null, L('Assessment progress by team', 'Tiến độ đánh giá theo team')),
+    H.el('p', null, L('Theory and OJT progress of each team (assessed ÷ assess points), side by side for comparison.', 'Tiến độ đánh giá lý thuyết và OJT của từng team (số đã đánh giá ÷ số điểm đánh giá), đặt cạnh nhau để so sánh.')));
+  const sw = H.el('div', 'ca-sw'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', L('Scale', 'Thang đo'));
+  [['fit', L('Fitted scale', 'Thang vừa số liệu')], ['full', L('0–100% scale', 'Thang 0–100%')]].forEach(([k, lab]) => {
+    const b = H.el('button', k === caScale ? 'on' : '', lab); b.type = 'button'; b.setAttribute('aria-pressed', String(k === caScale));
+    b.addEventListener('click', () => { if (caScale === k) return; caScale = k; drawCbtaAsmChart(); });
+    sw.append(b);
+  });
+  head.append(ttl, sw);
+  const leg = H.el('div', 'tm-leg ca-leg');
+  const li = (cls, lab) => { const e = H.el('span', 'l ' + cls); e.append(H.el('i'), lab); return e; };
+  leg.append(li('th', L('Theory assessment', 'Đánh giá lý thuyết')), li('oj', L('OJT assessment', 'Đánh giá OJT')));
+  if (full) leg.append(li('thl', L(`Overall theory ${cbP2(R.theory.overall)}`, `Lý thuyết chung ${cbP2(R.theory.overall)}`)), li('ojl', L(`Overall OJT ${cbP2(R.ojt.overall)}`, `OJT chung ${cbP2(R.ojt.overall)}`)));
+  const wrap = H.el('div', 'tm-plot'), tip = H.el('div', 'tm-tip'); tip.hidden = true;
+  box.replaceChildren(head, leg, wrap);
+  const W = Math.max(300, wrap.clientWidth); caW = box.clientWidth;
+  const narrow = W < 640, Hh = narrow ? 300 : 340;
+  const m = { l: narrow ? 40 : 50, r: narrow ? 12 : 20, t: 26, b: narrow ? 66 : 64 };
+  const v = (x) => (x && typeof x.progress === 'number' ? x.progress : null);
+  const vmax = d3.max(rows, (r) => Math.max(v(r.th) || 0, v(r.oj) || 0)) || 0;
+  const top = caScale === 'full' ? 1 : Math.max(0.01, vmax * 1.18);
+  const y = d3.scaleLinear().domain([0, top]).nice(5).range([Hh - m.b, m.t]);
+  const gapW = narrow ? 10 : 22;
+  // band per team, with a gap between the two platforms
+  const plats = CB_PL.filter((p) => rows.some((r) => r.p === p));
+  const inner = W - m.l - m.r - gapW * (plats.length - 1), step = inner / rows.length;
+  const xPos = (i) => { const r = rows[i]; return m.l + i * step + plats.indexOf(r.p) * gapW; };
+  const bw = step * (narrow ? 0.8 : 0.72), off = (step - bw) / 2, cw = bw / 2 - 2;
+  const svg = d3.select(wrap).append('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('width', W).attr('height', Hh).attr('role', 'img')
+    .attr('aria-label', L('Assessment progress by team: ', 'Tiến độ đánh giá theo team: ') + rows.map((r) => `${r.key} ${L('theory', 'lý thuyết')} ${v(r.th) == null ? '—' : cbP2(v(r.th))}, OJT ${v(r.oj) == null ? '—' : cbP2(v(r.oj))}`).join('; '));
+  const key = 'ca';
+  if (!caSeen.has(key) && !cuReduce.matches) { svg.classed('tm-anim', true); caSeen.add(key); }
+  const g = svg.append('g');
+  const fmtA = d3.format(top <= 0.05 ? '.1%' : '.0%');
+  g.append('g').attr('class', 'tm-grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+  g.append('g').attr('class', 'tm-ax l').selectAll('text').data(y.ticks(5)).join('text').attr('x', m.l - 8).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(fmtA);
+  // platform bands
+  plats.forEach((p) => {
+    const idx = rows.map((r, i) => (r.p === p ? i : -1)).filter((i) => i >= 0), x0 = xPos(idx[0]), x1 = xPos(idx[idx.length - 1]) + step;
+    g.append('rect').attr('class', 'ca-pb p' + CB_PL.indexOf(p)).attr('x', x0 + 2).attr('y', m.t - 6).attr('width', x1 - x0 - 4).attr('height', Hh - m.b - m.t + 6).attr('rx', 10);
+    const T = full && R.theory.totals[p], O = full && R.ojt.totals[p];
+    const lab = g.append('text').attr('class', 'ca-pl').attr('x', (x0 + x1) / 2).attr('y', Hh - 6).attr('text-anchor', 'middle');
+    lab.append('tspan').attr('class', 'n').text(p);
+    if (T && !narrow) lab.append('tspan').text(L(`  ·  Theory ${cbP2(T.progress)}  ·  OJT ${cbP2(O.progress)}`, `  ·  Lý thuyết ${cbP2(T.progress)}  ·  OJT ${cbP2(O.progress)}`));
+  });
+  const gr = g.append('g').selectAll('g').data(rows).join('g').attr('class', 'ca-g').attr('transform', (r, i) => `translate(${xPos(i)},0)`);
+  gr.append('rect').attr('class', 'hit').attr('x', 0).attr('y', m.t - 6).attr('width', step).attr('height', Hh - m.b - m.t + 6);
+  const bars = (cls, pick, dx, i0) => {
+    const val = (r) => v(pick(r));
+    gr.append('rect').attr('class', 'bar ' + cls).attr('x', off + dx).attr('width', cw).attr('rx', Math.min(4, cw / 3))
+      .attr('y', (r) => y(val(r) || 0) - (val(r) === 0 ? 2 : 0)).attr('height', (r) => Math.max(val(r) === 0 ? 2 : 0, y(0) - y(val(r) || 0)))
+      .style('--d', (r, i) => `${i * 70 + i0 * 60}ms`);
+    gr.append('text').attr('class', 'ca-v ' + cls).attr('x', off + dx + cw / 2).attr('y', (r) => y(val(r) || 0) - 6).attr('text-anchor', 'middle')
+      .text((r) => (val(r) == null ? '—' : narrow ? d3.format('.1%')(val(r)) : cbP2(val(r))));
+  };
+  bars('th', (r) => r.th, 0, 0);
+  bars('oj', (r) => r.oj, cw + 4, 1);
+  if (narrow) gr.selectAll('text.ca-v').attr('transform', function () { const t = d3.select(this); return `rotate(-90 ${t.attr('x')} ${t.attr('y')})`; }).attr('text-anchor', 'start').attr('dy', '0.32em').attr('dx', 2);
+  // overall lines
+  if (full) [['thl', R.theory.overall], ['ojl', R.ojt.overall]].forEach(([c, val]) => {
+    g.append('line').attr('class', 'ca-ol ' + c).attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(val)).attr('y2', y(val));
+  });
+  g.append('line').attr('class', 'tm-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+  // team labels
+  gr.append('text').attr('class', 'ca-tl').attr('x', step / 2).attr('y', Hh - m.b + 17).attr('text-anchor', 'middle')
+    .each(function (r) { const a = narrow && r.team.includes(' ') ? r.team.split(' ') : [r.team]; d3.select(this).selectAll('tspan').data(a).join('tspan').attr('x', step / 2).attr('dy', (d, i) => (i ? 12 : 0)).text((d) => d); });
+  if (!narrow) gr.append('text').attr('class', 'ca-ts').attr('x', step / 2).attr('y', Hh - m.b + 31).attr('text-anchor', 'middle').text((r) => (r.th.manpower ? r.th.manpower : ''));
+  wrap.append(tip);
+  const show = (r, i) => {
+    gr.classed('on', (d) => d === r);
+    tip.replaceChildren(H.el('b', null, r.key));
+    const meta = [r.th.manpower ? L('Manpower ', 'Nhân lực ') + r.th.manpower : '', r.th.modules != null ? L(`${r.th.modules} modules`, `${r.th.modules} module`) : ''].filter(Boolean).join(' · ');
+    if (meta) tip.append(H.el('span', null, meta));
+    [[L('Theory', 'Lý thuyết'), r.th], ['OJT', r.oj]].forEach(([a, x]) => {
+      const e = H.el('span'); e.append(a + ': ', H.el('b', null, v(x) == null ? '—' : cbP2(v(x))));
+      if (x && x.points != null) e.append(` (${H.num(x.assessed)} / ${H.num(x.points)})`);
+      tip.append(e);
+    });
+    tip.hidden = false;
+    const cx = xPos(i) + step / 2, tw = tip.offsetWidth;
+    tip.style.left = Math.max(4, Math.min(W - tw - 4, cx - tw / 2)) + 'px'; tip.style.top = (m.t + 4) + 'px';
+  };
+  gr.on('pointerenter', (ev, r) => show(r, rows.indexOf(r))).on('click', (ev, r) => show(r, rows.indexOf(r)));
+  svg.on('pointerleave', () => { tip.hidden = true; gr.classed('on', false); });
+}
+addEventListener('resize', () => { const b = document.getElementById('cb-achart'); if (currentPage !== 'training' || !b || b.hidden) return; if (Math.abs(b.clientWidth - caW) > 30) drawCbtaAsmChart(); });
 
 // Module register (redesigned 18/12/2026 to match the EDMS/AIMS sections): status chips, one collapsible block per team
 // with a stacked status bar and one square per module, then the module rows. Status text is as entered in Notion.
@@ -6691,7 +6820,7 @@ function drawSteps() {
 function draw() {
   drawKpis();
   if (currentPage === 'manpower') { drawMpKpis(); drawManpower(); drawStaffing(); drawMpTable(); }
-  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaModules(); drawTrainingMand(); }
+  if (currentPage === 'training') { drawTrnKpis(); drawCbtaDev(); drawCbtaAsm(); drawCbtaAsmChart(); drawCbtaModules(); drawTrainingMand(); }
   if (currentPage === 'apps') drawWorkstreams();
   if (currentPage === 'permits') drawPrs();
   if (currentPage === 'procedures') drawProcedures();
