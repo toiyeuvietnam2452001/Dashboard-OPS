@@ -992,7 +992,12 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pcm-r .rk { color: var(--pc-rm); font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 #pcm .trk { position: relative; display: block; height: 22px; }
 #pcm .trk .ml { position: absolute; top: -8px; bottom: -8px; width: 1px; background: color-mix(in srgb, var(--color-border-line) 75%, transparent); }
-#pcm .trk .rd { position: absolute; top: -8px; bottom: -8px; width: 2px; margin-left: -1px; background: var(--color-bad); opacity: .5; }
+#pcm .pcm-g { isolation: isolate; }
+#pcm .pcm-today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; z-index: -1; background: var(--color-bad); opacity: .55; transform-origin: top center; pointer-events: none; }
+#pcm .pcm-ax .rdl { position: absolute; top: 0; bottom: -7px; width: 2px; margin-left: -1px; background: var(--color-bad); opacity: .55; pointer-events: none; }
+.pcm-g.wait .pcm-today { transform: scaleY(0); }
+.pcm-g.go .pcm-today { animation: pcmDrop 1.1s cubic-bezier(.2, .7, .2, 1) .15s backwards; }
+@keyframes pcmDrop { from { transform: scaleY(0); } }
 #pcm .trk .pb { position: absolute; top: 5px; height: 12px; box-sizing: border-box; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--acc) 20%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); transform-origin: left center; }
 #pcm .trk .pb.mp { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-fg-muted) 22%, transparent) 0 4px, transparent 4px 8px); border: 1px dashed var(--color-fg-muted); }
 #pcm .trk .pb, #pcm .trk .ab { min-width: 6px; }
@@ -1039,7 +1044,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 @keyframes pcmIn { from { opacity: 0; transform: translateY(6px); } }
 @keyframes pcmBar { from { transform: scaleX(0); } }
 @keyframes pcmPop { from { opacity: 0; scale: .2; } }
-@media (prefers-reduced-motion: reduce) { .pcm-g.go .pcm-r, .pcm-g.go .pcm-uh, .pcm-g .pb, .pcm-g .sd, .pcm-dt, .pcm-dt .pcm-a, .pcm-dt .pcm-a .ab, .pcm-ax .rdp, .pcm-ax .rdp i { animation: none !important; } .pcm-g.wait .pcm-r, .pcm-g.wait .pcm-uh { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pcm-g.go .pcm-r, .pcm-g.go .pcm-uh, .pcm-g.go .pcm-today, .pcm-g .pb, .pcm-g .sd, .pcm-dt, .pcm-dt .pcm-a, .pcm-dt .pcm-a .ab, .pcm-ax .rdp, .pcm-ax .rdp i { animation: none !important; } .pcm-g.wait .pcm-r, .pcm-g.wait .pcm-uh { opacity: 1; } .pcm-g.wait .pcm-today { transform: none; } }
 @container (max-width: 720px) {
   .pcm-sum { grid-template-columns: minmax(0, 1fr); }
   .pcm-ax, .pcm-r, .pcm-a { grid-template-columns: minmax(0, 1fr); }
@@ -19030,7 +19035,6 @@ function pcmQ(r, q) { return !q || pcmHit(r.sys, q) || r.acts.some((a) => pcmHit
 function pcmTrack(M, kids) {
   const tr = H.el('span', 'trk'), X = (d) => ((d - M.t0) / (M.t1 - M.t0)) * 100;
   M.months.forEach((m, i) => { if (i) { const l = H.el('i', 'ml'); l.style.left = X(m) + '%'; tr.append(l); } });
-  if (H.REPORT_DATE >= M.t0 && H.REPORT_DATE <= M.t1) { const l = H.el('i', 'rd'); l.style.left = X(H.REPORT_DATE) + '%'; tr.append(l); }
   kids(tr, X); return tr;
 }
 function pcmBar(tr, X, a, b, cls, title) {
@@ -19144,7 +19148,10 @@ function drawPrecom() {
     e.append(H.el('b', null, d3.utcFormat(L('%b', 'T%-m'))(m))); if (i === 0 || m.getUTCMonth() === 0) e.append(H.el('small', null, d3.utcFormat('%Y')(m)));
     axr.append(e);
   });
-  if (H.REPORT_DATE >= M.t0 && H.REPORT_DATE <= M.t1) axr.append(edRdPill(X(H.REPORT_DATE)));
+  // Report date: one continuous line from the pill on the axis down to the last row (user request 21/12/2026), drawn
+  // behind the rows so it never covers a figure; placed in pixels from the axis track and re-placed on resize.
+  const rdIn = H.REPORT_DATE >= M.t0 && H.REPORT_DATE <= M.t1, rdLine = rdIn ? H.el('i', 'pcm-today') : null;
+  if (rdIn) { axr.append(edRdPill(X(H.REPORT_DATE))); const st = H.el('i', 'rdl'); st.style.left = X(H.REPORT_DATE) + '%'; axr.prepend(st); g.append(rdLine); }
   ax.append(axl, axr); g.append(ax);
   let unit = null, n = 0;
   vis.forEach((r) => {
@@ -19177,10 +19184,15 @@ function drawPrecom() {
   });
   if (!vis.length) g.append(H.el('p', 'ops-note pcm-none', L('No system matches the filter.', 'Không có hệ thống phù hợp bộ lọc.')));
   const lg = H.el('div', 'pcm-lg');
-  [['pb', L('Planned start – finish (STATUS sheet; Master Plan for activities)', 'Bắt đầu – hoàn thành kế hoạch (sheet STATUS; Master Plan với hoạt động)')], ['pf', L('Actual progress (share of the planned bar)', 'Tiến độ thực tế (phần tô trong thanh kế hoạch)')],
-    ['ab', L('Actual start – finish (Master Plan)', 'Bắt đầu – hoàn thành thực tế (Master Plan)')], ['am', L('Actual start only', 'Chỉ có ngày bắt đầu thực tế')], ['sd', L('LQ actual status (date as written)', 'Trạng thái thực tế LQ (ngày ghi trong file)')]]
+  [['pb', L('Planned start – finish', 'Bắt đầu – hoàn thành kế hoạch')], ['pf', L('Actual progress', 'Tiến độ thực tế')],
+    ['ab', L('Actual start – finish', 'Bắt đầu – hoàn thành thực tế')], ['am', L('Actual start only', 'Chỉ có ngày bắt đầu thực tế')], ['sd', L('LQ actual status', 'Trạng thái thực tế LQ')]]
     .forEach(([c, t]) => { const s = H.el('span'); s.append(H.el('i', c), t); lg.append(s); });
   host.append(g, lg);
+  if (PCM.ro) PCM.ro.disconnect(); PCM.ro = null;
+  if (rdLine) {
+    const place = () => { const a = axr.getBoundingClientRect(), b = g.getBoundingClientRect(); if (!a.width) return; rdLine.style.left = (a.left - b.left + a.width * X(H.REPORT_DATE) / 100) + 'px'; };
+    place(); if ('ResizeObserver' in window) { PCM.ro = new ResizeObserver(place); PCM.ro.observe(g); }
+  }
   if (TC.anim('pcm')) { g.classList.add('wait'); TC.wait('pcm', ax, () => { g.classList.remove('wait'); g.classList.add('go'); }); }
 }
 function tmGeo(W, rows) {
