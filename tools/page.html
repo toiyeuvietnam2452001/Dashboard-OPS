@@ -804,8 +804,18 @@
 .pvx-pls.go :is(.gauge i, .tr i) { transition: transform 1s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 90ms + 150ms); }
 .pvx-tt th.grp { text-align: center; border-left: 1px solid var(--gl-line, var(--color-border-line)); }
 .pvx-tt .g0 { border-left: 1px solid var(--gl-line, var(--color-border-line)); }
-.pvx-tt td:nth-child(3) { white-space: nowrap; }
-.pvx-tt tr.nd td { border-top: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); }
+.pvx-tt td.fm { white-space: nowrap; }
+#startup { --pvd0: #D97706; --pvd1: #2563EB; --pvd2: #9333EA; --pvd3: #059669; --pvd4: #0891B2; --pvd5: #DC2626; --pvd6: #64748B; --pvd7: #DB2777; }
+:root[data-theme="dark"] #startup { --pvd0: #FBBF24; --pvd1: #60A5FA; --pvd2: #C084FC; --pvd3: #34D399; --pvd4: #22D3EE; --pvd5: #F87171; --pvd6: #94A3B8; --pvd7: #F472B6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #startup { --pvd0: #FBBF24; --pvd1: #60A5FA; --pvd2: #C084FC; --pvd3: #34D399; --pvd4: #22D3EE; --pvd5: #F87171; --pvd6: #94A3B8; --pvd7: #F472B6; } }
+.pvx-ttf { margin-bottom: 10px; }
+.pvx-ttf .ops-ed-flt button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--color-panel)); box-shadow: 0 0 0 1px var(--c); }
+.pvx-dd { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--dc); flex: none; }
+.pvx-tt td.dd { box-shadow: inset 4px 0 0 var(--dc); background: color-mix(in srgb, var(--dc) 11%, transparent); padding-left: 12px; vertical-align: top; }
+.pvx-tt td.dd .dch { display: inline-flex; align-items: center; gap: 6px; } .pvx-tt td.dd b { color: color-mix(in srgb, var(--dc) 72%, var(--color-fg)); }
+.pvx-tt td.dd small { display: block; margin-top: 2px; font-size: 11px; color: var(--color-fg-muted); }
+.pvx-tt td.de { background: color-mix(in srgb, var(--dc) 5%, transparent); }
+.pvx-tt tr.nd td { border-top: 2px solid color-mix(in srgb, var(--dc, var(--acc)) 45%, transparent); }
 .pvx-tt td.pc { font-weight: 700; background: color-mix(in srgb, var(--acc) calc(var(--f, 0) * 16%), transparent); }
 .pvx-tt tbody tr:hover td { background-color: color-mix(in srgb, var(--acc) 6%, transparent); }
 @media (max-width: 620px) { .pvx-tab { padding: 5px 9px; } }
@@ -7333,6 +7343,11 @@ function drawPvMonths(P) {
     vs.forEach((v) => TC.count(d3.select(v), PV_P2, 0, +getComputedStyle(v.closest('.pvx-c')).getPropertyValue('--i') * 45 + 200, 900));
   });
 }
+// Record sheet type table: discipline filter kept across months; one colour per discipline (fixed by name, so the
+// same discipline keeps its colour in every month).
+let pvTtDisc = 'all';
+const PV_DISC = ['Electrical', 'Instrument', 'Telecom', 'Mechanical', 'Piping', 'Safety', 'Pipeline'];
+function pvDiscCol(d, ds) { let i = PV_DISC.indexOf(d); if (i < 0) i = PV_DISC.length + ds.filter((x) => !PV_DISC.includes(x)).indexOf(d); return `var(--pvd${i % 8})`; }
 // The Summary Month sheet picked, laid out as the sheet: the summary by discipline (one block per platform) and the record sheet types.
 function pvSheet(P, holder) {
   const M = P.months, m = M.find((x) => x.no === pvMoSel) || M.at(-1), sheet = H.el('div', 'pvx-sheet');
@@ -7367,21 +7382,35 @@ function pvSheet(P, holder) {
   b1.append(plats);
   // block 2: record sheet type
   const b2 = H.el('div', 'pvx-blk'); b2.append(H.el('h4', null, m.type_title || L('Summary by record sheet type', 'Tổng hợp theo loại record sheet')));
-  const tw = H.el('div', 'pvx-tw'), t = document.createElement('table'); t.className = 'pvx-tt';
-  const th = document.createElement('thead'), r1 = document.createElement('tr'), r2 = document.createElement('tr');
-  [L('Discipline', 'Bộ môn'), L('Description', 'Mô tả'), 'Form No.'].forEach((s) => { const e = document.createElement('th'); e.textContent = s; e.rowSpan = 2; r1.append(e); });
-  P.platforms.forEach((p) => { const e = document.createElement('th'); e.textContent = p; e.colSpan = 3; e.className = 'grp'; r1.append(e);
-    ['Total', 'Completed', '% Completed'].forEach((s, k) => { const f = document.createElement('th'); f.textContent = s; f.className = 'num' + (k === 0 ? ' g0' : ''); r2.append(f); }); });
-  th.append(r1, r2); t.append(th);
-  const bd = document.createElement('tbody');
-  m.types.forEach((y, k) => {
-    const tr = document.createElement('tr'); if (k && m.types[k - 1].disc !== y.disc) tr.className = 'nd';
-    [y.disc, y.desc, y.form].forEach((s) => { const e = document.createElement('td'); e.textContent = s; tr.append(e); });
-    y.p.forEach((x) => x.forEach((v, j) => { const e = document.createElement('td'); e.className = 'num' + (j === 0 ? ' g0' : '') + (j === 2 ? ' pc' : ''); e.textContent = j === 2 ? pvPct(v) : pvTxt(v);
-      if (j === 2 && typeof v === 'number') e.style.setProperty('--f', Math.max(0, Math.min(1, v))); tr.append(e); }));
-    bd.append(tr);
-  });
-  t.append(bd); tw.append(t); b2.append(tw);
+  // filter by discipline (user request 21/12/2026); in "All disciplines" every discipline is a colour band
+  const DS = [...new Set(m.types.map((y) => y.disc))];
+  if (pvTtDisc !== 'all' && !DS.includes(pvTtDisc)) pvTtDisc = 'all';
+  const tw = H.el('div', 'pvx-tw'), fb = H.el('div', 'pvx-ttf');
+  const dot = (d) => { const e = H.el('span', 'pvx-dd'); e.style.setProperty('--dc', pvDiscCol(d, DS)); return e; };
+  const drawTT = () => {
+    fb.replaceChildren(fltChips('pv-tt-flt', pvTtDisc, [['all', null, L('All disciplines', 'Tất cả bộ môn'), m.types.length], ...DS.map((d) => [d, dot(d), d, m.types.filter((y) => y.disc === d).length, pvDiscCol(d, DS)])],
+      (o) => { pvTtDisc = o; drawTT(); }, L('Filter by discipline', 'Lọc theo bộ môn')));
+    const t = document.createElement('table'); t.className = 'pvx-tt';
+    const th = document.createElement('thead'), r1 = document.createElement('tr'), r2 = document.createElement('tr');
+    [L('Discipline', 'Bộ môn'), L('Description', 'Mô tả'), 'Form No.'].forEach((x) => { const e = document.createElement('th'); e.textContent = x; e.rowSpan = 2; r1.append(e); });
+    P.platforms.forEach((pl) => { const e = document.createElement('th'); e.textContent = pl; e.colSpan = 3; e.className = 'grp'; r1.append(e);
+      ['Total', 'Completed', '% Completed'].forEach((x, k) => { const f = document.createElement('th'); f.textContent = x; f.className = 'num' + (k === 0 ? ' g0' : ''); r2.append(f); }); });
+    th.append(r1, r2); t.append(th);
+    const bd = document.createElement('tbody');
+    DS.filter((d) => pvTtDisc === 'all' || d === pvTtDisc).forEach((d, gi) => {
+      const ys = m.types.filter((y) => y.disc === d), col = pvDiscCol(d, DS);
+      ys.forEach((y, k) => {
+        const tr = document.createElement('tr'); tr.style.setProperty('--dc', col); if (!k && gi) tr.className = 'nd';
+        if (!k) { const e = document.createElement('td'); e.className = 'dd'; e.rowSpan = ys.length; const c = H.el('span', 'dch'); c.append(dot(d), H.el('b', null, y.disc)); e.append(c, H.el('small', null, L(`${ys.length} ${ys.length === 1 ? 'type' : 'types'}`, `${ys.length} loại`))); tr.append(e); }
+        [[y.desc, 'de'], [y.form, 'de fm']].forEach(([x, c]) => { const e = document.createElement('td'); e.className = c; e.textContent = x; tr.append(e); });
+        y.p.forEach((x) => x.forEach((v, j) => { const e = document.createElement('td'); e.className = 'num' + (j === 0 ? ' g0' : '') + (j === 2 ? ' pc' : ''); e.textContent = j === 2 ? pvPct(v) : pvTxt(v);
+          if (j === 2 && typeof v === 'number') e.style.setProperty('--f', Math.max(0, Math.min(1, v))); tr.append(e); }));
+        bd.append(tr);
+      });
+    });
+    t.append(bd); tw.replaceChildren(t);
+  };
+  drawTT(); b2.append(fb, tw);
   sheet.append(hd, b1, b2);
   const notes = H.el('div', 'pvx-notes');
   notes.append(H.el('p', 'ops-note', L('Figures and labels as written in the sheet, including values above 100% and "N/A".', 'Số liệu và nhãn giữ nguyên như trong sheet, kể cả giá trị trên 100% và "N/A".')));
