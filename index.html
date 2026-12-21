@@ -952,7 +952,14 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pcs-plot .g0 { stop-color: var(--pcs-pl); stop-opacity: .2; } .pcs-plot .g1 { stop-color: var(--pcs-pl); stop-opacity: 0; }
 .pcs-plot .bl { fill: none; stroke: var(--pcs-pl); stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--pcs-pl) 30%, transparent)); }
 .pcs-plot .rd { stroke: var(--color-bad); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.pcs-plot .rdt { fill: var(--color-bad); font-weight: 750; font-size: 10.5px; }
+.pcs-plot .rdt { fill: var(--color-bad); font-weight: 750; font-size: 10.5px; visibility: hidden; }
+/* Report-date pill, as on the other sections (edRdPill): glow and blinking dot while the report is open. */
+.pcs-plot { position: relative; }
+.pcs-plot .rdp { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; padding: 0 7px; line-height: 17px; border-radius: 999px; font-size: 10.5px; font-weight: 750; color: #fff; background: var(--rag-r, var(--color-bad)); white-space: nowrap; z-index: 2; pointer-events: none; animation: rdpGlow 1.6s ease-in-out infinite; }
+.pcs-plot .rdp::after { content: ""; position: absolute; left: var(--ar, 50%); bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--rag-r, var(--color-bad)); }
+.pcs-plot .rdp i { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.9); animation: rdpBlink 1.1s steps(1, end) infinite; }
+.pcs-plot .rdp:not(.live) { animation: none; } .pcs-plot .rdp:not(.live) i { display: none; }
+@media (prefers-reduced-motion: reduce) { .pcs-plot .rdp, .pcs-plot .rdp i { animation: none; } }
 .pcs-plot .ac path { fill: none; stroke: var(--tm-e); stroke-width: 2.4; }
 .pcs-plot .ac circle { fill: var(--tm-e); stroke: var(--color-panel); stroke-width: 2; }
 .pcs-plot .bd { fill: var(--pcs-pl); stroke: var(--color-panel); stroke-width: 2; }
@@ -30383,7 +30390,12 @@ function pcsCurve(plot, ro, P, F) {
   // labels at the report date, left of the line, pushed apart
   // Labels at the report date: each tries a few spots around its dot and takes the first that touches neither curve,
   // a dot nor the other label (TC.free on the sampled baseline), inside the plot.
-  const rtb = rt.node().getBBox(), curve = TC.sample(bl, 2), placed = [{ x: rtb.x - 4, y: rtb.y - 2, w: rtb.width + 8, h: rtb.height + 4 }], dots = [{ cx: rx, cy: y(bR), r: 6 }].concat(aR ? [{ cx: x(aR.d), cy: y(aR.v), r: 7 }] : []);
+  // The visible marker is the shared report-date pill (edRdPill, glowing and blinking while the report is open, as on the
+  // other sections; user request 21/12/2026), laid over the plot on the line; the SVG text stays hidden for the label spacing.
+  const pill = edRdPill(rx / W * 100); pill.style.top = (m.t - 24) + 'px'; plot.append(pill);
+  const pw = pill.offsetWidth || 96, pl = Math.max(2, Math.min(W - 2 - pw, rx - pw / 2));
+  if (pl !== rx - pw / 2) { pill.style.left = pl + 'px'; pill.style.transform = 'none'; pill.style.setProperty('--ar', (rx - pl) + 'px'); }
+  const rtb = { x: pl, y: m.t - 24, width: pw, height: 22 }, curve = TC.sample(bl, 2), placed = [{ x: rtb.x - 4, y: rtb.y - 2, w: rtb.width + 8, h: rtb.height + 4 }], dots = [{ cx: rx, cy: y(bR), r: 6 }].concat(aR ? [{ cx: x(aR.d), cy: y(aR.v), r: 7 }] : []);
   const put = (t, c, px, py, spots) => {
     const w = TC.textW(t, 11.5), hgt = 16;
     const box = ([dx, dy]) => ({ x: dx < 0 ? px + dx - w : px + dx, y: py + dy - 12, w, h: hgt });
