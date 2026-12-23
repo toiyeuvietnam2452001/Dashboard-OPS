@@ -371,7 +371,9 @@
   "CPP and LQ pre-commissioning and commissioning schedule": "Lịch tiền chạy thử và chạy thử CPP và LQ",
   "Systems by unit": "Hệ thống theo khối",
   "Every system in the STATUS sheet with its planned dates, actual progress and actual status as written. Select a system to see its Master Plan activities.": "Mọi hệ thống trong sheet STATUS với ngày kế hoạch, tiến độ thực tế và trạng thái thực tế theo nguyên văn. Chọn một hệ thống để xem các hoạt động trong Master Plan.",
-  "Schedule and progress": "Tiến độ và kế hoạch"
+  "Schedule and progress": "Tiến độ và kế hoạch",
+  "Turn snow on": "Bật tuyết rơi",
+  "Turn snow off": "Tắt tuyết rơi"
  },
  "data": {
   "Manpower": "Nhân sự",

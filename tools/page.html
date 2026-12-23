@@ -3185,6 +3185,28 @@
 .ops-page h4, .ops-page details > summary h4 { font-size: 14px !important; }
 .ops-page :is(p, li, td) { font-size: 12.5px !important; }
 .ops-page th { font-size: 12.5px !important; }
+/* Falling snow (decoration only, user request 23/12/2026). One fixed canvas over the page background and the content,
+   under the tab bar (z 5), the context bar (z 4), the theme switch, pop-ups and the section menu. Never takes a click. */
+.ops-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.ops-snow.on { opacity: 1; }
+.ops-snow[hidden] { display: none; }
+.ops-snow-btn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 8px; line-height: 1; }
+.ops-snow-btn svg { width: 15px; height: 15px; display: block; transition: transform .6s ease; }
+.ops-snow-btn[aria-pressed="false"] { background: transparent; color: var(--brand); }
+:root[data-theme="dark"] .ops-snow-btn[aria-pressed="false"] { color: var(--color-fg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ops-snow-btn[aria-pressed="false"] { color: var(--color-fg); } }
+.ops-snow-btn[aria-pressed="true"] svg { transform: rotate(60deg); }
+/* The snow button takes no extra width in the page head (it must not push the title onto another line): from 561 px it
+   sits directly above Print / PDF in the free space beside the "View figures of" label; on phones it stands beside it. */
+@media (min-width: 561px) {
+  .ops-mast-actions { display: grid; grid-template-columns: auto auto; column-gap: var(--cds-gap-sm); row-gap: 3px; align-items: end; justify-items: end; }
+  .ops-mast-actions .ops-picker { grid-column: 1; grid-row: 1 / 3; align-self: end; }
+  .ops-mast-actions .ops-snow-btn { grid-column: 2; grid-row: 1; padding: 4px 7px; }
+  .ops-mast-actions .ops-snow-btn svg { width: 14px; height: 14px; }
+  .ops-mast-actions #print-btn { grid-column: 2; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .ops-snow, .ops-snow-btn svg { transition: none; } }
+@media print { .ops-snow, .ops-snow-btn { display: none !important; } }
 </style>
 
 <div class="ops">
@@ -3283,6 +3305,7 @@
               </div>
             </div>
           </div>
+          <button class="ops-btn ops-snow-btn" id="snow-btn" type="button" aria-pressed="false" title="Turn snow on" aria-label="Turn snow on"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.2 12 6.3l2.4-2.1M9.6 19.8 12 17.7l2.4 2.1M4.4 10.3l3.1-.6-1-3M19.6 13.7l-3.1.6 1 3M4.4 13.7l3.1.6-1 3M19.6 10.3l-3.1-.6 1-3"/></g></svg></button>
           <button class="ops-btn" id="print-btn" type="button" title="Print or save as PDF">Print / PDF</button>
         </div>
       </div>
@@ -9369,4 +9392,144 @@ const saved = store.get();
 if (saved) fetch('api/owner?token=' + encodeURIComponent(saved)).then((r) => r.json()).then((j) => {
   if (j.ok) { setOwner(true); if (location.hash === '#changes') window.opsPage.show('changes', false); } else store.set(null);
 }).catch(() => {});
+</script>
+
+<script>
+// Falling snow (decoration only, user request 23/12/2026). Own IIFE; nothing here reads or changes report data.
+// Five 6-arm crystals are drawn once per size and colour to small canvases (sprites) and reused every frame.
+// Three layers (8, 13 and 20 px): far = fainter and slower, near = clearer and faster. Slow fall, gentle sway,
+// own spin per flake, a light wind that changes direction slowly. Fainter over the content column, clearer over the
+// page head, clearest in the side margins. On by default 15 Dec – 5 Jan (Vietnam time); the viewer's choice (localStorage
+// "ops-snow") wins over the season. Reduced motion: never starts by itself. One rAF loop, at most 30 fps, DPR at
+// most 2; stopped while off or while the browser tab is hidden. Hidden in print.
+(function () {
+  var btn = document.getElementById('snow-btn'); if (!btn) return;
+  var L = window.dash && dash.L ? dash.L : function (en) { return en; };
+  // Opacity factors: side margins 1, page head band 0.6 (it holds the title and the First Gas count), content 0.25.
+  var KEY = 'ops-snow', FPS = 30, FADE = 600, FEATHER = 48, HEAD_DIM = 0.6, CONTENT_DIM = 0.25;
+  var LAYERS = [
+    { size: 8, share: 0.45, a: 0.5, vy: [9, 15], sway: 5, wind: 0.5 },
+    { size: 13, share: 0.35, a: 0.75, vy: [16, 24], sway: 9, wind: 0.75 },
+    { size: 20, share: 0.2, a: 1, vy: [26, 36], sway: 13, wind: 1 }];
+  // Branches per arm: [position along the arm, length, angle from the arm in degrees] (fractions of the radius).
+  var PATTERNS = [
+    { br: [[0.45, 0.3, 50], [0.72, 0.2, 50]], hex: 0 },
+    { br: [[0.35, 0.22, 60], [0.6, 0.3, 60], [0.84, 0.14, 60]], hex: 0.18 },
+    { br: [[0.55, 0.34, 60], [0.88, 0.13, 40]], hex: 0.28 },
+    { br: [[0.3, 0.2, 35], [0.52, 0.24, 35], [0.74, 0.18, 35]], hex: 0 },
+    { br: [[0.62, 0.26, 45]], hex: 0, dot: 0.08, core: 0.1 }];
+  var rmq = matchMedia('(prefers-reduced-motion: reduce)'), dmq = matchMedia('(prefers-color-scheme: dark)');
+  var cv = document.createElement('canvas'); cv.className = 'ops-snow'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true;
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), dpr = 1, W = 0, H = 0, flakes = [], sprites = [], dark = null, maxA = 0.45;
+  var on = false, raf = 0, last = 0, tick = 0, drawn = 0, wind = 0, windTo = 0, windAt = 0, offTimer = 0, zone = null, zoneDirty = true;
+
+  var isDark = function () { var t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : dmq.matches; };
+  function sprite(size, pat, color) {
+    var R = size / 2, px = Math.ceil((size + 2) * dpr), c = document.createElement('canvas'); c.width = c.height = px;
+    var g = c.getContext('2d'); g.scale(dpr, dpr); g.translate((size + 2) / 2, (size + 2) / 2);
+    g.strokeStyle = g.fillStyle = color; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = Math.max(0.8, R * 0.11);
+    for (var k = 0; k < 6; k++) {
+      g.save(); g.rotate(k * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R);
+      pat.br.forEach(function (b) {
+        var y0 = -R * b[0], l = R * b[1], an = b[2] * Math.PI / 180, dx = Math.sin(an) * l, dy = Math.cos(an) * l;
+        g.moveTo(0, y0); g.lineTo(-dx, y0 - dy); g.moveTo(0, y0); g.lineTo(dx, y0 - dy);
+      });
+      g.stroke();
+      if (pat.dot) { g.beginPath(); g.arc(0, -R + R * pat.dot, R * pat.dot, 0, 2 * Math.PI); g.fill(); }
+      g.restore();
+    }
+    if (pat.hex) { g.beginPath(); for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3 + Math.PI / 6; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R * pat.hex, Math.sin(a) * R * pat.hex); } g.closePath(); g.stroke(); }
+    if (pat.core) { g.beginPath(); g.arc(0, 0, R * pat.core, 0, 2 * Math.PI); g.fill(); }
+    return c;
+  }
+  function paint() {
+    dark = isDark(); maxA = dark ? 0.55 : 0.45;
+    var color = dark ? '#E3F2FF' : '#2E78B7';
+    sprites = LAYERS.map(function (ly) { return PATTERNS.map(function (p) { return sprite(ly.size, p, color); }); });
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function flake(y) {
+    var r = Math.random(), li = r < LAYERS[0].share ? 0 : r < LAYERS[0].share + LAYERS[1].share ? 1 : 2, ly = LAYERS[li];
+    return { l: li, p: Math.floor(Math.random() * PATTERNS.length), x: rnd(0, W), y: y == null ? rnd(-ly.size, H) : y,
+      vy: rnd(ly.vy[0], ly.vy[1]), ph: rnd(0, 6.283), f: rnd(0.12, 0.3), rot: rnd(0, 6.283), vr: rnd(0.15, 0.6) * (Math.random() < 0.5 ? -1 : 1) };
+  }
+  var want = function () { return W <= 560 ? 18 : 45; };
+  function size() {
+    var w = document.documentElement.clientWidth || innerWidth, h = innerHeight, d = Math.min(2, window.devicePixelRatio || 1);
+    if (W && H) flakes.forEach(function (f) { f.x *= w / W; f.y *= h / H; }); // keep each flake where it was, in proportion
+    var redo = d !== dpr; dpr = d; W = w; H = h;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (redo || !sprites.length) paint();
+    var n = want(); while (flakes.length < n) flakes.push(flake()); if (flakes.length > n) flakes.length = n;
+    zoneDirty = true;
+  }
+  // Content column below the page head: flakes there are drawn fainter, with a soft edge.
+  function measure() {
+    var o = document.querySelector('.ops'), m = document.querySelector('.ops-mast');
+    if (!o || !m) { zone = null; return; }
+    var a = o.getBoundingClientRect(), b = m.getBoundingClientRect(); zone = { l: a.left, r: a.right, t: b.bottom }; zoneDirty = false;
+  }
+  function dim(x, y) {
+    if (!zone) return 1;
+    var dx = Math.min(x - zone.l, zone.r - x); if (dx <= 0) return 1;
+    var k = Math.max(0, Math.min(1, (y - zone.t) / FEATHER + 0.5)), v = HEAD_DIM + (CONTENT_DIM - HEAD_DIM) * k;
+    return 1 - (1 - v) * Math.min(1, dx / FEATHER);
+  }
+  function frame(ts) {
+    raf = requestAnimationFrame(frame);
+    if (ts - last < 1000 / FPS - 2) return;
+    var dt = last ? Math.min(0.1, (ts - last) / 1000) : 1 / FPS; last = ts; tick += dt; drawn++;
+    if (zoneDirty) measure();
+    if (ts > windAt) { windTo = rnd(-10, 10); windAt = ts + rnd(7000, 12000); }
+    wind += (windTo - wind) * Math.min(1, dt * 0.25);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i], ly = LAYERS[f.l], s = ly.size;
+      f.y += f.vy * dt; f.x += wind * ly.wind * dt; f.rot += f.vr * dt;
+      if (f.y > H + s) { flakes[i] = f = flake(-s); }
+      if (f.x < -s - 20) f.x += W + 2 * s + 40; else if (f.x > W + s + 20) f.x -= W + 2 * s + 40;
+      var x = f.x + Math.sin(f.ph + tick * 6.283 * f.f) * ly.sway, y = f.y, sp = sprites[f.l][f.p], c = Math.cos(f.rot), sn = Math.sin(f.rot);
+      ctx.globalAlpha = maxA * ly.a * dim(x, y);
+      ctx.setTransform(c, sn, -sn, c, x * dpr, y * dpr);
+      ctx.drawImage(sp, -sp.width / 2, -sp.height / 2);
+    }
+  }
+  function run() { if (!raf && on && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function halt() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  function label() {
+    var t = on ? L('Turn snow off', 'Tắt tuyết rơi') : L('Turn snow on', 'Bật tuyết rơi');
+    btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', t); btn.title = t;
+  }
+  function set(v) {
+    on = v; label(); clearTimeout(offTimer);
+    if (on) {
+      if (!W) size(); cv.hidden = false; run();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (on) cv.classList.add('on'); }); });
+    } else {
+      cv.classList.remove('on');
+      offTimer = setTimeout(function () { if (!on) { halt(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); cv.hidden = true; } }, FADE);
+    }
+  }
+  function season() {
+    var d = new Date(Date.now() + 7 * 3600e3), m = d.getUTCMonth() + 1, day = d.getUTCDate(); // Vietnam time (UTC+7)
+    return (m === 12 && day >= 15) || (m === 1 && day <= 5);
+  }
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  btn.addEventListener('click', function () {
+    set(!on); try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+  });
+  addEventListener('resize', function () { if (W) size(); }, { passive: true });
+  addEventListener('scroll', function () { zoneDirty = true; }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) halt(); else run(); });
+  var retint = function () { if (sprites.length && isDark() !== dark) paint(); };
+  new MutationObserver(retint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  dmq.addEventListener('change', retint);
+  rmq.addEventListener('change', function () { if (rmq.matches && on) set(false); });
+  // Reduced motion: never starts by itself (not from the season, not from a stored choice); a click still turns it on.
+  set(!rmq.matches && (saved === 'on' || (saved !== 'off' && season())));
+  // Read-only state for checks (no control from outside).
+  window.opsSnow = { on: function () { return on; }, running: function () { return !!raf; }, count: function () { return flakes.length; }, frames: function () { return drawn; },
+    dark: function () { return dark; }, pos: function () { return flakes.map(function (f) { return [Math.round(f.x), Math.round(f.y)]; }); }, size: function () { return [W, H, dpr, cv.width, cv.height]; } };
+})();
 </script>
