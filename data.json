@@ -637,6 +637,89 @@
    "month": "2028-12"
   }
  ],
+ "orr_teams": [
+  {
+   "weight_pct": 27.3,
+   "completed": null,
+   "actual_pct": 75.1,
+   "total_activities": null,
+   "plan_pct": 69.7,
+   "plan_end_pct": null,
+   "team": "Offshore"
+  },
+  {
+   "weight_pct": 12.3,
+   "completed": 57,
+   "actual_pct": 73,
+   "total_activities": 78,
+   "plan_pct": 78.4,
+   "plan_end_pct": 95,
+   "team": "Manager OPS"
+  },
+  {
+   "weight_pct": 12.2,
+   "completed": 21,
+   "actual_pct": 66.1,
+   "total_activities": 56,
+   "plan_pct": 46.4,
+   "plan_end_pct": 89,
+   "team": "Asset Integrity"
+  },
+  {
+   "weight_pct": 11,
+   "completed": null,
+   "actual_pct": 74.1,
+   "total_activities": null,
+   "plan_pct": 73.9,
+   "plan_end_pct": null,
+   "team": "Production OPS"
+  },
+  {
+   "weight_pct": 10.4,
+   "completed": 22,
+   "actual_pct": 73.8,
+   "total_activities": 37,
+   "plan_pct": 65.7,
+   "plan_end_pct": 83,
+   "team": "E&I"
+  },
+  {
+   "weight_pct": 7.1,
+   "completed": 10,
+   "actual_pct": 71.6,
+   "total_activities": 28,
+   "plan_pct": 67,
+   "plan_end_pct": 96,
+   "team": "Application Eng"
+  },
+  {
+   "weight_pct": 6.7,
+   "completed": 23,
+   "actual_pct": 69.6,
+   "total_activities": 40,
+   "plan_pct": 61.2,
+   "plan_end_pct": 93,
+   "team": "M&R"
+  },
+  {
+   "weight_pct": 6.7,
+   "completed": 27,
+   "actual_pct": 72.7,
+   "total_activities": 47,
+   "plan_pct": 72.5,
+   "plan_end_pct": 95,
+   "team": "Marine"
+  },
+  {
+   "weight_pct": 6.1,
+   "completed": 13,
+   "actual_pct": 54.3,
+   "total_activities": 36,
+   "plan_pct": 60.6,
+   "plan_end_pct": 99,
+   "team": "Production Eng"
+  }
+ ],
  "mandatory": [
   {
    "planned": 72,
@@ -753,87 +836,26 @@
    "course": "Vapour Recovery Compressor (CPPT-MEC005)"
   }
  ],
- "orr_teams": [
+ "orr_groups": [
   {
-   "weight_pct": 27.3,
-   "completed": null,
-   "actual_pct": 75.1,
-   "total_activities": null,
-   "plan_pct": 69.7,
-   "plan_end_pct": null,
-   "team": "Offshore"
+   "progress_pct": 66.3,
+   "items": 48,
+   "group": "PEOPLE"
   },
   {
-   "weight_pct": 12.3,
-   "completed": 57,
-   "actual_pct": 73,
-   "total_activities": 78,
-   "plan_pct": 78.4,
-   "plan_end_pct": 95,
-   "team": "Manager OPS"
+   "progress_pct": 61.4,
+   "items": 60,
+   "group": "PLANT"
   },
   {
-   "weight_pct": 12.2,
-   "completed": 21,
-   "actual_pct": 66.1,
-   "total_activities": 56,
-   "plan_pct": 46.4,
-   "plan_end_pct": 89,
-   "team": "Asset Integrity"
+   "progress_pct": 66,
+   "items": 590,
+   "group": "PROCESS"
   },
   {
-   "weight_pct": 11,
-   "completed": null,
-   "actual_pct": 74.1,
-   "total_activities": null,
-   "plan_pct": 73.9,
-   "plan_end_pct": null,
-   "team": "Production OPS"
-  },
-  {
-   "weight_pct": 10.4,
-   "completed": 22,
-   "actual_pct": 73.8,
-   "total_activities": 37,
-   "plan_pct": 65.7,
-   "plan_end_pct": 83,
-   "team": "E&I"
-  },
-  {
-   "weight_pct": 7.1,
-   "completed": 10,
-   "actual_pct": 71.6,
-   "total_activities": 28,
-   "plan_pct": 67,
-   "plan_end_pct": 96,
-   "team": "Application Eng"
-  },
-  {
-   "weight_pct": 6.7,
-   "completed": 23,
-   "actual_pct": 69.6,
-   "total_activities": 40,
-   "plan_pct": 61.2,
-   "plan_end_pct": 93,
-   "team": "M&R"
-  },
-  {
-   "weight_pct": 6.7,
-   "completed": 27,
-   "actual_pct": 72.7,
-   "total_activities": 47,
-   "plan_pct": 72.5,
-   "plan_end_pct": 95,
-   "team": "Marine"
-  },
-  {
-   "weight_pct": 6.1,
-   "completed": 13,
-   "actual_pct": 54.3,
-   "total_activities": 36,
-   "plan_pct": 60.6,
-   "plan_end_pct": 99,
-   "team": "Production Eng"
+   "progress_pct": 65.6,
+   "items": 698,
+   "group": "TOTAL"
   }
  ],
  "orr_curve": [
@@ -881,28 +903,6 @@
    "actual_pct": null,
    "plan_pct": 95,
    "month": "2027-06"
-  }
- ],
- "orr_groups": [
-  {
-   "progress_pct": 66.3,
-   "items": 48,
-   "group": "PEOPLE"
-  },
-  {
-   "progress_pct": 61.4,
-   "items": 60,
-   "group": "PLANT"
-  },
-  {
-   "progress_pct": 66,
-   "items": 590,
-   "group": "PROCESS"
-  },
-  {
-   "progress_pct": 65.6,
-   "items": 698,
-   "group": "TOTAL"
   }
  ],
  "orr_elements": [
@@ -1075,6 +1075,53 @@
    "code": "PR-14"
   }
  ],
+ "packages_no_pr": [
+  {
+   "count": 19,
+   "dimension": "status",
+   "category": "Open"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "PR Request"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "Screening"
+  },
+  {
+   "count": 15,
+   "dimension": "priority",
+   "category": "Priority 3"
+  },
+  {
+   "count": 8,
+   "dimension": "priority",
+   "category": "Priority 2"
+  },
+  {
+   "count": 3,
+   "dimension": "priority",
+   "category": "Priority 1"
+  },
+  {
+   "count": 16,
+   "dimension": "scr_timing",
+   "category": "Not set"
+  },
+  {
+   "count": 2,
+   "dimension": "scr_timing",
+   "category": "Next month"
+  },
+  {
+   "count": 1,
+   "dimension": "scr_timing",
+   "category": "This month"
+  }
+ ],
  "pr_pipeline": [
   {
    "count": 1,
@@ -1125,53 +1172,6 @@
    "count": 1,
    "status": "On time",
    "stage": "6 Contract Signing"
-  }
- ],
- "packages_no_pr": [
-  {
-   "count": 19,
-   "dimension": "status",
-   "category": "Open"
-  },
-  {
-   "count": 7,
-   "dimension": "status",
-   "category": "PR Request"
-  },
-  {
-   "count": 7,
-   "dimension": "status",
-   "category": "Screening"
-  },
-  {
-   "count": 15,
-   "dimension": "priority",
-   "category": "Priority 3"
-  },
-  {
-   "count": 8,
-   "dimension": "priority",
-   "category": "Priority 2"
-  },
-  {
-   "count": 3,
-   "dimension": "priority",
-   "category": "Priority 1"
-  },
-  {
-   "count": 16,
-   "dimension": "scr_timing",
-   "category": "Not set"
-  },
-  {
-   "count": 2,
-   "dimension": "scr_timing",
-   "category": "Next month"
-  },
-  {
-   "count": 1,
-   "dimension": "scr_timing",
-   "category": "This month"
   }
  ],
  "procedures": [
@@ -3667,134 +3667,6 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "precom_plan": [
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-16",
-   "plan_start": "2026-10-13",
-   "activity": "Pre-commissioning Gas Turbine Lube Oil Train 1 (CPPT-11-04)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-10-26",
-   "plan_start": "2026-10-17",
-   "activity": "Pre-commissioning UCP – Turbo Expander Package Train 1 (CPPT-13-06)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-13",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Expander Discharge Train 1 (CPPT-13-03)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-13",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Expander Suction Train 1 (CPPT-13-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-23",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Turbo Expander Lube Oil Cooler Train 1 (CPPT-13-05) incl. oil flushing"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-11",
-   "plan_start": "2026-10-31",
-   "activity": "Pre-commissioning Turbo Expander Package Train 1 (CPPT-13-02)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-19",
-   "plan_start": "2026-11-02",
-   "activity": "Pre-commissioning Glycol Regeneration Train 1 (CPPT-12-02)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-11-23",
-   "plan_start": "2026-11-14",
-   "activity": "Pre-commissioning Booster Compressor Suction & Discharge Train 1 (CPPT-13-04)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-08",
-   "plan_start": "2026-11-16",
-   "activity": "Pre-commissioning UCP for Production & Pipeline Compressor Train 1 (CPPT-11-05)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-16",
-   "plan_start": "2026-11-24",
-   "activity": "Comm Train 1 – Turbo Expander System (FTP)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-12",
-   "plan_start": "2026-12-03",
-   "activity": "Pre-commissioning Production Compressor Suction Train 1 (CPPT-11-02)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2026-12-25",
-   "plan_start": "2026-12-15",
-   "activity": "Pre-commissioning Production & Pipeline Compressor Train 1 (CPPT-11-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-23",
-   "plan_start": "2027-01-04",
-   "activity": "Pre-commissioning Glycol Dehydration Train 1 (CPPT-12-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-13",
-   "plan_start": "2027-01-04",
-   "activity": "Pre-commissioning Hydraulic Power Unit (with TUTU) (CPPT-04-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-08",
-   "plan_start": "2027-01-05",
-   "activity": "Pre-commissioning Production Compressor Discharge Train 1 (CPPT-11-03)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-01-23",
-   "plan_start": "2027-01-06",
-   "activity": "Pre-commissioning Inlet Separators Train 1 (CPPT-10-01)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-02-19",
-   "plan_start": "2027-01-09",
-   "activity": "Comm Train 1 – Production & Pipeline Compressor System (FTP)"
-  },
-  {
-   "actual_start": null,
-   "actual_finish": null,
-   "plan_finish": "2027-02-26",
-   "plan_start": "2027-01-25",
-   "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
-  }
- ],
  "readiness": [
   {
    "owner": null,
@@ -3923,6 +3795,134 @@
    "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
    "step": 14,
    "phase": "Condensate & PW"
+  }
+ ],
+ "precom_plan": [
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-16",
+   "plan_start": "2026-10-13",
+   "activity": "Pre-commissioning Gas Turbine Lube Oil Train 1 (CPPT-11-04)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-10-26",
+   "plan_start": "2026-10-17",
+   "activity": "Pre-commissioning UCP – Turbo Expander Package Train 1 (CPPT-13-06)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-13",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Expander Discharge Train 1 (CPPT-13-03)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-13",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Expander Suction Train 1 (CPPT-13-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-23",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Turbo Expander Lube Oil Cooler Train 1 (CPPT-13-05) incl. oil flushing"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-11",
+   "plan_start": "2026-10-31",
+   "activity": "Pre-commissioning Turbo Expander Package Train 1 (CPPT-13-02)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-19",
+   "plan_start": "2026-11-02",
+   "activity": "Pre-commissioning Glycol Regeneration Train 1 (CPPT-12-02)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-11-23",
+   "plan_start": "2026-11-14",
+   "activity": "Pre-commissioning Booster Compressor Suction & Discharge Train 1 (CPPT-13-04)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-08",
+   "plan_start": "2026-11-16",
+   "activity": "Pre-commissioning UCP for Production & Pipeline Compressor Train 1 (CPPT-11-05)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-16",
+   "plan_start": "2026-11-24",
+   "activity": "Comm Train 1 – Turbo Expander System (FTP)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-12",
+   "plan_start": "2026-12-03",
+   "activity": "Pre-commissioning Production Compressor Suction Train 1 (CPPT-11-02)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2026-12-25",
+   "plan_start": "2026-12-15",
+   "activity": "Pre-commissioning Production & Pipeline Compressor Train 1 (CPPT-11-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-23",
+   "plan_start": "2027-01-04",
+   "activity": "Pre-commissioning Glycol Dehydration Train 1 (CPPT-12-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-13",
+   "plan_start": "2027-01-04",
+   "activity": "Pre-commissioning Hydraulic Power Unit (with TUTU) (CPPT-04-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-08",
+   "plan_start": "2027-01-05",
+   "activity": "Pre-commissioning Production Compressor Discharge Train 1 (CPPT-11-03)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-01-23",
+   "plan_start": "2027-01-06",
+   "activity": "Pre-commissioning Inlet Separators Train 1 (CPPT-10-01)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-02-19",
+   "plan_start": "2027-01-09",
+   "activity": "Comm Train 1 – Production & Pipeline Compressor System (FTP)"
+  },
+  {
+   "actual_start": null,
+   "actual_finish": null,
+   "plan_finish": "2027-02-26",
+   "plan_start": "2027-01-25",
+   "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
   }
  ],
  "milestones": [
@@ -6346,188 +6346,6 @@
    "module": "Pig Laucher/ Receiver"
   }
  ],
- "tender_schedule": [
-  {
-   "planned_date": "2026-12-16",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
-  },
-  {
-   "planned_date": "2026-12-17",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "RFQ Issuance"
-  },
-  {
-   "planned_date": "2026-12-28",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 7,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
-  },
-  {
-   "planned_date": "2027-01-12",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Preparation of Change to Contract Approval (CCA)"
-  },
-  {
-   "planned_date": "2027-01-15",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's Approval of CCA"
-  },
-  {
-   "planned_date": "2027-02-12",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 15,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
-  },
-  {
-   "planned_date": "2027-02-19",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Signing of Contract Addendum No. 02"
-  },
-  {
-   "planned_date": "2027-03-28",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": null,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Expiry of RFQ Validity"
-  },
-  {
-   "planned_date": "2026-10-13",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s endorsement of CSP"
-  },
-  {
-   "planned_date": "2026-10-27",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Contractor Parties’ approval of Bidder List"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 14,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 0,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Issuance"
-  },
-  {
-   "planned_date": "2026-12-30",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": "2027-01-11",
-   "duration_days": 30,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Submission Deadline"
-  },
-  {
-   "planned_date": "2026-12-31",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Bid Opening"
-  },
-  {
-   "planned_date": "2027-01-29",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 20,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Evaluation"
-  },
-  {
-   "planned_date": "2027-02-03",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s approval of Technical Evaluation Report"
-  },
-  {
-   "planned_date": "2027-02-11",
-   "actual_date": null,
-   "no": 9,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Bid Opening"
-  },
-  {
-   "planned_date": "2027-02-25",
-   "actual_date": null,
-   "no": 10,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Evaluation"
-  }
- ],
  "orr_departments": [
   {
    "order": 1,
@@ -7148,6 +6966,188 @@
    "plan_pct": null,
    "actual_pct": null,
    "team": "Production OPS"
+  }
+ ],
+ "tender_schedule": [
+  {
+   "planned_date": "2026-12-16",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
+  },
+  {
+   "planned_date": "2026-12-17",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "RFQ Issuance"
+  },
+  {
+   "planned_date": "2026-12-28",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 7,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
+  },
+  {
+   "planned_date": "2027-01-12",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Preparation of Change to Contract Approval (CCA)"
+  },
+  {
+   "planned_date": "2027-01-15",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's Approval of CCA"
+  },
+  {
+   "planned_date": "2027-02-12",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 15,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
+  },
+  {
+   "planned_date": "2027-02-19",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Signing of Contract Addendum No. 02"
+  },
+  {
+   "planned_date": "2027-03-28",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": null,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Expiry of RFQ Validity"
+  },
+  {
+   "planned_date": "2026-10-13",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s endorsement of CSP"
+  },
+  {
+   "planned_date": "2026-10-27",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Contractor Parties’ approval of Bidder List"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 14,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 0,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Issuance"
+  },
+  {
+   "planned_date": "2026-12-30",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": "2027-01-11",
+   "duration_days": 30,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Submission Deadline"
+  },
+  {
+   "planned_date": "2026-12-31",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Bid Opening"
+  },
+  {
+   "planned_date": "2027-01-29",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 20,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Evaluation"
+  },
+  {
+   "planned_date": "2027-02-03",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s approval of Technical Evaluation Report"
+  },
+  {
+   "planned_date": "2027-02-11",
+   "actual_date": null,
+   "no": 9,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Bid Opening"
+  },
+  {
+   "planned_date": "2027-02-25",
+   "actual_date": null,
+   "no": 10,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Evaluation"
   }
  ],
  "orr_risks": [
@@ -10338,6 +10338,53 @@
    "key": "Services Contract 2028-12"
   }
  ],
+ "edms_reports": [
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 67.9,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-14",
+   "period_from": "2026-11-09",
+   "doc_no": "EDMS-WR-TT-PQPOC-008"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 73.7,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-21",
+   "period_from": "2026-11-16",
+   "doc_no": "EDMS-WR-TT-PQPOC-009"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 74.4,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-11-27",
+   "period_from": "2026-11-23",
+   "doc_no": "EDMS-WR-TT-PQPOC-010"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 76,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-12-04",
+   "period_from": "2026-11-30",
+   "doc_no": "EDMS-WR-TT-PQPOC-011"
+  },
+  {
+   "contractor": "True Technology Company Ltd.",
+   "overall_pct": 81.4,
+   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
+   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
+   "period_to": "2026-12-11",
+   "period_from": "2026-12-07",
+   "doc_no": "EDMS-WR-TT-PQPOC-012"
+  }
+ ],
  "edms_activities": [
   {
    "group": "Licensing, Infrastructure Setup",
@@ -10638,53 +10685,6 @@
    "report": "EDMS-WR-TT-PQPOC-012",
    "note": "Schedule: 28 Dec 2026 – 08 Jan 2027",
    "activity": "Conduct end-user training."
-  }
- ],
- "edms_reports": [
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 67.9,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-14",
-   "period_from": "2026-11-09",
-   "doc_no": "EDMS-WR-TT-PQPOC-008"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 73.7,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-21",
-   "period_from": "2026-11-16",
-   "doc_no": "EDMS-WR-TT-PQPOC-009"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 74.4,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-11-27",
-   "period_from": "2026-11-23",
-   "doc_no": "EDMS-WR-TT-PQPOC-010"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 76,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-12-04",
-   "period_from": "2026-11-30",
-   "doc_no": "EDMS-WR-TT-PQPOC-011"
-  },
-  {
-   "contractor": "True Technology Company Ltd.",
-   "overall_pct": 81.4,
-   "project": "EDMS PORTAL IMPLEMENTATION UNDER ADDENDUM NO 01",
-   "contract": "Contract Addendum No. 01 to Contract No. 3100000176",
-   "period_to": "2026-12-11",
-   "period_from": "2026-12-07",
-   "doc_no": "EDMS-WR-TT-PQPOC-012"
   }
  ],
  "edms_schedule": [
@@ -13637,169 +13637,6 @@
    "platform": "KLWA"
   }
  ],
- "construction_certs": [
-  {
-   "contractor": null,
-   "subject": "Design Verification – AQWA Wellhead Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-AQAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "AQWA – WBS 3.2 – AQAJ/AQAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "AQWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 1,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01_AQWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01",
-   "doc_no": "LR-DAD-PQ-AQWA-0002"
-  },
-  {
-   "contractor": null,
-   "subject": "Design Verification – CVWA Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-CVAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "CVWA – WBS 5.2 – CVAJ/CVAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "CVWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 2,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01_CVWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01",
-   "doc_no": "LR-DAD-PQ-CVWA-0002"
-  },
-  {
-   "contractor": null,
-   "subject": "Design Verification – KLWA Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLAT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "KLWA – WBS 4.2 - KLAJ/KLAP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "KLWA|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 3,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01_KLWA.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01",
-   "doc_no": "LR-DAD-PQ-KLWA-0002"
-  },
-  {
-   "contractor": null,
-   "subject": "Design Verification – KLWB Hub Platform – Jacket and Piles",
-   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLBT-PSE-RPT-PMC-00003-00",
-   "vessel": null,
-   "note": "Issue number 1.",
-   "notice_to": null,
-   "issue_date": "2025-09-30",
-   "survey_from": null,
-   "kind": "Design appraisal",
-   "pending_ids": null,
-   "installation": "KLWB – WBS 6.2 – KLBJ/KLBP",
-   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
-   "coverage": "KLWB|design",
-   "issuer": "Lloyd's Register Asia (Vietnam) Company",
-   "seq": 4,
-   "positions": null,
-   "source_file": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01_KLWB.pdf",
-   "survey_to": null,
-   "outstanding": null,
-   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01",
-   "doc_no": "LR-DAD-PQ-KLWB-0002"
-  },
-  {
-   "contractor": "McDermott",
-   "subject": "Survey of jacket installation",
-   "basis": null,
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": null,
-   "notice_to": "Other: PQPOC",
-   "issue_date": null,
-   "survey_from": "2025-11-20",
-   "kind": "Survey report",
-   "pending_ids": "MEI-BB-67; MEI-BB-69; MEI-BB-74; MEI-BB-76; MEI-BB-81; MEI-BB-82; MEI-BB-83; MEI-BB-85; MEI-BB-87; MEI-BB-88; MEI-BB-89; MEI-BB-91; MEI-BB-92; MEI-BB-94; MEI-BB-96; MEI-BB-99; MEI-BB-100; MEI-BB-104; MEI-BB-106; MEI-BB-107; MEI-BB-108; MEI-BB-109; MEI-BB-111; MEI-BB-112; MEI-BB-114",
-   "installation": "Jacket CPP",
-   "result": "Jacket position after installation is within the allowable tolerance. Completed items are confirmed to meet technical requirements, except for the certificates of the welders listed, which are not yet compliant because they have not been confirmed by an IACS third party.",
-   "coverage": "CPP|jacket",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 5,
-   "positions": "CPP|255742.74|924052.06|190|280",
-   "source_file": "NBR-OD1.PDF, page 1",
-   "survey_to": "2026-01-02",
-   "outstanding": "The figures and measurements above are not the final measurements.\nThe welders listed shall provide appropriate certificates for their welds to be accepted.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) under the ITP shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "01421/25VT"
-  },
-  {
-   "contractor": "PTSC MC",
-   "subject": "Survey of jacket installation",
-   "basis": "Procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01",
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": "Job numbers are handwritten. The first may also read 1418/28VT, and job number 1416 also appears on the CVWA and KLWB report (01416/25). To be confirmed.",
-   "notice_to": "Contractor",
-   "issue_date": null,
-   "survey_from": "2025-08-19",
-   "kind": "Survey report",
-   "pending_ids": null,
-   "installation": "Jacket AQWA & KLWA",
-   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Completed items are confirmed to meet technical requirements.",
-   "coverage": "AQWA|jacket;KLWA|jacket",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 6,
-   "positions": "AQWA|255614.55|924054.38|34|36;KLWA|259107.51|940146.54|46|57",
-   "source_file": "NBR-OD1.PDF, page 2",
-   "survey_to": "2025-09-22",
-   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "1418/25VT; 1416/25VT"
-  },
-  {
-   "contractor": "PTSC MC",
-   "subject": "Survey of jacket and topside installation",
-   "basis": "Jacket: procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01; topside: procedure PQ-HWP0-TIN-PCD-PMC-00037-00 Rev. No. N01",
-   "vessel": "DLB EKA NUSANTARA 3000",
-   "note": "Job numbers are handwritten.",
-   "notice_to": "Contractor",
-   "issue_date": null,
-   "survey_from": "2025-09-23",
-   "kind": "Survey report",
-   "pending_ids": null,
-   "installation": "Jacket, Topside of CVWA,KLWA,&KLWB",
-   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Topsides were installed successfully. Completed items are confirmed to meet technical requirements.",
-   "coverage": "CVWA|jacket;KLWB|jacket;CVWA|topside;KLWA|topside;KLWB|topside",
-   "issuer": "Vietnam Register (VR)",
-   "seq": 7,
-   "positions": null,
-   "source_file": "NBR-OD1.PDF, page 3",
-   "survey_to": "2025-10-31",
-   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
-   "ref_no": null,
-   "doc_no": "01416/25, 01417/25, 01424/25"
-  }
- ],
  "aims_schedule": [
   {
    "task_id": 1,
@@ -14486,6 +14323,169 @@
    "finish": "2027-01-19",
    "resource": "Antea",
    "task": "Upload of 3D models from Antea (OPTIONAL)"
+  }
+ ],
+ "construction_certs": [
+  {
+   "contractor": null,
+   "subject": "Design Verification – AQWA Wellhead Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-AQAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "AQWA – WBS 3.2 – AQAJ/AQAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "AQWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 1,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01_AQWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00002-00_L01",
+   "doc_no": "LR-DAD-PQ-AQWA-0002"
+  },
+  {
+   "contractor": null,
+   "subject": "Design Verification – CVWA Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-CVAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "CVWA – WBS 5.2 – CVAJ/CVAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "CVWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 2,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01_CVWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00005-00_L01",
+   "doc_no": "LR-DAD-PQ-CVWA-0002"
+  },
+  {
+   "contractor": null,
+   "subject": "Design Verification – KLWA Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLAT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "KLWA – WBS 4.2 - KLAJ/KLAP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "KLWA|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 3,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01_KLWA.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00008-00_L01",
+   "doc_no": "LR-DAD-PQ-KLWA-0002"
+  },
+  {
+   "contractor": null,
+   "subject": "Design Verification – KLWB Hub Platform – Jacket and Piles",
+   "basis": "API RP 2A-WSD, 22nd Edition, November 2014; TCVN 6170 (2017); Performance Standard Document PQ-KLBT-PSE-RPT-PMC-00003-00",
+   "vessel": null,
+   "note": "Issue number 1.",
+   "notice_to": null,
+   "issue_date": "2025-09-30",
+   "survey_from": null,
+   "kind": "Design appraisal",
+   "pending_ids": null,
+   "installation": "KLWB – WBS 6.2 – KLBJ/KLBP",
+   "result": "The documents listed in the Appendix have been examined and assigned an appraisal status (A: Accepted; AC: Accepted with Condition; RI: Retained as supporting documentation for information only).",
+   "coverage": "KLWB|design",
+   "issuer": "Lloyd's Register Asia (Vietnam) Company",
+   "seq": 4,
+   "positions": null,
+   "source_file": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01_KLWB.pdf",
+   "survey_to": null,
+   "outstanding": null,
+   "ref_no": "PQ-HWP0-TEC-RPT-LRA-00011-00_L01",
+   "doc_no": "LR-DAD-PQ-KLWB-0002"
+  },
+  {
+   "contractor": "McDermott",
+   "subject": "Survey of jacket installation",
+   "basis": null,
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": null,
+   "notice_to": "Other: PQPOC",
+   "issue_date": null,
+   "survey_from": "2025-11-20",
+   "kind": "Survey report",
+   "pending_ids": "MEI-BB-67; MEI-BB-69; MEI-BB-74; MEI-BB-76; MEI-BB-81; MEI-BB-82; MEI-BB-83; MEI-BB-85; MEI-BB-87; MEI-BB-88; MEI-BB-89; MEI-BB-91; MEI-BB-92; MEI-BB-94; MEI-BB-96; MEI-BB-99; MEI-BB-100; MEI-BB-104; MEI-BB-106; MEI-BB-107; MEI-BB-108; MEI-BB-109; MEI-BB-111; MEI-BB-112; MEI-BB-114",
+   "installation": "Jacket CPP",
+   "result": "Jacket position after installation is within the allowable tolerance. Completed items are confirmed to meet technical requirements, except for the certificates of the welders listed, which are not yet compliant because they have not been confirmed by an IACS third party.",
+   "coverage": "CPP|jacket",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 5,
+   "positions": "CPP|255742.74|924052.06|190|280",
+   "source_file": "NBR-OD1.PDF, page 1",
+   "survey_to": "2026-01-02",
+   "outstanding": "The figures and measurements above are not the final measurements.\nThe welders listed shall provide appropriate certificates for their welds to be accepted.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) under the ITP shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "01421/25VT"
+  },
+  {
+   "contractor": "PTSC MC",
+   "subject": "Survey of jacket installation",
+   "basis": "Procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01",
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": "Job numbers are handwritten. The first may also read 1418/28VT, and job number 1416 also appears on the CVWA and KLWB report (01416/25). To be confirmed.",
+   "notice_to": "Contractor",
+   "issue_date": null,
+   "survey_from": "2025-08-19",
+   "kind": "Survey report",
+   "pending_ids": null,
+   "installation": "Jacket AQWA & KLWA",
+   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Completed items are confirmed to meet technical requirements.",
+   "coverage": "AQWA|jacket;KLWA|jacket",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 6,
+   "positions": "AQWA|255614.55|924054.38|34|36;KLWA|259107.51|940146.54|46|57",
+   "source_file": "NBR-OD1.PDF, page 2",
+   "survey_to": "2025-09-22",
+   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "1418/25VT; 1416/25VT"
+  },
+  {
+   "contractor": "PTSC MC",
+   "subject": "Survey of jacket and topside installation",
+   "basis": "Jacket: procedure PQ-HWP0-TIN-PCD-PMC-00036-00 Rev. No. N01; topside: procedure PQ-HWP0-TIN-PCD-PMC-00037-00 Rev. No. N01",
+   "vessel": "DLB EKA NUSANTARA 3000",
+   "note": "Job numbers are handwritten.",
+   "notice_to": "Contractor",
+   "issue_date": null,
+   "survey_from": "2025-09-23",
+   "kind": "Survey report",
+   "pending_ids": null,
+   "installation": "Jacket, Topside of CVWA,KLWA,&KLWB",
+   "result": "Installation was carried out in accordance with the procedure and installation drawings. Jacket positions after installation are within the allowable tolerance. Topsides were installed successfully. Completed items are confirmed to meet technical requirements.",
+   "coverage": "CVWA|jacket;KLWB|jacket;CVWA|topside;KLWA|topside;KLWB|topside",
+   "issuer": "Vietnam Register (VR)",
+   "seq": 7,
+   "positions": null,
+   "source_file": "NBR-OD1.PDF, page 3",
+   "survey_to": "2025-10-31",
+   "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
+   "ref_no": null,
+   "doc_no": "01416/25, 01417/25, 01424/25"
   }
  ],
  "pressure_vessels": [
@@ -15340,8 +15340,8 @@
  ],
  "meta": [
   {
-   "report_date": "2026-12-24",
-   "as_of": "2026-12-24",
+   "report_date": "2026-12-25",
+   "as_of": "2026-12-25",
    "state": "open",
    "name": "Báo cáo OPS",
    "report_title": "Operations Readiness Preparation",
