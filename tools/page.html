@@ -3407,7 +3407,6 @@
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Headcount by group</span><span class="ops-banner-n" id="mp-grp-n">—</span></h2>
         <p class="ops-note">Actual / plan for the latest month with actual figures. A group reported for a later month shows that month next to its name. Bar is actual, black tick is plan.</p>
         <div class="ops-bars" id="bars-staffing" data-source="manpower_groups staffing"></div>
-        <p class="ops-note" id="vacant">Vacant positions: <span id="vacant-list" data-source="manpower">—</span></p>
       </div>
       <div class="ops-card ops-bcard ops-wide" id="card-mp-table">
         <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Plan and actual by month</span><span class="ops-banner-n" id="mp-tab-n">—</span></h2>
@@ -4528,23 +4527,7 @@ function drawMpKpis() {
   box.replaceChildren(...out);
 }
 function drawStaffing() {
-  const box = document.getElementById('bars-staffing'), vac = document.getElementById('vacant-list');
-  const ws = dash.data('workstreams');
-  // Vacant positions (user decision 19 Dec 2026, "Theo sheet Excel"): the position rows of the sheet Staffing Actual_Plan
-  // whose actual is below plan in the report month, in sheet order. The Notion line is used only when the sheet rows are
-  // not available (an archived report).
-  const P = window.MP_POS, k = P ? P.months.indexOf(d3.utcFormat('%Y-%m')(H.REPORT_DATE)) : -1, n0 = (a) => (typeof a === 'number' ? a : 0);
-  if (P && k >= 0) {
-    const gaps = P.list.filter((r) => n0(r.plan[k]) > n0(r.actual[k])).map((r) => r.name + (n0(r.plan[k]) - n0(r.actual[k]) > 1 ? ` (${n0(r.plan[k]) - n0(r.actual[k])})` : ''));
-    // a group whose summary-row gap is larger than its position rows show (actual typed by hand in the sheet)
-    const grd = dash.data('manpower_groups'), mk = P.months[k];
-    if (grd.status === 'ok') ['Onshore', 'CPP', 'WHP', 'OOSS Contractors', 'Services Contract'].forEach((n) => {
-      const r = grd.data.find((y) => y.group === n && y.month === mk); if (!r || r.plan == null || r.actual == null) return;
-      const ps = P.list.filter((x) => x.sec === n), un = (r.plan - r.actual) - (d3.sum(ps, (x) => n0(x.plan[k])) - d3.sum(ps, (x) => n0(x.actual[k])));
-      if (un > 0) gaps.push(L(`${D(n)}: ${un} not identified by position in the sheet`, `${D(n)}: ${un} chưa xác định vị trí trong sheet`));
-    });
-    vac.textContent = (gaps.length ? gaps.join(', ') : L('None', 'Không có')) + ` · ${H.fmtMonth(H.month(mk))}`;
-  } else vac.textContent = ws.status === 'ok' ? (ws.data.find((r) => r.item === 'Vacant positions')?.status ?? '—') : '—';
+  const box = document.getElementById('bars-staffing');
   const gr = dash.data('manpower_groups'), mp = dash.data('manpower'), m = mpLatest();
   document.getElementById('mp-grp-n').textContent = m ? H.fmtMonth(H.month(m)) : '—';
   if (gr.status !== 'ok' || !m) { box.replaceChildren(); return; }
