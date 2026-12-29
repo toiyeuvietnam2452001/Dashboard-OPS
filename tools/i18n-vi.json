@@ -282,7 +282,7 @@
   "Full period": "Toàn kỳ",
   "Period": "Khoảng thời gian",
   "AIMS implementation schedule": "Lịch triển khai AIMS",
-  "Tasks, durations, dates and responsibility as written in the project schedule file. Task status is read from the dates only: a task whose finish date has passed without 100% work complete is marked.": "Công việc, thời lượng, ngày và nguồn lực ghi nguyên văn theo file tiến độ dự án. Trạng thái chỉ xét theo ngày: công việc đã qua ngày kết thúc mà chưa đạt 100% khối lượng được đánh dấu.",
+  "Tasks, durations, dates and responsibility as written in the project schedule file. Task status follows the % Work Complete in the file, then the dates: a task whose finish date has passed without 100% work complete is marked.": "Công việc, thời lượng, ngày và nguồn lực ghi nguyên văn theo file tiến độ dự án. Trạng thái theo cột % Work Complete trong file, sau đó theo ngày: công việc đã qua ngày kết thúc mà chưa đạt 100% được đánh dấu.",
   "Phase or group": "Giai đoạn hoặc nhóm việc",
   "Finish date passed": "Đã qua ngày kết thúc KH",
   "Within scheduled dates": "Trong thời gian KH",

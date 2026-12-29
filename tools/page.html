@@ -3500,7 +3500,7 @@
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">AIMS implementation schedule</span><span class="ops-banner-n" id="aims-count">—</span></h2>
       <div class="ops-ed-meta" id="aims-meta" data-source="aims_schedule"></div>
       <div class="ops-ai-ms" id="aims-ms" data-source="aims_schedule"></div>
-      <div class="ops-sx" data-ic="gantt"><h3>Project schedule</h3><p>Tasks, durations, dates and responsibility as written in the project schedule file. Task status is read from the dates only: a task whose finish date has passed without 100% work complete is marked.</p></div>
+      <div class="ops-sx" data-ic="gantt"><h3>Project schedule</h3><p>Tasks, durations, dates and responsibility as written in the project schedule file. Task status follows the % Work Complete in the file, then the dates: a task whose finish date has passed without 100% work complete is marked.</p></div>
       <p class="ops-note ops-dept-diff" id="aims-pct" hidden></p>
       <div class="ops-tl-legend" aria-hidden="true">
         <span><i class="ed-sw sum"></i>Phase or group</span><span><i class="ed-sw done"></i>Completed</span><span><i class="ed-sw late"></i>Finish date passed</span><span><i class="ed-sw prog"></i>Within scheduled dates</span><span><i class="ed-sw todo"></i>Not yet started</span><span><i class="ln"></i>Report date</span>
@@ -6988,8 +6988,9 @@ function drawAims() {
     if (r._sum) return 'sum';
     if (!r.start || !r.finish) return 'none';
     const s = H.day(r.start), f = H.day(r.finish);
-    // A percentage recorded before the planned finish is shown as written but not counted as completed (to be confirmed).
-    if ((r.work_complete_pct ?? 0) >= 100 && f <= R) return 'done';
+    // % Work Complete is actual progress (user, 29/12/2026), also when it runs ahead of the planned dates.
+    if ((r.work_complete_pct ?? 0) >= 100) return 'done';
+    if (r.work_complete_pct > 0 && f >= R) return 'prog';
     return f < R ? 'late' : s <= R ? 'prog' : 'todo';
   };
   const late = leaves.filter((r) => st(r) === 'late');
@@ -7019,9 +7020,8 @@ function drawAims() {
   pc.textContent = withPct.length === zero
     ? L(`% Work Complete in the file is 0 for all ${zero} assigned tasks, including the ${late.length} tasks whose finish date has passed.`, `Cột % Work Complete trong file ghi 0 cho cả ${zero} công việc có phân công, kể cả ${late.length} công việc đã qua ngày kết thúc theo kế hoạch.`)
     : L(`% Work Complete is recorded for ${withPct.length} tasks; ${zero} show 0.`, `Có ${withPct.length} công việc ghi % Work Complete; ${zero} công việc ghi 0.`);
-  const early = withPct.filter((r) => r.work_complete_pct > 0 && r.finish && H.day(r.finish) > R), notYet = early.filter((r) => H.day(r.start) > R);
-  if (early.length) pc.textContent += L(` ${early.length} tasks show progress although their planned finish is after the report date, ${notYet.length} of them before their planned start. These figures are shown as written and are not counted as completed until confirmed.`,
-    ` ${early.length} công việc có ghi tiến độ dù ngày kết thúc theo kế hoạch sau ngày báo cáo, trong đó ${notYet.length} công việc chưa đến ngày bắt đầu. Các số này được ghi nguyên văn và chưa tính là hoàn thành cho đến khi được xác nhận.`);
+  const early = withPct.filter((r) => r.work_complete_pct >= 100 && r.finish && H.day(r.finish) > R).length;
+  if (early) pc.textContent += L(` ${early} tasks are 100% complete ahead of their planned finish date.`, ` ${early} công việc đã hoàn thành 100% trước ngày kết thúc theo kế hoạch.`);
 
   // Schedule as a Gantt list grouped by top-level phase (user request 18/12/2026). Zoom: the months around the
   // report date (default) or the whole file. Phases collapse on click.
@@ -7095,9 +7095,9 @@ function drawAims() {
     const m = H.el('div', 'm');
     if (r.resource) r.resource.split(/\s+-\s+/).filter(Boolean).forEach((t) => m.append(H.el('span', 'pt', t)));
     if (s) { const d = H.el('span', 'dt', span(r) + (r.duration ? ' · ' + r.duration : '')); m.append(d); }
-    if (!sub && k !== 'none') { const mm = ST[k]; m.append(H.el('span', 'ops-ed-st ' + mm[0], L(mm[1], mm[2]))); }
+    if (!sub && k !== 'none') { const mm = k === 'prog' && s > R ? ['prog', 'In progress, ahead of plan', 'Đang thực hiện, sớm hơn KH'] : ST[k]; m.append(H.el('span', 'ops-ed-st ' + mm[0], L(mm[1], mm[2]))); }
     if (k === 'late') m.append(H.el('span', 'bdg late', L(`${Math.round((R - f) / DAY)} d ago`, `đã qua ${Math.round((R - f) / DAY)} ngày`)));
-    if (!sub && r.work_complete_pct != null) m.append(H.el('span', 'aft', k !== 'done' && r.work_complete_pct > 0 ? L(`File: ${H.num(r.work_complete_pct)}% · to be confirmed`, `File ghi ${H.num(r.work_complete_pct)}% · chờ xác nhận`) : L(`File: ${H.num(r.work_complete_pct)}%`, `File ghi ${H.num(r.work_complete_pct)}%`)));
+    if (!sub && r.work_complete_pct != null) m.append(H.el('span', 'aft', L(`${H.num(r.work_complete_pct)}% complete`, `Hoàn thành ${H.num(r.work_complete_pct)}%`)));
     if (r.predecessors) m.append(H.el('span', 'aft', L(`After task ${r.predecessors}`, `Sau công việc ${r.predecessors}`)));
     bd.append(a, m);
     tk.append(H.el('span', 'no', String(r.task_id)), ic, bd);
