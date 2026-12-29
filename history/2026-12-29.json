@@ -1,4 +1,21 @@
 {
+ "staffing": [
+  {
+   "filled": 47,
+   "required": 50,
+   "group": "Offshore"
+  },
+  {
+   "filled": 32,
+   "required": 34,
+   "group": "Onshore"
+  },
+  {
+   "filled": 9,
+   "required": 38,
+   "group": "Outsource (Offshore)"
+  }
+ ],
  "cbta": [
   {
    "ojt_modules": 11,
@@ -620,61 +637,6 @@
    "month": "2028-12"
   }
  ],
- "staffing": [
-  {
-   "filled": 47,
-   "required": 50,
-   "group": "Offshore"
-  },
-  {
-   "filled": 32,
-   "required": 34,
-   "group": "Onshore"
-  },
-  {
-   "filled": 9,
-   "required": 38,
-   "group": "Outsource (Offshore)"
-  }
- ],
- "mandatory": [
-  {
-   "planned": 72,
-   "balance": 49,
-   "earned": 23,
-   "team": "CPP Deck crew"
-  },
-  {
-   "planned": 270,
-   "balance": 144,
-   "earned": 126,
-   "team": "CPP E&I"
-  },
-  {
-   "planned": 210,
-   "balance": 94,
-   "earned": 116,
-   "team": "CPP M&R"
-  },
-  {
-   "planned": 328,
-   "balance": 127,
-   "earned": 201,
-   "team": "CPP P&P"
-  },
-  {
-   "planned": 263,
-   "balance": 175,
-   "earned": 88,
-   "team": "Management"
-  },
-  {
-   "planned": 242,
-   "balance": 96,
-   "earned": 146,
-   "team": "WHP team"
-  }
- ],
  "orr_teams": [
   {
    "weight_pct": 27.3,
@@ -756,6 +718,44 @@
    "plan_pct": 60.6,
    "plan_end_pct": 99,
    "team": "Production Eng"
+  }
+ ],
+ "mandatory": [
+  {
+   "planned": 72,
+   "balance": 49,
+   "earned": 23,
+   "team": "CPP Deck crew"
+  },
+  {
+   "planned": 270,
+   "balance": 144,
+   "earned": 126,
+   "team": "CPP E&I"
+  },
+  {
+   "planned": 210,
+   "balance": 94,
+   "earned": 116,
+   "team": "CPP M&R"
+  },
+  {
+   "planned": 328,
+   "balance": 127,
+   "earned": 201,
+   "team": "CPP P&P"
+  },
+  {
+   "planned": 263,
+   "balance": 175,
+   "earned": 88,
+   "team": "Management"
+  },
+  {
+   "planned": 242,
+   "balance": 96,
+   "earned": 146,
+   "team": "WHP team"
   }
  ],
  "vendor_training": [
@@ -881,28 +881,6 @@
    "actual_pct": null,
    "plan_pct": 95,
    "month": "2027-06"
-  }
- ],
- "orr_groups": [
-  {
-   "progress_pct": 66.3,
-   "items": 48,
-   "group": "PEOPLE"
-  },
-  {
-   "progress_pct": 61.4,
-   "items": 60,
-   "group": "PLANT"
-  },
-  {
-   "progress_pct": 66,
-   "items": 590,
-   "group": "PROCESS"
-  },
-  {
-   "progress_pct": 65.6,
-   "items": 698,
-   "group": "TOTAL"
   }
  ],
  "orr_elements": [
@@ -1073,6 +1051,28 @@
    "element": "Design, Engineering, Operability & Maintainability Assurance",
    "group": "PROCESS",
    "code": "PR-14"
+  }
+ ],
+ "orr_groups": [
+  {
+   "progress_pct": 66.3,
+   "items": 48,
+   "group": "PEOPLE"
+  },
+  {
+   "progress_pct": 61.4,
+   "items": 60,
+   "group": "PLANT"
+  },
+  {
+   "progress_pct": 66,
+   "items": 590,
+   "group": "PROCESS"
+  },
+  {
+   "progress_pct": 65.6,
+   "items": 698,
+   "group": "TOTAL"
   }
  ],
  "pr_pipeline": [
@@ -2251,122 +2251,6 @@
    "actual_pct": 41.58,
    "plan_pct": 42.3,
    "package": "EPCI#1"
-  }
- ],
- "workstreams": [
-  {
-   "area": "Manpower",
-   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
-   "no": "1",
-   "item": "Vacant positions"
-  },
-  {
-   "area": "Training",
-   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
-   "no": "2.2",
-   "item": "CBTA"
-  },
-  {
-   "area": "Applications",
-   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 23 – 30 Jul 2027; handover planned for 30 Jul – 20 Aug 2027.",
-   "no": "3.2",
-   "item": "AIMS"
-  },
-  {
-   "area": "Applications",
-   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
-   "no": "3.5",
-   "item": "EAM/SAP"
-  },
-  {
-   "area": "Applications",
-   "status": "Functional configuration completed. NGS is finalising the reporting module.",
-   "no": "3.4",
-   "item": "HRIS"
-  },
-  {
-   "area": "Applications",
-   "status": "Phase 1: blueprint completed; platform development in progress.",
-   "no": "3.7",
-   "item": "OMS"
-  },
-  {
-   "area": "Applications",
-   "status": "ITB issued 06 Nov 26",
-   "no": "3.3",
-   "item": "OSCC"
-  },
-  {
-   "area": "Applications",
-   "status": "TER approved. Awaiting commercial bid opening.",
-   "no": "3.1",
-   "item": "PDMS"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
-   "no": "6.6",
-   "item": "Catering services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
-   "no": "6.5",
-   "item": "Crew change service to Nam Can"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
-   "no": "6.1",
-   "item": "Helicopter"
-  },
-  {
-   "area": "Logistics & services",
-   "status": null,
-   "no": "6.7",
-   "item": "Medical services"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
-   "no": "6.4",
-   "item": "MGO"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
-   "no": "6.2",
-   "item": "Supply vessel, FCB, security boat"
-  },
-  {
-   "area": "Logistics & services",
-   "status": "Covered under the company-wide contract.",
-   "no": "6.3",
-   "item": "Vessel inspection"
-  },
-  {
-   "area": "Coordination",
-   "status": "Drafts of both procedures have been completed at the working level. The official letters are currently under internal approval for formal submission to the relevant parties for management review and feedback.",
-   "no": "8.1",
-   "item": "Coordination procedure"
-  },
-  {
-   "area": "Coordination",
-   "status": "No further updates since the last version circulated on 28-Oct-26.",
-   "no": "8.2",
-   "item": "Production profile"
-  },
-  {
-   "area": "Commissioning",
-   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
-   "no": "10.2",
-   "item": "Installation, pre-com, com"
-  },
-  {
-   "area": "Commissioning",
-   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
-   "no": "10.1",
-   "item": "Offshore preservation"
   }
  ],
  "permits": [
@@ -3667,134 +3551,120 @@
    "permit": "Fire Protection Approval (PCCC)"
   }
  ],
- "readiness": [
+ "workstreams": [
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 1,
-   "area": "Manpower"
+   "area": "Manpower",
+   "status": "Deputy GM, OIM 2, Snr. Mechanical Engineer 1, HSE Supervisor 2, FSO Rep 1",
+   "no": "1",
+   "item": "Vacant positions"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 2,
-   "area": "Training & Competence"
+   "area": "Training",
+   "status": "CBTA development: Wellhead 98.5% complete; CPP 84.5% complete. Completion is expected by the end of December 2026.",
+   "no": "2.2",
+   "item": "CBTA"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 3,
-   "area": "ORR Checklist"
+   "area": "Applications",
+   "status": "Project schedule: kick-off meeting (KOM) 26 Nov 2026. Go-live with trial run planned for 23 – 30 Jul 2027; handover planned for 30 Jul – 20 Aug 2027.",
+   "no": "3.2",
+   "item": "AIMS"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 4,
-   "area": "Procedures"
+   "area": "Applications",
+   "status": "Phase 2 (Plant Maintenance, Inventory & Warehouse): training and UAT completed. Preparing to kick off Phase 3 (KPIs and reports).",
+   "no": "3.5",
+   "item": "EAM/SAP"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 5,
-   "area": "Contracts & Procurement"
+   "area": "Applications",
+   "status": "Functional configuration completed. NGS is finalising the reporting module.",
+   "no": "3.4",
+   "item": "HRIS"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 6,
-   "area": "Permits & Licences"
+   "area": "Applications",
+   "status": "Phase 1: blueprint completed; platform development in progress.",
+   "no": "3.7",
+   "item": "OMS"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 7,
-   "area": "Applications & Systems"
+   "area": "Applications",
+   "status": "ITB issued 06 Nov 26",
+   "no": "3.3",
+   "item": "OSCC"
   },
   {
-   "owner": null,
-   "comment": null,
-   "status_override": null,
-   "order": 8,
-   "area": "Commissioning & Start-up"
-  }
- ],
- "startup_sequence": [
-  {
-   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
-   "step": 1,
-   "phase": "Preparation"
+   "area": "Applications",
+   "status": "TER approved. Awaiting commercial bid opening.",
+   "no": "3.1",
+   "item": "PDMS"
   },
   {
-   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
-   "step": 2,
-   "phase": "Start up CPP"
+   "area": "Logistics & services",
+   "status": "PR đã phê duyệt, các PIC đã hoàn thiện cơ bản gần 100% CSP cho ITB",
+   "no": "6.6",
+   "item": "Catering services"
   },
   {
-   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
-   "step": 3,
-   "phase": "First well"
+   "area": "Logistics & services",
+   "status": "raise: PIA đã trình ký eO từ ngày 03/11, hiện đang ở PIC OPS (Hợp đồng chính 31/12/26 hết hạn cần triển khai sớm)",
+   "no": "6.5",
+   "item": "Crew change service to Nam Can"
   },
   {
-   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
-   "step": 4,
-   "phase": "Pressurize CPP"
+   "area": "Logistics & services",
+   "status": "combine with DCD’s contract: SCM đang trình ký PIA Helicopter từ 27/10, hiện đang đến Tp. SCM",
+   "no": "6.1",
+   "item": "Helicopter"
   },
   {
-   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
-   "step": 5,
-   "phase": "Gas & fuel gas"
+   "area": "Logistics & services",
+   "status": null,
+   "no": "6.7",
+   "item": "Medical services"
   },
   {
-   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
-   "step": 6,
-   "phase": "Second well"
+   "area": "Logistics & services",
+   "status": "Change to contract (Contract Addendum No. 02). Signing planned for 19 Feb 2027.",
+   "no": "6.4",
+   "item": "MGO"
   },
   {
-   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
-   "step": 7,
-   "phase": "GTG to fuel gas"
+   "area": "Logistics & services",
+   "status": "ITB. Bid submission deadline: 11 Jan 2027.",
+   "no": "6.2",
+   "item": "Supply vessel, FCB, security boat"
   },
   {
-   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
-   "step": 8,
-   "phase": "Third well"
+   "area": "Logistics & services",
+   "status": "Covered under the company-wide contract.",
+   "no": "6.3",
+   "item": "Vessel inspection"
   },
   {
-   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
-   "step": 9,
-   "phase": "Ramp up wells"
+   "area": "Coordination",
+   "status": "Drafts of both procedures have been completed at the working level. The official letters are currently under internal approval for formal submission to the relevant parties for management review and feedback.",
+   "no": "8.1",
+   "item": "Coordination procedure"
   },
   {
-   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
-   "step": 10,
-   "phase": "GTC & WHRU"
+   "area": "Coordination",
+   "status": "No further updates since the last version circulated on 28-Oct-26.",
+   "no": "8.2",
+   "item": "Production profile"
   },
   {
-   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
-   "step": 11,
-   "phase": "Dew point"
+   "area": "Commissioning",
+   "status": "E-house, HVAC, Crane, FM200, LQ UPS.",
+   "no": "10.2",
+   "item": "Installation, pre-com, com"
   },
   {
-   "action": "Start MRU; close bypass line when gas dew point is on spec",
-   "step": 12,
-   "phase": "MRU"
-  },
-  {
-   "action": "Export gas to export gas pipeline",
-   "step": 13,
-   "phase": "Export gas"
-  },
-  {
-   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
-   "step": 14,
-   "phase": "Condensate & PW"
+   "area": "Commissioning",
+   "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
+   "no": "10.1",
+   "item": "Offshore preservation"
   }
  ],
  "precom_plan": [
@@ -3923,6 +3793,136 @@
    "plan_finish": "2027-02-26",
    "plan_start": "2027-01-25",
    "activity": "Comm Train 1 – Glycol Regeneration (FTP)"
+  }
+ ],
+ "readiness": [
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 1,
+   "area": "Manpower"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 2,
+   "area": "Training & Competence"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 3,
+   "area": "ORR Checklist"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 4,
+   "area": "Procedures"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 5,
+   "area": "Contracts & Procurement"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 6,
+   "area": "Permits & Licences"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 7,
+   "area": "Applications & Systems"
+  },
+  {
+   "owner": null,
+   "comment": null,
+   "status_override": null,
+   "order": 8,
+   "area": "Commissioning & Start-up"
+  }
+ ],
+ "startup_sequence": [
+  {
+   "action": "Dewater and purge export gas pipelines; purge process systems; start LQ emergency DG for power; start LQ air compressor",
+   "step": 1,
+   "phase": "Preparation"
+  },
+  {
+   "action": "Start 1 GTG on diesel mode; start CPP air compressor",
+   "step": 2,
+   "phase": "Start up CPP"
+  },
+  {
+   "action": "Open 1st AQWA well to test separator; pressurize AQWA process; drain completion liquid to sea",
+   "step": 3,
+   "phase": "First well"
+  },
+  {
+   "action": "Route gas and liquid to CPP; pressurize CPP and flare tower; route liquid to liquid separation system",
+   "step": 4,
+   "phase": "Pressurize CPP"
+  },
+  {
+   "action": "Route gas to gas system and start fuel gas system (purging/blanket gas, fuel gas, chemical system)",
+   "step": 5,
+   "phase": "Gas & fuel gas"
+  },
+  {
+   "action": "Open 2nd AQWA well to test; switch 1st well out of test",
+   "step": 6,
+   "phase": "Second well"
+  },
+  {
+   "action": "Switch GTG to fuel gas; start 2nd GTG on fuel gas; start glycol regeneration and hot oil systems in cold circulation",
+   "step": 7,
+   "phase": "GTG to fuel gas"
+  },
+  {
+   "action": "Open 3rd AQWA well; switch 2nd well out of test and 3rd well to test",
+   "step": 8,
+   "phase": "Third well"
+  },
+  {
+   "action": "Open 4th–7th wells on AQWA, then 8th well and re-open other wells",
+   "step": 9,
+   "phase": "Ramp up wells"
+  },
+  {
+   "action": "Start GTC in circulation mode; start WHRU to heat hot oil and glycol regeneration",
+   "step": 10,
+   "phase": "GTC & WHRU"
+  },
+  {
+   "action": "Start dew point system (JT valve); open MRU bypass; switch dew point from JT valve to expander unit if needed",
+   "step": 11,
+   "phase": "Dew point"
+  },
+  {
+   "action": "Start MRU; close bypass line when gas dew point is on spec",
+   "step": 12,
+   "phase": "MRU"
+  },
+  {
+   "action": "Export gas to export gas pipeline",
+   "step": 13,
+   "phase": "Export gas"
+  },
+  {
+   "action": "Condensate to stabilizer in circulation (VRU recycle at turndown), export to FSO when on spec; produced water injected into AQWA wells if on spec, off-spec to FSO",
+   "step": 14,
+   "phase": "Condensate & PW"
   }
  ],
  "milestones": [
@@ -6346,188 +6346,6 @@
    "module": "Pig Laucher/ Receiver"
   }
  ],
- "tender_schedule": [
-  {
-   "planned_date": "2026-12-16",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
-  },
-  {
-   "planned_date": "2026-12-17",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "RFQ Issuance"
-  },
-  {
-   "planned_date": "2026-12-28",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 7,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
-  },
-  {
-   "planned_date": "2027-01-12",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Preparation of Change to Contract Approval (CCA)"
-  },
-  {
-   "planned_date": "2027-01-15",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "General Director's Approval of CCA"
-  },
-  {
-   "planned_date": "2027-02-12",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 15,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
-  },
-  {
-   "planned_date": "2027-02-19",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Signing of Contract Addendum No. 02"
-  },
-  {
-   "planned_date": "2027-03-28",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": null,
-   "source_doc": "Contractor Selection Plan Approval",
-   "package": "MGO",
-   "activity": "Expiry of RFQ Validity"
-  },
-  {
-   "planned_date": "2026-10-13",
-   "actual_date": null,
-   "no": 1,
-   "revised_date": null,
-   "duration_days": 5,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s endorsement of CSP"
-  },
-  {
-   "planned_date": "2026-10-27",
-   "actual_date": null,
-   "no": 2,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Contractor Parties’ approval of Bidder List"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 3,
-   "revised_date": null,
-   "duration_days": 14,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
-  },
-  {
-   "planned_date": "2026-11-16",
-   "actual_date": null,
-   "no": 4,
-   "revised_date": null,
-   "duration_days": 0,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Issuance"
-  },
-  {
-   "planned_date": "2026-12-30",
-   "actual_date": null,
-   "no": 5,
-   "revised_date": "2027-01-11",
-   "duration_days": 30,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Bid Submission Deadline"
-  },
-  {
-   "planned_date": "2026-12-31",
-   "actual_date": null,
-   "no": 6,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Bid Opening"
-  },
-  {
-   "planned_date": "2027-01-29",
-   "actual_date": null,
-   "no": 7,
-   "revised_date": null,
-   "duration_days": 20,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Technical Evaluation"
-  },
-  {
-   "planned_date": "2027-02-03",
-   "actual_date": null,
-   "no": 8,
-   "revised_date": null,
-   "duration_days": 3,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Tender Committee’s approval of Technical Evaluation Report"
-  },
-  {
-   "planned_date": "2027-02-11",
-   "actual_date": null,
-   "no": 9,
-   "revised_date": null,
-   "duration_days": 1,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Bid Opening"
-  },
-  {
-   "planned_date": "2027-02-25",
-   "actual_date": null,
-   "no": 10,
-   "revised_date": null,
-   "duration_days": 10,
-   "source_doc": "PQPOC.2026.18601",
-   "package": "Supply vessel, FCB, security boat",
-   "activity": "Commercial Evaluation"
-  }
- ],
  "orr_departments": [
   {
    "order": 1,
@@ -7148,6 +6966,188 @@
    "plan_pct": null,
    "actual_pct": null,
    "team": "Production OPS"
+  }
+ ],
+ "tender_schedule": [
+  {
+   "planned_date": "2026-12-16",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's approval of CSP and Request for Change to Contract (RFQ)"
+  },
+  {
+   "planned_date": "2026-12-17",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "RFQ Issuance"
+  },
+  {
+   "planned_date": "2026-12-28",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 7,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Submission Deadline for Contractor's Confirmation and Proposal Submission"
+  },
+  {
+   "planned_date": "2027-01-12",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Preparation of Change to Contract Approval (CCA)"
+  },
+  {
+   "planned_date": "2027-01-15",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "General Director's Approval of CCA"
+  },
+  {
+   "planned_date": "2027-02-12",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 15,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Seeking approval of JDA Operating Committee and PETROVIETNAM as a host country of the CCA"
+  },
+  {
+   "planned_date": "2027-02-19",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Signing of Contract Addendum No. 02"
+  },
+  {
+   "planned_date": "2027-03-28",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": null,
+   "source_doc": "Contractor Selection Plan Approval",
+   "package": "MGO",
+   "activity": "Expiry of RFQ Validity"
+  },
+  {
+   "planned_date": "2026-10-13",
+   "actual_date": null,
+   "no": 1,
+   "revised_date": null,
+   "duration_days": 5,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s endorsement of CSP"
+  },
+  {
+   "planned_date": "2026-10-27",
+   "actual_date": null,
+   "no": 2,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Contractor Parties’ approval of Bidder List"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 3,
+   "revised_date": null,
+   "duration_days": 14,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "PETROVIETNAM’s approval of Bidder List and ITB"
+  },
+  {
+   "planned_date": "2026-11-16",
+   "actual_date": null,
+   "no": 4,
+   "revised_date": null,
+   "duration_days": 0,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Issuance"
+  },
+  {
+   "planned_date": "2026-12-30",
+   "actual_date": null,
+   "no": 5,
+   "revised_date": "2027-01-11",
+   "duration_days": 30,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Bid Submission Deadline"
+  },
+  {
+   "planned_date": "2026-12-31",
+   "actual_date": null,
+   "no": 6,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Bid Opening"
+  },
+  {
+   "planned_date": "2027-01-29",
+   "actual_date": null,
+   "no": 7,
+   "revised_date": null,
+   "duration_days": 20,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Technical Evaluation"
+  },
+  {
+   "planned_date": "2027-02-03",
+   "actual_date": null,
+   "no": 8,
+   "revised_date": null,
+   "duration_days": 3,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Tender Committee’s approval of Technical Evaluation Report"
+  },
+  {
+   "planned_date": "2027-02-11",
+   "actual_date": null,
+   "no": 9,
+   "revised_date": null,
+   "duration_days": 1,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Bid Opening"
+  },
+  {
+   "planned_date": "2027-02-25",
+   "actual_date": null,
+   "no": 10,
+   "revised_date": null,
+   "duration_days": 10,
+   "source_doc": "PQPOC.2026.18601",
+   "package": "Supply vessel, FCB, security boat",
+   "activity": "Commercial Evaluation"
   }
  ],
  "orr_risks": [
@@ -10385,6 +10385,308 @@
    "doc_no": "EDMS-WR-TT-PQPOC-012"
   }
  ],
+ "edms_activities": [
+  {
+   "group": "Licensing, Infrastructure Setup",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-10",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Delivery of Software Licenses (Windows Server 2025, SQL Server 2025)"
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-10",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Completed deployment to the PQPOC environment"
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-11",
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Conducted system testing"
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "In Progress",
+   "date": null,
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Continued system updates based on comments received during system testing."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-20",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 5,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Complete system updates based on comments received during system testing."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-20",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 6,
+   "report": "EDMS-WR-TT-PQPOC-008",
+   "note": null,
+   "activity": "Prepare the user guide."
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "In Progress",
+   "date": "2026-11-20",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": "Functional updates are complete. Truetech will continue DNS and LDAP configuration in coordination with PQPOC IT.",
+   "activity": "Continued updating the EDMS Portal based on feedback from system testing."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-21",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": null,
+   "activity": "Completed preparation of the EDMS Portal User Guide."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-25",
+   "responsibility": "Truetech / PQPOC IT",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": null,
+   "activity": "Coordinate with PQPOC IT to complete DNS and LDAP configuration for the EDMS Portal."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-11-27",
+   "responsibility": "PQPOC",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": "PQPOC can proceed with functional testing while DNS and LDAP configuration is underway.",
+   "activity": "Test the EDMS Portal and report any issues identified."
+  },
+  {
+   "group": "System Testing",
+   "section": "Planned",
+   "status": null,
+   "date": null,
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 5,
+   "report": "EDMS-WR-TT-PQPOC-009",
+   "note": null,
+   "activity": "Review issues reported by PQPOC and update the Portal as needed."
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-11-25",
+   "responsibility": "Truetech / PQPOC IT",
+   "end": null,
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": null,
+   "activity": "Configured DNS and HTTPS and enabled Microsoft 365 sign-in for the Central EDMS Portal."
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": null,
+   "date": null,
+   "responsibility": "PQPOC",
+   "end": null,
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": null,
+   "activity": "Test the EDMS Portal."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-02",
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": "Tentative schedule: Wednesday, 2 December 2026 (full day)",
+   "activity": "Conduct EDMS Portal training and user acceptance test (UAT)."
+  },
+  {
+   "group": "Training, User Acceptance Testing",
+   "section": "Planned",
+   "status": null,
+   "date": null,
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-010",
+   "note": "Tentative schedule: After UAT",
+   "activity": "Review UAT feedback, fix confirmed defects, and retest."
+  },
+  {
+   "group": "System Testing",
+   "section": "This week",
+   "status": null,
+   "date": null,
+   "responsibility": "PQPOC",
+   "end": null,
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-011",
+   "note": null,
+   "activity": "PQPOC continued testing the EDMS Portal."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-08",
+   "responsibility": "Truetech / PQPOC",
+   "end": "2026-12-09",
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-011",
+   "note": "Schedule: 08–09 Dec 2026",
+   "activity": "Conduct EDMS Portal training and User Acceptance Testing (UAT)."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": null,
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-011",
+   "note": "Schedule: After UAT",
+   "activity": "Review UAT feedback, resolve confirmed defects, and retest the affected functions."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-11",
+   "responsibility": "Truetech / PQPOC",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-011",
+   "note": "Schedule: 11 Dec 2026",
+   "activity": "The EDMS Portal is expected to be ready for use by 11 December 2026."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "This week",
+   "status": "Completed",
+   "date": "2026-12-08",
+   "responsibility": "Truetech / PQPOC",
+   "end": "2026-12-09",
+   "seq": 1,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 08–09 Dec 2026",
+   "activity": "Conducted EDMS Portal training for system administrators and key users, and User Acceptance Testing (UAT)."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "This week",
+   "status": "In Progress",
+   "date": "2026-12-10",
+   "responsibility": "Truetech",
+   "end": "2026-12-11",
+   "seq": 2,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 10–11 Dec 2026",
+   "activity": "Reviewed UAT feedback and commenced implementation of the agreed system updates."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-18",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 3,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: by 18 Dec 2026",
+   "activity": "Complete system updates based on UAT feedback."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-18",
+   "responsibility": "Truetech",
+   "end": null,
+   "seq": 4,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: by 18 Dec 2026",
+   "activity": "Update user guides and training materials."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-21",
+   "responsibility": "PQPOC / Truetech",
+   "end": "2026-12-25",
+   "seq": 5,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 21–25 Dec 2026",
+   "activity": "Conduct system retesting following the updates."
+  },
+  {
+   "group": "Training, User Acceptance Testing & Go Live",
+   "section": "Planned",
+   "status": null,
+   "date": "2026-12-28",
+   "responsibility": "Truetech / PQPOC",
+   "end": "2027-01-08",
+   "seq": 6,
+   "report": "EDMS-WR-TT-PQPOC-012",
+   "note": "Schedule: 28 Dec 2026 – 08 Jan 2027",
+   "activity": "Conduct end-user training."
+  }
+ ],
  "edms_schedule": [
   {
    "start": null,
@@ -13312,331 +13614,6 @@
    "task": "Support & Maintenance Services Period (Effective until Feb 28, 2030)"
   }
  ],
- "edms_activities": [
-  {
-   "group": "Licensing, Infrastructure Setup",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-10",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Delivery of Software Licenses (Windows Server 2025, SQL Server 2025)"
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-10",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Completed deployment to the PQPOC environment"
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-11",
-   "responsibility": "Truetech / PQPOC",
-   "end": null,
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Conducted system testing"
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "In Progress",
-   "date": null,
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Continued system updates based on comments received during system testing."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-20",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 5,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Complete system updates based on comments received during system testing."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-20",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 6,
-   "report": "EDMS-WR-TT-PQPOC-008",
-   "note": null,
-   "activity": "Prepare the user guide."
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "In Progress",
-   "date": "2026-11-20",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": "Functional updates are complete. Truetech will continue DNS and LDAP configuration in coordination with PQPOC IT.",
-   "activity": "Continued updating the EDMS Portal based on feedback from system testing."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-21",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": null,
-   "activity": "Completed preparation of the EDMS Portal User Guide."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-25",
-   "responsibility": "Truetech / PQPOC IT",
-   "end": null,
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": null,
-   "activity": "Coordinate with PQPOC IT to complete DNS and LDAP configuration for the EDMS Portal."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-11-27",
-   "responsibility": "PQPOC",
-   "end": null,
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": "PQPOC can proceed with functional testing while DNS and LDAP configuration is underway.",
-   "activity": "Test the EDMS Portal and report any issues identified."
-  },
-  {
-   "group": "System Testing",
-   "section": "Planned",
-   "status": null,
-   "date": null,
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 5,
-   "report": "EDMS-WR-TT-PQPOC-009",
-   "note": null,
-   "activity": "Review issues reported by PQPOC and update the Portal as needed."
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-11-25",
-   "responsibility": "Truetech / PQPOC IT",
-   "end": null,
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": null,
-   "activity": "Configured DNS and HTTPS and enabled Microsoft 365 sign-in for the Central EDMS Portal."
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": null,
-   "date": null,
-   "responsibility": "PQPOC",
-   "end": null,
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": null,
-   "activity": "Test the EDMS Portal."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-02",
-   "responsibility": "Truetech / PQPOC",
-   "end": null,
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": "Tentative schedule: Wednesday, 2 December 2026 (full day)",
-   "activity": "Conduct EDMS Portal training and user acceptance test (UAT)."
-  },
-  {
-   "group": "Training, User Acceptance Testing",
-   "section": "Planned",
-   "status": null,
-   "date": null,
-   "responsibility": "Truetech / PQPOC",
-   "end": null,
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-010",
-   "note": "Tentative schedule: After UAT",
-   "activity": "Review UAT feedback, fix confirmed defects, and retest."
-  },
-  {
-   "group": "System Testing",
-   "section": "This week",
-   "status": null,
-   "date": null,
-   "responsibility": "PQPOC",
-   "end": null,
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-011",
-   "note": null,
-   "activity": "PQPOC continued testing the EDMS Portal."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-08",
-   "responsibility": "Truetech / PQPOC",
-   "end": "2026-12-09",
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-011",
-   "note": "Schedule: 08–09 Dec 2026",
-   "activity": "Conduct EDMS Portal training and User Acceptance Testing (UAT)."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": null,
-   "responsibility": "Truetech / PQPOC",
-   "end": null,
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-011",
-   "note": "Schedule: After UAT",
-   "activity": "Review UAT feedback, resolve confirmed defects, and retest the affected functions."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-11",
-   "responsibility": "Truetech / PQPOC",
-   "end": null,
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-011",
-   "note": "Schedule: 11 Dec 2026",
-   "activity": "The EDMS Portal is expected to be ready for use by 11 December 2026."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "This week",
-   "status": "Completed",
-   "date": "2026-12-08",
-   "responsibility": "Truetech / PQPOC",
-   "end": "2026-12-09",
-   "seq": 1,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 08–09 Dec 2026",
-   "activity": "Conducted EDMS Portal training for system administrators and key users, and User Acceptance Testing (UAT)."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "This week",
-   "status": "In Progress",
-   "date": "2026-12-10",
-   "responsibility": "Truetech",
-   "end": "2026-12-11",
-   "seq": 2,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 10–11 Dec 2026",
-   "activity": "Reviewed UAT feedback and commenced implementation of the agreed system updates."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-18",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 3,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: by 18 Dec 2026",
-   "activity": "Complete system updates based on UAT feedback."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-18",
-   "responsibility": "Truetech",
-   "end": null,
-   "seq": 4,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: by 18 Dec 2026",
-   "activity": "Update user guides and training materials."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-21",
-   "responsibility": "PQPOC / Truetech",
-   "end": "2026-12-25",
-   "seq": 5,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 21–25 Dec 2026",
-   "activity": "Conduct system retesting following the updates."
-  },
-  {
-   "group": "Training, User Acceptance Testing & Go Live",
-   "section": "Planned",
-   "status": null,
-   "date": "2026-12-28",
-   "responsibility": "Truetech / PQPOC",
-   "end": "2027-01-08",
-   "seq": 6,
-   "report": "EDMS-WR-TT-PQPOC-012",
-   "note": "Schedule: 28 Dec 2026 – 08 Jan 2027",
-   "activity": "Conduct end-user training."
-  }
- ],
- "preservation_failures": [
-  {
-   "seq": 1,
-   "trip": "2026-11",
-   "closed": 16,
-   "raised": 52,
-   "platform": "AQWA"
-  },
-  {
-   "seq": 2,
-   "trip": "2026-11",
-   "closed": 6,
-   "raised": 55,
-   "platform": "CVWA"
-  },
-  {
-   "seq": 3,
-   "trip": "2026-11",
-   "closed": 7,
-   "raised": 71,
-   "platform": "KLWA"
-  }
- ],
  "construction_certs": [
   {
    "contractor": null,
@@ -13800,21 +13777,30 @@
    "doc_no": "01416/25, 01417/25, 01424/25"
   }
  ],
- "aims_schedule": [
+ "preservation_failures": [
   {
-   "task_id": 1,
-   "work": null,
-   "predecessors": null,
-   "duration": "178 days",
-   "work_complete_pct": null,
-   "mode": "Auto Scheduled",
-   "outline": 1,
-   "source": null,
-   "start": "2026-11-26",
-   "finish": "2027-08-02",
-   "resource": null,
-   "task": "Provision of AIMS Software and Data Implementation"
+   "seq": 1,
+   "trip": "2026-11",
+   "closed": 16,
+   "raised": 52,
+   "platform": "AQWA"
   },
+  {
+   "seq": 2,
+   "trip": "2026-11",
+   "closed": 6,
+   "raised": 55,
+   "platform": "CVWA"
+  },
+  {
+   "seq": 3,
+   "trip": "2026-11",
+   "closed": 7,
+   "raised": 71,
+   "platform": "KLWA"
+  }
+ ],
+ "aims_schedule": [
   {
    "task_id": 1,
    "work": null,
@@ -13833,20 +13819,6 @@
    "task_id": 2,
    "work": null,
    "predecessors": null,
-   "duration": "11 days",
-   "work_complete_pct": null,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2026-11-26",
-   "finish": "2026-12-10",
-   "resource": null,
-   "task": "License and Database Setup and Configuration"
-  },
-  {
-   "task_id": 2,
-   "work": null,
-   "predecessors": null,
    "duration": "168.5 days",
    "work_complete_pct": null,
    "mode": "Auto Scheduled",
@@ -13856,20 +13828,6 @@
    "finish": "2027-08-02",
    "resource": null,
    "task": "AIMS software License & Cloud Storage"
-  },
-  {
-   "task_id": 3,
-   "work": "8h",
-   "predecessors": null,
-   "duration": "1 day",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-11-26",
-   "finish": "2026-11-26",
-   "resource": "Client - Antea",
-   "task": "Starting of the project - KOM"
   },
   {
    "task_id": 3,
@@ -13887,20 +13845,6 @@
   },
   {
    "task_id": 4,
-   "work": "32h",
-   "predecessors": "3",
-   "duration": "4 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-11-27",
-   "finish": "2026-12-02",
-   "resource": "Antea",
-   "task": "Definition of database structure and tables."
-  },
-  {
-   "task_id": 4,
    "work": null,
    "predecessors": "70",
    "duration": "1 day",
@@ -13912,20 +13856,6 @@
    "finish": "2027-07-26",
    "resource": null,
    "task": "Private Cloud Viettel ready for Migration"
-  },
-  {
-   "task_id": 5,
-   "work": "24h",
-   "predecessors": "4",
-   "duration": "3 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-12-03",
-   "finish": "2026-12-07",
-   "resource": "Antea",
-   "task": "Creation of the \"Implementation database\"."
   },
   {
    "task_id": 5,
@@ -13943,20 +13873,6 @@
   },
   {
    "task_id": 6,
-   "work": "16h",
-   "predecessors": "5",
-   "duration": "2 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-12-08",
-   "finish": "2026-12-09",
-   "resource": "Antea",
-   "task": "Installation of software on Antea Cloud"
-  },
-  {
-   "task_id": 6,
    "work": null,
    "predecessors": "76",
    "duration": "1 day",
@@ -13971,20 +13887,6 @@
   },
   {
    "task_id": 7,
-   "work": "8h",
-   "predecessors": "6",
-   "duration": "1 day",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-12-10",
-   "finish": "2026-12-10",
-   "resource": "Client - Antea",
-   "task": "Alignment Meeting"
-  },
-  {
-   "task_id": 7,
    "work": null,
    "predecessors": null,
    "duration": "144 days?",
@@ -13996,20 +13898,6 @@
    "finish": "2027-06-14",
    "resource": null,
    "task": "Implementation Services as described in SOW"
-  },
-  {
-   "task_id": 8,
-   "work": null,
-   "predecessors": null,
-   "duration": "175 days",
-   "work_complete_pct": null,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2026-12-01",
-   "finish": "2027-08-02",
-   "resource": null,
-   "task": "Data Implementation"
   },
   {
    "task_id": 8,
@@ -14030,20 +13918,6 @@
    "work": "8h",
    "predecessors": null,
    "duration": "1 day",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-12-11",
-   "finish": "2026-12-11",
-   "resource": "Antea",
-   "task": "Remote Setup of the database"
-  },
-  {
-   "task_id": 9,
-   "work": "8h",
-   "predecessors": null,
-   "duration": "1 day",
    "work_complete_pct": 100,
    "mode": "Manually Scheduled",
    "outline": 4,
@@ -14052,20 +13926,6 @@
    "finish": "2026-11-26",
    "resource": "Client - Antea",
    "task": "Starting of the project - KOM"
-  },
-  {
-   "task_id": 10,
-   "work": "16h",
-   "predecessors": null,
-   "duration": "2 days",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-12-01",
-   "finish": "2026-12-02",
-   "resource": "Client",
-   "task": "Delivery of P&ID in .DWG format (*)"
   },
   {
    "task_id": 10,
@@ -14083,20 +13943,6 @@
   },
   {
    "task_id": 11,
-   "work": "160h",
-   "predecessors": "9",
-   "duration": "20 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2026-12-14",
-   "finish": "2027-01-08",
-   "resource": "BV",
-   "task": "Mapping of P&ID from BV"
-  },
-  {
-   "task_id": 11,
    "work": "8h",
    "predecessors": "14FF",
    "duration": "1 day",
@@ -14108,20 +13954,6 @@
    "finish": "2026-12-10",
    "resource": "Client - Antea",
    "task": "Alignment Meeting"
-  },
-  {
-   "task_id": 12,
-   "work": "200h",
-   "predecessors": "11",
-   "duration": "25 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-01-11",
-   "finish": "2027-02-12",
-   "resource": "Antea",
-   "task": "Testing, Extraction and upload of P&ID in database (Equipment, piping, PSV)"
   },
   {
    "task_id": 12,
@@ -14140,20 +13972,6 @@
   {
    "task_id": 13,
    "work": "24h",
-   "predecessors": "12",
-   "duration": "3 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-02-15",
-   "finish": "2027-02-17",
-   "resource": "BV-Antea",
-   "task": "Delivery of asset lists template from Antea (Pressure Equipment, Piping, PSV, Structural Components), and support data population implementation"
-  },
-  {
-   "task_id": 13,
-   "work": "24h",
    "predecessors": "10",
    "duration": "3 days",
    "work_complete_pct": 100,
@@ -14164,20 +13982,6 @@
    "finish": "2026-12-07",
    "resource": "Antea",
    "task": "Creation of the \"Implementation database\"."
-  },
-  {
-   "task_id": 14,
-   "work": "160h",
-   "predecessors": "13",
-   "duration": "20 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-02-18",
-   "finish": "2027-03-17",
-   "resource": "BV",
-   "task": "Compilation of asset lists template (Pressure Equipment, Piping, PSV, Structural Comopnents) from BV"
   },
   {
    "task_id": 14,
@@ -14195,20 +13999,6 @@
   },
   {
    "task_id": 15,
-   "work": "208h",
-   "predecessors": "14",
-   "duration": "26 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-03-18",
-   "finish": "2027-04-22",
-   "resource": "Antea",
-   "task": "Upload of official asset lists from Antea (Pressure Equipment, Piping, PSV, Structural Components)"
-  },
-  {
-   "task_id": 15,
    "work": "8h",
    "predecessors": "11",
    "duration": "1 day?",
@@ -14220,20 +14010,6 @@
    "finish": "2026-12-11",
    "resource": "Antea",
    "task": "Remote Setup of the database"
-  },
-  {
-   "task_id": 16,
-   "work": "24h",
-   "predecessors": "15",
-   "duration": "3 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-04-23",
-   "finish": "2027-04-27",
-   "resource": "Antea",
-   "task": "Delivery of attachment template from Antea (1 sheet fof P-Unit, total 3 sheets)"
   },
   {
    "task_id": 16,
@@ -14251,20 +14027,6 @@
   },
   {
    "task_id": 17,
-   "work": "120h",
-   "predecessors": "16",
-   "duration": "15 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-04-28",
-   "finish": "2027-05-18",
-   "resource": "BV",
-   "task": "Compilation of attachment template from BV (1 sheet fof P-Unit, total 3 sheets)"
-  },
-  {
-   "task_id": 17,
    "work": null,
    "predecessors": null,
    "duration": "133 days",
@@ -14276,20 +14038,6 @@
    "finish": "2027-06-14",
    "resource": null,
    "task": "IDMS"
-  },
-  {
-   "task_id": 18,
-   "work": "80h",
-   "predecessors": "17",
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-05-19",
-   "finish": "2027-06-01",
-   "resource": "Antea",
-   "task": "Upload of attachment template from Antea (1 sheet fof P-Unit, total 3 sheets)"
   },
   {
    "task_id": 18,
@@ -14307,20 +14055,6 @@
   },
   {
    "task_id": 19,
-   "work": "24h",
-   "predecessors": "11",
-   "duration": "3 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-01-11",
-   "finish": "2027-01-13",
-   "resource": "Antea",
-   "task": "Delivery of template from Antea for PIMS data upload (1 sheet for datasheet, 1 sheet for survey)"
-  },
-  {
-   "task_id": 19,
    "work": null,
    "predecessors": null,
    "duration": "1 day",
@@ -14332,20 +14066,6 @@
    "finish": "2026-12-11",
    "resource": null,
    "task": "Inspection planning"
-  },
-  {
-   "task_id": 20,
-   "work": "160h",
-   "predecessors": "19",
-   "duration": "20 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-01-14",
-   "finish": "2027-02-10",
-   "resource": "BV",
-   "task": "Compilation of template from BV for PIMS data upload (1 sheet for datasheet, 1 sheet for survey)"
   },
   {
    "task_id": 20,
@@ -14363,20 +14083,6 @@
   },
   {
    "task_id": 21,
-   "work": "64h",
-   "predecessors": "20",
-   "duration": "8 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-02-11",
-   "finish": "2027-02-22",
-   "resource": "Antea",
-   "task": "Upload of template from Antea for PIMS data upload (1 sheet for datasheet, 1 sheet for survey)"
-  },
-  {
-   "task_id": 21,
    "work": null,
    "predecessors": "67FF",
    "duration": "84 days",
@@ -14388,20 +14094,6 @@
    "finish": "2027-06-14",
    "resource": null,
    "task": "Corrosion Assessment Module"
-  },
-  {
-   "task_id": 22,
-   "work": "24h",
-   "predecessors": "21",
-   "duration": "3 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-02-23",
-   "finish": "2027-02-25",
-   "resource": "Antea",
-   "task": "Delivery of attachment template from Antea (1 sheet) for PIMS"
   },
   {
    "task_id": 22,
@@ -14419,20 +14111,6 @@
   },
   {
    "task_id": 23,
-   "work": "80h",
-   "predecessors": "22",
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-02-26",
-   "finish": "2027-03-11",
-   "resource": "BV",
-   "task": "Compilation of attachment template from BV (1 sheet) for PIMS"
-  },
-  {
-   "task_id": 23,
    "work": null,
    "predecessors": "56FF",
    "duration": "42 days",
@@ -14444,20 +14122,6 @@
    "finish": "2027-04-15",
    "resource": null,
    "task": "Anomoly Management"
-  },
-  {
-   "task_id": 24,
-   "work": "40h",
-   "predecessors": "23",
-   "duration": "5 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-03-12",
-   "finish": "2027-03-18",
-   "resource": "Antea",
-   "task": "Upload of attachment template from Antea (1 sheet) for PIMS"
   },
   {
    "task_id": 24,
@@ -14476,20 +14140,6 @@
   {
    "task_id": 25,
    "work": "24h",
-   "predecessors": "18",
-   "duration": "3 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-06-02",
-   "finish": "2027-06-04",
-   "resource": "Antea",
-   "task": "Delivery of template from Antea for EDMS URL link (1 sheet fof P-Unit, total 3 sheets)"
-  },
-  {
-   "task_id": 25,
-   "work": "24h",
    "predecessors": null,
    "duration": "3 days",
    "work_complete_pct": 100,
@@ -14500,20 +14150,6 @@
    "finish": "2026-12-29",
    "resource": "Client",
    "task": "Delivery of P&ID in .DWG format (*)"
-  },
-  {
-   "task_id": 26,
-   "work": "80h",
-   "predecessors": "25",
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-06-07",
-   "finish": "2027-06-18",
-   "resource": "BV",
-   "task": "Compilation of template from BV for EDMS URL link (1 sheet fof P-Unit, total 3 sheets)"
   },
   {
    "task_id": 26,
@@ -14531,20 +14167,6 @@
   },
   {
    "task_id": 27,
-   "work": "80h",
-   "predecessors": "26",
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-06-21",
-   "finish": "2027-07-02",
-   "resource": "Antea",
-   "task": "Upload of template from Antea for EDMS URL link (1 sheet fof P-Unit, total 3 sheets)"
-  },
-  {
-   "task_id": 27,
    "work": "40h",
    "predecessors": "26",
    "duration": "5 days",
@@ -14556,20 +14178,6 @@
    "finish": "2027-02-09",
    "resource": "Antea",
    "task": "Testing, Extraction and upload of P&ID in database (Equipment, piping, PSV)"
-  },
-  {
-   "task_id": 28,
-   "work": "80h",
-   "predecessors": "27",
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-07-05",
-   "finish": "2027-07-16",
-   "resource": "Client",
-   "task": "Verification of data upload"
   },
   {
    "task_id": 28,
@@ -14587,20 +14195,6 @@
   },
   {
    "task_id": 29,
-   "work": "40h",
-   "predecessors": "28",
-   "duration": "5 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-07-19",
-   "finish": "2027-07-23",
-   "resource": "Antea",
-   "task": "Final Data upload"
-  },
-  {
-   "task_id": 29,
    "work": "160h",
    "predecessors": "28",
    "duration": "20 days",
@@ -14612,20 +14206,6 @@
    "finish": "2027-03-12",
    "resource": "BV",
    "task": "Compilation of asset lists template (Pressure Equipment, Piping, PSV, Structural Comopnents) from BV"
-  },
-  {
-   "task_id": 30,
-   "work": "16h",
-   "predecessors": "29",
-   "duration": "2 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-07-26",
-   "finish": "2027-07-27",
-   "resource": "Antea",
-   "task": "Migration to PQPOC Cloud (Include software, data QA/QC)"
   },
   {
    "task_id": 30,
@@ -14643,20 +14223,6 @@
   },
   {
    "task_id": 31,
-   "work": "8h",
-   "predecessors": "29",
-   "duration": "1 day",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-07-26",
-   "finish": "2027-07-26",
-   "resource": "Client - Antea",
-   "task": "Alignment Meeting"
-  },
-  {
-   "task_id": 31,
    "work": "128h",
    "predecessors": "30",
    "duration": "16 days",
@@ -14668,20 +14234,6 @@
    "finish": "2027-04-08",
    "resource": "Antea",
    "task": "Upload of official asset lists from Antea (Pressure Equipment, Piping, PSV, Structural Components)"
-  },
-  {
-   "task_id": 32,
-   "work": "40h",
-   "predecessors": "31",
-   "duration": "5 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 3,
-   "source": null,
-   "start": "2027-07-27",
-   "finish": "2027-08-02",
-   "resource": "Client - Antea",
-   "task": "Go Live with Trial run (Starting of license validity)"
   },
   {
    "task_id": 32,
@@ -14699,20 +14251,6 @@
   },
   {
    "task_id": 33,
-   "work": null,
-   "predecessors": null,
-   "duration": "22 days",
-   "work_complete_pct": null,
-   "mode": "Auto Scheduled",
-   "outline": 1,
-   "source": null,
-   "start": "2028-01-05",
-   "finish": "2028-02-03",
-   "resource": null,
-   "task": "Handover"
-  },
-  {
-   "task_id": 33,
    "work": "40h",
    "predecessors": "32",
    "duration": "5 days",
@@ -14724,20 +14262,6 @@
    "finish": "2027-04-20",
    "resource": "BV",
    "task": "Compilation of attachment template from BV (1 sheet fof P-Unit, total 3 sheets)"
-  },
-  {
-   "task_id": 34,
-   "work": "80h",
-   "predecessors": null,
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2028-01-05",
-   "finish": "2028-01-18",
-   "resource": "Client - Antea",
-   "task": "Trainings (offline training, 2 lot of 5 days) - TBC upon finish 1st WHP"
   },
   {
    "task_id": 34,
@@ -14757,20 +14281,6 @@
    "task_id": 35,
    "work": null,
    "predecessors": null,
-   "duration": "22 days",
-   "work_complete_pct": null,
-   "mode": "Manually Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": null,
-   "finish": null,
-   "resource": null,
-   "task": "UAT"
-  },
-  {
-   "task_id": 35,
-   "work": null,
-   "predecessors": null,
    "duration": "75 days",
    "work_complete_pct": null,
    "mode": "Auto Scheduled",
@@ -14780,20 +14290,6 @@
    "finish": "2027-03-12",
    "resource": null,
    "task": "Initial& Baseline data population for WHP ( AQWA,CVWA,KLWA)"
-  },
-  {
-   "task_id": 36,
-   "work": "40h",
-   "predecessors": "34",
-   "duration": "5 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2028-01-19",
-   "finish": "2028-01-25",
-   "resource": "Antea",
-   "task": "Installation of Software Mobile Apps"
   },
   {
    "task_id": 36,
@@ -14811,20 +14307,6 @@
   },
   {
    "task_id": 37,
-   "work": "8h",
-   "predecessors": "36",
-   "duration": "1 day",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2028-01-26",
-   "finish": "2028-01-26",
-   "resource": "Antea",
-   "task": "Starting of license validity of Mobile Apps"
-  },
-  {
-   "task_id": 37,
    "work": "80h",
    "predecessors": "36",
    "duration": "10 days",
@@ -14836,20 +14318,6 @@
    "finish": "2026-12-17",
    "resource": "Antea",
    "task": "Mapping of P&ID"
-  },
-  {
-   "task_id": 38,
-   "work": null,
-   "predecessors": null,
-   "duration": "27.5 days",
-   "work_complete_pct": null,
-   "mode": "Auto Scheduled",
-   "outline": 1,
-   "source": null,
-   "start": "2027-08-03",
-   "finish": "2027-09-09",
-   "resource": null,
-   "task": "Integration"
   },
   {
    "task_id": 38,
@@ -14867,20 +14335,6 @@
   },
   {
    "task_id": 39,
-   "work": "4h",
-   "predecessors": "32",
-   "duration": "0.5 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2027-08-03",
-   "finish": "2027-08-03",
-   "resource": "Client - Antea",
-   "task": "Alignment Meetings for integration (22h tot)"
-  },
-  {
-   "task_id": 39,
    "work": "24h",
    "predecessors": "38",
    "duration": "3 days",
@@ -14892,20 +14346,6 @@
    "finish": "2026-12-23",
    "resource": "BV-Antea",
    "task": "Delivery of asset lists template from Antea (Pressure Equipment, Piping, PSV, Structural Components), and support data population implementation"
-  },
-  {
-   "task_id": 40,
-   "work": "16h",
-   "predecessors": "39",
-   "duration": "2 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2027-08-03",
-   "finish": "2027-08-05",
-   "resource": "Antea",
-   "task": "Development of SAP Integration"
   },
   {
    "task_id": 40,
@@ -14923,20 +14363,6 @@
   },
   {
    "task_id": 41,
-   "work": "40h",
-   "predecessors": "40",
-   "duration": "5 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2027-08-05",
-   "finish": "2027-08-12",
-   "resource": "Antea",
-   "task": "Tecnical support for SAP Integration + UAT"
-  },
-  {
-   "task_id": 41,
    "work": "360h",
    "predecessors": null,
    "duration": "45 days",
@@ -14948,20 +14374,6 @@
    "finish": "2027-03-05",
    "resource": "BV",
    "task": "Baseline input and compilation baseline data population"
-  },
-  {
-   "task_id": 42,
-   "work": "80h",
-   "predecessors": "41",
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2027-08-12",
-   "finish": "2027-08-26",
-   "resource": "Antea",
-   "task": "Development of PI Integration (OPTIONAL)"
   },
   {
    "task_id": 42,
@@ -14982,20 +14394,6 @@
    "work": "80h",
    "predecessors": "42",
    "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Auto Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2027-08-26",
-   "finish": "2027-09-09",
-   "resource": "Antea",
-   "task": "Tecnical support for PI Integration + UAT (OPTIONAL)"
-  },
-  {
-   "task_id": 43,
-   "work": "80h",
-   "predecessors": "42",
-   "duration": "10 days",
    "work_complete_pct": 100,
    "mode": "Auto Scheduled",
    "outline": 5,
@@ -15004,20 +14402,6 @@
    "finish": "2027-02-03",
    "resource": "Antea",
    "task": "Upload of official asset lists from Antea (Pressure Equipment, Piping, PSV, Structural Components)"
-  },
-  {
-   "task_id": 44,
-   "work": null,
-   "predecessors": null,
-   "duration": "94 days",
-   "work_complete_pct": null,
-   "mode": "Manually Scheduled",
-   "outline": 1,
-   "source": null,
-   "start": "2026-11-25",
-   "finish": "2027-04-05",
-   "resource": null,
-   "task": "3D modeling (optional)"
   },
   {
    "task_id": 44,
@@ -15035,20 +14419,6 @@
   },
   {
    "task_id": 45,
-   "work": "40h",
-   "predecessors": null,
-   "duration": "5 days",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2026-11-25",
-   "finish": "2026-12-01",
-   "resource": "Antea",
-   "task": "Delivery of sensor template from Antea (OPTIONAL)"
-  },
-  {
-   "task_id": 45,
    "work": "80h",
    "predecessors": "44",
    "duration": "10 days",
@@ -15060,20 +14430,6 @@
    "finish": "2027-03-03",
    "resource": "BV",
    "task": "Compilation of attachment template from BV (1 sheet for P-Unit, total 3 sheets)"
-  },
-  {
-   "task_id": 46,
-   "work": "80h",
-   "predecessors": null,
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2026-12-02",
-   "finish": "2026-12-15",
-   "resource": "BV / Client",
-   "task": "Compilation of sensor template from BV/Client (OPTIONAL)"
   },
   {
    "task_id": 46,
@@ -15091,20 +14447,6 @@
   },
   {
    "task_id": 47,
-   "work": "80h",
-   "predecessors": null,
-   "duration": "10 days",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2026-11-26",
-   "finish": "2026-12-09",
-   "resource": "Antea",
-   "task": "Upload of sensor template from Antea (OPTIONAL)"
-  },
-  {
-   "task_id": 47,
    "work": "40h",
    "predecessors": "46",
    "duration": "5 days",
@@ -15119,20 +14461,6 @@
   },
   {
    "task_id": 48,
-   "work": "240h",
-   "predecessors": null,
-   "duration": "30 days",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2026-11-26",
-   "finish": "2027-01-06",
-   "resource": "BV / Client",
-   "task": "Delivery of 3D models from BV/Client (OPTIONAL)"
-  },
-  {
-   "task_id": 48,
    "work": null,
    "predecessors": null,
    "duration": "102 days",
@@ -15144,20 +14472,6 @@
    "finish": "2027-04-21",
    "resource": null,
    "task": "Initial & baseline data population for In-field PL (at start-up stage)"
-  },
-  {
-   "task_id": 49,
-   "work": "312h",
-   "predecessors": null,
-   "duration": "39 days",
-   "work_complete_pct": 0,
-   "mode": "Manually Scheduled",
-   "outline": 2,
-   "source": null,
-   "start": "2026-11-26",
-   "finish": "2027-01-19",
-   "resource": "Antea",
-   "task": "Upload of 3D models from Antea (OPTIONAL)"
   },
   {
    "task_id": 49,
@@ -15597,170 +14911,6 @@
    "text": "Regarding Condition of Acceptance 2.1, it has been advised to LR that Vietnam Register has not raised any objections to the identified ship collision aspects for the platform, against the referenced requirements of Section 6.2 of TCVN 6170-3:2017",
    "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
    "ref": "3.4"
-  }
- ],
- "pressure_vessels": [
-  {
-   "ref_doc_no": "can be 1 scan file for each VR issue",
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": "XXXX.XX",
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 1,
-   "equipment": "Test Separator"
-  },
-  {
-   "ref_doc_no": "can be 1 scan file for each VR issue",
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 2,
-   "equipment": "Exp Gas Pig Launcher"
-  },
-  {
-   "ref_doc_no": "can be 1 scan file for each VR issue",
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 3,
-   "equipment": "HP Flare Scrubber"
-  },
-  {
-   "ref_doc_no": "can be 1 scan file for each VR issue",
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 4,
-   "equipment": "LP Flare Scrubber"
-  },
-  {
-   "ref_doc_no": "can be 1 scan file for each VR issue",
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 5,
-   "equipment": "Production Hydrocyclone"
-  },
-  {
-   "ref_doc_no": null,
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 6,
-   "equipment": "Flotation Cell"
-  },
-  {
-   "ref_doc_no": null,
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 7,
-   "equipment": "Glycol Flash Tank"
-  },
-  {
-   "ref_doc_no": null,
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 8,
-   "equipment": "Cold Separator"
-  },
-  {
-   "ref_doc_no": null,
-   "tag_no": "aaa-XXXX",
-   "renewal_date": null,
-   "next_external": null,
-   "issue_date": null,
-   "next_internal": null,
-   "responsible": null,
-   "register_no": "72-AL-XXXX.27",
-   "status": null,
-   "compliance": null,
-   "cert_no": null,
-   "remark": null,
-   "expiry_date": null,
-   "facility": "CPP",
-   "seq": 9,
-   "equipment": "HP Fuel Gas Scrubber"
   }
  ],
  "gas_fields": [
@@ -16400,6 +15550,170 @@
    "lon": 107,
    "lat": 20.3,
    "ref": "3.8"
+  }
+ ],
+ "pressure_vessels": [
+  {
+   "ref_doc_no": "can be 1 scan file for each VR issue",
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": "XXXX.XX",
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 1,
+   "equipment": "Test Separator"
+  },
+  {
+   "ref_doc_no": "can be 1 scan file for each VR issue",
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 2,
+   "equipment": "Exp Gas Pig Launcher"
+  },
+  {
+   "ref_doc_no": "can be 1 scan file for each VR issue",
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 3,
+   "equipment": "HP Flare Scrubber"
+  },
+  {
+   "ref_doc_no": "can be 1 scan file for each VR issue",
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 4,
+   "equipment": "LP Flare Scrubber"
+  },
+  {
+   "ref_doc_no": "can be 1 scan file for each VR issue",
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 5,
+   "equipment": "Production Hydrocyclone"
+  },
+  {
+   "ref_doc_no": null,
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 6,
+   "equipment": "Flotation Cell"
+  },
+  {
+   "ref_doc_no": null,
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 7,
+   "equipment": "Glycol Flash Tank"
+  },
+  {
+   "ref_doc_no": null,
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 8,
+   "equipment": "Cold Separator"
+  },
+  {
+   "ref_doc_no": null,
+   "tag_no": "aaa-XXXX",
+   "renewal_date": null,
+   "next_external": null,
+   "issue_date": null,
+   "next_internal": null,
+   "responsible": null,
+   "register_no": "72-AL-XXXX.27",
+   "status": null,
+   "compliance": null,
+   "cert_no": null,
+   "remark": null,
+   "expiry_date": null,
+   "facility": "CPP",
+   "seq": 9,
+   "equipment": "HP Fuel Gas Scrubber"
   }
  ],
  "meta": [
