@@ -2799,7 +2799,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-ai-gn { margin-top: 12px; }
 .ops-ai-gn .tk.grp .a { font-weight: 750; }
 .ops-ai-gn .tk .ic.grp { border-radius: 5px; background: color-mix(in srgb, var(--color-fg) 40%, transparent); width: 14px; height: 6px; margin-top: 7px; }
-.ops-ai-gn .tk.in .bd { padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--acc) 20%, transparent); }
+.ops-ai-gn .tk.in .bd { margin-left: calc((var(--lv, 1) - 1) * 12px); padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--acc) 20%, transparent); }
 .ops-ai-gn .tk .opt { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 10.5px; font-weight: 650; color: var(--color-fg-muted); border: 1px solid var(--color-border-line); vertical-align: 1px; }
 .ops-ai-gn .tk .aft { font-size: 11px; color: var(--color-fg-muted); }
 .ops-ai-gn .tk .ops-ed-st { font-size: 10.5px; }
@@ -2836,7 +2836,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .ops-ai-gn > .ops-ed-flt { margin-bottom: 8px; }
 .ops-ed-flt button { --c: var(--acc); display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); background: color-mix(in srgb, var(--color-panel) 75%, transparent); color: var(--color-fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, transform .15s, box-shadow .15s; }
 .ops-ed-flt button.f-all { padding-left: 12px; }
-.ops-ed-flt button.f-done { --c: var(--color-ok); } .ops-ed-flt button.f-latep, .ops-ed-flt button.f-late0 { --c: var(--color-warn); } .ops-ed-flt button.f-todo { --c: color-mix(in srgb, var(--acc) 55%, var(--color-fg-muted)); }
+.ops-ed-flt button.f-done { --c: var(--color-ok); } .ops-ed-flt button.f-latep, .ops-ed-flt button.f-late0, .ops-ed-flt button.f-laten { --c: var(--color-warn); } .ops-ed-flt button.f-todo { --c: color-mix(in srgb, var(--acc) 55%, var(--color-fg-muted)); }
 .ops-ed-flt button b { min-width: 20px; padding: 0 6px; border-radius: 999px; font-size: 11px; text-align: center; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); font-variant-numeric: tabular-nums; }
 .ops-ed-flt button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-1px); }
 .ops-ed-flt button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--color-panel)); box-shadow: 0 0 0 1px var(--c) inset, 0 4px 12px -6px var(--c); }
@@ -28728,7 +28728,7 @@ var __rt; window.addEventListener('resize', function () { clearTimeout(__rt); __
       <div class="ops-sx" data-ic="gantt"><h3>Project schedule</h3><p>Tasks, durations, dates and responsibility as written in the project schedule file. Task status is read from the dates only: a task whose finish date has passed without 100% work complete is marked.</p></div>
       <p class="ops-note ops-dept-diff" id="aims-pct" hidden></p>
       <div class="ops-tl-legend" aria-hidden="true">
-        <span><i class="ed-sw sum"></i>Phase or group</span><span><i class="ed-sw late"></i>Finish date passed</span><span><i class="ed-sw prog"></i>Within scheduled dates</span><span><i class="ed-sw todo"></i>Not yet started</span><span><i class="ln"></i>Report date</span>
+        <span><i class="ed-sw sum"></i>Phase or group</span><span><i class="ed-sw done"></i>Completed</span><span><i class="ed-sw late"></i>Finish date passed</span><span><i class="ed-sw prog"></i>Within scheduled dates</span><span><i class="ed-sw todo"></i>Not yet started</span><span><i class="ln"></i>Report date</span>
       </div>
       <div class="ops-seg" role="group" aria-label="Tasks shown" id="aims-opt"><button data-o="all" aria-pressed="true">All tasks</button><button data-o="core" aria-pressed="false">Hide optional tasks</button></div>
       <div class="ops-tender ops-ed-sched ops-ai-sched" id="aims-sched" data-source="aims_schedule"></div>
@@ -32193,7 +32193,10 @@ let aimsOpt = 'all', aimsZoom = 'near', aimsFlt = 'all';
 const aimsShut = new Set();
 function aimsRows() {
   const d = dash.data('aims_schedule');
-  return d.status === 'ok' && d.data.length ? d.data.slice().sort((a, b) => a.task_id - b.task_id) : null;
+  if (d.status !== 'ok' || !d.data.length) return null;
+  // Only the latest revision of the schedule file is shown ("source" = file name with "Rev.N"; the first file has none).
+  const rev = (r) => +(/rev\.?\s*(\d+)/i.exec(r.source || '')?.[1] ?? 0), top = d3.max(d.data, rev);
+  return d.data.filter((r) => rev(r) === top).sort((a, b) => a.task_id - b.task_id);
 }
 const aimsOptional = (r) => /\(optional\)/i.test(r.task || '');
 function drawAims() {
@@ -32206,11 +32209,15 @@ function drawAims() {
   let optParent = false;
   rows.forEach((r) => { if (r.outline === 1) optParent = aimsOptional(r); r._opt = aimsOptional(r) || (r.outline > 1 && optParent); });
   const leaves = rows.filter((r) => !r._sum);
+  // Phase level: outline 1, or outline 2 when the whole file sits under one project row (Rev.2).
+  const GL = rows.filter((r) => r.outline === 1).length > 1 ? 1 : 2;
+  document.getElementById('aims-opt').style.display = rows.some((r) => r._opt) ? '' : 'none';
   const st = (r) => {
     if (r._sum) return 'sum';
     if (!r.start || !r.finish) return 'none';
-    if ((r.work_complete_pct ?? 0) >= 100) return 'done';
     const s = H.day(r.start), f = H.day(r.finish);
+    // A percentage recorded before the planned finish is shown as written but not counted as completed (to be confirmed).
+    if ((r.work_complete_pct ?? 0) >= 100 && f <= R) return 'done';
     return f < R ? 'late' : s <= R ? 'prog' : 'todo';
   };
   const late = leaves.filter((r) => st(r) === 'late');
@@ -32218,14 +32225,14 @@ function drawAims() {
   document.getElementById('aims-count').textContent = L(`${leaves.length} tasks · ${late.length} with finish date passed`, `${leaves.length} công việc · ${late.length} đã qua ngày kết thúc KH`);
   const res = [...new Set(leaves.map((r) => r.resource).filter(Boolean))];
   const meta = document.getElementById('aims-meta');
-  meta.replaceChildren(...[[L('Scope', 'Phạm vi'), top && top.task], [L('Resources in the file', 'Nguồn lực trong file'), res.join(', ')]]
+  meta.replaceChildren(...[[L('Scope', 'Phạm vi'), top && top.task], [L('File', 'File'), top && top.source], [L('Resources in the file', 'Nguồn lực trong file'), res.join(', ')]]
     .filter(([, v]) => v).map(([k, v]) => { const e = H.el('span', 'it'); e.append(H.el('span', 'k', k), H.el('b', null, v)); return e; }));
 
   // Key dates taken from named tasks of the file.
   const find = (re) => rows.find((r) => re.test(r.task || '') && r.start);
   const span = (r) => (r.start === r.finish ? H.fmtDay(H.day(r.start)) : `${H.fmtDay(H.day(r.start))} – ${H.fmtDay(H.day(r.finish))}`);
   const ms = [[L('Kick-off meeting', 'Họp khởi động (KOM)'), find(/\bKOM\b/)], [L('Go-live with trial run', 'Go-live chạy thử'), find(/go live/i)],
-    [L('Integration', 'Tích hợp'), rows.find((r) => r.outline === 1 && /^integration$/i.test(r.task || ''))], [L('Handover', 'Bàn giao'), rows.find((r) => r.outline === 1 && /^handover$/i.test(r.task || ''))]].filter(([, r]) => r);
+    [L('Integration', 'Tích hợp'), rows.find((r) => r.start && /^integration$/i.test(r.task || ''))], [L('Handover', 'Bàn giao'), rows.find((r) => r.start && /^handover$/i.test(r.task || ''))]].filter(([, r]) => r);
   document.getElementById('aims-ms').replaceChildren(...ms.map(([k, r]) => {
     const f = H.day(r.finish), past = f < R, dd = Math.round((H.day(r.start) - R) / DAY);
     const e = H.el('div', 'it' + (past ? ' past' : ''));
@@ -32240,6 +32247,9 @@ function drawAims() {
   pc.textContent = withPct.length === zero
     ? L(`% Work Complete in the file is 0 for all ${zero} assigned tasks, including the ${late.length} tasks whose finish date has passed.`, `Cột % Work Complete trong file ghi 0 cho cả ${zero} công việc có phân công, kể cả ${late.length} công việc đã qua ngày kết thúc theo kế hoạch.`)
     : L(`% Work Complete is recorded for ${withPct.length} tasks; ${zero} show 0.`, `Có ${withPct.length} công việc ghi % Work Complete; ${zero} công việc ghi 0.`);
+  const early = withPct.filter((r) => r.work_complete_pct > 0 && r.finish && H.day(r.finish) > R), notYet = early.filter((r) => H.day(r.start) > R);
+  if (early.length) pc.textContent += L(` ${early.length} tasks show progress although their planned finish is after the report date, ${notYet.length} of them before their planned start. These figures are shown as written and are not counted as completed until confirmed.`,
+    ` ${early.length} công việc có ghi tiến độ dù ngày kết thúc theo kế hoạch sau ngày báo cáo, trong đó ${notYet.length} công việc chưa đến ngày bắt đầu. Các số này được ghi nguyên văn và chưa tính là hoàn thành cho đến khi được xác nhận.`);
 
   // Schedule as a Gantt list grouped by top-level phase (user request 18/12/2026). Zoom: the months around the
   // report date (default) or the whole file. Phases collapse on click.
@@ -32256,13 +32266,13 @@ function drawAims() {
   [['near', L('Around the report date', 'Quanh ngày báo cáo')], ['all', L('Whole project', 'Toàn dự án')]].forEach(([o, t]) => {
     const b = H.el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(aimsZoom === o)); b.addEventListener('click', () => { aimsZoom = o; drawAims(); }); zs.append(b); });
   const sh = H.el('button', 'ops-pm-x', aimsShut.size ? L('Expand all phases', 'Mở tất cả giai đoạn') : L('Collapse all phases', 'Thu gọn tất cả giai đoạn')); sh.type = 'button';
-  sh.addEventListener('click', () => { if (aimsShut.size) aimsShut.clear(); else rows.filter((r) => r.outline === 1).forEach((r) => aimsShut.add(String(r.task_id))); drawAims(); });
+  sh.addEventListener('click', () => { if (aimsShut.size) aimsShut.clear(); else rows.filter((r) => r.outline === GL).forEach((r) => aimsShut.add(String(r.task_id))); drawAims(); });
   // Status filter on the tasks shown (after the optional-task choice); AIMS records % work complete per task.
-  const fk = (r) => { const k = st(r); return k === 'late' ? ((r.work_complete_pct || 0) > 0 ? 'latep' : 'late0') : k; };
+  const fk = (r) => { const k = st(r); return k === 'late' ? (r.work_complete_pct == null ? 'laten' : r.work_complete_pct > 0 ? 'latep' : 'late0') : k; };
   const sl = leaves.filter((r) => shown.includes(r)), cnt = { all: sl.length };
   sl.forEach((r) => { const f = fk(r); cnt[f] = (cnt[f] || 0) + 1; });
   const fs = edFltChips('aims-flt', aimsFlt, cnt, (o) => { aimsFlt = o; if (o !== 'all') aimsShut.clear(); drawAims(); },
-    cnt.none ? [['none', 'todo', L('No dates in the file', 'File chưa có ngày')]] : null);
+    [...(cnt.laten ? [['laten', 'late', L('Finish date passed · no % in the file', 'Đã qua ngày kết thúc · file không ghi %')]] : []), ...(cnt.none ? [['none', 'todo', L('No dates in the file', 'File chưa có ngày')]] : [])]);
   const match = (r) => aimsFlt === 'all' || fk(r) === aimsFlt;
   const under = (r) => { const i0 = rows.indexOf(r), out2 = []; for (let i = i0 + 1; i < rows.length && rows[i].outline > r.outline; i++) if (!rows[i]._sum && shown.includes(rows[i])) out2.push(rows[i]); return out2; };
   tools.append(zs, sh); out.append(fs, tools);
@@ -32285,11 +32295,12 @@ function drawAims() {
     if (f1 > t1) b.classList.add('clip');
     ln.append(b);
   };
-  { let ph = ''; rows.forEach((r) => { if (r.outline === 1) ph = String(r.task_id); r._ph = ph; }); }
+  { let ph = ''; rows.forEach((r) => { if (r.outline === GL) ph = String(r.task_id); r._ph = ph; }); }
   let gk = '';
   shown.forEach((r) => {
     const k = st(r), s = r.start ? H.day(r.start) : null, f = r.finish ? H.day(r.finish) : null;
-    if (r.outline === 1) {
+    if (r.outline < GL) return; // the project row: shown as Scope above
+    if (r.outline === GL) {
       gk = String(r.task_id);
       const kids = leaves.filter((x2) => x2._ph === gk && shown.includes(x2));
       if (aimsFlt !== 'all' && !kids.some(match)) { gk = '#skip'; return; }
@@ -32305,7 +32316,7 @@ function drawAims() {
     }
     if (gk === '#skip' || aimsShut.has(gk)) return;
     if (r._sum ? aimsFlt !== 'all' && !under(r).some(match) : !match(r)) return;
-    const sub = r._sum, tk = H.el('div', 'tk ' + (sub ? 'grp' : k) + (r.outline >= 3 ? ' in' : '')); tk.style.setProperty('--i', Math.min(ri++, 40));
+    const sub = r._sum, tk = H.el('div', 'tk ' + (sub ? 'grp' : k) + (r.outline >= GL + 2 ? ' in' : '')); tk.style.setProperty('--lv', r.outline - GL - 1); tk.style.setProperty('--i', Math.min(ri++, 40));
     const ic = H.el('span', 'ic ' + (sub ? 'grp' : k === 'none' ? 'todo' : k)); ic.setAttribute('aria-hidden', 'true'); if (k === 'done') ic.innerHTML = ED_ICON.done;
     const bd = H.el('div', 'bd'), a = H.el('div', 'a', r.task); a.title = r.task;
     if (aimsOptional(r)) a.append(H.el('span', 'opt', L('Optional', 'Tùy chọn')));
@@ -32314,6 +32325,7 @@ function drawAims() {
     if (s) { const d = H.el('span', 'dt', span(r) + (r.duration ? ' · ' + r.duration : '')); m.append(d); }
     if (!sub && k !== 'none') { const mm = ST[k]; m.append(H.el('span', 'ops-ed-st ' + mm[0], L(mm[1], mm[2]))); }
     if (k === 'late') m.append(H.el('span', 'bdg late', L(`${Math.round((R - f) / DAY)} d ago`, `đã qua ${Math.round((R - f) / DAY)} ngày`)));
+    if (!sub && r.work_complete_pct != null) m.append(H.el('span', 'aft', k !== 'done' && r.work_complete_pct > 0 ? L(`File: ${H.num(r.work_complete_pct)}% · to be confirmed`, `File ghi ${H.num(r.work_complete_pct)}% · chờ xác nhận`) : L(`File: ${H.num(r.work_complete_pct)}%`, `File ghi ${H.num(r.work_complete_pct)}%`)));
     if (r.predecessors) m.append(H.el('span', 'aft', L(`After task ${r.predecessors}`, `Sau công việc ${r.predecessors}`)));
     bd.append(a, m);
     tk.append(H.el('span', 'no', String(r.task_id)), ic, bd);
@@ -34436,7 +34448,7 @@ const KEYS = {
   precom_plan: ['activity'], cbta: ['platform', 'team'], mandatory: ['team'], staffing: ['group'], manpower_groups: ['group', 'month'], cmms: ['package'],
   workstreams: ['area', 'item'], permits: ['team', 'permit', 'facility', 'description'], tender_schedule: ['package', 'no'], readiness: ['area'], milestones: ['milestone'],
   hse_matrix: ['course'], cbta_modules: ['platform', 'team', 'no'], orr_team_plan: ['team', 'month'], orr_departments: ['department', 'month'], orr_risks: ['item'], contract_packages: ['package'],
-  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['task_id'], preservation_failures: ['trip', 'platform'], construction_certs: ['doc_no'], construction_cert_notes: ['ref'], pressure_vessels: ['seq'], gas_fields: ['ref'],
+  edms_reports: ['doc_no'], edms_schedule: ['report', 'seq'], edms_activities: ['report', 'seq'], aims_schedule: ['source', 'task_id'], preservation_failures: ['trip', 'platform'], construction_certs: ['doc_no'], construction_cert_notes: ['ref'], pressure_vessels: ['seq'], gas_fields: ['ref'],
 };
 const FIELDS = {
   raised: ['Raised', 'Đã raise'], closed: ['Closed', 'Đã đóng'], total_plan: ['Total plan', 'KH tổng'], total_actual: ['Total actual', 'TT tổng'], onshore_plan: ['Onshore plan', 'KH trên bờ'], onshore_actual: ['Onshore actual', 'TT trên bờ'],
