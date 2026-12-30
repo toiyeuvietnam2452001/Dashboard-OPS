@@ -685,7 +685,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #startup { --tm-p: #94A3B8; --tm-e: #34B3A0; --tm-b: #F0A57E; --tm-c: #7FA8FF; } }
 #pv-mo, #pv-fr { display: flex; flex-direction: column; gap: 14px; }
 .pvx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
-.pvx-lead { margin: 0; font-size: 12.5px; color: var(--color-fg-muted); max-width: 52rem; }
+.pvx-lead { margin: 0; flex: 1 1 20rem; font-size: 12.5px; color: var(--color-fg-muted); }
+.pvx-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; } .pvx-hd .ca-t { margin: 0; } .pvx-hd .tm-cap { margin: 0; } .pvx-hd .tm-cap .h:empty { display: none; }
 .pvx-scale { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--color-fg-muted); }
 .pvx-scale i { width: 120px; height: 9px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 8%, var(--color-panel)), var(--acc)); border: 1px solid var(--gl-line, var(--color-border-line)); }
 /* matrix: platform rows x month sheets */
@@ -817,7 +818,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pvx-sh b { font-size: 15px; color: var(--color-fg); } .pvx-sh .w { font-size: 11.5px; font-style: italic; }
 .pvx-blk { display: grid; gap: 10px; }
 .pvx-blk h4 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--acc); }
-.pvx-pls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 12px; align-items: start; }
+.pvx-pls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 12px; align-items: stretch; }
 .pvx-pl { container-type: inline-size; display: grid; align-content: start; gap: 8px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--gl-line, var(--color-border-line));
   background: radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--acc) 7%, transparent), transparent 62%), var(--gl-bg2, var(--color-panel)); }
 .pvx-pl.sel { box-shadow: 0 0 0 2px var(--acc), 0 14px 30px -22px color-mix(in srgb, var(--acc) 70%, transparent); }
@@ -33232,7 +33233,7 @@ function drawPvMonths(P) {
   if (wide) {
     grid.style.setProperty('--n', M.length);
     grid.append(H.el('span', 'ch l', L('Platform', 'Giàn')));
-    M.forEach((m) => { const h = H.el('button', 'ch m'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) || L('not recorded *', 'không ghi *'))); h.addEventListener('click', () => pick(m.no, null)); grid.append(h); btns.push(h); });
+    M.forEach((m) => { const h = H.el('button', 'ch m'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) || L('not recorded', 'không ghi'))); h.addEventListener('click', () => pick(m.no, null)); grid.append(h); btns.push(h); });
     [...PL, null].forEach((pl, j) => {
       grid.append(H.el('span', 'rh' + (pl ? '' : ' sum'), pl || L('All four platforms', 'Bốn giàn')));
       M.forEach((m, i) => grid.append(cellBtn(m, cells(m)[j], i, j)));
@@ -33240,7 +33241,7 @@ function drawPvMonths(P) {
   } else {
     M.forEach((m, i) => {
       const card2 = H.el('div', 'pvx-mr'); card2.style.setProperty('--i', i);
-      const h = H.el('button', 'hd'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) ? L('Cut-off ', 'Cut-off ') + cut(m) : L('Cut-off not recorded *', 'Không ghi cut-off *')));
+      const h = H.el('button', 'hd'); h.type = 'button'; h.dataset.no = m.no; h.append(H.el('b', null, m.sheet.replace(/^Summary\s+/, '')), H.el('small', null, cut(m) ? L('Cut-off ', 'Cut-off ') + cut(m) : L('Cut-off not recorded', 'Không ghi cut-off')));
       h.addEventListener('click', () => pick(m.no, null)); btns.push(h);
       const cs = H.el('div', 'cs'); cells(m).forEach((c, j) => {
         const b = H.el('button', 'pvx-c pvx-ln' + (c.pl ? '' : ' sum')); b.type = 'button'; b.dataset.no = m.no; b.dataset.pl = c.pl || '';
@@ -33255,14 +33256,8 @@ function drawPvMonths(P) {
   }
   const dt = H.el('div', 'pvx-sw');
   const notes = H.el('div', 'pvx-notes');
-  const td = M.filter((m) => m.cutoff.today).map((m) => m.sheet.replace(/^Summary\s+/, ''));
-  if (td.length) notes.append(H.el('p', 'ops-note', L(`* ${td[0]} to ${td.at(-1)}: the cut-off date and month cells of the sheet are TODAY() formulas, so they show the day the file was last calculated (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), not a cut-off of the month.`,
-    `* ${td[0]} đến ${td.at(-1)}: ô cut-off date và month của sheet là công thức TODAY(), nên hiện ngày file được tính lại lần cuối (${last.cutoff.text.replace(/^Cut-off date:\s*/i, '')}), không phải cut-off của tháng.`)));
-  const odd = M.filter((m) => !m.cutoff.today && m.month && !m.month.today).filter((m) => { const a = /(\w{3})-(\d{4})/.exec(m.cutoff.text), b = /(\w{3})-(\d{4})/.exec(m.month.text); return a && b && (a[1] !== b[1] || a[2] !== b[2]); });
-  odd.forEach((m) => notes.append(H.el('p', 'ops-note', L(`${m.sheet.replace(/^Summary\s+/, '')} is written "${m.cutoff.text}" and "${m.month.text}" in the sheet.`, `${m.sheet.replace(/^Summary\s+/, '')} ghi "${m.cutoff.text}" và "${m.month.text}" trong sheet.`))));
   if (wide && !full) notes.append(H.el('p', 'ops-note', L('Narrow view: percentages only; select a month to see completed and total equipment.', 'Màn hình hẹp: chỉ hiện %; chọn một tháng để xem số thiết bị đã hoàn thành và tổng.')));
-  notes.append(H.el('p', 'ops-note', L('All four platforms = sum of the four platform Total rows (the sheet has no combined total).', 'Bốn giàn = tổng của bốn dòng Total theo giàn (sheet không có dòng tổng chung).')));
-  box.replaceChildren(head, grid, notes, dt);
+  box.replaceChildren(head, grid, ...(notes.childElementCount ? [notes] : []), dt);
   function mark() { btns.forEach((b) => { const on = +b.dataset.no === pvMoSel, cell = b.classList.contains('pvx-c'), sel = on && (!cell || (!!pvMoPl && b.dataset.pl === pvMoPl)); b.classList.toggle('on', sel); b.classList.toggle('col', on); b.setAttribute('aria-pressed', String(sel || (on && !pvMoPl))); }); }
   mark(); pvSheet(P, dt);
   if (!TC.anim(key)) return;
@@ -33342,9 +33337,7 @@ function pvSheet(P, holder) {
   };
   drawTT(); b2.append(fb, tw);
   sheet.append(hd, b1, b2);
-  const notes = H.el('div', 'pvx-notes');
-  notes.append(H.el('p', 'ops-note', L('Figures and labels as written in the sheet, including values above 100% and "N/A".', 'Số liệu và nhãn giữ nguyên như trong sheet, kể cả giá trị trên 100% và "N/A".')));
-  holder.replaceChildren(sheet, notes);
+  holder.replaceChildren(sheet);
   const key = 'pv-mo-' + m.no;
   if (!TC.anim(key)) return;
   const ns = [...plats.querySelectorAll('.tc-n')].filter((n) => n.dataset.v != null);
@@ -33390,8 +33383,7 @@ function drawPvFr(P) {
   const rec = pvFac ? F.rec.filter((r) => r.fac === pvFac) : F.rec, rows = pvFrMonths(rec, pvBasis);
   const ch = H.el('div', 'tm-box pvx-ch');
   const hd = H.el('div', 'ca-head'), ht = H.el('div', 'ca-t');
-  ht.append(H.el('h3', null, L('Failure reports by month', 'Failure report theo tháng') + (pvFac ? ' · ' + pvShort(pvFac) : '')),
-    H.el('p', null, L('Columns: new failure reports and failure reports closed in the month. Line: failure reports remaining = cumulative new minus cumulative closed (right axis).', 'Cột: failure report mới và failure report đã đóng trong tháng. Đường: failure report còn lại = mới cộng dồn trừ đã đóng cộng dồn (trục phải).')));
+  ht.append(H.el('h3', null, L('Failure reports by month', 'Failure report theo tháng') + (pvFac ? ' · ' + pvShort(pvFac) : '')));
   hd.append(ht);
   const ctx = { rows, key: 'pv-frc', box: ch, tot: { new: rec.length, closed: rec.filter((r) => r.status === 'Closed').length } };
   ctx.tot.open = ctx.tot.new - ctx.tot.closed; ctx.tot.rem = ctx.tot.open;
@@ -33428,14 +33420,11 @@ function drawPvFr(P) {
     leg.append(b);
   });
   const wrap = H.el('div', 'tm-plot');
-  ch.append(hd, cap, sum, leg, wrap);
+  hd.classList.add('pvx-hd'); hd.append(cap);
+  ch.append(hd, sum, leg, wrap);
   const nt = H.el('div', 'pvx-notes');
-  nt.append(H.el('p', 'ops-note', L(`One failure report = one report number (column A); a number merged over several rows counts once and is closed when all its rows are closed. New = month of the Date column; closed = month of the Closed Date column.`,
-    `Một failure report = một số report (cột A); số gộp nhiều dòng chỉ tính một lần và được tính đã đóng khi mọi dòng đã đóng. Mới = tháng của cột Date; đã đóng = tháng của cột Closed Date.`)));
-  if (F.multi.length) nt.append(H.el('p', 'ops-note', L(`Reports with several rows: ${F.multi.map((r) => `${r.fr} (${r.rows})`).join(', ')}; the sheet has ${F.rows} rows in all.`, `Report gồm nhiều dòng: ${F.multi.map((r) => `${r.fr} (${r.rows})`).join(', ')}; sheet có tổng ${F.rows} dòng.`)));
   if (F.odd.length) nt.append(H.el('p', 'ops-note', L(`Rows of ${F.odd.map((r) => r.fr).join(', ')} differ in status, dates, month or facility; the first row is used and the report counts as closed only when every row is closed.`, `Các dòng của ${F.odd.map((r) => r.fr).join(', ')} khác nhau về trạng thái, ngày, tháng hoặc giàn; dùng dòng đầu, và report chỉ tính đã đóng khi mọi dòng đã đóng.`)));
-  if (F.blank.length) nt.append(H.el('p', 'ops-note', L(`Not counted: ${F.blank.map((r) => r.fr).join(', ')} (number only, no date or status in the sheet).`, `Không tính: ${F.blank.map((r) => r.fr).join(', ')} (chỉ có số, chưa có ngày và trạng thái trong sheet).`)));
-  box.replaceChildren(top, ch, nt);
+  box.replaceChildren(top, ch, ...(nt.childElementCount ? [nt] : []));
   read(null, 0);
   if (!rows.length) { wrap.append(H.el('p', 'ops-none', L('No failure report with a date.', 'Không có failure report nào có ngày.'))); return; }
   const W = TC.cw(wrap), { xi } = pvGeo(W, rows), lw = d3.max(rows, (r) => TC.textW(H.num(Math.max(r.new, r.closed)), 11)) || 0;
