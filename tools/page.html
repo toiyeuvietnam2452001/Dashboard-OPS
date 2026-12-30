@@ -3771,6 +3771,7 @@
 
   <!-- PRESERVATION (Offshore Presevation Database.xlsx, 21/12/2026) -->
   <section class="ops-page gl" id="startup" data-page="startup" hidden>
+    <p class="ops-note" id="pv-asof" hidden></p>
     <div class="ops-tiles" id="pv-kpis"></div>
     <div class="ops-card ops-bcard" id="card-pv-mo">
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Monthly preservation progress</span><span class="ops-banner-n" id="pv-mo-n">—</span></h2>
@@ -3780,7 +3781,7 @@
       <h2 class="ops-banner"><span class="ops-banner-mark" aria-hidden="true"></span><span class="ops-banner-t">Failure reports</span><span class="ops-banner-n" id="pv-fr-n">—</span></h2>
       <div id="pv-fr"></div>
     </div>
-    <p class="ops-note" id="pv-none" hidden>The preservation database is shown for the current report only; this saved day has no figures from it.</p>
+    <p class="ops-note" id="pv-none" hidden>The preservation database has been shown on this dashboard since 21 Dec 2026; this saved day has no figures from it.</p>
   </section>
 
   <!-- CHANGES SINCE LAST REPORT -->
@@ -7925,6 +7926,13 @@ function drawPreservation() {
   const P = window.PRES, none = document.getElementById('pv-none');
   ['pv-kpis', 'card-pv-mo', 'card-pv-fr'].forEach((id) => { document.getElementById(id).hidden = !P; });
   none.hidden = !!P;
+  // A saved day: say which copy of the file its figures come from.
+  const asof = document.getElementById('pv-asof'), sv = P && P.source && P.source.saved;
+  asof.hidden = !(P && dash.archived && sv);
+  if (!asof.hidden) {
+    const d = d3.utcFormat('%d/%m/%Y')(new Date(+new Date(sv.replace(' ', 'T') + ':00Z') + 7 * 36e5));
+    asof.textContent = L(`Figures from the preservation database file saved on ${d}, the latest shown on this dashboard on the selected day.`, `Số liệu từ file cơ sở dữ liệu bảo quản lưu ngày ${d}, là bản mới nhất trên dashboard tính đến ngày đang xem.`);
+  }
   if (!P) return;
   drawPvKpis(P); drawPvMonths(P); drawPvFr(P);
 }

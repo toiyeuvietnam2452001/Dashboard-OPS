@@ -2,7 +2,7 @@
 
 usage: build.py <gen dir> <data dir> <out dir>
 """
-import json, os, re, sys
+import datetime as dt, json, os, re, sys
 
 G, D, OUT = sys.argv[1:4]
 IDS = ['meta', 'manpower', 'staffing', 'cbta', 'mandatory', 'vendor_training', 'orr_teams', 'orr_curve', 'orr_elements',
@@ -56,6 +56,26 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 
 # data.json is read synchronously so every page script below sees the same numbers;
 # the embedded copy is only a fallback when data.json can't be read.
+# Keep every version of the preservation figures: a new copy, with the time it first went on the dashboard (Vietnam
+# time), whenever tools/preservation_sheet.json differs from the last one saved. Earlier days read these copies.
+def keep_preservation():
+    folder = os.path.join(sys.argv[3], 'history', 'preservation')
+    path = os.path.join(folder, 'index.json')
+    if not os.path.exists(path):
+        return
+    new = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preservation_sheet.json'), encoding='utf-8').read()
+    idx = json.load(open(path, encoding='utf-8'))
+    if json.loads(new) == json.load(open(os.path.join(folder, idx[-1]['file']), encoding='utf-8')):
+        return
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
+    name = now.strftime('%Y-%m-%d-%H%M') + '.json'
+    open(os.path.join(folder, name), 'w', encoding='utf-8').write(new)
+    idx = [v for v in idx if v['file'] != name] + [{'from': now.strftime('%Y-%m-%d %H:%M'), 'file': name}]
+    json.dump(idx, open(path, 'w', encoding='utf-8'))
+
+
+keep_preservation()
+
 shim = """<script>
 window.dash = (function () {
   var FALLBACK = %s;
@@ -160,9 +180,15 @@ window.dash = (function () {
   var TM = %s;
   if (!viewDate && TM && TM.all_crew) window.TRN_MAND = TM;
   // Preservation (user request 21/12/2026): sheets Summary Month 1-12 and Failure Report of "Offshore Presevation
-  // Database.xlsx", as written (tools/preservation_sheet.json, from tools/preservation_sheet.py). Current report only.
+  // Database.xlsx", as written (tools/preservation_sheet.json, from tools/preservation_sheet.py). A saved day reads the version that
+  // was on the dashboard at the end of that day (or at ?at=) from history/preservation/ (user request 30/12/2026).
   var PV = %s;
-  if (!viewDate && PV && PV.months && PV.failures) window.PRES = PV;
+  if (viewDate) {
+    var pvAt = viewDate + ' ' + (viewAt ? viewAt.slice(0, 2) + ':' + viewAt.slice(2) : '23:59');
+    var pvV = (getJSON('history/preservation/index.json') || []).filter(function (v) { return v.from <= pvAt; }).pop();
+    PV = pvV ? getJSON('history/preservation/' + pvV.file) : null;
+  }
+  if (PV && PV.months && PV.failures) window.PRES = PV;
   // Pre-commissioning and commissioning (user request 21/12/2026): sheets STATUS and Master Plan of "CPP_LQ pre-com and
   // commissioning schedule (Execution) N02.xlsx", as written (tools/precom_sheet.json, from tools/precom_sheet.py). Current report only.
   var PC = %s;

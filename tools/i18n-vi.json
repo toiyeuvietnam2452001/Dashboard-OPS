@@ -365,7 +365,7 @@
   "Preservation": "Bảo quản",
   "Monthly preservation progress": "Tiến độ bảo quản theo tháng",
   "Failure reports": "Failure report",
-  "The preservation database is shown for the current report only; this saved day has no figures from it.": "Cơ sở dữ liệu bảo quản chỉ hiển thị cho báo cáo hiện tại; ngày đã lưu này không có số liệu từ file.",
+  "The preservation database has been shown on this dashboard since 21 Dec 2026; this saved day has no figures from it.": "Cơ sở dữ liệu bảo quản có trên dashboard từ ngày 21/12/2026; ngày đã lưu này không có số liệu từ file.",
   "Pre-commissioning and commissioning": "Tiền chạy thử và chạy thử",
   "CPP and LQ pre-commissioning and commissioning schedule": "Lịch tiền chạy thử và chạy thử CPP và LQ",
   "Systems by unit": "Hệ thống theo khối",
