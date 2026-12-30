@@ -764,6 +764,16 @@
   .pvx-dg .dc::before { content: attr(data-pl); font-size: 10.5px; font-weight: 700; color: var(--color-fg-muted); letter-spacing: .03em; }
   .pvx-dg .dc.tot { padding-top: 0; border-top: 0; }
 }
+/* Platform row covered with frosted glass (user request 30/12/2026): the figures are blurred, the platform name stays readable */
+.pvx-mx:not(.rows) { position: relative; }
+.pvx-c.veiled { cursor: default; } .pvx-c.veiled:hover { transform: none; box-shadow: none; }
+.pvx-c.veiled .v, .pvx-c.veiled small, .pvx-c.veiled .tr { filter: blur(6px); opacity: .5; user-select: none; }
+.pvx-veil { position: absolute; inset: -2px; z-index: 1; pointer-events: none; border-radius: 14px; border: 1px solid color-mix(in srgb, #fff 60%, var(--gl-line, transparent));
+  background: linear-gradient(115deg, rgba(255,255,255,.62), rgba(255,255,255,.22) 38%, rgba(255,255,255,.5) 62%, rgba(255,255,255,.26)), color-mix(in srgb, var(--acc) 8%, transparent);
+  backdrop-filter: blur(9px) saturate(1.2); -webkit-backdrop-filter: blur(9px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 24px -18px var(--color-fg); }
+.pvx-ln .pvx-veil { inset: 0 0 0 4.8rem; border-radius: 9px; }
+:root[data-theme="dark"] .pvx-veil { border-color: rgba(255,255,255,.14); background: linear-gradient(115deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 38%, rgba(255,255,255,.11) 62%, rgba(255,255,255,.05)), color-mix(in srgb, var(--acc) 8%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.16); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pvx-veil { border-color: rgba(255,255,255,.14); background: linear-gradient(115deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 38%, rgba(255,255,255,.11) 62%, rgba(255,255,255,.05)), color-mix(in srgb, var(--acc) 8%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.16); } }
 @media print { .pvx-mx.wait .pvx-c, .pvx-mx.rows.wait .pvx-mr { opacity: 1; transform: none; } }
 /* Monthly preservation progress laid out as each Summary Month sheet (21/12/2026) */
 .pvx-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -7966,6 +7976,9 @@ function drawPvKpis(P) {
 // Monthly preservation progress (user request 21/12/2026): a matrix of the Total rows (platform × Summary Month sheet,
 // all four platforms at the bottom); select a month or a cell to lay out that sheet below, as written in the sheet.
 let pvMoSel = null, pvMoPl = null;
+// Platforms whose matrix row is covered with frosted glass and cannot be selected (user request 30/12/2026).
+const PV_VEIL = ['KLWB TOPSIDE'];
+const pvVeil = (b, pl) => { if (!PV_VEIL.includes(pl)) return; b.classList.add('veiled'); b.disabled = true; b.setAttribute('aria-label', `${pl}: ${L('figures not shown', 'không hiển thị số liệu')}`); };
 const pvTxt = (v) => (typeof v === 'number' ? H.num(v) : v == null ? '—' : String(v));
 const pvPct = (v) => (typeof v === 'number' ? PV_P2(v) : v == null ? '—' : String(v));
 const pvCut = (m) => (m.cutoff.today ? null : m.cutoff.text.replace(/^Cut-off date:\s*/i, ''));
@@ -7993,7 +8006,7 @@ function drawPvMonths(P) {
     const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
     b.append(v, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`));
     b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
-    b.addEventListener('click', () => pick(m.no, c.pl));
+    b.addEventListener('click', () => pick(m.no, c.pl)); pvVeil(b, c.pl);
     btns.push(b); return b;
   };
   if (wide) {
@@ -8003,6 +8016,7 @@ function drawPvMonths(P) {
     [...PL, null].forEach((pl, j) => {
       grid.append(H.el('span', 'rh' + (pl ? '' : ' sum'), pl || L('All four platforms', 'Bốn giàn')));
       M.forEach((m, i) => grid.append(cellBtn(m, cells(m)[j], i, j)));
+      if (PV_VEIL.includes(pl)) { const v = H.el('span', 'pvx-veil'); v.setAttribute('aria-hidden', 'true'); v.style.gridArea = `${j + 2} / 2 / ${j + 3} / -1`; grid.append(v); }
     });
   } else {
     M.forEach((m, i) => {
@@ -8015,7 +8029,7 @@ function drawPvMonths(P) {
         const v = H.el('b', 'v', pctTxt(c.pct)); if (typeof c.pct === 'number') v.dataset.v = c.pct;
         b.append(H.el('span', 'pl', c.pl ? pvShort(c.pl) : L('All four', 'Bốn giàn')), tr, H.el('small', null, `${H.num(c.done)} / ${H.num(c.total)}`), v);
         b.setAttribute('aria-label', `${m.sheet} · ${c.pl || L('All four platforms', 'Bốn giàn')}: ${H.num(c.done)} / ${H.num(c.total)} · ${pctTxt(c.pct)}`);
-        b.addEventListener('click', () => pick(m.no, c.pl)); btns.push(b); cs.append(b);
+        b.addEventListener('click', () => pick(m.no, c.pl)); if (PV_VEIL.includes(c.pl)) b.append(H.el('span', 'pvx-veil')); pvVeil(b, c.pl); btns.push(b); cs.append(b);
       });
       card2.append(h, cs); grid.append(card2);
     });
