@@ -84,16 +84,18 @@ def month_sheet(ws, wf, m):
 
 def failures(ws):
     assert [txt(ws.cell(1, c).value) for c in range(1, len(FR_HEAD) + 1)] == FR_HEAD, 'Failure Report headers'
-    assert txt(ws['W1'].value) == 'Month', 'W1'
+    # The Month column moves when the file gains columns (W on 21/12/2026, Y on 30/12/2026): find it by its header.
+    mc = [c for c in range(len(FR_HEAD) + 1, ws.max_column + 1) if txt(ws.cell(1, c).value) == 'Month']
+    assert len(mc) == 1, ('Month column', mc)
     out, fr = [], None
     for r in range(2, ws.max_row + 1):
-        row = [ws.cell(r, c).value for c in range(1, 24)]
+        row = [ws.cell(r, c).value for c in range(1, mc[0] + 1)]
         if not any(v is not None for v in row):
             continue
         if row[0] is not None:
             fr = txt(row[0])
         out.append({'row': r, 'fr': fr, 'fac': txt(row[1]), 'disc': txt(row[8]) or None, 'status': txt(row[14]) or None,
-                    'date': val(row[12]), 'closed': val(row[16]), 'month': txt(row[22]) or None})
+                    'date': val(row[12]), 'closed': val(row[16]), 'month': txt(row[mc[0] - 1]) or None})
     return out
 
 
