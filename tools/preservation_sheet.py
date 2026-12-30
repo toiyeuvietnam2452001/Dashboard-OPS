@@ -4,7 +4,7 @@
 Usage: python3 -I tools/preservation_sheet.py <file.xlsx> tools/preservation_sheet.json
 
 Reads cached values, as written:
-- sheets "Summary Month 1" ... "Summary Month 12": the block "Monthly Preservation Record Sheet Summary by
+- sheets "Summary Month 1", "Summary Month 2", ... (every month present): the block "Monthly Preservation Record Sheet Summary by
   Discipline" (platform headers in row 5, column headers in row 6, one row per discipline down to "Total") and
   the block "... by Record Sheet Type" below it (Discipline / Description / Form No., then Total and Completed
   per platform). The cut-off and month cells (A2, AA2) are kept as written, with a flag when the cell is a
@@ -17,6 +17,7 @@ Header labels are checked first, so a moved block stops the script instead of gi
 """
 import datetime as dt
 import json
+import re
 import sys
 
 import openpyxl
@@ -102,11 +103,15 @@ def failures(ws):
 def main(src, out):
     wb = openpyxl.load_workbook(src, data_only=True)
     wf = openpyxl.load_workbook(src, data_only=False)
+    # Every "Summary Month N" sheet, in order; a gap or a new naming stops the script.
+    nos = sorted(int(m.group(1)) for m in (re.fullmatch(r'Summary Month (\d+)', n.strip()) for n in wb.sheetnames) if m)
+    assert len(nos) >= 12 and nos == list(range(1, len(nos) + 1)), ('Summary Month sheets', nos)
+    assert len(nos) == sum(n.strip().lower().startswith('summary') for n in wb.sheetnames), ('other Summary sheets', wb.sheetnames)
     data = {
         'source': {'file': 'Offshore Presevation Database.xlsx',
                    'saved': wb.properties.modified.strftime('%Y-%m-%d %H:%M') if wb.properties.modified else None},
         'platforms': PLATFORMS,
-        'months': [month_sheet(wb['Summary Month %d' % m], wf['Summary Month %d' % m], m) for m in range(1, 13)],
+        'months': [month_sheet(wb['Summary Month %d' % m], wf['Summary Month %d' % m], m) for m in nos],
         'failures': failures(wb['Failure Report']),
     }
     with open(out, 'w', encoding='utf-8') as f:
