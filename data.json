@@ -1,4 +1,21 @@
 {
+ "staffing": [
+  {
+   "filled": 47,
+   "required": 50,
+   "group": "Offshore"
+  },
+  {
+   "filled": 32,
+   "required": 34,
+   "group": "Onshore"
+  },
+  {
+   "filled": 9,
+   "required": 38,
+   "group": "Outsource (Offshore)"
+  }
+ ],
  "cbta": [
   {
    "ojt_modules": 11,
@@ -76,23 +93,6 @@
    "platform": "WHP",
    "modules": 21,
    "team": "P&P"
-  }
- ],
- "staffing": [
-  {
-   "filled": 47,
-   "required": 50,
-   "group": "Offshore"
-  },
-  {
-   "filled": 32,
-   "required": 34,
-   "group": "Onshore"
-  },
-  {
-   "filled": 9,
-   "required": 38,
-   "group": "Outsource (Offshore)"
   }
  ],
  "manpower": [
@@ -720,44 +720,6 @@
    "team": "Production Eng"
   }
  ],
- "mandatory": [
-  {
-   "planned": 72,
-   "balance": 49,
-   "earned": 23,
-   "team": "CPP Deck crew"
-  },
-  {
-   "planned": 270,
-   "balance": 144,
-   "earned": 126,
-   "team": "CPP E&I"
-  },
-  {
-   "planned": 210,
-   "balance": 94,
-   "earned": 116,
-   "team": "CPP M&R"
-  },
-  {
-   "planned": 328,
-   "balance": 127,
-   "earned": 201,
-   "team": "CPP P&P"
-  },
-  {
-   "planned": 263,
-   "balance": 175,
-   "earned": 88,
-   "team": "Management"
-  },
-  {
-   "planned": 242,
-   "balance": 96,
-   "earned": 146,
-   "team": "WHP team"
-  }
- ],
  "vendor_training": [
   {
    "period": "2026-09",
@@ -834,6 +796,44 @@
   {
    "period": "2028",
    "course": "Vapour Recovery Compressor (CPPT-MEC005)"
+  }
+ ],
+ "mandatory": [
+  {
+   "planned": 72,
+   "balance": 49,
+   "earned": 23,
+   "team": "CPP Deck crew"
+  },
+  {
+   "planned": 270,
+   "balance": 144,
+   "earned": 126,
+   "team": "CPP E&I"
+  },
+  {
+   "planned": 210,
+   "balance": 94,
+   "earned": 116,
+   "team": "CPP M&R"
+  },
+  {
+   "planned": 328,
+   "balance": 127,
+   "earned": 201,
+   "team": "CPP P&P"
+  },
+  {
+   "planned": 263,
+   "balance": 175,
+   "earned": 88,
+   "team": "Management"
+  },
+  {
+   "planned": 242,
+   "balance": 96,
+   "earned": 146,
+   "team": "WHP team"
   }
  ],
  "orr_groups": [
@@ -1073,6 +1073,53 @@
    "actual_pct": null,
    "plan_pct": 95,
    "month": "2027-06"
+  }
+ ],
+ "packages_no_pr": [
+  {
+   "count": 19,
+   "dimension": "status",
+   "category": "Open"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "PR Request"
+  },
+  {
+   "count": 7,
+   "dimension": "status",
+   "category": "Screening"
+  },
+  {
+   "count": 15,
+   "dimension": "priority",
+   "category": "Priority 3"
+  },
+  {
+   "count": 8,
+   "dimension": "priority",
+   "category": "Priority 2"
+  },
+  {
+   "count": 3,
+   "dimension": "priority",
+   "category": "Priority 1"
+  },
+  {
+   "count": 16,
+   "dimension": "scr_timing",
+   "category": "Not set"
+  },
+  {
+   "count": 2,
+   "dimension": "scr_timing",
+   "category": "Next month"
+  },
+  {
+   "count": 1,
+   "dimension": "scr_timing",
+   "category": "This month"
   }
  ],
  "pr_pipeline": [
@@ -2194,51 +2241,16 @@
    "document": "Pressure cylinder management Procedure"
   }
  ],
- "packages_no_pr": [
+ "cmms": [
   {
-   "count": 19,
-   "dimension": "status",
-   "category": "Open"
+   "actual_pct": 82.11,
+   "plan_pct": 85,
+   "package": "EPCI#2"
   },
   {
-   "count": 7,
-   "dimension": "status",
-   "category": "PR Request"
-  },
-  {
-   "count": 7,
-   "dimension": "status",
-   "category": "Screening"
-  },
-  {
-   "count": 15,
-   "dimension": "priority",
-   "category": "Priority 3"
-  },
-  {
-   "count": 8,
-   "dimension": "priority",
-   "category": "Priority 2"
-  },
-  {
-   "count": 3,
-   "dimension": "priority",
-   "category": "Priority 1"
-  },
-  {
-   "count": 16,
-   "dimension": "scr_timing",
-   "category": "Not set"
-  },
-  {
-   "count": 2,
-   "dimension": "scr_timing",
-   "category": "Next month"
-  },
-  {
-   "count": 1,
-   "dimension": "scr_timing",
-   "category": "This month"
+   "actual_pct": 41.58,
+   "plan_pct": 42.3,
+   "package": "EPCI#1"
   }
  ],
  "workstreams": [
@@ -2355,18 +2367,6 @@
    "status": "Trip 11/2026 in progress. 178 failures raised in total, of which 29 have been closed (AQWA 16/52, CVWA 6/55, KLWA 7/71). Next: continue preservation activities and security monitoring and reporting under trip 11, focusing on KLWA, CVWA and critical items.",
    "no": "10.1",
    "item": "Offshore preservation"
-  }
- ],
- "cmms": [
-  {
-   "actual_pct": 82.11,
-   "plan_pct": 85,
-   "package": "EPCI#2"
-  },
-  {
-   "actual_pct": 41.58,
-   "plan_pct": 42.3,
-   "package": "EPCI#1"
   }
  ],
  "permits": [
@@ -13614,29 +13614,6 @@
    "task": "Support & Maintenance Services Period (Effective until Feb 28, 2030)"
   }
  ],
- "preservation_failures": [
-  {
-   "seq": 1,
-   "trip": "2026-11",
-   "closed": 16,
-   "raised": 52,
-   "platform": "AQWA"
-  },
-  {
-   "seq": 2,
-   "trip": "2026-11",
-   "closed": 6,
-   "raised": 55,
-   "platform": "CVWA"
-  },
-  {
-   "seq": 3,
-   "trip": "2026-11",
-   "closed": 7,
-   "raised": 71,
-   "platform": "KLWA"
-  }
- ],
  "construction_certs": [
   {
    "contractor": null,
@@ -13798,6 +13775,29 @@
    "outstanding": "Items in the punch list shall be completed as required.\nThe figures and measurements recorded in the report are the final measurements.\nRecords and reports related to the installation (levelling, dimensions, piling, NDT…) shall be retained and submitted to VR.",
    "ref_no": null,
    "doc_no": "01416/25, 01417/25, 01424/25"
+  }
+ ],
+ "preservation_failures": [
+  {
+   "seq": 1,
+   "trip": "2026-11",
+   "closed": 16,
+   "raised": 52,
+   "platform": "AQWA"
+  },
+  {
+   "seq": 2,
+   "trip": "2026-11",
+   "closed": 6,
+   "raised": 55,
+   "platform": "CVWA"
+  },
+  {
+   "seq": 3,
+   "trip": "2026-11",
+   "closed": 7,
+   "raised": 71,
+   "platform": "KLWA"
   }
  ],
  "aims_schedule": [
@@ -14866,53 +14866,6 @@
    "task": "Starting of license validity of Mobile Apps"
   }
  ],
- "construction_cert_notes": [
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 1,
-   "kind": "Condition of acceptance",
-   "topic": "Ship collision procedures",
-   "text": "Ship Collision Procedures: Standard Operating Procedures (SOP) are to incorporate the agreed, maximum vessel velocity of 0.7 m/s for a vessel mass of 2,600 MT.",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "2.1"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 2,
-   "kind": "Point for information",
-   "topic": "Splash zone limit",
-   "text": "The upper limit of splash zone is limited to 3.05 m LAT as advised by COMPANY. As the assumed upper splash zone limit is lower than that recommended by DNV-OS-C101, this note serves as a place holder to note that some of the analyses named below need to be revisited if the splash zone in the field exceeds the assumed value of 3.05 m LAT. Changes in splash zone elevation will imply change in the upper zone of Corrosion allowance considered in Jacket In-place Analysis, Jacket Spectral Fatigue Analysis, Jacket Pushover Analysis and Jacket Boat Impact Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.1"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 3,
-   "kind": "Point for information",
-   "topic": "Hook load in extreme storm",
-   "text": "During extreme storm condition 0% hook load for drilling / well servicing activities has been considered based on designer/company agreement. Operating manuals to ensure that during drilling / well servicing activities no hook loads are applied on topside structure in case of an extreme storm event. If 0% Hook pull loads cannot be ensured during extreme storm events, then Topside In-place Analysis and Jacket in-place Analysis are to be re-checked with hook pull loads for verification of Jacket and Topside Structural Integrity (SI001-01 and SI001-02 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.2"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 4,
-   "kind": "Point for information",
-   "topic": "Seastate for jacket on-bottom condition",
-   "text": "A limiting seastate for on-bottom condition has been considered as Hmax = 3.91m & Tmax = 7.0s . An window for jacket installation should be selected when forecast seastate are within the referenced condition assumed. Failing to ensure the referenced sea-state will require modification in environmental load assessment during installation in Jacket On-bottom Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.3"
-  },
-  {
-   "applies_to": "AQWA, CVWA, KLWA, KLWB",
-   "seq": 5,
-   "kind": "Point for information",
-   "topic": "Vietnam Register position on ship collision",
-   "text": "Regarding Condition of Acceptance 2.1, it has been advised to LR that Vietnam Register has not raised any objections to the identified ship collision aspects for the platform, against the referenced requirements of Section 6.2 of TCVN 6170-3:2017",
-   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
-   "ref": "3.4"
-  }
- ],
  "pressure_vessels": [
   {
    "ref_doc_no": "can be 1 scan file for each VR issue",
@@ -15075,6 +15028,53 @@
    "facility": "CPP",
    "seq": 9,
    "equipment": "HP Fuel Gas Scrubber"
+  }
+ ],
+ "construction_cert_notes": [
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 1,
+   "kind": "Condition of acceptance",
+   "topic": "Ship collision procedures",
+   "text": "Ship Collision Procedures: Standard Operating Procedures (SOP) are to incorporate the agreed, maximum vessel velocity of 0.7 m/s for a vessel mass of 2,600 MT.",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "2.1"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 2,
+   "kind": "Point for information",
+   "topic": "Splash zone limit",
+   "text": "The upper limit of splash zone is limited to 3.05 m LAT as advised by COMPANY. As the assumed upper splash zone limit is lower than that recommended by DNV-OS-C101, this note serves as a place holder to note that some of the analyses named below need to be revisited if the splash zone in the field exceeds the assumed value of 3.05 m LAT. Changes in splash zone elevation will imply change in the upper zone of Corrosion allowance considered in Jacket In-place Analysis, Jacket Spectral Fatigue Analysis, Jacket Pushover Analysis and Jacket Boat Impact Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.1"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 3,
+   "kind": "Point for information",
+   "topic": "Hook load in extreme storm",
+   "text": "During extreme storm condition 0% hook load for drilling / well servicing activities has been considered based on designer/company agreement. Operating manuals to ensure that during drilling / well servicing activities no hook loads are applied on topside structure in case of an extreme storm event. If 0% Hook pull loads cannot be ensured during extreme storm events, then Topside In-place Analysis and Jacket in-place Analysis are to be re-checked with hook pull loads for verification of Jacket and Topside Structural Integrity (SI001-01 and SI001-02 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.2"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 4,
+   "kind": "Point for information",
+   "topic": "Seastate for jacket on-bottom condition",
+   "text": "A limiting seastate for on-bottom condition has been considered as Hmax = 3.91m & Tmax = 7.0s . An window for jacket installation should be selected when forecast seastate are within the referenced condition assumed. Failing to ensure the referenced sea-state will require modification in environmental load assessment during installation in Jacket On-bottom Analysis for verification scope of Jacket Structural Integrity (SI001-01 as given in Performance Standard document PQ-AQAT/CVAT/KLAT/KLBT-PSE-RPT-PMC-00003-00).",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.3"
+  },
+  {
+   "applies_to": "AQWA, CVWA, KLWA, KLWB",
+   "seq": 5,
+   "kind": "Point for information",
+   "topic": "Vietnam Register position on ship collision",
+   "text": "Regarding Condition of Acceptance 2.1, it has been advised to LR that Vietnam Register has not raised any objections to the identified ship collision aspects for the platform, against the referenced requirements of Section 6.2 of TCVN 6170-3:2017",
+   "source": "LR-DAD-PQ-AQWA-0002, LR-DAD-PQ-CVWA-0002, LR-DAD-PQ-KLWA-0002, LR-DAD-PQ-KLWB-0002 (30 September 2025)",
+   "ref": "3.4"
   }
  ],
  "gas_fields": [
@@ -15718,8 +15718,8 @@
  ],
  "meta": [
   {
-   "report_date": "2027-01-01",
-   "as_of": "2027-01-01",
+   "report_date": "2027-01-02",
+   "as_of": "2027-01-02",
    "state": "open",
    "name": "Báo cáo OPS",
    "report_title": "Operations Readiness Preparation",
